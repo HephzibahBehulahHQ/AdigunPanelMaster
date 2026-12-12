@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "defaultLocale": "en",
+  "locales": {
+    "en": {
+      "name": "AdigunPanelMaster",
+      "status": "Coming soon",
+      "summary": "A planned Elektroniker product. No application or native Studio is released.",
+      "access": "Accounts and Studio search are not available.",
+      "schedule": "No release date is announced.",
+      "source": "Product status and source code"
+    },
+    "de": {
+      "name": "AdigunPanelMaster",
+      "status": "Demnächst",
+      "summary": "Ein geplantes Produkt von Elektroniker. Es gibt noch keine veröffentlichte Anwendung und kein natives Studio.",
+      "access": "Konten und Studiosuche sind noch nicht verfügbar.",
+      "schedule": "Ein Veröffentlichungstermin ist nicht angekündigt.",
+      "source": "Produktstatus und Quellcode"
+    },
+    "yo": {
+      "name": "AdigunPanelMaster",
+      "status": "Ó ń bọ̀",
+      "summary": "Ọjà Elektroniker tí a ń gbero. Kò sí ohun èlò tàbí Studio abinibi tí a ti tú síta.",
+      "access": "Àkọọ́lẹ̀ àti ìwádìí Studio kò tíì wà.",
+      "schedule": "A kò tíì kéde ọjọ́ ìtúsílẹ̀.",
+      "source": "Ipò ọjà àti kóòdù orísun"
+    },
+    "pcm": {
+      "name": "AdigunPanelMaster",
+      "status": "E dey come",
+      "summary": "Na Elektroniker product wey we dey plan. No app or native Studio don come out yet.",
+      "access": "Account and Studio search never dey available.",
+      "schedule": "We never announce release date.",
+      "source": "Product status and source code"
+    }
+  }
+}

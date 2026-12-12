@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 3,
+  "brandKey": "elektroniker",
+  "product": {
+    "name": "AdigunPanelMaster",
+    "description": "Planned Elektroniker product; no application or native Studio is released.",
+    "repository": "HephzibahBehulahHQ/AdigunPanelMaster",
+    "legacyRepository": null
+  },
+  "references": {
+    "corporateWebsiteRepository": "HephzibahBehulah/Hephzibahbehulah.github.io"
+  },
+  "availability": {
+    "status": "coming-soon",
+    "applicationImplemented": false,
+    "nativeStudioImplemented": false,
+    "productionPublisherConfigured": false,
+    "launchUrl": null,
+    "statusLocales": [
+      "en",
+      "de",
+      "yo",
+      "pcm"
+    ],
+    "statusCopy": "public/status-copy.json"
+  },
+  "features": {
+    "languages": [],
+    "defaultLanguage": null,
+    "themeSwitcher": false,
+    "adigunBot": {
+      "enabled": false,
+      "mode": null
+    },
+    "accounts": {
+      "enabled": false,
+      "provider": null,
+      "emailPassword": false,
+      "profileAvatar": false,
+      "guestAccess": {
+        "enabled": false,
+        "trialMinutes": null,
+        "permanentSaving": false
+      }
+    },
+    "search": {
+      "enabled": false
+    },
+    "projects": {
+      "localSaving": false,
+      "cloudSaving": false,
+      "ownerScopedAccess": false
+    }
+  },
+  "links": {
+    "website": null,
+    "documentation": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/main/README.md",
+    "support": "https://hephzibahbehulah.com/contact"
+  }
+}
