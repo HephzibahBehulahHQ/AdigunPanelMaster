@@ -9,8 +9,9 @@
     "repository": "https://github.com/SuckDuck/PanelMaster_public",
     "revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
     "license": "Apache-2.0",
-    "role": "verified native CAD integration source; not yet imported/built in this checkpoint",
-    "library": "public repository contains examples; larger library is separately distributed and requires rights review"
+    "role": "Native source/dependencies/examples/assets imported byte-identically under vendor/panelmaster; help/media inclusion and actual builds remain pending",
+    "library": "public repository contains examples; larger library is separately distributed and requires rights review",
+    "manifest": "vendor/panelmaster/UPSTREAM.json"
   },
   "outerport": {
     "website": "https://www.outerport.com/",

@@ -1,0 +1,1093 @@
+{
+  "repository": "https://github.com/SuckDuck/PanelMaster_public",
+  "revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
+  "license": "Apache-2.0",
+  "scope": "Native source/dependencies/examples/assets copied byte-identically; help/media and unused Windows thumbnail caches excluded from this native integration stage.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "blob_sha": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "bytes": 11357,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/Icon.ico",
+      "blob_sha": "a414bb6bf1a535f49da7f3a57372f6a257893815",
+      "sha256": "af07ba9e28781865a67b56f03e9d495ea20af71fc8f5e68d48bc358436d696af",
+      "bytes": 258062,
+      "mode": "100644"
+    },
+    {
+      "path": "assets/Icon.png",
+      "blob_sha": "e045321d3d6a8f200cbc8cb40f4b4d38cdffb177",
+      "sha256": "a1a9dc021408da84b512799b25d838904be4c0bb9d44b100ca6bcd8d3a756aca",
+      "bytes": 48604,
+      "mode": "100644"
+    },
+    {
+      "path": "build.py",
+      "blob_sha": "d33d8e66357d4f5977c50595d6e8a77c7eea2dff",
+      "sha256": "312ce65d5913343dcf25ce352530b3a504f17e809983b2798b20404bccf86c7c",
+      "bytes": 3299,
+      "mode": "100644"
+    },
+    {
+      "path": "compile_flags.txt",
+      "blob_sha": "5ab8678ab51cade83185cf2d90248cc7659379ab",
+      "sha256": "fd165e13a71efc620207edbf283d3c81c706e65ccb26731369b307234d9be421",
+      "bytes": 143,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/Breaker2P.mwc",
+      "blob_sha": "d6e1f5fc1011137b1f5882db46b31398ad5b2195",
+      "sha256": "82f19841e194974a667eff21cd3dc0a7411e4b80bb30a0ce07d3d80aff548892",
+      "bytes": 66296,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/Controller_96x96mm.mwc",
+      "blob_sha": "9697aa26e0af75a4eddee8a6e53f0f910860b493",
+      "sha256": "edf9f30955b0a8b736c3d0a58a0fe4ad76aedfd670d73993d452d78709a531de",
+      "bytes": 118588,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/DinRiel.mwc",
+      "blob_sha": "e814734b6bca54bf0672f91af4e867cb717feceb",
+      "sha256": "b6861d8a051764cdfbafd210c9dd324b316fc1c8769696a4d35f27fe9f77b21c",
+      "bytes": 4539,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/GreenSelectorWCollar_22mm.mwc",
+      "blob_sha": "9a9e011201971adec856f8c3687fe204bd72ce32",
+      "sha256": "6bae26352adee8ec1886663a6b1fa0b33c0c33cf7e0518ac269567032490783b",
+      "bytes": 25009,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/MetalCabinet_500x600.mwt",
+      "blob_sha": "21cc0588c8d21878d299d1fed55c290b7bfdadfa",
+      "sha256": "07809fa645fd1a82c63dcf1af66f0cac9c4d4560e28d0afef42cf51214dd2825",
+      "bytes": 132320,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/PlasticCabinet_400x500.mwt",
+      "blob_sha": "a67f63ec638bfeb8b65230565e0ddefe8835a7af",
+      "sha256": "f93ccca269576015529eaf0d2c24ec6171d237f31090c1ce65f2fe2a7badd790",
+      "bytes": 125225,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/Relay.mwc",
+      "blob_sha": "b7099321fd748aecc7d6c0d4856f8dca583bbb2b",
+      "sha256": "59b4bda01f5239d8a823ec9ab9f6d0f11ae4b163d6b9826160bf8ffaffa08c95",
+      "bytes": 149234,
+      "mode": "100644"
+    },
+    {
+      "path": "components/dist/WireDuct_25mm.mwc",
+      "blob_sha": "9504a19b846efabc9e0a3cbd62c33bac7ce1a480",
+      "sha256": "4cbff717cce98d5464f682f79421116339a67d1e967c405c6974a95c50659039",
+      "bytes": 81,
+      "mode": "100644"
+    },
+    {
+      "path": "components/src/Breaker2P.blend",
+      "blob_sha": "48d3374d47954731eafb7370a70ba7ac113f6563",
+      "sha256": "3aee9f9ed4becc83b8ee1cf672eddd43d44bb00405872d4d302fb77cd135e897",
+      "bytes": 99602,
+      "mode": "100644"
+    },
+    {
+      "path": "components/src/Controller_96x96mm.blend",
+      "blob_sha": "477935ef146c6c0e42d72750eab4f498bdbd9d9d",
+      "sha256": "5c8175d63b86f59d19448203990f45a32708670624349f1ac5975d554a9fec68",
+      "bytes": 102096,
+      "mode": "100644"
+    },
+    {
+      "path": "components/src/Relay.blend",
+      "blob_sha": "2bafaef75c9952ca3b2bc93f5ed52abf401c0e4e",
+      "sha256": "62fcf934d9fdbeca10e68d2ee77b43168a245edd5f51b7926556c3b5eb29f24e",
+      "bytes": 103757,
+      "mode": "100644"
+    },
+    {
+      "path": "components/src/export_component.py",
+      "blob_sha": "f4bf247e4e511e3351e54587dbb0afdc2c270f72",
+      "sha256": "661c5cb17e3940b760c8d32e6b8b49685c7ede719c6c31934c1380385999e96a",
+      "bytes": 5135,
+      "mode": "100644"
+    },
+    {
+      "path": "data/component_library.mwl",
+      "blob_sha": "4751a4aeeb7c3c4bc370deb0d2355f5a2fc8da2e",
+      "sha256": "5cbfb1970984ecfc2c3c2a31f905ed27b63a3186b1a4c3affdb30108a645071b",
+      "bytes": 1355,
+      "mode": "100644"
+    },
+    {
+      "path": "data/component_library_previews0.png",
+      "blob_sha": "e4a7d37b6ecf498f41d392504fac3ed819994476",
+      "sha256": "031b2a5d78d61b17da5cccb066331da0c69b40716334d7539baa1edd528bcdca",
+      "bytes": 12139,
+      "mode": "100644"
+    },
+    {
+      "path": "data/component_library_previews0.xcf",
+      "blob_sha": "12b8810c8856d6c31fd19e9afeb83d60e0573537",
+      "sha256": "e646064f0087adc9504b4d605655595fca4394b0b8e8de886abb6cf814ae87de",
+      "bytes": 139574,
+      "mode": "100644"
+    },
+    {
+      "path": "include/caddraw.h",
+      "blob_sha": "ede9f9fb23dbdbb0bb001a0c784325a7ac221aaf",
+      "sha256": "1b2caf9cb2d8a0861abb2a633b97c4ec025f8525a4313c2ff8f740715657a997",
+      "bytes": 1618,
+      "mode": "100644"
+    },
+    {
+      "path": "include/componentslib.h",
+      "blob_sha": "294fe7e47b5ebfed176bea949d67f57499f970fd",
+      "sha256": "f6ba1cafd8f67ed2dea248413f7975b8d4eca8e1935a39c518248a6afbeac5ee",
+      "bytes": 525,
+      "mode": "100644"
+    },
+    {
+      "path": "include/contextmenus.h",
+      "blob_sha": "51058ac0e7e4f6bbb7dbae2836cce8a75b85687b",
+      "sha256": "4613e256c776fb842d313fe8c396e329f40a31da4d5238df68a794bebc9bc23f",
+      "bytes": 555,
+      "mode": "100644"
+    },
+    {
+      "path": "include/documentation.h",
+      "blob_sha": "9883492c3baf94b55aac5bb122ca3abf4050d051",
+      "sha256": "6bede1ea823220daf2d1f9e07d88eabc959353725f0cd28523ada8eb0f7ccab3",
+      "bytes": 3227,
+      "mode": "100644"
+    },
+    {
+      "path": "include/loader.h",
+      "blob_sha": "aaea927db832efd2a923fcdc4aa22a30b3be91b1",
+      "sha256": "1e982cf4d84b34af50ca8f7c1f0186fa87131947d6ae2e95d25b4dda7a475d4b",
+      "bytes": 3446,
+      "mode": "100644"
+    },
+    {
+      "path": "include/main.h",
+      "blob_sha": "3c87189ce16fd7526434e5e746ef63a9d8053529",
+      "sha256": "8ed4001f5f8c410e9fe8f5cc5befc28b36ef615fa0feade4df51ccb72ece8076",
+      "bytes": 1211,
+      "mode": "100644"
+    },
+    {
+      "path": "include/saver.h",
+      "blob_sha": "552c1dcecb9a230479d5fe5a12c5fa6e161c72fb",
+      "sha256": "e55b72353a22d41ed88c52b85cba87d18e01d1aff2283bfe3ee2d953213a8a3d",
+      "bytes": 423,
+      "mode": "100644"
+    },
+    {
+      "path": "include/schematics.h",
+      "blob_sha": "6c94d14d15e0044d083e8fe351cbff61652c0030",
+      "sha256": "2be78cee5e647aa033db7a51eb278adfdb87e6cf096aedb4e77abe1f41658ab5",
+      "bytes": 630,
+      "mode": "100644"
+    },
+    {
+      "path": "include/stencil.h",
+      "blob_sha": "d02f0d3dafdf8516c18e7159a2d80eeaaf9823fb",
+      "sha256": "d00338a8d09f6ba4192dd3800471b96e2919e2ab4de4c33581e16d6fbe4fbcf9",
+      "bytes": 206,
+      "mode": "100644"
+    },
+    {
+      "path": "include/stickers.h",
+      "blob_sha": "2c4bbd4f3ba8db25b524fe27cb8dc783aa64ad0b",
+      "sha256": "6abc1b6ecfa70749b95dbbafe70f53dad01cc3c194b7861dafeaa8e9fdc3d4ec",
+      "bytes": 439,
+      "mode": "100644"
+    },
+    {
+      "path": "include/surfaces.h",
+      "blob_sha": "dbacac322799938921196402ed3ec80a58e85978",
+      "sha256": "fba97cccf0d9941195e1719c7b4d8964b902d732b50df98b8d0354041c90efed",
+      "bytes": 7786,
+      "mode": "100644"
+    },
+    {
+      "path": "include/titleblock.h",
+      "blob_sha": "0246189442822bd13acbd40bb750556568bb20d0",
+      "sha256": "b51ecb3d114322bb4d5d113bacd32fb121459350e33771a9dce22e7c29d3df23",
+      "bytes": 2144,
+      "mode": "100644"
+    },
+    {
+      "path": "include/utils.h",
+      "blob_sha": "6538e885ff28935d76327ea3230fd4b3d4bc7dd4",
+      "sha256": "b40c565038cae752cc1b091aad0c16506ef38a631ceff8231d9d4bc5731991d9",
+      "bytes": 2013,
+      "mode": "100644"
+    },
+    {
+      "path": "include/viewports.h",
+      "blob_sha": "ee426d22f528f4647ab3127223ac7a12044f74de",
+      "sha256": "904c6df191ab0aa8b3e5a95d1ce276f48ba52403082e3b46e500af6abc1a10ac",
+      "bytes": 228,
+      "mode": "100644"
+    },
+    {
+      "path": "include/workspace.h",
+      "blob_sha": "03db64418f4a74268f3073c99152559e6a8fe90f",
+      "sha256": "e6116c86d31d5930d78fe6eba27394a8bde04f7e280a4198e99cff073e2fd379",
+      "bytes": 517,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/cjson/cJSON.c",
+      "blob_sha": "5afcb03e38bb4b4fdfd80e90aba8d9307407cdb7",
+      "sha256": "ddaa850021dd5314b93445b5c3113355c06f767e290a87eeb29faf049c414382",
+      "bytes": 80691,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/cjson/cJSON.h",
+      "blob_sha": "01ff8fdfdefd22d5db9abdcdf461ac4372ee6a94",
+      "sha256": "0bab90765c05095a91b726c418beb470f733e6e4ed9a39ed35a0f44cab5a9872",
+      "bytes": 16393,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/cjson/cJSON_Utils.c",
+      "blob_sha": "91f8ffd09646e0e1bc18efadb7b1176607acd92b",
+      "sha256": "608a253cb8dead696706f93fb3a421e4062025c7d546ef31b7275c35a71b0e03",
+      "bytes": 40735,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/cjson/cJSON_Utils.h",
+      "blob_sha": "14eb02255c92b370f223f4316b2a4dc55c698f89",
+      "sha256": "b41e6fdfdf350ff138593b2971adb3f58fedaa0276de9a0fb0da1cd0b53374f5",
+      "bytes": 3937,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/dxfout/dxfout.c",
+      "blob_sha": "64f608762115f1ba0bcfdd4974cd386dc90c0949",
+      "sha256": "830d1aff13d00bdfba250d2b5353c7650e7cd150898b5d03b859e64de8751127",
+      "bytes": 4032,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/dxfout/dxfout.h",
+      "blob_sha": "42b8871cbd283b2de71510df72a522b7cd13ef9e",
+      "sha256": "71109cf1f56c13ba732dfd3c3ffe859101d7348cc66a60e6018e8fb871f3746e",
+      "bytes": 1000,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/pdfgen/pdfgen.c",
+      "blob_sha": "cab9fb551e82e36a688efc7e71257c2ab897fd46",
+      "sha256": "587f8b2aa795381301b0037cdfd0dd034827f0b0705ac41bad229005e11ce6c3",
+      "bytes": 204172,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/pdfgen/pdfgen.h",
+      "blob_sha": "6e2acbc75f287145db8e7c7db31c8ea51d37b85d",
+      "sha256": "f388e90fec756a1eca07d5992863f32e9f2f82a06699b812d3c65a6e1cac0ec1",
+      "bytes": 32684,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/raylib_web/libraylib.a",
+      "blob_sha": "d72dd830b39d5fe53b5c9726731da2a2b0aa2395",
+      "sha256": "5f2ccefa470949735f43e1fd26299e0844d11c83c3aa758b9b59ebd0441ad0af",
+      "bytes": 2208230,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/raylib_web/raylib.h",
+      "blob_sha": "e8164073feff77f5969647acd48b0c0c408fcfbd",
+      "sha256": "fe0382a98975111dc8986a6ecb153336b321717e42762a15a1e914a9a058cd41",
+      "bytes": 134969,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/raylib_web/raymath.h",
+      "blob_sha": "4751cf00ecf1dc95f3f31fa63735455c4c8d7187",
+      "sha256": "e53d11e5bc057a225b0247bb30f36deb88a39ed82d956946ecbdba992cf69ad1",
+      "bytes": 91173,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/raylib_web/rcamera.h",
+      "blob_sha": "e6f5bba216fef549f8514f8f54ab50d537b23d8d",
+      "sha256": "d5b02c7d2a523f88c7f4248047be5292a085c9e47a71b460c43575e218f96293",
+      "bytes": 22184,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/raylib_web/rgestures.h",
+      "blob_sha": "248e1f71a0118beb9f313925e7ae815387a74e89",
+      "sha256": "8dfc313976b7c810d46e158a9823625c34532e330688cb2094438be624970f4f",
+      "bytes": 22528,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/raylib_web/rlgl.h",
+      "blob_sha": "ea5673397e90e6c0d21698f20c917d462d50bbca",
+      "sha256": "799449748eac4fd219bc58fe0e6bbe16314f1b80f8ae994e80c34b0bd64cc9b0",
+      "bytes": 258342,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/svg/svg.c",
+      "blob_sha": "c9731d06feace1994259aee0e8e15cf9f10cf601",
+      "sha256": "5e2effe96eb2aba77bec5b1fe370779e1775f6e4b45bad41aa4cbe700909a609",
+      "bytes": 6045,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/svg/svg.h",
+      "blob_sha": "fecf1ba00ed6d93bd236fd4fb307987d6bf8acd1",
+      "sha256": "30479085191735ab0680a3cd7972608bb2742f32b4d7e1e7218f377ed2e67c0b",
+      "bytes": 1293,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/ttf2mesh/ttf2mesh.c",
+      "blob_sha": "7cce555808ee53b5b979cab54633b0608e25c64c",
+      "sha256": "491dcfaaed2a4199520be5452d8b5d481cb3e813f396e8ce5b5d3af96bed6dbd",
+      "bytes": 158954,
+      "mode": "100644"
+    },
+    {
+      "path": "libs/ttf2mesh/ttf2mesh.h",
+      "blob_sha": "d9f35c6ddf5e851dc4a4810ae85b9d1f3fe99186",
+      "sha256": "7b1a5b71b7174e43f1201e50b8dd46498463149c11812dbe08c02ae256cee5da",
+      "bytes": 25809,
+      "mode": "100644"
+    },
+    {
+      "path": "makefile",
+      "blob_sha": "35dd8898220565b2db09a278c2e0d077a8126426",
+      "sha256": "db39d28df183fe3445801551b9f6daf06e581dd05d3112953f4eee012a52f2f5",
+      "bytes": 230,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/.gitignore",
+      "blob_sha": "a3ac2be9a281aa938e6eab4e6d5ca7d4113d8e9d",
+      "sha256": "d3f20c23a814aa585270e9bbd6df4e715ee9bd1287e3f338e6ad8c8e4b673358",
+      "bytes": 28,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/.gitmodules",
+      "blob_sha": "1def7fbabee99729acb3b4e88e227c51d6da062a",
+      "sha256": "4636659c2e67e39542300453fa9b8e1a02ba03181298d12b8ff9d32312bdefa5",
+      "bytes": 93,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/LICENSE",
+      "blob_sha": "c39ea83d7e771ffee63652670a8035bb05f8434f",
+      "sha256": "f536a52363f8619109509a3ccbf2a0c172276a7191f8a5ee5833681c4b48759b",
+      "bytes": 1082,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/README.md",
+      "blob_sha": "70c7f31e9626b3dc7820709a1f8281885cefd39e",
+      "sha256": "4d2fff2422d581d7c1f4a6cff811da9bb0259e7b087cba9114358447123dfc45",
+      "bytes": 3765,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/__init__.py",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/assets/IBMPlexMono-Medium.ttf",
+      "blob_sha": "8253c5fba04c291d71d0e1171f09feb2c2dbe1ca",
+      "sha256": "8ae925744d53758b67a77ea35c2fc46d7b688c7d8c04da3b579902bed0ca0e17",
+      "bytes": 134956,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/assets/icons.png",
+      "blob_sha": "042a7d79eea7dea0cb455eea6707caeabed50b88",
+      "sha256": "dbc28fe350dffec4689f18131e219c80d51ac80a01b4ebb4bfca6192509cbed6",
+      "bytes": 28863,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/build.py",
+      "blob_sha": "c525dd52da50061f66e769136163b9957f150fdf",
+      "sha256": "c6d97dd76ac980c2901fb2d92f0ff35b4da9f9266bf14bfb046be8c358233a31",
+      "bytes": 1456,
+      "mode": "100755"
+    },
+    {
+      "path": "origami/compile_flags.txt",
+      "blob_sha": "a830672203de34df0b86aa39f38f79b6e808706c",
+      "sha256": "bcfd388161fbb8e58af03b97dcae98a705589e751d0e9e266df8d6a2accbb13d",
+      "bytes": 19,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/example/main.c",
+      "blob_sha": "a4b527ea617fc7659b03d3e7053d8dade8efd934",
+      "sha256": "22cd490ec4ab914cb922bb9c1f207964bb7e88180fc91dda94814e5bb3b8d772",
+      "bytes": 272,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/example/window0.c",
+      "blob_sha": "ae1b976118d04be5ae1475b805f08dd6924db8f7",
+      "sha256": "0b98567bfd76b672976280f2ce29702adca166fc065c4bdb5b183cdf51a8af39",
+      "bytes": 2916,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/include/microui.h",
+      "blob_sha": "8a9988abab0e5cdf2061a3a2220c0c8f35c89f7b",
+      "sha256": "310bfd95a3d3d5bb10f25c75b974115cb7131fbe1ee27b79c0bc6b4f7e26a570",
+      "bytes": 9692,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/include/origami.h",
+      "blob_sha": "4800e9e4bb1ad42b691dee5af20dad9345cf1ec2",
+      "sha256": "716657d5ce8a84f2b9be0fdf09259858871dc9c8368df4485a0887654f762786",
+      "bytes": 7879,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/include/origami_tools.h",
+      "blob_sha": "f5759537cfa6d3a76ea389a474b547513493b0e6",
+      "sha256": "d9a9e8e6d6747cd3fba38e944e32a3a3d9b888ef7788903d5ec8f250886aa15f",
+      "bytes": 690,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/littlebuild/.gitignore",
+      "blob_sha": "99e4b847e8c876a00db7a43e4a06a1a3cccd347e",
+      "sha256": "a47a9db1f695c1fc795f7f6459903437217bc1195d3ba130d7784371ee2574be",
+      "bytes": 17,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/littlebuild/LICENSE",
+      "blob_sha": "2245cb8bd8785631749161f0fc73b05916643b53",
+      "sha256": "4f48e0c976b2ddbd83fbefd894bfc09ca44de999b4209f89b690a03f8d236f97",
+      "bytes": 1071,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/littlebuild/build.py",
+      "blob_sha": "7c09d00960bc97a8e08db6428959068650a56156",
+      "sha256": "d6b039382d064e112be87b33ee478164ddb4a8221052133f49d5bcb8f95831a8",
+      "bytes": 573,
+      "mode": "100755"
+    },
+    {
+      "path": "origami/littlebuild/example.c",
+      "blob_sha": "9e0f800a6f5065698ead671ed577259eb8ed9c66",
+      "sha256": "77055b2341b2e1c7fb7eb88faedd60d28e0d264258d0f5ebe3f87f51b378526e",
+      "bytes": 103,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/littlebuild/littlebuild.py",
+      "blob_sha": "caf7322bd60656bc7041f5963fb8d898dc2d2679",
+      "sha256": "43350b5104176a44c27571aabbbb4a5af5f296df38c96022d82945e74061c73c",
+      "bytes": 14363,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/littlebuild/readme.md",
+      "blob_sha": "f9f96d943f1b84a432bc3175010f661cafa413f5",
+      "sha256": "b204892683550c49bc7ec38b11ab3908f112c6ed0a4e921840fa0d72d536c8ed",
+      "bytes": 375,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/makefile",
+      "blob_sha": "0008e6b9762f319bc3654d1dea4404a63135c527",
+      "sha256": "215768bf00d4a1f9a870a658eadf7e54badd1ce712ca4602d92e02bcbc8f337a",
+      "bytes": 156,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/media/demo.gif",
+      "blob_sha": "7d16c67431833ec00eff5ea05e9accf5dec34529",
+      "sha256": "afad13671b1a6a5866a5fda84abc905e1dbbe8cebb6d509b53f992a01e4f240c",
+      "bytes": 1132503,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/src/microui.c",
+      "blob_sha": "de6d6f9081186cc3ae8470700fdd8a76e0b4bb5c",
+      "sha256": "1c673acc968638dcaa5d29d538903fbc2651381c990af83d5dd3dbd6ae48d98f",
+      "bytes": 37757,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/src/origami.c",
+      "blob_sha": "2cc720931a48240be0fcc36dc10d5234390deb11",
+      "sha256": "5ba77e6c3b1b48a15b1a684de626084957229067b903827ca564ef369432a0da",
+      "bytes": 52869,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/src/origami_contextmenu.c",
+      "blob_sha": "2df80c4bb6a336b819eaa0739b29f166826983c0",
+      "sha256": "934098daede1c65966b1d71f0af2953c6833ac208d7888b9c1f5c092dcd70243",
+      "bytes": 5506,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/src/origami_filedialog.c",
+      "blob_sha": "85384d38ea1976ab4ec114770a39f13d2d91fc80",
+      "sha256": "8b9f4de9f2dc772a2c383e68f5381a127f88d09f0ebbc22cef9d2aa58d0ba72f",
+      "bytes": 11770,
+      "mode": "100644"
+    },
+    {
+      "path": "origami/src/origami_inputdialog.c",
+      "blob_sha": "5cb608e878d382e680a2d228e87c49368c8496d7",
+      "sha256": "5fde47fd834ea568b73513f8d8ab4379a5f95d101d55215d3e28a0ce8a12d94c",
+      "bytes": 1708,
+      "mode": "100644"
+    },
+    {
+      "path": "readme.md",
+      "blob_sha": "39ce5b778deba871ff18ed87aba6b46b896f717c",
+      "sha256": "32fe74b519b7230a7686114f26e61958c1db833a963f79077ad9a0efe08b099f",
+      "bytes": 2388,
+      "mode": "100644"
+    },
+    {
+      "path": "src/caddraw.c",
+      "blob_sha": "7f546203ad4e0c62d164f2ba00d8e41b5b726ef0",
+      "sha256": "33377c6c4257a0d2cf4be5f1fed3e07ae726526f0669fdee772126402269dfb5",
+      "bytes": 28450,
+      "mode": "100644"
+    },
+    {
+      "path": "src/componentslib.c",
+      "blob_sha": "f8e5af721d87c833e9ec262cdfb4b0baadfbe3cc",
+      "sha256": "131a6f2445f0d3ae10dd242523e11d99d08c2c61fd231a2d92c8104a5ff1a94b",
+      "bytes": 2021,
+      "mode": "100644"
+    },
+    {
+      "path": "src/contextmenus.c",
+      "blob_sha": "4187565d9940b1bf2086471c7a4fb6541def7603",
+      "sha256": "99f02caae86b7d7ef150e69b8ba81eec22fca61ed4a2402d6f8a01b6e7d0d65b",
+      "bytes": 42235,
+      "mode": "100644"
+    },
+    {
+      "path": "src/documentation.c",
+      "blob_sha": "1f966b1491d1ae8b5d63324b06aff67b841b114f",
+      "sha256": "31060a7d9d0b00b5a719cfc1caee16f9546c35160b46019d3338a05fd07b5176",
+      "bytes": 19377,
+      "mode": "100644"
+    },
+    {
+      "path": "src/documenteditor.c",
+      "blob_sha": "3dc2f2f6e3794236b2f47a41a646ea3171136c1c",
+      "sha256": "7722f110a4fdab614cec64b6171a23b11e3f14043db771ba2d92c8128923ae74",
+      "bytes": 33644,
+      "mode": "100644"
+    },
+    {
+      "path": "src/loader.c",
+      "blob_sha": "bf64ccde673a2dfaa877a41c70219d3f1adc5160",
+      "sha256": "fb0d9d77e3e811861bddc61bb84465af62f7e82dea60636f57303b4eb133fe0e",
+      "bytes": 100257,
+      "mode": "100644"
+    },
+    {
+      "path": "src/main.c",
+      "blob_sha": "03ecc04e9a8f5763ad6643e601f59c0a4d4ef14b",
+      "sha256": "1c0c979ff94ac1db52c0df2b87a62118b134ebb7568866925e4d105f802d88d7",
+      "bytes": 2963,
+      "mode": "100644"
+    },
+    {
+      "path": "src/menubar.c",
+      "blob_sha": "b56b7154e9135f8d05d481b937dbdf43e7ab8685",
+      "sha256": "1e19c56b18e48a98dc45034b824c6e32d9593c6cca35f5d2dfd89e2f189be4ab",
+      "bytes": 7802,
+      "mode": "100644"
+    },
+    {
+      "path": "src/saver.c",
+      "blob_sha": "ab9606935b0c1ca3e7c677d17233bbd547c98845",
+      "sha256": "55aecd9701ddc16e3810ef13adb8690903a209e5d87840b416238b0ee68877fc",
+      "bytes": 20222,
+      "mode": "100644"
+    },
+    {
+      "path": "src/schematiceditor.c",
+      "blob_sha": "defdaab43d15565e0f64c2081e486249738c06dd",
+      "sha256": "960079c92a512611a098a833f889a50f4c758fa1f2c653bca436708f164da198",
+      "bytes": 7899,
+      "mode": "100644"
+    },
+    {
+      "path": "src/schematics.c",
+      "blob_sha": "d579530cfa113c6d1afd7a52d3211b01e62f03db",
+      "sha256": "f16b604c267daea1444de9365d20bb5eff2d30d91f016c671dd24b2b337ef8c8",
+      "bytes": 2239,
+      "mode": "100644"
+    },
+    {
+      "path": "src/sidepanel.c",
+      "blob_sha": "756f11dd2c4a76d828194bcbd25930a2efc4884c",
+      "sha256": "408e872602f315f7ad935643617065ef2fbab05c6d2942cfaad03f1fab31c354",
+      "bytes": 39343,
+      "mode": "100644"
+    },
+    {
+      "path": "src/solver.c",
+      "blob_sha": "5ebd22b7aa7b3280ef3428e8d2eef47664958572",
+      "sha256": "eddd5654ca809c4e876c4ff70c8adbb4eb510ea306f792b9ee2827146a7c4be8",
+      "bytes": 5836,
+      "mode": "100644"
+    },
+    {
+      "path": "src/stickers.c",
+      "blob_sha": "b44c81a324a951dd8c4ed20e184ccdf25cf84a7c",
+      "sha256": "c75083801ede006b7324044060a05d0a400d08610bb15cd013b29fb13fa8ff9e",
+      "bytes": 645,
+      "mode": "100644"
+    },
+    {
+      "path": "src/surfaces.c",
+      "blob_sha": "a2cded7b8eec55b051e051515100c7a3786dcb0d",
+      "sha256": "404a0cd7b29b617dff8ef7010cb3aab9c7c79503590ee6b64b5715aa1375754c",
+      "bytes": 68931,
+      "mode": "100644"
+    },
+    {
+      "path": "src/titleblock.c",
+      "blob_sha": "94c68e545533d469c9d14860c27a5262c8559ec8",
+      "sha256": "bfce78f06386900be21c80ccd5f4ec2cdd4f6179e5139bfd07cdba3ff10941d4",
+      "bytes": 23234,
+      "mode": "100644"
+    },
+    {
+      "path": "src/titleblockeditor.c",
+      "blob_sha": "d26b0b8c7bec14a88a5f0e45d3cce85a3a65d234",
+      "sha256": "6e8713638d7bb20a5144aca4dfec73bb0b88f6b53fa86d3bd01d0df2c33b0fa2",
+      "bytes": 21005,
+      "mode": "100644"
+    },
+    {
+      "path": "src/treeview.c",
+      "blob_sha": "3a0a9bcb34c4f7f951f547a9c7ab92ee8d3dacbe",
+      "sha256": "6413198c9ab0980765d2a3d9fa019ac6162f18e401a731fcfb7bf752ed693bf3",
+      "bytes": 19168,
+      "mode": "100644"
+    },
+    {
+      "path": "src/utils.c",
+      "blob_sha": "51cbc52e17a680fc55d908a0529232f9cea2b91f",
+      "sha256": "5eecff74808ffd6a79cb5aac575d20b4986c0111216ccf61e321552367f1ce20",
+      "bytes": 16075,
+      "mode": "100644"
+    },
+    {
+      "path": "src/workspace.c",
+      "blob_sha": "6211329134e53fe9511c5aae7ebc4f11aa931b1b",
+      "sha256": "44fb76bffe2ce0538c4852885d24fdb89252af74d6964f023a9c64ee11a0d60c",
+      "bytes": 26661,
+      "mode": "100644"
+    },
+    {
+      "path": "titleBlocks/sampleBlock.mwi",
+      "blob_sha": "1453a0bb29e2805bbce2980df763fb041f1d6553",
+      "sha256": "d0594f1bafdcf6199591dfa527aa151fff2228b89269a48bacdb08cac67279c1",
+      "bytes": 1467,
+      "mode": "100644"
+    }
+  ],
+  "not_copied": [
+    {
+      "path": "help/en.png",
+      "blob_sha": "21e2f49c1373bdb1ec070ca34868917782af34d6",
+      "bytes": 108290
+    },
+    {
+      "path": "help/es.html",
+      "blob_sha": "2f278b8a53a83a7174f449799b03093b790ffb9f",
+      "bytes": 48123
+    },
+    {
+      "path": "help/es.png",
+      "blob_sha": "a28227d0c28edd7ee2564685c52b993e14ccd10c",
+      "bytes": 105480
+    },
+    {
+      "path": "help/index.html",
+      "blob_sha": "a319f49a3c3d8a91e3e00e30b3a7fbde4f3b1e20",
+      "bytes": 45341
+    },
+    {
+      "path": "help/media/TitleBlockEditor.mp4",
+      "blob_sha": "ab56f1130db0227ea1394ba8ddfa4bf9a1f3a178",
+      "bytes": 589816
+    },
+    {
+      "path": "help/media/TitleBlockEditor.png",
+      "blob_sha": "794d7efba95035122b623a4e67f5f9c7280db226",
+      "bytes": 22649
+    },
+    {
+      "path": "help/media/anchors/center_mirror_free.mp4",
+      "blob_sha": "b67de58300a9a215771489976d34b305435cbd72",
+      "bytes": 342862
+    },
+    {
+      "path": "help/media/anchors/fix_to_surface.mp4",
+      "blob_sha": "cc0921a9f9ceaada260ff877f0c0a71b7ff7f96b",
+      "bytes": 975406
+    },
+    {
+      "path": "help/media/anchors/new_multiple_delete.mp4",
+      "blob_sha": "ef8a1aa5cc1377ba445cb07bb7caf195bdc1b308",
+      "bytes": 336103
+    },
+    {
+      "path": "help/media/anchors/projections.mp4",
+      "blob_sha": "0e5094101d239f42c638d105e7ca99c33137411d",
+      "bytes": 1301174
+    },
+    {
+      "path": "help/media/anchors/quick_offset.mp4",
+      "blob_sha": "210442061f2570f85fd9c6b9c1a1223e1dff4ed4",
+      "bytes": 679879
+    },
+    {
+      "path": "help/media/anchors/set_as.mp4",
+      "blob_sha": "f79b9ca326a081d740728cf0b6a259a5637c7f5c",
+      "bytes": 772828
+    },
+    {
+      "path": "help/media/annotations.mp4",
+      "blob_sha": "7d26bbb9a3769b8c071d240219ca9aaa120693ad",
+      "bytes": 617758
+    },
+    {
+      "path": "help/media/bonus.mp4",
+      "blob_sha": "f5f4f2ab79575597d75112945fb2afa832486a82",
+      "bytes": 963835
+    },
+    {
+      "path": "help/media/documentEditor.png",
+      "blob_sha": "b97ba1ed02040e551f72aa80160d79fd889c84f3",
+      "bytes": 53172
+    },
+    {
+      "path": "help/media/documentEditor/add_surface_surface_props.mp4",
+      "blob_sha": "d6ec4a3a998fea783eb378378526871737a52eb6",
+      "bytes": 928965
+    },
+    {
+      "path": "help/media/documentEditor/delete_duplicate_shift.mp4",
+      "blob_sha": "dc3d01780b6710ffe2d8d2ea12d54bb227438b90",
+      "bytes": 496709
+    },
+    {
+      "path": "help/media/documentEditor/newpage_changesize.mp4",
+      "blob_sha": "6d99bc983117c12501d5c468449de1ae0c2b4ff4",
+      "bytes": 95019
+    },
+    {
+      "path": "help/media/documentEditor/stickers.mp4",
+      "blob_sha": "cb4c32796dc190cce0e0f69cb6c239ec457166f6",
+      "bytes": 152772
+    },
+    {
+      "path": "help/media/documentEditor/text.mp4",
+      "blob_sha": "dbcb3a220216886b59e7947303e77bf5dbc4789b",
+      "bytes": 300279
+    },
+    {
+      "path": "help/media/dxf_svg.mp4",
+      "blob_sha": "d8009f973e82575035c5dbe60cb149ed1d142e47",
+      "bytes": 639159
+    },
+    {
+      "path": "help/media/en.png",
+      "blob_sha": "21e2f49c1373bdb1ec070ca34868917782af34d6",
+      "bytes": 108290
+    },
+    {
+      "path": "help/media/es.png",
+      "blob_sha": "a28227d0c28edd7ee2564685c52b993e14ccd10c",
+      "bytes": 105480
+    },
+    {
+      "path": "help/media/file.png",
+      "blob_sha": "1d35d140bab84be8a891927fed1c750d4e726446",
+      "bytes": 55729
+    },
+    {
+      "path": "help/media/firstView.png",
+      "blob_sha": "a1a17b71375dd554f37fd1af4cc45cece0fe67be",
+      "bytes": 52364
+    },
+    {
+      "path": "help/media/ghost_boundaries_cutouts.mp4",
+      "blob_sha": "ea3811949adfd5c69c98401c151a7339859b6a61",
+      "bytes": 2388706
+    },
+    {
+      "path": "help/media/lock_hide_anchors_surfaces.mp4",
+      "blob_sha": "3e63f484cf200741745abbffc0bb148133e6804e",
+      "bytes": 759549
+    },
+    {
+      "path": "help/media/panelMasterCuts.png",
+      "blob_sha": "333e8505ea1515040cc116dab36a8b7dbb9884cc",
+      "bytes": 5949
+    },
+    {
+      "path": "help/media/panelTemplate.png",
+      "blob_sha": "01be1df93524e8670e53d77caf057217c77e7166",
+      "bytes": 35019
+    },
+    {
+      "path": "help/media/surfaces/add_move_delete.mp4",
+      "blob_sha": "9cdd2aae39dc6b382abdb13f001d9ba00f1544e3",
+      "bytes": 515006
+    },
+    {
+      "path": "help/media/surfaces/duplicate_align_flat.mp4",
+      "blob_sha": "592928241e7e7e5f445e56c063b3f8c41de405d8",
+      "bytes": 370771
+    },
+    {
+      "path": "help/media/surfaces/extensible_basic.mp4",
+      "blob_sha": "84314d2bac3894f4314124847778adf08348156a",
+      "bytes": 515728
+    },
+    {
+      "path": "help/media/surfaces/extensible_cuts_frame.mp4",
+      "blob_sha": "563430f59f8016ac2e76654391241eeef3ed9825",
+      "bytes": 812658
+    },
+    {
+      "path": "help/media/surfaces/extensible_fast_cuts.mp4",
+      "blob_sha": "39c68458eaa55d5f13bdc995800f5cb2817b28b4",
+      "bytes": 322866
+    },
+    {
+      "path": "help/media/surfaces/extensible_quick_frame.mp4",
+      "blob_sha": "c2a29de536ad1fb53bf8ac3e8ce15557ea6f6277",
+      "bytes": 853790
+    },
+    {
+      "path": "help/media/surfaces/extensiblesquickadd.mp4",
+      "blob_sha": "a5a0d1edd1e88eab6c51ff71722f20355e689571",
+      "bytes": 321714
+    },
+    {
+      "path": "help/media/surfaces/generics.mp4",
+      "blob_sha": "777dab09c3375012fffee72e6d64398d2ecf6f1a",
+      "bytes": 1845782
+    },
+    {
+      "path": "help/media/surfaces/quickadd.mp4",
+      "blob_sha": "c58a5d448a4e9280a6e505c3a68b16f6b609e6e5",
+      "bytes": 487537
+    },
+    {
+      "path": "help/media/surfaces/shift_reparent.mp4",
+      "blob_sha": "f3e04b9d700b31a14f0b864cb40d61b249b69c7b",
+      "bytes": 495207
+    },
+    {
+      "path": "help/media/tutorial.mp4",
+      "blob_sha": "e436d943c80e3f13e36f0a1e5164d36c3470bb52",
+      "bytes": 56534416
+    },
+    {
+      "path": "help/media/workspace.png",
+      "blob_sha": "7f699f6847792c5e29175625f1a031b465d05206",
+      "bytes": 42224
+    },
+    {
+      "path": "help/quickstart/TitleBlockEditor.mp4",
+      "blob_sha": "ab56f1130db0227ea1394ba8ddfa4bf9a1f3a178",
+      "bytes": 589816
+    },
+    {
+      "path": "help/quickstart/TitleBlockEditor.png",
+      "blob_sha": "794d7efba95035122b623a4e67f5f9c7280db226",
+      "bytes": 22649
+    },
+    {
+      "path": "help/quickstart/anchors/center_mirror_free.mp4",
+      "blob_sha": "b67de58300a9a215771489976d34b305435cbd72",
+      "bytes": 342862
+    },
+    {
+      "path": "help/quickstart/anchors/fix_to_surface.mp4",
+      "blob_sha": "cc0921a9f9ceaada260ff877f0c0a71b7ff7f96b",
+      "bytes": 975406
+    },
+    {
+      "path": "help/quickstart/anchors/new_multiple_delete.mp4",
+      "blob_sha": "ef8a1aa5cc1377ba445cb07bb7caf195bdc1b308",
+      "bytes": 336103
+    },
+    {
+      "path": "help/quickstart/anchors/projections.mp4",
+      "blob_sha": "0e5094101d239f42c638d105e7ca99c33137411d",
+      "bytes": 1301174
+    },
+    {
+      "path": "help/quickstart/anchors/set_as.mp4",
+      "blob_sha": "f79b9ca326a081d740728cf0b6a259a5637c7f5c",
+      "bytes": 772828
+    },
+    {
+      "path": "help/quickstart/annotations.mp4",
+      "blob_sha": "7d26bbb9a3769b8c071d240219ca9aaa120693ad",
+      "bytes": 617758
+    },
+    {
+      "path": "help/quickstart/bonus.mp4",
+      "blob_sha": "f5f4f2ab79575597d75112945fb2afa832486a82",
+      "bytes": 963835
+    },
+    {
+      "path": "help/quickstart/documentEditor.png",
+      "blob_sha": "b97ba1ed02040e551f72aa80160d79fd889c84f3",
+      "bytes": 53172
+    },
+    {
+      "path": "help/quickstart/documentEditor/add_surface_surface_props.mp4",
+      "blob_sha": "d6ec4a3a998fea783eb378378526871737a52eb6",
+      "bytes": 928965
+    },
+    {
+      "path": "help/quickstart/documentEditor/delete_duplicate_shift.mp4",
+      "blob_sha": "dc3d01780b6710ffe2d8d2ea12d54bb227438b90",
+      "bytes": 496709
+    },
+    {
+      "path": "help/quickstart/documentEditor/newpage_changesize.mp4",
+      "blob_sha": "6d99bc983117c12501d5c468449de1ae0c2b4ff4",
+      "bytes": 95019
+    },
+    {
+      "path": "help/quickstart/documentEditor/stickers.mp4",
+      "blob_sha": "cb4c32796dc190cce0e0f69cb6c239ec457166f6",
+      "bytes": 152772
+    },
+    {
+      "path": "help/quickstart/documentEditor/text.mp4",
+      "blob_sha": "dbcb3a220216886b59e7947303e77bf5dbc4789b",
+      "bytes": 300279
+    },
+    {
+      "path": "help/quickstart/dxf_svg.mp4",
+      "blob_sha": "d8009f973e82575035c5dbe60cb149ed1d142e47",
+      "bytes": 639159
+    },
+    {
+      "path": "help/quickstart/file.png",
+      "blob_sha": "1d35d140bab84be8a891927fed1c750d4e726446",
+      "bytes": 55729
+    },
+    {
+      "path": "help/quickstart/firstView.png",
+      "blob_sha": "a1a17b71375dd554f37fd1af4cc45cece0fe67be",
+      "bytes": 52364
+    },
+    {
+      "path": "help/quickstart/ghost_boundaries_cutouts.mp4",
+      "blob_sha": "ea3811949adfd5c69c98401c151a7339859b6a61",
+      "bytes": 2388706
+    },
+    {
+      "path": "help/quickstart/lock_hide_anchors_surfaces.mp4",
+      "blob_sha": "3e63f484cf200741745abbffc0bb148133e6804e",
+      "bytes": 759549
+    },
+    {
+      "path": "help/quickstart/panelMasterCuts.png",
+      "blob_sha": "333e8505ea1515040cc116dab36a8b7dbb9884cc",
+      "bytes": 5949
+    },
+    {
+      "path": "help/quickstart/panelTemplate.png",
+      "blob_sha": "01be1df93524e8670e53d77caf057217c77e7166",
+      "bytes": 35019
+    },
+    {
+      "path": "help/quickstart/surfaces/add_move_delete.mp4",
+      "blob_sha": "9cdd2aae39dc6b382abdb13f001d9ba00f1544e3",
+      "bytes": 515006
+    },
+    {
+      "path": "help/quickstart/surfaces/duplicate_align_flat.mp4",
+      "blob_sha": "592928241e7e7e5f445e56c063b3f8c41de405d8",
+      "bytes": 370771
+    },
+    {
+      "path": "help/quickstart/surfaces/extensible_basic.mp4",
+      "blob_sha": "84314d2bac3894f4314124847778adf08348156a",
+      "bytes": 515728
+    },
+    {
+      "path": "help/quickstart/surfaces/extensible_cuts_frame.mp4",
+      "blob_sha": "563430f59f8016ac2e76654391241eeef3ed9825",
+      "bytes": 812658
+    },
+    {
+      "path": "help/quickstart/surfaces/shift_reparent.mp4",
+      "blob_sha": "f3e04b9d700b31a14f0b864cb40d61b249b69c7b",
+      "bytes": 495207
+    },
+    {
+      "path": "help/quickstart/workspace.png",
+      "blob_sha": "7f699f6847792c5e29175625f1a031b465d05206",
+      "bytes": 42224
+    },
+    {
+      "path": "help/style.css",
+      "blob_sha": "fde06d7d7fd61142223f24c6098ef1155be27a83",
+      "bytes": 3109
+    },
+    {
+      "path": "assets/Thumbs.db",
+      "blob_sha": "547ae4defd44a6f2a005b3b739e9cc7fb4debb23",
+      "bytes": 10240,
+      "reason": "Unused Windows thumbnail cache; not a native build input"
+    },
+    {
+      "path": "assets/Thumbs.db:encryptable",
+      "blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "reason": "Unused Windows thumbnail cache; not a native build input"
+    }
+  ]
+}
