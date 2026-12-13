@@ -1,0 +1,53 @@
+<definition version="0.100.0" type="element" link_type="simple" width="60" height="50" hotspot_x="30" hotspot_y="35">
+    <uuid uuid="{780d23c7-28dd-7c1e-7cc1-94565d8f20ab}"/>
+    <names>
+        <name lang="ar">مفتاح على محرّك النقاط (M.B.) - إدخال سفلي</name>
+        <name lang="ca">Enceneu el motor de puntuació (M.B.) - Entrada inferior</name>
+        <name lang="cs">Spínač na krokovém motoru (M.B.) - spodní vstup</name>
+        <name lang="da">Kontakt på scoringsmotor (M.B.) - nederste indgang</name>
+        <name lang="de">Schalter am Punkte-Motor (M.B.) - Eingang unten</name>
+        <name lang="el">Διακόπτης στον κινητήρα σκορ (M.B.) - Κάτω είσοδος</name>
+        <name lang="en">Switch on Score Motor (M.B.) - Bottom input</name>
+        <name lang="lv">Punktu skaitītāja motora slēdzis (M.B.) — apakšējā ieeja</name>
+        <name lang="es">Interruptor en motor de puntuación (M.B.) - Entrada inferior</name>
+        <name lang="fi">Kytkin pistemoottorissa (M.B.) - Alatulo</name>
+        <name lang="hr">Prekidač na motoru za bodove (M.B.) - donji ulaz</name>
+        <name lang="hu">Kapcsoló a pontszámító motoron (M.B.) - Alsó bemenet</name>
+        <name lang="it">Interruttore su motore punteggio (M.B.) - Ingresso inferiore</name>
+        <name lang="ja">スコアモータースイッチ (M.B.) - 下入力</name>
+        <name lang="ko">스코어 모터 스위치 (M.B.) - 하단 입력</name>
+        <name lang="mn">Онооны мотор дээрх унтраалга (M.B.) - Доод оролт</name>
+        <name lang="nb">Bryter på poengmotor (M.B.) - Bunninngang</name>
+        <name lang="nl">Schakelaar op Score Motor (M.B.) - Input onder</name>
+        <name lang="nl_BE">Schakelaar op Score Motor (M.B.) - Onderste ingang</name>
+        <name lang="pl">Łącznik na silniku punktowym (M.B.) - Wejście dolne</name>
+        <name lang="pt">Interruptor no motor de pontuação (M.B.) - Entrada inferior</name>
+        <name lang="pt_BR">Interruptor on Score motor (M.B.) - Inferior Entrada</name>
+        <name lang="ro">Comutator pe motor de scor (M.B.) - Intrare jos</name>
+        <name lang="ru">Переключатель на счётном механизме (M.B.) - нижний вход</name>
+        <name lang="sk">Spínač na Score Motor (M.B.) - Spodný vstup</name>
+        <name lang="sl">Stikalo na motorju za točke (M.B.) - spodnji vhod</name>
+        <name lang="sr">Прекидач на мотору за бодовање (M.B.) - доњи улаз</name>
+        <name lang="sv">Brytare på poängmotor (M.B.) - Nedre ingång</name>
+        <name lang="tr">Skor motorundaki anahtar (M.B.) - Alt giriş</name>
+        <name lang="uk">Перемикач на моторі підрахунку (M.B.) - нижній вхід</name>
+        <name lang="zh">弹球机电威廉姆斯开关主板计分马达底部</name>
+    </names>
+    <informations>edited with "QET_ElementScaler"</informations>
+    <description>
+        <rect x="-5" y="-25" width="3" height="30" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="false"/>
+        <rect x="2" y="-7" width="3" height="12" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="false"/>
+        <rect x="2" y="-25" width="3" height="12" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:black;color:black" antialias="false"/>
+        <line x1="5" y1="0" x2="20" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="-20" y1="0" x2="-5" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="5" y1="-20" x2="20" y2="-20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="10" y1="-5" x2="-10" y2="5" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:hight;filling:none;color:black" antialias="false"/>
+        <arc x="-10" y="-30" width="20" height="20" start="0" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+        <line x1="-10" y1="-20" x2="-10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="10" y1="-20" x2="10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <arc x="-10" y="-10" width="20" height="20" start="180" angle="180" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="true"/>
+        <terminal uuid="{44e8f00e-72a0-4596-ba62-ef3aa977e4c6}" name="" x="20" y="0" orientation="e" type="Generic"/>
+        <terminal uuid="{7122102d-2c8d-4e1c-9d39-771d7bbee117}" name="" x="-20" y="0" orientation="w" type="Generic"/>
+        <terminal uuid="{c01d9a60-e3f7-4b3c-a545-5a4607773d4e}" name="" x="20" y="-20" orientation="e" type="Generic"/>
+    </description>
+</definition>

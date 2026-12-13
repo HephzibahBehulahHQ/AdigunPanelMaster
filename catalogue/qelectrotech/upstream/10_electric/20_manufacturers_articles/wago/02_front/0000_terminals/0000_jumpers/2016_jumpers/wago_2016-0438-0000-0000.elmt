@@ -1,0 +1,49 @@
+<definition version="0.80" type="element" link_type="thumbnail" width="200" height="20" hotspot_x="8" hotspot_y="10">
+    <uuid uuid="{38cf1d2b-da59-738e-337f-fefa14052ac3}"/>
+    <names>
+        <name lang="ar">2016-438</name>
+        <name lang="ca">2016-438</name>
+        <name lang="cs">2016-438</name>
+        <name lang="da">2016-438</name>
+        <name lang="de">2016-438</name>
+        <name lang="el">2016-438</name>
+        <name lang="en">2016-438</name>
+        <name lang="lv">2016-438</name>
+        <name lang="es">2016-438</name>
+        <name lang="fi">2016-438</name>
+        <name lang="fr">2016-438</name>
+        <name lang="hr">2016-438</name>
+        <name lang="hu">2016-438</name>
+        <name lang="it">2016-438</name>
+        <name lang="ja">2016-438</name>
+        <name lang="ko">2016-438</name>
+        <name lang="mn">2016-438</name>
+        <name lang="nb">2016-438</name>
+        <name lang="nl">2016-438</name>
+        <name lang="nl_BE">2016-438</name>
+        <name lang="pl">2016-438</name>
+        <name lang="pt">2016-438</name>
+        <name lang="pt_BR">2016-438</name>
+        <name lang="ro">2016-438</name>
+        <name lang="ru">2016-438</name>
+        <name lang="sk">2016-438</name>
+        <name lang="sl">2016-438</name>
+        <name lang="sr">2016-438</name>
+        <name lang="sv">2016-438</name>
+        <name lang="tr">2016-438</name>
+        <name lang="uk">2016-438</name>
+        <name lang="zh">wago_2016-0438-0000-0000</name>
+    </names>
+    <elementInformations>
+        <elementInformation show="1" name="description">Jumper for Series 2016, 2116, 2216</elementInformation>
+        <elementInformation show="1" name="designation">2016-438</elementInformation>
+        <elementInformation show="1" name="manufacturer">WAGO</elementInformation>
+    </elementInformations>
+    <informations>Author: plc-user for QElectroTech
+License:see https://qelectrotech.org/wiki_new/doc/elements_license</informations>
+    <description>
+        <polygon x1="-4.69" y1="-4" x2="188.46" y2="-4" x3="188.46" y3="4.1" x4="-4.69" y4="4.1" antialias="false" style="line-style:normal;line-weight:thin;filling:white;color:black"/>
+        <polygon x1="6" y1="1.71" x2="6" y2="-1.71" x3="179.88" y3="-1.71" x4="179.88" y4="1.71" closed="false" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+        <text text="2016-438" x="84" y="1.31" rotation="0" font="Liberation Sans,2,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+    </description>
+</definition>

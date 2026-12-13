@@ -1,0 +1,36 @@
+<definition version="0.100.0" type="element" link_type="thumbnail" width="20" height="140" hotspot_x="3" hotspot_y="11">
+    <uuid uuid="{31a59963-b0d7-c1da-86d8-cf834fe362f6}"/>
+    <names>
+        <name lang="ar">037171 - Viking3 - 1 وصلة 1 مدخل 1 مخرج 4mm² خطوة 6mm أخضر/أصفر</name>
+        <name lang="ca">037171 - Viking3 - 1 unió 1 entrada 1 sortida 4mm² pas 6mm Verd/groc</name>
+        <name lang="cs">037171 - Svorkovnice Viking 3 - šroubová -1 připojení - kovová základna - rozteč 6</name>
+        <name lang="da">037171 - Viking3 - 1 samling 1 indgang 1 udgang 4mm² deling 6mm Grøn/gul</name>
+        <name lang="de">037171 - Viking3 - 1 Verbindung 1 Eingang 1 Ausgang 4mm² Raster 6mm Grün/Gelb</name>
+        <name lang="el">037171 - Viking3 - 1 σύνδεση 1 είσοδος 1 έξοδος 4mm² βήμα 6mm Πράσινο/κίτρινο</name>
+        <name lang="en">037171 - Viking3 - 1 junction 1 input 1 output 4mm² pitch 6mm Green/yellow</name>
+        <name lang="lv">037171 - Viking3 - 1 savienojums 1 ieeja 1 izeja 4mm² solis 6mm zaļi dzeltens</name>
+        <name lang="es">037171 - Viking3 - 1 borna 1 entrada 1 salida 4mm² paso 6mm verde/amarillo</name>
+        <name lang="fr">037171 - Viking3 - 1 jonction 1 entrée 1 sortie 4mm² pas 6mm Vert/jaune</name>
+        <name lang="pt_BR">037171 - Viking3 - 1 jonction 1 Entrada 1 Saída 4mm2 pas 6mm Vert/jaune</name>
+        <name lang="zh">037171-维京3-1进1隔1出-接地</name>
+    </names>
+    <elementInformations>
+        <elementInformation show="1" name="description">Bloc de jonction pour conducteur de protection à vis Viking3 avec 1 jonction 1 entrée 1 sortie section 4mm² - pas 6mm</elementInformation>
+        <elementInformation show="1" name="designation">037171</elementInformation>
+        <elementInformation show="1" name="manufacturer">Legrand</elementInformation>
+    </elementInformations>
+    <informations>Arnaud VALMARY</informations>
+    <description>
+        <rect x="0" y="0" width="13" height="117" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:yellow;color:black" antialias="false"/>
+        <rect x="0" y="7" width="13" height="103" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:HTMLGreenLimeGreen;color:black" antialias="false"/>
+        <rect x="0" y="52" width="13" height="13" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:yellow;color:black" antialias="false"/>
+        <ellipse x="4.5" y="54" width="4" height="4" style="line-style:normal;line-weight:thin;filling:lightgray;color:black" antialias="false"/>
+        <ellipse x="4.5" y="59" width="4" height="4" style="line-style:normal;line-weight:thin;filling:lightgray;color:black" antialias="false"/>
+        <ellipse x="3.5" y="67" width="6" height="6" style="line-style:normal;line-weight:thin;filling:gray;color:black" antialias="false"/>
+        <polygon x1="4.3" y1="71.8" x2="8.3" y2="67.8" x3="8.8" y3="68.3" x4="4.8" y4="72.3" antialias="false" style="line-style:normal;line-weight:thin;filling:gray;color:black"/>
+        <ellipse x="3.5" y="44" width="6" height="6" style="line-style:normal;line-weight:thin;filling:gray;color:black" antialias="false"/>
+        <polygon x1="4.3" y1="48.8" x2="8.3" y2="44.8" x3="8.8" y3="45.3" x4="4.8" y4="49.3" antialias="false" style="line-style:normal;line-weight:thin;filling:gray;color:black"/>
+        <terminal uuid="{db192544-5c4d-45ea-60ab-e04ceaa1c4f3}" name="" x="7" y="117" orientation="s" type="Generic"/>
+        <terminal uuid="{b37f7c70-2e3c-3fa4-24b3-4e9ac7a600eb}" name="" x="7" y="0" orientation="n" type="Generic"/>
+    </description>
+</definition>

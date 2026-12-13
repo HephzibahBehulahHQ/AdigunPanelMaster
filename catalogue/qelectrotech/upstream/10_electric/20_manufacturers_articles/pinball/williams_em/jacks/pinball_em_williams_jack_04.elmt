@@ -1,0 +1,53 @@
+<definition version="0.100.0" type="element" link_type="simple" width="60" height="90" hotspot_x="30" hotspot_y="15">
+    <uuid uuid="{1f5644f6-2fc1-e5a2-e108-3b22bb9417f4}"/>
+    <names>
+        <name lang="ar">مقبس بـ 4 مواضع</name>
+        <name lang="ca">Jack amb 4 posicions</name>
+        <name lang="cs">Jack s 4 pozicemi</name>
+        <name lang="da">Stik med 4 positioner</name>
+        <name lang="de">Buchse mit 4 Positionen</name>
+        <name lang="el">Υποδοχή με 4 θέσεις</name>
+        <name lang="en">Jack with 4 positions</name>
+        <name lang="lv">Ligzda ar 4 pozīcijām</name>
+        <name lang="es">Jack con 4 posiciones</name>
+        <name lang="fi">Pistoke, jossa 4 paikkaa</name>
+        <name lang="hr">Utikač s 4 položaja</name>
+        <name lang="hu">Jack 4 pozícióval</name>
+        <name lang="it">Jack con 4 posizioni</name>
+        <name lang="mn">Jack with 4 positions</name>
+        <name lang="nb">Jack med 4 posisjoner</name>
+        <name lang="nl">Contact met 4 posities</name>
+        <name lang="nl_BE">Jack met 4 posities</name>
+        <name lang="pl">Gniazdo z 4 pozycjami</name>
+        <name lang="pt">Jack com 4 posições</name>
+        <name lang="pt_BR">Jack com 4 posições</name>
+        <name lang="ro">Jack cu 4 poziții</name>
+        <name lang="ru">Гнездо с 4 позициями</name>
+        <name lang="sk">Jack s 4 pozíciami</name>
+        <name lang="sl">Vtičnica z 4 položaji</name>
+        <name lang="sr">Утичница са 4 позиција</name>
+        <name lang="sv">Jack med 4 positioner</name>
+        <name lang="uk">Гніздо з 4 позиціями</name>
+        <name lang="zh">弹球机电威廉姆斯插孔04</name>
+    </names>
+    <informations>edited with "QET_ElementScaler"</informations>
+    <description>
+        <rect x="-10" y="-10" width="20" height="80" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="10" y1="0" x2="20" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="10" y1="20" x2="20" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="10" y1="40" x2="20" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="10" y1="60" x2="20" y2="60" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="-10" y1="60" x2="-20" y2="60" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="-20" y1="40" x2="-10" y2="40" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="-10" y1="20" x2="-20" y2="20" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <line x1="-20" y1="0" x2="-10" y2="0" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <terminal uuid="{e7e4adf8-a511-48ba-b781-7eea0a0bf50f}" name="" x="-20" y="20" orientation="w" type="Generic"/>
+        <terminal uuid="{ddb1548d-a1da-4b49-ae9e-bcb71a5e8eab}" name="" x="-20" y="0" orientation="w" type="Generic"/>
+        <terminal uuid="{410f379a-908b-4617-ad41-47de334e9b11}" name="" x="-20" y="60" orientation="w" type="Generic"/>
+        <terminal uuid="{8d46349e-f9fd-4d0d-af99-4b7b31bcf548}" name="" x="20" y="20" orientation="e" type="Generic"/>
+        <terminal uuid="{8b18df4d-bb63-449a-8d48-afe16aa0b78a}" name="" x="20" y="40" orientation="e" type="Generic"/>
+        <terminal uuid="{c96408c3-f971-43fb-be67-0c5a5d98ead0}" name="" x="20" y="60" orientation="e" type="Generic"/>
+        <terminal uuid="{ab66cd51-52ee-423c-9881-7902779828a8}" name="" x="20" y="0" orientation="e" type="Generic"/>
+        <terminal uuid="{11cbce04-d87b-4060-aa7f-bf112f97965f}" name="" x="-20" y="40" orientation="w" type="Generic"/>
+    </description>
+</definition>

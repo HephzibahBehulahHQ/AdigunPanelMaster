@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — complete local QElectroTech source import
+
+The owner explicitly requested the complete QElectroTech collection. Scoped feat/qelectrotech-local-library adopts all 10,252 upstream source/category/notice files from pinned commit 661f5e9ce5caa76277cafd3ebf0e0320fc4af229 (9,028 element definitions; 7,192 electrical). Original files are unchanged. The product-owned index preserves exact file hashes, names/translations, drawing bounds and terminal attributes; all 9,028 parse with zero rejections. Attribution, original collection/per-file notices and no-ML-training restriction are retained. The complete non-electrical source categories remain archived; electrical choices are the Studio default. Physical mm/3D/simulation mappings remain absent rather than inferred. Source-integrity/terminal tests pass locally. Studio adoption, exact-source CI, merge and publication remain pending; this is not yet a functional 9,028-part or live library claim. No source-product runtime/service dependency is introduced.
+
 ## In progress — exact native visual component previews
 
 Scoped fix/visual-native-component-chooser adds detailed linework previews and native millimetre dimensions to the existing four directly placeable component choices. Every preview is generated from the same original Apache-2.0 .mwc geometry used by pm_place_catalog, with source hashes and exact line counts; no placeholder artwork, manufacturer claims or solver changes. Existing placement and save formats remain unchanged. Two geometry/provenance/packaging checks and JavaScript syntax pass locally. Actual browser checks and release gates are pending; nothing from this increment is yet merged or live. Broader categories, right-side inspector and synchronised 3D remain unfinished.

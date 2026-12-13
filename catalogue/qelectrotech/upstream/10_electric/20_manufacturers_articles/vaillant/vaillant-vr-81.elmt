@@ -1,0 +1,51 @@
+<definition version="0.100.0" type="element" link_type="simple" width="130" height="80" hotspot_x="65" hotspot_y="45">
+    <uuid uuid="{88543760-a4e8-fe29-edec-7aa7ed134c3c}"/>
+    <names>
+        <name lang="ar">Vaillant VR 81</name>
+        <name lang="ca">Vaillant VR 81</name>
+        <name lang="cs">Vaillant VR 81</name>
+        <name lang="da">Vaillant VR 81</name>
+        <name lang="de">Vaillant VR 81</name>
+        <name lang="el">Vaillant VR 81</name>
+        <name lang="en">Vaillant VR 81</name>
+        <name lang="lv">Vaillant VR 81</name>
+        <name lang="es">Vaillant VR 81</name>
+        <name lang="fi">Vaillant VR 81</name>
+        <name lang="fr">Vaillant VR 81</name>
+        <name lang="hr">Vaillant VR 81</name>
+        <name lang="hu">Vaillant VR 81</name>
+        <name lang="it">Vaillant VR 81</name>
+        <name lang="ja">Vaillant VR 81</name>
+        <name lang="ko">Vaillant VR 81</name>
+        <name lang="mn">Vaillant VR 81</name>
+        <name lang="nb">Vaillant VR 81</name>
+        <name lang="nl">Vaillant VR 81</name>
+        <name lang="nl_BE">Vaillant VR 81</name>
+        <name lang="pl">Vaillant VR 81</name>
+        <name lang="pt">Vaillant VR 81</name>
+        <name lang="pt_BR">Vaillant VR 81</name>
+        <name lang="ro">Vaillant VR 81</name>
+        <name lang="ru">Vaillant VR 81</name>
+        <name lang="sk">Vaillant VR 81</name>
+        <name lang="sl">Vaillant VR 81</name>
+        <name lang="sr">Vaillant VR 81</name>
+        <name lang="sv">Vaillant VR 81</name>
+        <name lang="tr">Vaillant VR 81</name>
+        <name lang="uk">Vaillant VR 81</name>
+        <name lang="zh">威能VR81模块</name>
+    </names>
+    <informations>Manfred Rieser
+Lizenz: free</informations>
+    <description>
+        <rect x="-60" y="-30" width="120" height="60" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" antialias="false"/>
+        <text text="BUS" x="-12" y="-7" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="+" x="-15" y="-20" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="-" x="8" y="-20" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="Vaillant VR 81" x="-42" y="20" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <dynamic_text x="-92" y="-13" z="6" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="UserText" uuid="{c0cdf8d3-4007-48dd-8a1e-acbdea684a64}" font="Liberation Sans,9,-1,5,0,0,0,0,0,0,Regular">
+            <text>_</text>
+        </dynamic_text>
+        <terminal uuid="{a560e42a-22f0-4eda-b212-2902bf945ced}" name="" x="-10" y="-35" orientation="n" type="Generic"/>
+        <terminal uuid="{4d7b225b-07c5-479c-a3ec-40a42b34e0b5}" name="" x="10" y="-35" orientation="n" type="Generic"/>
+    </description>
+</definition>

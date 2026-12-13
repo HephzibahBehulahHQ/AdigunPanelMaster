@@ -1,0 +1,62 @@
+<definition height="60" hotspot_x="20" hotspot_y="35" link_type="simple" type="element" version="0.100.1" width="40">
+    <uuid uuid="{14f881fa-1aae-4c35-b512-81e085f22a94}"/>
+    <names>
+        <name lang="ar">ET 112 عدّاد واط ساعة، يعدّ في كلا اتجاهي تدفق الطاقة</name>
+        <name lang="ca">Comptador d'energia activa ET 112, que registra el flux d'energia en ambdues direccions</name>
+        <name lang="cs">Watthodinový měřič pro energii v obou směrech</name>
+        <name lang="da">ET 112 watt-timemåler, tæller i begge energistrømningsretninger</name>
+        <name lang="de">Wattstundenzähler (Zweirichtungszähler)</name>
+        <name lang="el">Μετρητής βατ/ώρα ET 112, μέτρηση και στις δύο κατευθύνσεις ροής ενέργειας</name>
+        <name lang="en">ET 112 Watt-hour meter, counting in both energy flow directions</name>
+        <name lang="lv">ET 112 aktīvās enerģijas skaitītājs ar skaitīšanu abos enerģijas plūsmas virzienos</name>
+        <name lang="es">ET112 contador energçia</name>
+        <name lang="fi">ET 112 wattituntimittari, mittaa molempiin energian virtaussuuntiin</name>
+        <name lang="fr">ET112</name>
+        <name lang="hr">ET 112 brojilo vat-sati, broji u oba smjera toka energije</name>
+        <name lang="hu">ET 112 wattóra mérő, mindkét energiaáramlási irányban számol</name>
+        <name lang="it">Contatore di energia ET 112 Wh, conteggio in entrambe le direzioni del flusso di energia</name>
+        <name lang="ja">ET 112 電力量計、両方向のエネルギー流で計量</name>
+        <name lang="ko">ET 112 전력량계, 양방향 에너지 흐름 계량</name>
+        <name lang="mn">ET 112 Watt-hour meter, counting in both energy flow directions</name>
+        <name lang="nb">ET 112 watt-timemåler, teller i begge energiflytretninger</name>
+        <name lang="nl">ET 112 wattuurmeter, telt in beide energiestroomrichtingen</name>
+        <name lang="nl_BE">ET 112 wattuurmeter, telt in beide energiestroomrichtingen</name>
+        <name lang="pl">Licznik watogodzin ET 112, zliczanie w obu kierunkach przepływu energii</name>
+        <name lang="pt">Contador de energia ET 112, contagem nos dois sentidos do fluxo de energia</name>
+        <name lang="pt_BR">ET 112 medidor de energia ativa, medição bidirecional do fluxo de energia</name>
+        <name lang="ro">ET 112 Watt-hour meter, counting in both energy flow directions</name>
+        <name lang="ru">Счётчик электроэнергии ET 112, счёт в обоих направлениях потока энергии</name>
+        <name lang="sk">ET 112 elektromer, meria v oboch smeroch toku energie</name>
+        <name lang="sl">ET 112 števec vatnih ur, meri v obe smeri pretoka energije</name>
+        <name lang="sr">ET 112 бројило ват-часова, мери у оба смера тока енергије</name>
+        <name lang="sv">ET 112 wattimätare, mäter i båda energiflödesriktningarna</name>
+        <name lang="tr">ET 112 Watt-saat sayacı, her iki enerji akış yönünde sayar</name>
+        <name lang="uk">Лічильник електроенергії ET 112, облік в обох напрямках потоку енергії</name>
+        <name lang="zh">ET 112 电能表，双向计量能量流</name>
+    </names>
+    <informations>Author: The QElectroTech team
+License: see http://qelectrotech.org/wiki/doc/elements_license</informations>
+    <description>
+        <line antialias="false" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="10" x2="10" y1="20" y2="15"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="ET112" x="-8.1" y="-4"/>
+        <line antialias="false" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="10" x2="10" y1="-30" y2="-25"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="N" x="11.9" y="20"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="L" x="-8.1" y="-26"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="L" x="11.9" y="-26"/>
+        <rect antialias="false" height="26" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="36" x="-18" y="-11"/>
+        <text color="#000000" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="Wh" x="-9.1" y="11"/>
+        <rect antialias="false" height="14" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="36" x="-18" y="-25"/>
+        <line antialias="false" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-14.5" x2="15.5" y1="-18" y2="-18"/>
+        <line antialias="false" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-15.5" x2="-15.5" y1="-20" y2="-16"/>
+        <polygon antialias="false" style="line-style:normal;line-weight:normal;filling:black;color:black" x1="-3.5" x2="-3.5" x3="-11.5" x4="-3.5" y1="-16" y2="-20" y3="-18" y4="-16"/>
+        <polygon antialias="false" style="line-style:normal;line-weight:normal;filling:black;color:black" x1="4.5" x2="4.5" x3="12.5" x4="4.5" y1="-16" y2="-20" y3="-18" y4="-16"/>
+        <line antialias="false" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="-10" x2="-10" y1="-30" y2="-25"/>
+        <dynamic_text Halignment="AlignLeft" Valignment="AlignTop" font="osifont,7,-1,5,50,0,0,0,0,0,Medium" frame="false" keep_visual_rotation="false" rotation="0" rotation_point_center="false" text_from="ElementInfo" text_width="-1" uuid="{b3fd329b-25ca-40ca-825d-78e6b5bada84}" x="17" y="-25" z="15">
+            <text></text>
+            <info_name>label</info_name>
+        </dynamic_text>
+        <terminal name="L_1" orientation="n" type="Generic" uuid="{ddc841ea-8d80-430a-bcd3-8f646475375d}" x="-10" y="-30"/>
+        <terminal name="N" orientation="s" type="Generic" uuid="{6d6630d4-6643-460b-8910-152c84e4ac80}" x="10" y="20"/>
+        <terminal name="L_2" orientation="n" type="Generic" uuid="{b9b20743-c1f5-415b-a471-c2b158e3618f}" x="10" y="-30"/>
+    </description>
+</definition>

@@ -1,0 +1,76 @@
+<definition height="70" hotspot_x="45" hotspot_y="47" link_type="simple" type="element" version="0.100.1" width="90">
+    <uuid uuid="{4787e3c8-277d-4df7-937d-9842cb32ee70}"/>
+    <names>
+        <name lang="ar">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="ca">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="cs">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="da">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="de">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="el">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="en">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="lv">Fibaro DIMMER 2 FGD-212 gaismas regulators</name>
+        <name lang="es">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="fi">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="hr">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="hu">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="it">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="ja">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="ko">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="mn">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="nb">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="nl">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="nl_BE">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="pl">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="pt">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="pt_BR">Módulo dimmer inteligente Z-Wave Fibaro Dimmer 2 (FGD-212)</name>
+        <name lang="ro">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="ru">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="sk">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="sl">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="sr">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="sv">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="tr">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="uk">Fibaro DIMMER 2 FGD-212</name>
+        <name lang="zh">调光器2 FGD-212</name>
+    </names>
+    <elementInformations>
+        <elementInformation name="comment" show="1">230V Dimmer</elementInformation>
+        <elementInformation name="description" show="1">zwave dimmer</elementInformation>
+        <elementInformation name="designation" show="1">FGD-212</elementInformation>
+        <elementInformation name="label" show="1">-K</elementInformation>
+        <elementInformation name="manufacturer" show="1">Fibaro</elementInformation>
+    </elementInformations>
+    <informations>edited with "QET_ElementScaler"</informations>
+    <description>
+        <polygon antialias="false" closed="false" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="40" x2="40" x3="35" x4="-35" x5="-40" x6="-40" y1="0" y2="-32" y3="-42" y4="-42" y5="-32" y6="0"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="S2" x="-8" y="-26"/>
+        <arc angle="180" antialias="true" height="40" start="180" style="line-style:normal;line-weight:normal;filling:none;color:black" width="80" x="-40" y="-20"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="Sx" x="2" y="-26"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="S1" x="-18" y="-26"/>
+        <text color="#000000" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="∿" x="22" y="-26"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="↗" x="23" y="-27"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-30" y="-42"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="N" x="13" y="-26"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-20" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-10" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="0" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="10" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="20" y="-42"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-18" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-8" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="2" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="12" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="22" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-28" y="-40"/>
+        <rect antialias="false" height="7" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="7" x="-30" y="-5"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="L" x="-26" y="-26"/>
+        <text color="#000000" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="DIMMER 2" x="-19" y="-6"/>
+        <circle antialias="false" diameter="4" style="line-style:normal;line-weight:normal;filling:black;color:black" x="-28.5" y="-3.7"/>
+        <terminal name="Out" orientation="n" type="Generic" uuid="{a53870fe-2d49-4b7a-b3a1-b75e72598f83}" x="25" y="-40"/>
+        <terminal name="L" orientation="n" type="Generic" uuid="{29f72471-5e5b-46cb-9789-03a9ad5ac281}" x="-25" y="-40"/>
+        <terminal name="N" orientation="n" type="Generic" uuid="{a51da4bb-13d1-495c-bd48-da61661387cf}" x="15" y="-40"/>
+        <terminal name="Sx" orientation="n" type="Generic" uuid="{1f30c6ae-351b-42ea-b6b6-9d28e868650c}" x="5" y="-40"/>
+        <terminal name="S1" orientation="n" type="Generic" uuid="{776679b1-5477-4200-8ef0-04b9d31f3ba3}" x="-15" y="-40"/>
+        <terminal name="S2" orientation="n" type="Generic" uuid="{8ba8a1e6-a4b3-4d93-a9c8-80dba539bba7}" x="-5" y="-40"/>
+    </description>
+</definition>

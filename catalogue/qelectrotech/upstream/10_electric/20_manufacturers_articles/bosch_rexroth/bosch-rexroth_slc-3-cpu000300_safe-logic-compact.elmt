@@ -1,0 +1,70 @@
+<definition version="0.100.0" type="element" link_type="simple" width="70" height="270" hotspot_x="35" hotspot_y="135">
+    <uuid uuid="{fe276d82-93ee-c34d-0feb-7c05b9bac694}"/>
+    <names>
+        <name lang="ar">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact، وحدة CPU للسلامة مع واجهات RS232 وFlexBus، جهد تغذية 24VDC</name>
+        <name lang="ca">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, mòdul CPU de seguretat amb interfícies RS232 i FlexBus, tensió d'alimentació 24VDC</name>
+        <name lang="cs">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, bezpečnostní CPU modul s rozhraními RS232 a FlexBus, napájecí napětí 24VDC</name>
+        <name lang="da">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, sikkerheds-CPU-modul med RS232- og FlexBus-grænseflader, forsyningsspænding 24VDC</name>
+        <name lang="de">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, Sicherheits-CPU Modul mit RS232 und FlexBus Schnittstellen, Betriebsspannung 24VDC</name>
+        <name lang="el">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, μονάδα CPU ασφαλείας με διεπαφές RS232 και FlexBus, τάση τροφοδοσίας 24VDC</name>
+        <name lang="en">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, safety CPU module with RS232 and FlexBus interfaces, supply voltage 24VDC</name>
+        <name lang="lv">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact drošības CPU modulis ar RS232 un FlexBus saskarnēm, barošanas spriegums 24 V līdzstrāva</name>
+        <name lang="es">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, módulo de CPU de seguridad con interfaces RS232 y FlexBus, tensión de alimentación 24VDC</name>
+        <name lang="fi">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, turva-CPU-moduuli, jossa RS232- ja FlexBus-liitännät, käyttöjännite 24VDC</name>
+        <name lang="fr">Bosch Rexroth SLC-3-CPU000300 ;Safe Logic Compact, module CPU de sécurité avec interfaces RS232 et FlexBus, tension d'alim. 24VDC</name>
+        <name lang="hr">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, sigurnosni CPU modul sa RS232 i FlexBus sučeljima, napon napajanja 24VDC</name>
+        <name lang="hu">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, biztonsági CPU modul RS232 és FlexBus interfésszel, tápfeszültség 24VDC</name>
+        <name lang="it">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, modulo CPU di sicurezza con interfacce RS232 e FlexBus, tensione di alimentazione 24VDC</name>
+        <name lang="ja">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact、RS232およびFlexBusインターフェース付き安全CPUモジュール、電源電圧24VDC</name>
+        <name lang="ko">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, RS232 및 FlexBus 인터페이스를 갖춘 안전 CPU 모듈, 공급 전압 24VDC</name>
+        <name lang="mn">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, RS232 болон FlexBus интерфейс бүхий аюулгүй CPU модуль, тэжээлийн хүчдэл 24VDC</name>
+        <name lang="nb">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, sikkerhets-CPU-modul med RS232- og FlexBus-grensesnitt, forsyningsspenning 24VDC</name>
+        <name lang="nl">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, veiligheids-CPU-module met RS232- en FlexBus-interfaces, voedingsspanning 24VDC</name>
+        <name lang="nl_BE">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, veiligheids-CPU-module met RS232- en FlexBus-interfaces, voedingsspanning 24VDC</name>
+        <name lang="pl">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, moduł bezpieczeństwa CPU z interfejsami RS232 i FlexBus, napięcie zasilania 24VDC</name>
+        <name lang="pt">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, módulo de CPU de segurança com interfaces RS232 e FlexBus, tensão de alimentação 24VDC</name>
+        <name lang="pt_BR">Módulo CPU de seguranca Safe Logic Compact Bosch Rexroth SLC-3-CPU000300</name>
+        <name lang="ro">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, modul CPU de siguranță cu interfețe RS232 și FlexBus, tensiune de alimentare 24VDC</name>
+        <name lang="ru">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, модуль безопасного ЦП с интерфейсами RS232 и FlexBus, напряжение питания 24VDC</name>
+        <name lang="sk">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, bezpečnostný CPU modul s rozhraniami RS232 a FlexBus, napájacie napätie 24VDC</name>
+        <name lang="sl">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, varnostni CPU modul z vmesniki RS232 in FlexBus, napajalna napetost 24VDC</name>
+        <name lang="sr">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, bezbednosni CPU modul sa RS232 i FlexBus interfejsima, napon napajanja 24VDC</name>
+        <name lang="sv">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, säkerhets-CPU-modul med RS232- och FlexBus-gränssnitt, matningsspänning 24VDC</name>
+        <name lang="tr">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, RS232 ve FlexBus arayüzlü güvenlik CPU modülü, besleme gerilimi 24VDC</name>
+        <name lang="uk">Bosch Rexroth SLC-3-CPU000300 Safe Logic Compact, модуль безпечного ЦП з інтерфейсами RS232 і FlexBus, напруга живлення 24VDC</name>
+        <name lang="zh">博世力士乐SLC-3-CPU000300安全逻辑紧凑型</name>
+    </names>
+    <informations>Author: The QElectroTech team
+License: see http://qelectrotech.org/wiki/doc/elements_license</informations>
+    <description>
+        <rect x="18" y="-13" width="5" height="9" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <rect x="-28" y="-105" width="56" height="27" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <ellipse x="-4" y="-22" width="2" height="2" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <text text="Rexroth" x="-22" y="-54" rotation="0" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <ellipse x="-10" y="-18" width="2" height="2" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <ellipse x="-6" y="-18" width="2" height="2" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <text text="CV" x="16" y="-16" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="CPU0" x="-24" y="22" rotation="0" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <dynamic_text x="-25" y="30.5" z="9" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="false" text_from="ElementInfo" uuid="{d704e9b4-f312-4681-8449-91b08baaa425}" font="Liberation Sans,9,-1,5,50,0,0,0,0,0,Regular">
+            <text></text>
+            <info_name>label</info_name>
+        </dynamic_text>
+        <rect x="18" y="-38" width="5" height="9" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <text text="MS" x="16" y="-41" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <line x1="-30" y1="75" x2="30" y2="75" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <text text="A1" x="-24" y="-70" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="A2" x="-4" y="-70" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="IndraControl" x="-24" y="14" rotation="0" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <line x1="-30" y1="-75" x2="30" y2="-75" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <arc x="-27" y="-72" width="4" height="4" start="180" angle="90" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="true"/>
+        <line x1="-27" y1="-70" x2="-27" y2="-75" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <line x1="7" y1="-75" x2="7" y2="-70" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <arc x="3" y="-72" width="4" height="4" start="270" angle="90" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="true"/>
+        <line x1="5" y1="-68" x2="-25" y2="-68" end1="none" end2="none" length1="1.5" length2="1.5" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <rect x="-28" y="78" width="56" height="27" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <rect x="-28" y="105" width="56" height="22" rx="0" ry="0" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+        <polygon x1="28" y1="-130" x2="30" y2="-130" x3="30" y3="130" x4="-30" y4="130" x5="-30" y5="-130" x6="-28" y6="-130" closed="false" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+        <ellipse x="-14" y="-28" width="14" height="14" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="true"/>
+        <ellipse x="-12" y="-22" width="2" height="2" style="line-style:normal;line-weight:thin;filling:none;color:black" antialias="false"/>
+    </description>
+</definition>
