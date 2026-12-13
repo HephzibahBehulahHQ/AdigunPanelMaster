@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "adigun-panel-master"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pydantic==2.13.4"]
+dependencies = ["pydantic==2.13.4", "rfc8785==0.1.4"]
 description = "Independent canonical engineering graph and deterministic verification foundations"
 
 [tool.setuptools]

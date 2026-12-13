@@ -1,5 +1,6 @@
 from typing import Literal
 import json
+import rfc8785
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -51,7 +52,7 @@ class PLCTag(StrictModel):
 
 
 class DesignGraph(StrictModel):
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["1.0", "1.1"] = "1.0"
     revision: int = Field(ge=1)
     project: str = Field(min_length=1)
     components: tuple[Component, ...]
@@ -61,7 +62,9 @@ class DesignGraph(StrictModel):
     def canonical_bytes(self) -> bytes:
         data = self.model_dump(mode="json")
         for key in ("components", "wires", "plc_tags"):
-            data[key].sort(key=lambda value: value["id"])
+            data[key].sort(key=lambda value: value["id"].encode("utf-16be") if self.schema_version == "1.1" else value["id"])
+        if self.schema_version == "1.1":
+            return rfc8785.dumps(data)
         return (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
 
     @model_validator(mode="after")
@@ -83,4 +86,8 @@ class DesignGraph(StrictModel):
             wire = wires.get(tag.wire_id)
             if wire is None or wire.role != "control" or wire.contact is None:
                 raise ValueError("PLC contact tag must reference a control contact wire")
+        if self.schema_version == "1.1":
+            # JCS rejects invalid Unicode scalar data and integers outside the
+            # shared JavaScript/Python safe domain before a design can be saved.
+            self.canonical_bytes()
         return self
