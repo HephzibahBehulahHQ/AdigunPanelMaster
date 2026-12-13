@@ -161,8 +161,8 @@ sources[sources.index(str(original))]=str(derived)
 
 # Build genuine target template trees off the live tree list. The original
 # static loader is reused; no public LoadPanelTemplate documentation reset.
-original=VENDOR/'src/loader.c'
-code=original.read_text()
+derived=ROOT/'.work/web_loader.c'
+code=derived.read_text()
 if code.count('static int LoadTemplateV0(cJSON *j)')!=1:
     raise SystemExit('Upstream template staging anchor changed')
 code += r"""
@@ -177,8 +177,7 @@ int AdigunStageNativeTemplate(cJSON *j, SurfaceTree **output, int *count) {
     return result==LDRV0_OK;
 }
 """
-derived=ROOT/'.work/web_loader.c';derived.write_text(code)
-sources[sources.index(str(original))]=str(derived)
+derived.write_text(code)
 
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
