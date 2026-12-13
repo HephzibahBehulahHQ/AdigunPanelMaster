@@ -15,7 +15,7 @@ let locale='en', theme='dark', cadState='loading', cadStarted=false;
 try {const l=localStorage.getItem('panelmaster.language'),t=localStorage.getItem('panelmaster.theme');if(Object.hasOwn(text,l))locale=l;if(['dark','light'].includes(t))theme=t;}catch{}
 const $=s=>document.querySelector(s);
 function persist(key,value){try{localStorage.setItem(`panelmaster.${key}`,value);}catch{}}
-function translate(){document.documentElement.lang=locale;document.documentElement.dataset.theme=theme;for(const e of document.querySelectorAll('[data-label]'))e.textContent=text[locale][e.dataset.label];for(const e of document.querySelectorAll('[data-control-label]')){const label=text[locale][e.dataset.controlLabel];e.setAttribute('aria-label',label);e.title=label;}$('#language').setAttribute('aria-label',text[locale].language);$('#theme').setAttribute('aria-label',text[locale].theme);$('#language-code').textContent=locale.toUpperCase();$('#cad-status').textContent=text[locale][cadState];$('#cad-status').title=text[locale][cadState];for(const b of $('#themes').children)b.textContent=text[locale][b.dataset.value];for(const b of $('#languages').children)b.setAttribute('aria-pressed',String(b.dataset.value===locale));for(const b of $('#themes').children)b.setAttribute('aria-pressed',String(b.dataset.value===theme));calculate();}
+function translate(){document.documentElement.lang=locale;document.documentElement.dataset.theme=theme;for(const e of document.querySelectorAll('[data-label]'))e.textContent=text[locale][e.dataset.label];for(const e of document.querySelectorAll('[data-control-label]')){const label=text[locale][e.dataset.controlLabel];e.setAttribute('aria-label',label);e.title=label;}$('#language').setAttribute('aria-label',text[locale].language);$('#theme').setAttribute('aria-label',text[locale].theme);$('#language-code').textContent=locale.toUpperCase();$('#cad-status').textContent=text[locale][cadState];$('#cad-status').title=text[locale][cadState];for(const b of $('#themes').children)b.textContent=text[locale][b.dataset.value];for(const b of $('#languages').children)b.setAttribute('aria-pressed',String(b.dataset.value===locale));for(const b of $('#themes').children)b.setAttribute('aria-pressed',String(b.dataset.value===theme));calculate();sendNativePreferences();}
 let opened=null,leaveTimer;
 function positionMenu(panel){
  panel.style.transform='';panel.style.top='';panel.style.bottom='';panel.style.maxHeight='';
@@ -65,3 +65,8 @@ for(const lang of Object.keys(text))Object.assign(text[lang],nativeAvailability[
 $('#lesson-reference-open').addEventListener('click',()=>$('#lesson-reference').showModal());
 for(const dialog of [searchDialog,$('#lesson-reference')])dialog.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();dialog.close();}},true);
 translate();
+
+function sendNativePreferences(){const frame=$('#cad').contentWindow;if(frame)frame.postMessage({kind:'panelmaster-preferences',locale,theme},location.origin);}
+window.addEventListener('message',event=>{if(event.source===$('#cad').contentWindow&&event.origin===location.origin&&event.data?.kind==='panelmaster-native-ready')sendNativePreferences();});
+nativeCommandIds.push('move-selected');nativeCommandAliases.push('move transform position rotate verschieben drehen gbe component mm');
+for(const [lang,label]of Object.entries({en:'Move selected component',de:'Ausgewähltes Bauteil verschieben',yo:'Gbé ẹ̀yà tí a yàn',pcm:'Move di component wey you select'}))searchCopy[lang].actions.push(label);
