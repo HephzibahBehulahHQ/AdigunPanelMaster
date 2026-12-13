@@ -8,6 +8,7 @@ on:
       - 'tests/industrial_transformer_identity.cjs'
       - 'tests/test_industrial_meter.py'
       - 'tests/industrial_meter_identity.cjs'
+      - 'tests/test_industrial_license_migration.py'
       - 'tests/test_industrial_supply.py'
       - 'tests/industrial_supply_identity.cjs'
       - 'scripts/compile_detailed_models.py'
@@ -22,6 +23,7 @@ on:
       - 'tests/industrial_transformer_identity.cjs'
       - 'tests/test_industrial_meter.py'
       - 'tests/industrial_meter_identity.cjs'
+      - 'tests/test_industrial_license_migration.py'
       - 'tests/test_industrial_supply.py'
       - 'tests/industrial_supply_identity.cjs'
       - '.github/workflows/industrial-models.yml'
@@ -47,6 +49,7 @@ jobs:
       - run: node tests/industrial_transformer_identity.cjs
       - run: python -m unittest discover -s tests -p test_industrial_meter.py -v
       - run: node tests/industrial_meter_identity.cjs
+      - run: python -m unittest discover -s tests -p test_industrial_license_migration.py -v
       - run: python catalogue/industrial-candidates/ccm300/generate_ccm300.py --output .work/industrial-candidate
       - uses: actions/upload-artifact@v4
         with:
