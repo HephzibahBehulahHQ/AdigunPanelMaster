@@ -1,0 +1,33 @@
+{
+  "scope": "Explicit actual-native local JS overlay, not release proof",
+  "cases": [
+    {
+      "width": 1280,
+      "height": 800,
+      "target": "footer",
+      "visibleAfter300ms": false,
+      "focusPreserved": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "target": "native",
+      "visibleAfter300ms": false,
+      "focusPreserved": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "target": "footer",
+      "visibleAfter300ms": false,
+      "focusPreserved": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "target": "native",
+      "visibleAfter300ms": false,
+      "focusPreserved": true
+    }
+  ]
+}
