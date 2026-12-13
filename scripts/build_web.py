@@ -117,7 +117,7 @@ if code.count(old_draw)!=1:raise SystemExit('Upstream viewport draw adapter anch
 # This application already uses RAF, so yielding inside Update would allow
 # native input transitions to be committed before the next real UI callback.
 close_anchor='    return WindowShouldClose();'
-if code.count(close_anchor)!=1:raise SystemExit('Upstream browser close-loop adapter anchor changed')
+if code.count(close_anchor)!=3:raise SystemExit('Upstream browser close-loop adapter anchors changed')
 code=code.replace(close_anchor,'    return false; /* RAF and the browser own page lifecycle; no synchronous close-loop sleep. */')
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
