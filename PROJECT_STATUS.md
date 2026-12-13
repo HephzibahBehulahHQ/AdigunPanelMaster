@@ -12,7 +12,7 @@ Actual browser tests create the metal-template mounting panel through the visibl
 
 ## In progress — native rail/duct layout workflow
 
-Branch feat/native-layout-tools adds original-engine rail/duct creation from explicit endpoints, anchor-based resize, selected-component attachment and live UUID hierarchy inspection. This is native C adapter WIP: source is checkpointed but compilation, geometry/constraint/identity/rollback/save-reopen tests and the visible drawing workflow are pending. It is not merged/live. Current public release below is unchanged; do not infer a larger component catalogue from this work.
+Branch feat/native-layout-tools adds original-engine rail/duct creation from explicit endpoints, anchor-based resize, selected-component attachment and live UUID hierarchy inspection. A floating tool now implements two-click native canvas drawing, precise endpoint entry, resize, actual selected-part/rail attachment and paged live hierarchy selection with four control languages/themes. This is native C/JS WIP: final compilation and geometry/constraint/identity/cancel/save-reopen acceptance tests are pending. It is not merged/live. Current public release below is unchanged; do not infer a larger component catalogue from this work.
 
 ## Owner priority — deliver the observed combined workflow
 

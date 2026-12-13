@@ -72,7 +72,7 @@ EMSCRIPTEN_KEEPALIVE int pm_attach_selected(const char *parent_uuid) {
     Surface *s=activeTree->surfaceSelection[0],*parent=NULL;
     if(!s||IsSurfaceBase(s)||s->type!=SURFACE_COMPONENT||IsSurfaceAnchored(s))return 0;
     for(int i=0;i<activeTree->surfacesQ;i++){Surface *p=activeTree->linearSurfaceTree[i];if(strcmp(pm_uuid_for_surface(p),parent_uuid)==0){parent=p;break;}}
-    if(!parent||parent->type!=SURFACE_EXTENSIBLE||s->parent==parent)return 0;
+    if(!parent||parent->type!=SURFACE_EXTENSIBLE||strcmp(parent->id,"DinRiel")!=0||s->parent==parent)return 0;
     if(ReparentSurface(s,parent)!=0)return 0;
     s->opts&=~(SURFACE_OPT_FIXED_X|SURFACE_OPT_FIXED_Y);s->opts|=SURFACE_OPT_FIXED_Y;
     s->pos.y=0;s->rotation=0;Solver();return 1;
@@ -81,6 +81,7 @@ EMSCRIPTEN_KEEPALIVE int pm_attach_selected(const char *parent_uuid) {
 EMSCRIPTEN_KEEPALIVE const char *pm_layout_state(void) {
     static char *output;free(output);output=NULL;
     cJSON *root=cJSON_CreateObject();cJSON_AddStringToObject(root,"kind","adigun-native-layout");cJSON_AddNumberToObject(root,"version",1);cJSON_AddStringToObject(root,"units","mm");
+    int active=-1;for(int i=0;i<treeListQ;i++)if(treeList[i]==activeTree)active=i;cJSON_AddNumberToObject(root,"active_tree",active);
     cJSON_AddStringToObject(root,"selected_uuid",activeTree&&activeTree->surfaceSelection[0]&&!IsSurfaceBase(activeTree->surfaceSelection[0])?pm_uuid_for_surface(activeTree->surfaceSelection[0]):"");
     cJSON *rows=cJSON_AddArrayToObject(root,"instances");
     for(int i=0;i<treeListQ;i++)for(int j=0;j<treeList[i]->surfacesQ;j++){
@@ -96,7 +97,9 @@ EMSCRIPTEN_KEEPALIVE const char *pm_layout_state(void) {
 
 EMSCRIPTEN_KEEPALIVE const char *pm_layout_point(double x,double y,int to_world) {
     static char output[128];OG_Viewport *v=OG_GetViewportByName("Workspace_Main");
-    if(!v||!isfinite(x)||!isfinite(y))return "null";
-    Vector2 p=to_world?GetScreenToWorld2D((Vector2){x,y},v->camera):GetWorldToScreen2D((Vector2){x,y},v->camera);
+    if(!v||!isfinite(x)||!isfinite(y)||fabs(x)>1e7||fabs(y)>1e7)return "null";
+    Vector2 offset={v->pos.x,v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H)};
+    Vector2 p=to_world?GetScreenToWorld2D((Vector2){x-offset.x,y-offset.y},v->camera):GetWorldToScreen2D((Vector2){x,y},v->camera);
+    if(!to_world){p.x+=offset.x;p.y+=offset.y;}
     snprintf(output,sizeof(output),"{\"x\":%.9g,\"y\":%.9g}",p.x,p.y);return output;
 }
