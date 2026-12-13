@@ -4,6 +4,9 @@ on:
     branches: ['feat/**', main]
     paths:
       - 'frontend/**'
+      - 'public/**'
+      - 'assets/**'
+      - 'product.config.json'
       - 'schemas/**'
       - 'engines/**'
       - 'backend/**'
