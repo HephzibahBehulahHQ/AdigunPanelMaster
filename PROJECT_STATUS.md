@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — fixed native inspector side
+
+Scoped fix/pin-native-properties-right keeps the actual native Properties editor at the right and the original component/extensible panels at the left, matching the owner's MultiEditor reference. This changes viewport positions only; native surfaces, geometry, controls and archive formats remain unchanged. Native source/model checks pass locally. Compiled GUI position/selection checks, merge and publication remain pending. Release layout checks now wait for the real native ready state and menu APIs before asserting, fixing the late live-startup race without weakening layout or geometry assertions; eight real local viewport/theme cases pass. The preceding preview and toolbar increments remain separate release candidates.
+
 ## In progress — owner-requested MultiEditor workspace arrangement
 
 Scoped fix/organise-studio-tools builds on the visual-preview increment: bottom empty-project dock, left native/source component chooser, right native inspector retained, duplicate New/Open/sample shortcuts removed, and actual native copy/delete/5 mm horizontal movement added to the top toolbar. This follows the inspected independent MultiEditor layout without importing its runtime. Focused Chromium overlay tests place all four real native parts, check left positioning, duplicate/delete with instance counts and verify exact ±5 mm movement. Visual review caught a coordinate-display overlap; catalogue bottom bounds now reserve that HUD space. Exact-source CI caught an obsolete browser step clicking the intentionally removed sample-only shortcut. That workflow now places the same real free breaker through the existing Project menu, preserving all rail-attachment assertions. Full responsive and exact-source release gates remain pending. Not merged or live.
