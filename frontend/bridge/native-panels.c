@@ -48,7 +48,7 @@ static void layout(void){
  for(int i=0;i<2;i++){
   OG_Viewport *v=views[i];v->pos=(Vector2){i?w-pw-12:12,top};
   if((int)v->size.width!=pw||(int)-v->size.height!=ph)OG_ResizeViewport(v,pw,ph);
-  char caption[320];Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;snprintf(caption,sizeof(caption),"%s%s%.180s",i==0&&palette_mode==2?extensible_headers[locale]:headers[locale][i],i&&selected?" · ":"",i&&selected?selected->name:"");
+  char caption[320];Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;const char *source_name=i&&selected?selected->name:"";size_t source_length=strlen(source_name);if(source_length>180){source_length=180;while(source_length&&((unsigned char)source_name[source_length]&0xc0)==0x80)source_length--;}snprintf(caption,sizeof(caption),"%s%s%.*s",i==0&&palette_mode==2?extensible_headers[locale]:headers[locale][i],i&&selected?" · ":"",(int)source_length,source_name);
   if(MeasureTextEx(OG.defaultFont,caption,OG_VIEWPORT_TITLE_H,1).x>pw-8){
    size_t length=strlen(caption);while(length&&MeasureTextEx(OG.defaultFont,caption,OG_VIEWPORT_TITLE_H,1).x>pw-26){length--;while(length&&((unsigned char)caption[length]&0xc0)==0x80)length--;caption[length]=0;}snprintf(caption+length,sizeof(caption)-length,"...");
   }
@@ -78,7 +78,7 @@ void pm_native_panels_tick(void){
 }
 EMSCRIPTEN_KEEPALIVE int pm_native_panel_show(int kind){
  if(kind<0||kind>5||!initialized())return 0;enabled=1;OG_Viewport *v;
- if(kind>=3){if(!left_aux)return 0;aux_mode=kind-3;aux_wanted=1;chosen=0;AdigunTreePanelTab(aux_mode);v=left_aux;}
+ if(kind>=3){if(!left_aux)return 0;AdigunPersistentPaletteCancel();aux_mode=kind-3;aux_wanted=1;chosen=0;AdigunTreePanelTab(aux_mode);v=left_aux;}
  else if(kind==0){wanted[1]=1;chosen=1;v=inspector;}
  else{AdigunPersistentPaletteCancel();palette_mode=kind;AdigunPersistentPaletteMode(kind);aux_wanted=0;wanted[0]=1;chosen=0;v=palette;}
  layout();OG_SetViewportOnTop(v);return !v->hidden;
