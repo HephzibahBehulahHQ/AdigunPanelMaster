@@ -27,8 +27,9 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  await page.locator('#theme').click();await page.locator('#themes [data-value="light"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  await page.locator('#theme').click();await page.locator('#themes [data-value="dark"]').click();
  await page.locator('a[href="#lesson"]').click();
+ await page.locator('body.in-lesson').waitFor();
  const resultBounds=await page.locator('.results').boundingBox(),footerBounds=await page.locator('footer').boundingBox();
- assert.ok(resultBounds.y+resultBounds.height<=footerBounds.y,'Lesson inputs/results remain visible above footer');
+ assert.ok(resultBounds.y+resultBounds.height<=footerBounds.y,`Lesson result bottom ${resultBounds.y+resultBounds.height} must remain above footer ${footerBounds.y}`);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
  await page.screenshot({path:`.work/browser-lesson-${viewport.width}x${viewport.height}.png`});
  await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
