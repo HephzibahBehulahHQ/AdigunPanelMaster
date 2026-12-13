@@ -258,6 +258,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./native_layout_tools.cjs')({context,base});
  await require('./engineering_workflow.cjs')({context,base,errors});
  await require('./native_pointer_editing.cjs')({context,base,errors});
+ await require('./template_change.cjs')({context,base,errors});
  await require('./populated_cabinet.cjs')({context,base,errors});
  await require('./native_fit_clearance.cjs')({context,base,errors});
  await require('./panel_coordination.cjs')({context,base,errors});

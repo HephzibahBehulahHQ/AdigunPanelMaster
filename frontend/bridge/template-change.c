@@ -25,7 +25,7 @@ static void freeTree(SurfaceTree *t){
 }
 static cJSON *named(cJSON *rows,const char *name){cJSON *row; cJSON_ArrayForEach(row,rows){cJSON *n=cJSON_GetObjectItem(row,"name");if(cJSON_IsString(n)&&!strcmp(n->valuestring,name))return row;}return NULL;}
 static void problem(cJSON *out,const char *code,const char *view){cJSON *r=cJSON_CreateObject();cJSON_AddItemToArray(out,r);cJSON_AddStringToObject(r,"code",code);cJSON_AddStringToObject(r,"view",view?view:"");}
-static cJSON *preflight(int choice,cJSON *target){
+static cJSON *preflight(cJSON *target){
  cJSON *issues=cJSON_CreateArray(),*rows=cJSON_GetObjectItem(target,"surfaces");
  if(!treeListQ)problem(issues,"empty_project",NULL);
  if(mainDocument.pagesQ||titleBlocksQ||stickers)problem(issues,"documents_or_media",NULL);
@@ -53,7 +53,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_review_template_change(int choice){
  if(choice<0||choice>1){cJSON_AddBoolToObject(out,"allowed",0);goto done;}
  char *file=LoadFileText(paths[choice]);cJSON *target=file?cJSON_Parse(file):NULL;
  if(!target){if(file)UnloadFileText(file);cJSON_AddBoolToObject(out,"allowed",0);goto done;}
- cJSON *issues=preflight(choice,target);cJSON_AddItemToObject(out,"issues",issues);int okay=cJSON_GetArraySize(issues)==0;
+ cJSON *issues=preflight(target);cJSON_AddItemToObject(out,"issues",issues);int okay=cJSON_GetArraySize(issues)==0;
  cJSON_AddBoolToObject(out,"allowed",okay);cJSON_AddNumberToObject(out,"choice",choice);cJSON_AddStringToObject(out,"target_source",paths[choice]);
  cJSON_AddItemToObject(out,"target_views",cJSON_Duplicate(cJSON_GetObjectItem(target,"surfaces"),1));
  /* Skin vectors are large; only dimensions/names belong in visible review. */
@@ -67,7 +67,7 @@ EMSCRIPTEN_KEEPALIVE int pm_commit_template_change(void){
  if(reviewed<0||!reviewContext||!reviewFile||!reviewGeometry||strcmp(reviewGeometry,pm_snapshot()))return 0;
  char *current=AdigunSerializeLayoutContext();int stale=!current||strcmp(current,reviewContext);free(current);if(stale)return 0;
  char *file=LoadFileText(paths[reviewed]);if(!file||strcmp(file,reviewFile)){if(file)UnloadFileText(file);return 0;}UnloadFileText(file);
- cJSON *target=cJSON_Parse(reviewFile),*issues=preflight(reviewed,target);int blocked=cJSON_GetArraySize(issues);cJSON_Delete(issues);if(blocked){cJSON_Delete(target);return 0;}
+ cJSON *target=cJSON_Parse(reviewFile),*issues=preflight(target);int blocked=cJSON_GetArraySize(issues);cJSON_Delete(issues);if(blocked){cJSON_Delete(target);return 0;}
  SurfaceTree *staged[TREELISTS_Q]={0},*old[TREELISTS_Q]={0},*next[TREELISTS_Q]={0};int count=0,oldCount=treeListQ;
  if(!AdigunStageNativeTemplate(target,staged,&count)){for(int i=0;i<count;i++)freeTree(staged[i]);cJSON_Delete(target);return 0;}cJSON_Delete(target);
  memcpy(old,treeList,sizeof(old));Skin skins[TREELISTS_Q];Vector2 sizes[TREELISTS_Q],ogSizes[TREELISTS_Q];int matched[TREELISTS_Q];for(int i=0;i<TREELISTS_Q;i++)matched[i]=-1;
