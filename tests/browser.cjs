@@ -91,6 +91,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await frame.locator('#properties').click();
  const cameraWithPanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
  assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(cameraWithPanel.panels_open,true);
+ await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  await page.screenshot({path:'.work/browser-native-properties.png'});
  await frame.locator('#close-panels').click();
 
@@ -112,7 +113,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const part=moved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');
  assert.ok(part);assert.ok(Math.abs(part.width_mm-35.4)<0.0001);assert.ok(Math.abs(part.height_mm-86.3)<0.0001);
  assert.equal(part.x_mm,25);assert.equal(part.y_mm,40);assert.equal(part.rotation_deg,90);
- await frame.locator('#properties').click();await page.screenshot({path:'.work/browser-native-properties-selected.png'});await frame.locator('#close-panels').click();
+ await frame.locator('#properties').click();await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'.work/browser-native-properties-selected.png'});await frame.locator('#close-panels').click();
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');

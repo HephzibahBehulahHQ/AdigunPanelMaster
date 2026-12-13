@@ -1,6 +1,6 @@
 # AdigunPanel Master current status
 
-Updated 13 December 2026. Sole current status; requirements: docs/ACCEPTANCE.md. Full goal active and incomplete. Current work branch: fix/stable-studio-toolbar. Spice remains paused after its separate merged/published PR #12 handoff.
+Updated 13 December 2026. Sole current status; requirements: docs/ACCEPTANCE.md. Full goal active and incomplete. Current work branch: feat/floating-native-studio. The owner rejected the stacked Studio presentation; docs/INTERFACE_TARGET.md records the replacement large-canvas floating interface. Spice remains paused after its separate merged/published PR #12 handoff.
 
 ## Current live development preview
 
@@ -27,3 +27,9 @@ Strict Pydantic graph validates identities, terminal references, contact contrac
 Next: finish live browser verification, then connect native geometry with canonical graph/compilers and expand complete native editing/constraint/save/export tasks. Full synchronized electrical/P&ID sheets, 3D/routing, vendor-backed sizing, PLC/HMI/process execution, ingestion, genuine recordings, complete languages/help/search, independently configured accounts/server-issued 240000 ms trials/BOT, privacy/security and final platform/release acceptance remain pending.
 
 The HB template e98e2ade0489adde60a4f5c1030bc9ec091162a0 is adopted locally with provenance. The native source/license/notices and IBM Plex OFL are retained; SVG/DXF helper redistribution terms remain unresolved for complete-release review. Public help/media remain unimported. Owner component-reference repositories are locally reusable sources only; docs/COMPONENT_REUSE_AUDIT.md records audited candidate counts and limits. No referenced component bank has yet been adopted or represented as 20,000 working parts. Outerport is an independently implemented design reference, not a fork of its proprietary internals.
+
+## Floating-canvas correction checkpoint
+
+PR #6 was merged at 7b9dfa87bb0a2fd6b2ee7fa38afdef47c2afb07e and published at 299061bf0d8682b3b2ab54eeaa3dbc3025c710ce. Main run 49052193270 passed all five jobs, including actual public-site browser/native ZIP tasks. This supersedes the older live-check limitation above; functional success did not establish owner visual acceptance.
+
+Floating-canvas source c2ecb87ccb6db8fc7696ff21d7476f75c18d6a04 passed CI 49055490684. Its captured default canvas was inspected against the owner's latest floating-interface reference. Actual camera dimensions, HUD non-overlap, at least 90% unobstructed wide canvas, native geometry and project roundtrip checks pass. Contextual-panel screenshots now wait for actual animation frames before capture; this further verification is pending. This branch is not merged or deployed yet. Full combined engineering review/3D/service acceptance remains incomplete. Whole-task finish estimate and Europe/Berlin ETA: unknown. Next: inspect rendered contextual panels, then merge and verify the authorized preview.
