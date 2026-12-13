@@ -8,7 +8,7 @@ module.exports=async function({page,frame,geometry,ids}){
  assert.ok(other);assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_selected_instance_id','string',[],[])),other.uuid);
  fs.writeFileSync('.work/native-review-snapshot.json',JSON.stringify(captured.snapshot));fs.writeFileSync('.work/native-review-ids.json',JSON.stringify(captured.registry));
  for(const [name,uuid]of [['first',first.uuid],['other',other.uuid]])execFileSync('python',['scripts/make_binding_review_fixture.py','--instance-uuid',uuid,'--output',`.work/review-${name}.json`],{timeout:30000});
- const importReport=async path=>{const[chooser]=await Promise.all([page.waitForEvent('filechooser'),frame.locator('#review-import').click()]);await chooser.setFiles(path);};
+ const importReport=async path=>{const[chooser]=await Promise.all([page.waitForEvent('filechooser'),frame.locator('#review-import').click()]);await chooser.setFiles(path);await frame.locator('#review-panel[aria-busy="false"]').waitFor();};
  await frame.locator('#graph-review').click();await frame.locator('#review-panel').waitFor();
  await importReport('.work/review-first.json');await frame.locator('.review-select').waitFor();
  await frame.locator('.review-select').click();

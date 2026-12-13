@@ -8,7 +8,7 @@ const labels={
  pcm:{title:'Graph bindings',import:'Import report',refresh:'Check again',clear:'Clear report',close:'Close',empty:'Import version 2 binding report to inspect the real CAD parts.',scope:'Read-only · this report no dey inside project ZIP',ready:'Native part dey',missing:'Native part no dey',catalog:'Catalog don change · check am again',choose:'Select native part',selected:'Selected',position:'Position',size:'Size',rotation:'Rotation',sources:'Sources',graph:'Graph source',invalid:'This report no fit open. Use version 2 binding JSON (2 MiB max).',unavailable:'Native geometry never ready',page:'Page',previous:'Previous',next:'Next',counts:'{n} / {total} native parts dey',noRows:'No bound part dey inside this report.'}
 };
 const $=id=>document.getElementById(id),panel=$('review-panel'),trigger=$('graph-review');
-let report=null,page=0,locale='en',error='',rows=[],cards=[];
+let report=null,page=0,locale='en',error='',rows=[],cards=[],loadSequence=0,reportName='';
 const PAGE_SIZE=20,t=()=>labels[locale];
 function native(name,type='string',types=[],args=[]){if(!Module.cadReady)throw Error('Native CAD unavailable');return Module.ccall(name,type,types,args);}
 function context(){return {snapshot:JSON.parse(native('pm_snapshot')),registry:JSON.parse(native('pm_instance_ids'))};}
@@ -16,7 +16,8 @@ function element(tag,className,text){const node=document.createElement(tag);if(c
 function number(value){return new Intl.NumberFormat(locale==='pcm'?'en-NG':locale,{maximumSignificantDigits:9}).format(value);}
 function status(){
  const ready=rows.filter(row=>row.state==='ready').length;
- $('review-status').textContent=error?t()[error]:!report?t().empty:!report.bindings.length?t().noRows:t().counts.replace('{n}',ready).replace('{total}',report.bindings.length);
+ const next=error?t()[error]:!report?t().empty:!report.bindings.length?t().noRows:t().counts.replace('{n}',ready).replace('{total}',report.bindings.length);
+ if($('review-status').textContent!==next)$('review-status').textContent=next;
 }
 function select(uuid){
  try{const current=context();rows=AdigunGraphReview.resolveRows(report,current.snapshot,current.registry);const row=rows.find(row=>row.binding.instance_uuid===uuid);
@@ -38,7 +39,7 @@ function rebuild(){
  $('review-page').textContent=`${t().page} ${page+1} / ${last+1}`;
  $('review-pager').hidden=total<=PAGE_SIZE;
  $('review-source').hidden=!report;
- $('review-source').textContent=report?`${t().graph}: ${report.graph_sha256.slice(0,12)}…`:'';
+ $('review-source').textContent=report?`${reportName}\n${t().graph}: ${report.graph_sha256.slice(0,12)}…`:'';
  $('review-source').title=report?.graph_sha256||'';refresh();
 }
 function refresh(){
@@ -61,11 +62,12 @@ function open(){if(!Module.cadReady)return;native('pm_close_panels',null);panel.
 trigger.addEventListener('click',()=>panel.hidden?open():close());$('review-close').addEventListener('click',()=>close());
 $('review-import').addEventListener('click',()=>$('review-file').click());
 $('review-file').addEventListener('change',async()=>{const file=$('review-file').files[0];if(!file)return;
- try{if(file.size>2*1024*1024)throw Error('Large report');const next=AdigunGraphReview.parseReport(await file.text());report=next;page=0;error='';rebuild();}
- catch{error='invalid';status();}finally{$('review-file').value='';}
+ const sequence=++loadSequence;panel.setAttribute('aria-busy','true');
+ try{if(file.size>2*1024*1024)throw Error('Large report');const next=AdigunGraphReview.parseReport(await file.text());if(sequence!==loadSequence)return;report=next;reportName=file.name;panel.dataset.reportFile=file.name;page=0;error='';rebuild();}
+ catch{if(sequence===loadSequence){error='invalid';status();}}finally{if(sequence===loadSequence){$('review-file').value='';panel.setAttribute('aria-busy','false');}}
 });
 $('review-refresh').addEventListener('click',()=>{error='';refresh();});
-$('review-clear').addEventListener('click',()=>{report=null;page=0;error='';rebuild();});
+$('review-clear').addEventListener('click',()=>{loadSequence++;report=null;reportName='';delete panel.dataset.reportFile;panel.setAttribute('aria-busy','false');page=0;error='';rebuild();});
 $('review-previous').addEventListener('click',()=>{if(page>0){page--;rebuild();}});
 $('review-next').addEventListener('click',()=>{if(report&&(page+1)*PAGE_SIZE<report.bindings.length){page++;rebuild();}});
 for(const id of ['properties','components','trees','hierarchy','extensibles','quick-library','close-panels','close-menu'])$(id).addEventListener('click',()=>close(false),true);
