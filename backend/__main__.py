@@ -5,6 +5,8 @@ from io import StringIO
 from pathlib import Path
 from engines.documents import compile_documents
 from schemas.graph import DesignGraph
+from schemas.native import NativeSnapshot, NativeBindingSet
+from engines.bindings import resolve_bindings
 from engines.drainage import reference_graph, simulate
 from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 
@@ -12,12 +14,26 @@ from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 def main():
     parser = argparse.ArgumentParser(description="AdigunPanel Master deterministic reference runner")
     parser.add_argument("--contact", choices=("NC", "NO"), default="NC")
-    parser.add_argument("--format", choices=("json", "bom", "documents"), default="json")
-    parser.add_argument("--graph", type=Path, help="Validated design JSON; supported with --format documents")
+    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report"), default="json")
+    parser.add_argument("--graph", type=Path, help="Validated design JSON for --format documents or binding-report")
     parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
+    parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for --format binding-report")
+    parser.add_argument("--binding-file", type=Path, help="Explicit source-bound NativeBindingSet JSON")
     args = parser.parse_args()
-    if (args.graph or args.output_dir) and args.format != "documents":
-        parser.error("--graph and --output-dir require --format documents")
+    if args.graph and args.format not in ("documents", "binding-report"):
+        parser.error("--graph requires --format documents or binding-report")
+    if args.output_dir and args.format != "documents":
+        parser.error("--output-dir requires --format documents")
+    if (args.native_snapshot or args.binding_file) and args.format != "binding-report":
+        parser.error("--native-snapshot and --binding-file require --format binding-report")
+    if args.format == "binding-report":
+        if not (args.graph and args.native_snapshot and args.binding_file):
+            parser.error("--format binding-report requires --graph, --native-snapshot and --binding-file")
+        report = resolve_bindings(DesignGraph.model_validate_json(args.graph.read_bytes()),
+                                  NativeSnapshot.model_validate_json(args.native_snapshot.read_bytes()),
+                                  NativeBindingSet.model_validate_json(args.binding_file.read_bytes()))
+        print(json.dumps(report, indent=2, allow_nan=False))
+        return
     if args.format == "documents":
         if args.output_dir is None:
             parser.error("--format documents requires --output-dir")

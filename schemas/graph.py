@@ -1,4 +1,5 @@
 from typing import Literal
+import json
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -56,6 +57,12 @@ class DesignGraph(StrictModel):
     components: tuple[Component, ...]
     wires: tuple[Wire, ...]
     plc_tags: tuple[PLCTag, ...]
+
+    def canonical_bytes(self) -> bytes:
+        data = self.model_dump(mode="json")
+        for key in ("components", "wires", "plc_tags"):
+            data[key].sort(key=lambda value: value["id"])
+        return (json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
 
     @model_validator(mode="after")
     def connectivity(self):
