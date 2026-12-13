@@ -1,6 +1,6 @@
 # AdigunPanel Master current status
 
-Updated 13 December 2026. Sole current status; requirements: docs/ACCEPTANCE.md. Full goal active and incomplete. Work branch: feat/panelmaster-foundation. Draft PR: https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/pull/2
+Updated 13 December 2026. Sole current status; requirements: docs/ACCEPTANCE.md. Full goal active and incomplete. Work branch: feat/native-project-files. Draft PR: https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/pull/2
 
 ## Product and boundaries
 
@@ -33,8 +33,12 @@ Live HTTPS readback verified all 23 receipt-listed files against the tested pack
 
 ## Pending work and release state
 
-Next: establish actual native menu/load/edit/save/reopen/export workflows; fix the interaction harness before claiming those pass. Audit/map the public library manifest's two missing paths against existing samples. Integrate actual CAD into the browser Studio and extend the canonical graph/compilers and real simulation with measured coverage.
+Next: complete actual native component/edit/save/reopen tasks and connect native geometry with the canonical graph/compilers. The browser library now resolves its real assets and two public extensible aliases; that initial path integration is verified. Full native format/export and editing coverage remain pending.
 
 Complete native Studio integration, full en/de/yo/pcm UI/help, account/search, genuine product media, independent server-issued 240000 ms trial, configured product-aware BOT, legacy parsers, interoperability, responsive/service/security and release evidence remain pending. Keep unavailable services and coming-soon flags disabled. Existing CNAME adigunpanelmaster.hephzibahbehulah.com is preserved. The development preview is merged and live as recorded above; the complete product remains unfinished.
 
 The root-route packager fingerprints CSS/JS, versions native engine/data assets under the exact source SHA, verifies hashes and preserves CNAME/availability metadata. The existing publisher is retained; no DNS, account, provider or sibling-product connection was introduced. Continue feature work on a new scoped branch from current main.
+
+## Native project-files work branch
+
+Work in progress, not deployed: C bridge adapters call original component placement, transform, SavePanelAssembly and LoadAssembly APIs. Native panel files will be transported unchanged in a bounded ZIP32 stored-entry archive. Node tests pass for exact-byte roundtrip, standard CRC vector, corrupt/truncated headers, path and size rejection; Python zipfile independently reads the result and UTF-8 data. CI run 49049688255 at source 1db5a38138d8886176f724349f631dff87f5a080 passed all native/core/browser jobs, including actual menu placement, native API transform to 25 mm / 40 mm / 90 degrees, ZIP download/upload, full geometry/anchor equality after reopening, and independent Python verification of original source bytes and the saved transform. Native project controls are on the work branch only; not yet merged or deployed. A post-publication live-browser verification job is being added; it is not yet exercised. Current archive scope excludes attached drawings/title blocks and constrained-anchor imports until their lifecycle/cycle validation is tested. The live preview above remains unchanged.

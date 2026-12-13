@@ -51,16 +51,56 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
  const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
- await frame.locator('#example').click();
+ async function nativeAction(target,id){
+  const before=await target.locator('canvas').boundingBox();
+  await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
+  assert.deepEqual(await target.locator('canvas').boundingBox(),before,'Native project menu must not shift the canvas');
+  await target.locator('#'+id).click();
+ }
+ await frame.locator('#project-menu').focus();await page.keyboard.press('ArrowDown');
+ await frame.locator('#project-actions').waitFor();
+ assert.equal(await frame.locator('#example').evaluate(e=>e===document.activeElement),true);
+ await page.keyboard.press('Escape');assert.equal(await frame.locator('#project-actions').isVisible(),false);
+
+ await nativeAction(frame,'example');
  const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.equal(native.units,'mm');assert.equal(native.library_loaded,true,'Real native component library loaded');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
- const [download]=await Promise.all([page.waitForEvent('download'),frame.locator('#snapshot').click()]);
+ const [download]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'snapshot')]);
  const saved=await download.path();assert.deepEqual(JSON.parse(fs.readFileSync(saved,'utf8')),native);
  await page.locator('.studio-status a[href="#home"]').click();
  await page.locator('#home').waitFor();await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
  const retained=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.deepEqual(retained,native,'Landing/Studio navigation must preserve mounted native work');
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
+ await nativeAction(frame,'add-breaker');
+ const moved=await frame.locator('body').evaluate(()=>{
+  const ok=Module.ccall('pm_move_selected','number',['number','number','number'],[25,40,90]);
+  if(!ok)throw Error('Native selected-component transform failed');
+  return JSON.parse(Module.ccall('pm_snapshot','string',[],[]));
+ });
+ const part=moved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');
+ assert.ok(part);assert.ok(Math.abs(part.width_mm-35.4)<0.0001);assert.ok(Math.abs(part.height_mm-86.3)<0.0001);
+ assert.equal(part.x_mm,25);assert.equal(part.y_mm,40);assert.equal(part.rotation_deg,90);
+ const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
+ await projectDownload.saveAs('.work/native-roundtrip.zip');
+ const archive=require('../frontend/bridge/package.js');
+ const files=archive.unpack(new Uint8Array(fs.readFileSync('.work/native-roundtrip.zip')));
+ archive.validate(files);
+ const restoredPage=await context.newPage();restoredPage.setDefaultTimeout(15000);
+ restoredPage.on('pageerror',e=>errors.push(e.message));
+ restoredPage.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ restoredPage.on('response',response=>{if(response.status()>=400)errors.push(`HTTP ${response.status()}: ${response.url()}`);});
+ await restoredPage.goto(base+'#studio');
+ const restoredFrame=restoredPage.frameLocator('#cad');await restoredFrame.locator('#status').waitFor({state:'hidden',timeout:90000});
+ const [chooser]=await Promise.all([restoredPage.waitForEvent('filechooser'),nativeAction(restoredFrame,'open-project')]);
+ await chooser.setFiles('.work/native-roundtrip.zip');
+ await restoredFrame.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
+ const reopened=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
+ assert.deepEqual(reopened,moved,'Original native files must restore all captured geometry and anchors');
+ await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});
+ await restoredPage.close();
+ report.native_project_roundtrip={passed:true,files:[...files.keys()],part:{id:part.id,x_mm:part.x_mm,y_mm:part.y_mm,rotation_deg:part.rotation_deg}};
+
  await page.screenshot({path:'.work/browser-native.png'});
 }
 assert.deepEqual(errors,[]);report.passed=true;

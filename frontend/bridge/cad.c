@@ -2,11 +2,15 @@
 #include <emscripten/emscripten.h>
 #include <math.h>
 #include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
 #include "main.h"
 #include "loader.h"
 #include "surfaces.h"
 #include "origami.h"
 #include "cJSON.h"
+#include "saver.h"
+#include "stickers.h"
 extern void Solver(void);
 
 EMSCRIPTEN_KEEPALIVE int pm_has_work(void) { return treeListQ > 0; }
@@ -59,4 +63,52 @@ EMSCRIPTEN_KEEPALIVE const char *pm_snapshot(void) {
     snapshot = cJSON_PrintUnformatted(root);
     cJSON_Delete(root);
     return snapshot;
+}
+
+/* These adapters operate on the original engine model, never a JS imitation. */
+EMSCRIPTEN_KEEPALIVE int pm_add_breaker(void) {
+    if (!activeTree || !ChangeDirectory("/panelmaster/components/dist")) return 0;
+    SelectSurface(&activeTree->baseSurface, false, false);
+    if (!LoadSurface("Breaker2P.mwc", NULL)) return 0;
+    Surface *part = activeTree->lastInsertedSurface;
+    if (!part || part == &activeTree->baseSurface) return 0;
+    SetSurfaceGlobalPos(part, (Vector2){0, 0});
+    SelectSurface(part, false, false);
+    Solver();
+    return 1;
+}
+
+EMSCRIPTEN_KEEPALIVE int pm_move_selected(double x, double y, double rotation) {
+    if (!activeTree || !isfinite(x) || !isfinite(y) || !isfinite(rotation)) return 0;
+    Surface *part = activeTree->surfaceSelection[0];
+    if (!part || part == &activeTree->baseSurface) return 0;
+    SetSurfaceGlobalPos(part, (Vector2){x, y});
+    SetSurfaceGlobalRotation(part, rotation);
+    Solver();
+    return 1;
+}
+
+EMSCRIPTEN_KEEPALIVE const char *pm_save_project(void) {
+    static unsigned sequence = 0;
+    static char directory[128];
+    char path[160];
+    /* Panel-only packages first: attached documents/images require separate
+       source-file lifecycle tests before enabling their browser packaging. */
+    if (treeListQ == 0 || titleBlocksQ > 0 || mainDocument.pagesQ > 0 || stickers) return NULL;
+    snprintf(directory, sizeof(directory), "/panelmaster/export_%u", ++sequence);
+    if (MakeDirectory(directory) != 0) return NULL;
+    snprintf(path, sizeof(path), "%s/project.mwa", directory);
+    if (!SavePanelAssembly(path, NULL) || !FileExists(path)) return NULL;
+    return directory;
+}
+
+EMSCRIPTEN_KEEPALIVE int pm_open_project(const char *filename) {
+    /* Existing work is retained until replacement/rollback is implemented. */
+    if (treeListQ != 0 || !filename || strlen(filename) > 100) return 0;
+    if (strchr(filename, '/') || strchr(filename, '\\') || !IsFileExtension(filename, ".mwa")) return 0;
+    if (!ChangeDirectory("/panelmaster/import")) return 0;
+    if (!LoadAssembly((char *)filename, NULL)) return 0;
+    Solver();
+    OG_OpenViewportByName("Workspace");
+    return treeListQ > 0;
 }
