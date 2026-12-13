@@ -71,9 +71,9 @@ The form offers required source fields, non-mutating preview/cancel, explicit pr
 
 ## Done — verified public development preview
 
-Previous verified application source: 8f2139b8f64e4641d1bbfb89a9f81b8d9c12af8f. Publication: cf3d48c86b943691a3b673196bcc5b1df2eadeb5. All five release jobs in run 49094328574 passed; that release manifest contains 50 files. Merged source b993da07af428f0bf3bddc95d5b9c06aa994079b is currently going through release run 49097985144. Publication and live verification must pass before claiming the newer source is live.
+Verified application source: b993da07af428f0bf3bddc95d5b9c06aa994079b. Publication: b505658 (the existing main/root publisher). All five jobs in release run 49097985144 passed, including actual public browser editing/save/reopen tasks and normal-TLS SHA-256 readback of all 52 files. An independent local invocation of scripts/verify_live_release.py also verified all 52 files against that exact source with no mismatches. Retained public evidence is in docs/evidence/live-browser; focused Chromium/WebKit candidate evidence is in docs/evidence/webkit.
 
-Landing: https://adigunpanelmaster.hephzibahbehulah.com/?v=8f2139b8 . Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=8f2139b8#studio . Documentation commits may follow without changing the published application source. Existing main/root Pages publishing, CNAME adigunpanelmaster.hephzibahbehulah.com and coming-soon availability are preserved. Account, server trial and BOT services remain unconfigured and disabled.
+Landing: https://adigunpanelmaster.hephzibahbehulah.com/?v=b993da07 . Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=b993da07#studio . Documentation commits may follow without changing the published application source. Existing main/root Pages publishing, CNAME adigunpanelmaster.hephzibahbehulah.com and coming-soon availability are preserved. Account, server trial and BOT services remain unconfigured and disabled.
 
 PR #24 merged at a97e88d6f016dfcb1f5a889d745b5ec2bab35e32. Its import/export/save/reopen commands are verified on the public release above. Both candidate runs 49069683372 and 49069687542 passed core, actual native and browser jobs for source 1f405263eff7298526656bf17356b880eb448565. CodeQL passed before merge. Candidate captures and reports are in docs/evidence/browser.
 
