@@ -164,7 +164,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.equal(await restoredFrame.locator('body').evaluate(()=>Module.ccall('pm_selected_instance_id','string',[],[])),beforeTransformIDs.instances[0].uuid,'Restored report selects the original persisted native instance');
  const restoredReport=await restoredFrame.locator('body').evaluate(()=>Array.from(AdigunBindingInspection.exportBytes()));
  assert.deepEqual(Buffer.from(restoredReport),fs.readFileSync('.work/review-first.json'));
- await page.screenshot({path:'.work/browser-project-report-restored.png'});
+ await restoredPage.screenshot({path:'.work/browser-project-report-restored.png'});
  await restoredFrame.locator('#review-close').click();
  report.project_binding_report_roundtrip={passed:true,authored_bytes_preserved:true,restored_uuid:beforeTransformIDs.instances[0].uuid};
  report.native_instance_identity={passed:true,stable_after_move_rename_and_reopen:true,deleted_id_not_reused:true,instances:restoredIDs.instances};
