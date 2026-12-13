@@ -56,7 +56,7 @@ EMSCRIPTEN_KEEPALIVE int pm_new_populated_cabinet(void) {
 EMSCRIPTEN_KEEPALIVE int pm_duplicate_source_part(double dx,double dy) {
     if(!activeTree||activeTree->surfacesQ>=10000||!isfinite(dx)||!isfinite(dy)||fabs(dx)>10000||fabs(dy)>10000)return 0;
     Surface *source=activeTree->surfaceSelection[0];
-    if(!source||IsSurfaceBase(source)||source->type!=SURFACE_COMPONENT||source->children||IsSurfaceAnchored(source)||(source->opts&SURFACE_OPT_GENERIC)||source->leftCut||source->rightCut)return 0;
+    if(!source||!isfinite(source->globalPos.x)||!isfinite(source->globalPos.y)||!isfinite(source->globalRotation)||!isfinite(source->size.x)||!isfinite(source->size.y)||source->size.x<=0||source->size.y<=0||!isfinite(source->origin.x)||!isfinite(source->origin.y)||IsSurfaceBase(source)||source->type!=SURFACE_COMPONENT||source->children||IsSurfaceAnchored(source)||(source->opts&SURFACE_OPT_GENERIC)||source->leftCut||source->rightCut)return 0;
     if((source->opts&SURFACE_OPT_FIXED_X)&&dx!=0)return 0;
     if((source->opts&SURFACE_OPT_FIXED_Y)&&dy!=0)return 0;
     if(source->boundariesAnchors.top||source->boundariesAnchors.bottom||source->boundariesAnchors.left||source->boundariesAnchors.right||source->cutoutAnchors.top||source->cutoutAnchors.bottom||source->cutoutAnchors.left||source->cutoutAnchors.right)return 0;
@@ -78,7 +78,7 @@ EMSCRIPTEN_KEEPALIVE int pm_duplicate_source_part(double dx,double dy) {
 EMSCRIPTEN_KEEPALIVE int pm_arrange_selected_rail(double gap) {
     if(!activeTree||!isfinite(gap)||gap<0||gap>10000)return 0;
     Surface *rail=activeTree->surfaceSelection[0];
-    if(!rail||rail->type!=SURFACE_EXTENSIBLE||strcmp(rail->id,"DinRiel")||fabs(rail->globalRotation)>0.001||!isfinite(rail->size.x))return 0;
+    if(!rail||rail->type!=SURFACE_EXTENSIBLE||strcmp(rail->id,"DinRiel")||fabs(rail->globalRotation)>0.001||!isfinite(rail->globalPos.x)||!isfinite(rail->globalPos.y)||!isfinite(rail->origin.x)||!isfinite(rail->size.x))return 0;
     int count=0;double width=0;
     for(Surface *s=rail->children;s;s=s->next){
         if(s->type!=SURFACE_COMPONENT||s->children||IsSurfaceAnchored(s)||(s->opts&SURFACE_OPT_FIXED_X)||fabs(s->globalRotation)>0.001||!isfinite(s->size.x)||s->size.x<=0||!isfinite(s->origin.x))return 0;
