@@ -20,3 +20,5 @@ body.start-empty #start-card{top:auto;bottom:54px}
  #starter-panel[data-mode=components],#catalogue-panel{left:10px;right:10px;width:auto;top:78px;bottom:48px}
  #catalogue-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+.native-quick-toolbar{box-sizing:border-box;max-width:calc(100% - 28px)}
+@media(max-width:700px){.native-quick-toolbar{max-width:calc(100% - 16px)}}

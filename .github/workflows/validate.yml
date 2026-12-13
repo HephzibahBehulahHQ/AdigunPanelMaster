@@ -145,6 +145,7 @@ jobs:
         run: |
           node tests/native_workspace_menus.cjs
           node tests/studio_toolbar_layout.cjs
+          node tests/native_workspace_layout.cjs
         env:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
@@ -263,6 +264,7 @@ jobs:
         run: |
           node tests/native_workspace_menus.cjs
           node tests/studio_toolbar_layout.cjs
+          node tests/native_workspace_layout.cjs
         env:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
