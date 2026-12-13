@@ -1,5 +1,8 @@
 """Check graph UUID bindings against actual native move/rename/delete/reopen captures."""
 import json
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 from engines.bindings import graph_digest, resolve_persistent_bindings
 from engines.drainage import reference_graph
@@ -30,6 +33,17 @@ assert reports['moved']['surface']['x_mm'] == 25 and reports['moved']['surface']
 assert reports['moved']['surface']['rotation_deg'] == 90
 assert reports['renamed']['surface']['name'] == 'identity-check'
 assert reports['reopened'] == reports['moved']
+with tempfile.TemporaryDirectory(dir=root / '.work', prefix='binding-cli-') as directory:
+    directory = Path(directory)
+    (directory / 'graph.json').write_bytes(graph.canonical_bytes())
+    (directory / 'snapshot.json').write_text(json.dumps(states['renamed']['snapshot']))
+    (directory / 'registry.json').write_text(json.dumps(states['renamed']['registry']))
+    (directory / 'bindings.json').write_text(mapping.model_dump_json())
+    command = [sys.executable, '-m', 'backend', '--format', 'binding-report', '--graph', str(directory / 'graph.json'),
+               '--native-snapshot', str(directory / 'snapshot.json'), '--binding-file', str(directory / 'bindings.json')]
+    result = subprocess.run(command + ['--instance-registry', str(directory / 'registry.json')], cwd=root, capture_output=True, text=True, check=True)
+    assert json.loads(result.stdout)['bindings'][0] == reports['renamed']
+    assert subprocess.run(command, cwd=root, capture_output=True).returncode == 2
 
 second_registry = NativeInstanceRegistry.model_validate(states['second']['registry'])
 second = next(i for i in second_registry.instances if i.uuid != first.uuid)
@@ -46,6 +60,7 @@ except ValueError as error:
 else:
     raise AssertionError('Deleted UUID silently matched another native catalog copy')
 output = {'format': 'adigun-persistent-binding-evidence-v1', 'passed': True, 'states': reports,
-          'deleted_reference_rejected': True, 'scope': 'Actual native lifecycle with explicit synthetic electrical tags; no complete-product acceptance'}
+          'deleted_reference_rejected': True, 'cli_verified': True,
+          'scope': 'Actual native lifecycle with explicit synthetic electrical tags; no complete-product acceptance'}
 (root / '.work/persistent-binding-report.json').write_text(json.dumps(output, indent=2) + '\n')
 print('PASS: actual UUID graph binding follows move/rename/reopen and rejects a deleted identical catalog copy')
