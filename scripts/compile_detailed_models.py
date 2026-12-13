@@ -89,15 +89,18 @@ def convert(part, manifest, raw, deflection_mm=0.1):
     flat = sorted(set(point for line in segments for point in line))
     x0, x1 = min(p[0] for p in flat), max(p[0] for p in flat)
     y0, y1 = min(p[1] for p in flat), max(p[1] for p in flat)
-    translation = [-(x0+x1)/2, -(y0+y1)/2, -bb.zmin]
+    # Preserve full BRep physical bounds; curved-edge polylines may stop within
+    # the declared chord tolerance of extrema. Do not shrink the real part.
+    cx, cy = (bb.xmin+bb.xmax)/2, (bb.ymin+bb.ymax)/2
+    translation = [-cx, -cy, -bb.zmin]
     metadata['source_to_native_translation_mm'] = translation
     metadata['native_frame'] = 'Native front centred in X/Y; mesh back bounding plane Z=0, not a verified mounting datum.'
     metadata['measured_source_bounds_mm'] = {'min': [bb.xmin, bb.ymin, bb.zmin], 'max': [bb.xmax, bb.ymax, bb.zmax]}
     metadata['projection_direction'] = [0, 0, 1]
     identity = 'APM_DETAIL_' + hashlib.sha256(encoded({'source': metadata, 'deflection_mm': deflection_mm, 'converter': VERSIONS})).hexdigest()[:40]
     index = {p: i for i, p in enumerate(flat)}
-    native = {'version': 0, 'type': 0, 'id': identity, 'width': round(x1-x0, 7), 'height': round(y1-y0, 7),
-              'skin': {'points': [{'x': round(x-(x0+x1)/2, 7), 'y': round(y-(y0+y1)/2, 7)} for x, y in flat],
+    native = {'version': 0, 'type': 0, 'id': identity, 'width': round(bb.xlen, 7), 'height': round(bb.ylen, 7),
+              'skin': {'points': [{'x': round(x-cx, 7), 'y': round(y-cy, 7)} for x, y in flat],
                        'LOD': [{'zoom': 0, 'lines': [{'A': index[a], 'B': index[b]} for a, b in segments]}]},
               'adigun_detailed_source': metadata}
     vertices, triangles = shape.tessellate(deflection_mm, angularTolerance=0.1)
