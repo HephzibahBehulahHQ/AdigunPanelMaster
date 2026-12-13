@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## Active integration and division of labour
 
-The owner reaffirmed the complete VIDEO_REFERENCE_REVIEW.md and OWNER_BUILD_PROMPT.md scope and explicitly requested division of labour. No reduction to terminal outlines or a similar-looking interface is authorized. Root coordinates integration/release on feat/video-workflow-integration; separate recoverable worktrees/branches isolate the following unfinished increments.
+The owner reaffirmed the complete VIDEO_REFERENCE_REVIEW.md and OWNER_BUILD_PROMPT.md scope and explicitly requested division of labour. No reduction to terminal outlines or a similar-looking interface is authorized. Root coordinates integration/release on feat/video-workflow-integration. The first coordinator candidate failed the existing wide paired-connection inspector test; its source is retained and a compatibility correction is under validation, without weakening that assertion; separate recoverable worktrees/branches isolate the following unfinished increments.
 
 - feat/populated-native-cabinet: actual detailed public-part mounting/door starter, rail/duct anchors and view switching; further group movement, duplication and arrangement tests under development. Compiled acceptance pending.
 - feat/native-document-workflow: actual native page/live-view/text/titleblock/PDF controls and strict document archive lifecycle; local contract/syntax tests pass, compiled save/fresh reopen and PDF evidence pending. Image/sticker archives remain rejected.

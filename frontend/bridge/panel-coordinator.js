@@ -1,4 +1,4 @@
-/* One contextual editor at a time; close views without replacing project data. */
+/* Coordinate contextual editors; preserve the existing wide paired inspector. */
 (function(){
 'use strict';
 const names=new Set(['AdigunStarter','AdigunLayoutTools','AdigunConnectionsView','AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel','AdigunEngineeringWorkflow','AdigunSourceCatalogue','AdigunCabinetViews','AdigunDocuments','AdigunNativeInventoryPanel','AdigunDetailedModels']);
@@ -8,6 +8,7 @@ const commands=new Map([
  ['workflow-menu','AdigunEngineeringWorkflow'],['workflow-quick','AdigunEngineeringWorkflow'],['catalogue-menu','AdigunSourceCatalogue'],['starter-source-catalogue','AdigunSourceCatalogue']
 ]);
 const nativeCommands=new Set(['properties','trees','hierarchy','extensibles','close-panels','close-menu']);
+const pairedEditors=new Set(['AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel']);
 let switching=false,active=null;
 function activate(name=null){
  if(name!==null&&(typeof name!=='string'||!/^Adigun[A-Za-z]+$/.test(name)))throw TypeError('Invalid contextual panel identity');
@@ -16,7 +17,12 @@ function activate(name=null){
  switching=true;
  try{
   if(name!=='AdigunLayoutTools')globalThis.AdigunLayoutTools?.cancel(false);
-  for(const key of names)if(key!==name)globalThis[key]?.close?.(false);
+  const preserve=new Set();
+  if(innerWidth>=1224&&innerHeight>=500){
+   if(name==='AdigunConnectionsView')for(const editor of pairedEditors)preserve.add(editor);
+   else if(pairedEditors.has(name))preserve.add('AdigunConnectionsView');
+  }
+  for(const key of names)if(key!==name&&!preserve.has(key))globalThis[key]?.close?.(false);
   active=name;
   document.body.classList.toggle('review-open',!!document.querySelector('.graph-review:not([hidden])'));
  }finally{switching=false;}
