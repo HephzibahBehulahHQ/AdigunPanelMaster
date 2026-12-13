@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <math.h>
 #include "loader.h"
+#include "stickers.h"
 #include "main.h"
 #include "surfaces.h"
 extern int pm_new_native(int choice);
@@ -32,7 +33,7 @@ static int row(double y,int choice,int quantity,double spacing) {
 }
 
 EMSCRIPTEN_KEEPALIVE int pm_new_populated_cabinet(void) {
-    if(treeListQ!=0)return 0;
+    if(treeListQ!=0||mainDocument.pagesQ>0||titleBlocksQ>0||stickers)return 0;
     const char *names[]={"MetalCabinet_500x600.mwt","DinRiel.mwc","WireDuct_25mm.mwc","Breaker2P.mwc","Relay.mwc","Controller_96x96mm.mwc","GreenSelectorWCollar_22mm.mwc"};
     char path[160];for(unsigned i=0;i<sizeof(names)/sizeof(names[0]);i++){
         snprintf(path,sizeof(path),"/panelmaster/components/dist/%s",names[i]);if(!FileExists(path))return 0;
