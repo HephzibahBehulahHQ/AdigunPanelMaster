@@ -1,3 +1,9 @@
+## Current release checkpoint — 13 December 2026
+
+Workspace layout source 033d673a5703ee76af549dfcb85da18a69d1f29c is merged and publicly verified: left catalogue, right native Properties, bottom project dock and deduplicated edit shortcuts. Production run 49165646632 passed, including live verification.
+
+The next candidate contains 21 detailed QET-derived terminal front profiles with original attribution and source/dimension fingerprints. Actual local compiled-browser tests passed placement of every profile, dimensions, movement, rotation, duplication/deletion and exact geometry/identity save/fresh reopen. Selection opens the real native Properties editor; wide catalogue and inspector remain independent. A real wrong-directory loading defect was corrected before release. These profiles do not establish verified electrical pin locations, mounting datums, 3D or simulation. Other categories and the complete video workflow remain unfinished. Candidate exact-source CI, merge and publication are pending.
+
 # AdigunPanel Master current status
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.

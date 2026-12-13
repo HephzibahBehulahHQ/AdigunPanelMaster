@@ -9,6 +9,7 @@
 #include "loader.h"
 #include "cJSON.h"
 extern void Solver(void);
+#define QET_CABINET_ROOT "/panelmaster/components/qet-cabinet"
 static cJSON *index_root;
 static int hex(const char *s,int n){if(!s||strlen(s)!=(size_t)n)return 0;for(int i=0;i<n;i++)if(!((s[i]>='0'&&s[i]<='9')||(s[i]>='a'&&s[i]<='f')))return 0;return 1;}
 static int identity(const char *s){return s&&strlen(s)==51&&!strncmp(s,"APM_DETAIL_",11)&&hex(s+11,40);}
@@ -22,7 +23,7 @@ static int entry(cJSON *row){
  return positive(cJSON_GetObjectItemCaseSensitive(row,"width"))&&positive(cJSON_GetObjectItemCaseSensitive(row,"height"));
 }
 static cJSON *parts(void){
- if(!index_root){cJSON *r=read_json("/panelmaster/components/qet-cabinet/native-index.json"),*format=cJSON_GetObjectItemCaseSensitive(r,"format"),*rows=cJSON_GetObjectItemCaseSensitive(r,"parts");
+ if(!index_root){cJSON *r=read_json(QET_CABINET_ROOT "/native-index.json"),*format=cJSON_GetObjectItemCaseSensitive(r,"format"),*rows=cJSON_GetObjectItemCaseSensitive(r,"parts");
   if(!cJSON_IsString(format)||strcmp(format->valuestring,"adigun-detailed-native-index-v1")||!cJSON_IsArray(rows)||cJSON_GetArraySize(rows)<1||cJSON_GetArraySize(rows)>128){cJSON_Delete(r);return NULL;}
   cJSON *row;cJSON_ArrayForEach(row,rows)if(!entry(row)){cJSON_Delete(r);return NULL;}index_root=r;
  }
@@ -41,13 +42,13 @@ static int profile(cJSON *body,cJSON *row){
 }
 EMSCRIPTEN_KEEPALIVE int pm_qet_cabinet_count(void){cJSON *rows=parts();return rows?cJSON_GetArraySize(rows):0;}
 EMSCRIPTEN_KEEPALIVE int pm_place_qet_cabinet_part(int choice,const char *expected_id){
- cJSON *rows=parts();if(!activeTree||!rows||choice<0||choice>=cJSON_GetArraySize(rows)||!identity(expected_id)||activeTree->surfacesQ>=10000)return 0;
- cJSON *row=cJSON_GetArrayItem(rows,choice);if(strcmp(expected_id,cJSON_GetObjectItemCaseSensitive(row,"id")->valuestring))return 0;
- char path[200];snprintf(path,sizeof(path),"/panelmaster/components/qet-cabinet/%s",cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring);cJSON *body=read_json(path);int valid=profile(body,row);cJSON_Delete(body);if(!valid)return 0;
+ cJSON *rows=parts();if(!activeTree||!rows||choice<0||choice>=cJSON_GetArraySize(rows)||!identity(expected_id)||activeTree->surfacesQ>=10000)return -1;
+ cJSON *row=cJSON_GetArrayItem(rows,choice);if(strcmp(expected_id,cJSON_GetObjectItemCaseSensitive(row,"id")->valuestring))return -2;
+ char path[200];snprintf(path,sizeof(path),QET_CABINET_ROOT "/%s",cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring);cJSON *body=read_json(path);int valid=profile(body,row);cJSON_Delete(body);if(!valid)return -3;
  Surface *saved[SURFACE_SELECTION_BUF_LEN];memcpy(saved,activeTree->surfaceSelection,sizeof(saved));Surface *last=activeTree->lastInsertedSurface;int count=activeTree->surfacesQ;
- if(!ChangeDirectory("/panelmaster/components/detailed"))return 0;SelectSurface(&activeTree->baseSurface,false,false);
- if(!LoadSurface(cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring,NULL)){memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}
- Surface *part=activeTree->lastInsertedSurface;if(!part||part==&activeTree->baseSurface)return 0;
- if(activeTree->surfacesQ!=count+1||strcmp(part->id,expected_id)){DeleteSurface(part);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}
- char *name=ResolveSurfaceName(cJSON_GetObjectItemCaseSensitive(row,"label")->valuestring,activeTree);if(!name||SetSurfaceName(part,name)!=0){free(name);DeleteSurface(part);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}free(name);SetSurfaceGlobalPos(part,(Vector2){0,0});SelectSurface(part,false,false);Solver();return 1;
+ if(!ChangeDirectory(QET_CABINET_ROOT))return -4;SelectSurface(&activeTree->baseSurface,false,false);
+ if(!LoadSurface(cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring,NULL)){memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return -5;}
+ Surface *part=activeTree->lastInsertedSurface;if(!part||part==&activeTree->baseSurface)return -6;
+ if(activeTree->surfacesQ!=count+1||strcmp(part->id,expected_id)){DeleteSurface(part);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return -7;}
+ char *name=ResolveSurfaceName(cJSON_GetObjectItemCaseSensitive(row,"label")->valuestring,activeTree);if(!name||SetSurfaceName(part,name)!=0){free(name);DeleteSurface(part);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return -8;}free(name);SetSurfaceGlobalPos(part,(Vector2){0,0});SelectSurface(part,false,false);Solver();return 1;
 }
