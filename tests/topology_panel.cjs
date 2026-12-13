@@ -11,7 +11,13 @@ module.exports=async({context,base,errors})=>{
  mark('native example geometry captured');
  const[nativeDownload]=await Promise.all([page.waitForEvent('download'),action('save-project')]);await nativeDownload.saveAs('.work/topology-native-before.zip');
  mark('native baseline archive saved / graph creation begin');
- await action('topology-menu');await frame.locator('#topology-panel').waitFor();await require('./connections_panel.cjs').start({page,frame,action});await frame.locator('#topology-name').fill('My authored control circuit');await frame.locator('#topology-create').click();await idle();
+ await action('topology-menu');await frame.locator('#topology-panel').waitFor();
+ const pacing=await frame.locator('body').evaluate(async()=>{
+  const read=()=>({pacing:JSON.parse(Module.ccall('pm_texture_repaint_stats','string',[],[])),native:JSON.parse(Module.ccall('pm_native_panels_state','string',[],[]))});
+  const before=read();for(let i=0;i<240;i++){await new Promise(r=>requestAnimationFrame(r));const after=read();if(after.pacing.review_active&&after.pacing.cached_frames>=before.pacing.cached_frames+2&&after.native.frames>=before.native.frames+2)return {before,after};}
+  throw Error('Visible graph editor must cache native textures while real native update frames keep advancing: '+JSON.stringify({before,after:read()}));
+ });assert(pacing.after.pacing.review_active);assert(pacing.after.native.frames>pacing.before.native.frames);mark('actual cached textures and continuing native update frames verified');
+ await require('./connections_panel.cjs').start({page,frame,action});await frame.locator('#topology-name').fill('My authored control circuit');await frame.locator('#topology-create').click();await idle();
  assert.equal((await state()).design.graph.components.length,0);assert.deepEqual((await state()).geometry,before.geometry);mark('empty graph created and native preservation checked');
  for(const[id,value]of [['document','User circuit reference'],['clause','Circuit A'],['locator','Manually declared logical terminals; no vendor pin or rating inference']])await frame.locator('#topology-'+id).fill(value);
  const approve=async operation=>{mark(operation+' preview begin');const prior=(await state()).bytes;await frame.locator('#topology-preview').click();await idle();await frame.locator('#topology-proposal').waitFor();assert.deepEqual((await state()).bytes,prior,'Preview preserves current graph');mark(operation+' preview checked / approval begin');await frame.locator('#topology-approve').click();await idle();await frame.locator('#topology-status').filter({hasText:'Approved change applied'}).waitFor();mark(operation+' applied / connections synchronization begin');await require('./connections_panel.cjs').synchronized({frame,revision:(await state()).design.graph.revision});mark(operation+' connections synchronized');};

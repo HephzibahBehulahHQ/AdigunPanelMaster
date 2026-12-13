@@ -2,6 +2,7 @@
 #include <emscripten/emscripten.h>
 #include <math.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include "origami.h"
 #include "raymath.h"
 #include "main.h"
@@ -55,12 +56,15 @@ void pm_wide_view_tick(void) {
 
 /* Pace only offscreen texture repaint while an actual HTML graph editor is
    visible. Native update/input/compositing and frame clocks still run each RAF. */
+static unsigned long repaint_full,repaint_cached;
+static int repaint_review_active;
 int pm_texture_repaint_due(void){
     static double last;static Vector2 mouse;static int previous_width,previous_height;
     int review=0;
 #ifdef __EMSCRIPTEN__
-    review=EM_ASM_INT({return document.body.classList.contains('graph-review')?1:0;});
+    review=EM_ASM_INT({return document.querySelector('.graph-review:not([hidden])')?1:0;});
 #endif
+    repaint_review_active=review;
     double now=GetTime();Vector2 current=GetMousePosition();
     int width=GetScreenWidth(),height=GetScreenHeight();
     int urgent=!review||OG.modalViewport||IsWindowResized()||width!=previous_width||height!=previous_height||
@@ -69,8 +73,13 @@ int pm_texture_repaint_due(void){
     for(int key=1;key<=348&&!urgent;key++)urgent=IsKeyDown(key)||IsKeyPressed(key)||IsKeyReleased(key);
     for(OG_Viewport *v=OG.viewports.head;v&&!urgent;v=v->next)urgent=v->needsRedraw;
     mouse=current;previous_width=width;previous_height=height;
-    if(urgent||now<last||now-last>=1.0/30.0-.001){last=now;return 1;}
-    return 0;
+    if(urgent||now<last||now-last>=1.0/30.0-.001){last=now;repaint_full++;return 1;}
+    repaint_cached++;return 0;
+}
+
+/* Read-only observation of actual repaint decisions, never advances counters. */
+EMSCRIPTEN_KEEPALIVE const char *pm_texture_repaint_stats(void){
+    static char out[160];snprintf(out,sizeof(out),"{\"full_frames\":%lu,\"cached_frames\":%lu,\"review_active\":%s}",repaint_full,repaint_cached,repaint_review_active?"true":"false");return out;
 }
 
 /* The dot grid uses the same native camera/world coordinates as snapping. */
