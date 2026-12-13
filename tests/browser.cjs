@@ -68,6 +68,17 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.equal(await frame.locator('#example').evaluate(e=>e===document.activeElement),true);
  await page.keyboard.press('Escape');assert.equal(await frame.locator('#project-actions').isVisible(),false);
 
+ // Default HB view is an actual full-size native camera, not a cropped sidebar editor.
+ for(const size of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
+  await page.setViewportSize(size);
+  await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const canvas=await frame.locator('canvas').boundingBox();
+  const view=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
+  assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,'Native camera fills the entire canvas');
+  const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
+  for(let i=0;i<hud.length;i++)for(let j=i+1;j<hud.length;j++){const a=hud[i],b=hud[j];assert.ok(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=1||Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<=1,`Floating native HUD controls cannot overlap: ${a.id}, ${b.id}`);}
+ }
+ await page.setViewportSize({width:1280,height:800});
  await nativeAction(frame,'example');
  const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.equal(native.units,'mm');assert.equal(native.library_loaded,true,'Real native component library loaded');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
