@@ -15,6 +15,8 @@
 #endif
 extern void Solver(void);
 extern int pm_edit_context_action(int,double,const char*);
+extern int pm_edit_workspace_idle(void);
+extern int pm_edit_workspace_reset(void);
 extern int pm_duplicate_source_part(double,double);
 extern int pm_delete_selected(void);
 extern int pm_arrange_selected_rail(double);
@@ -28,22 +30,35 @@ enum { EDIT_RENAME=1,EDIT_DUPLICATE,EDIT_ROTATE_LEFT,EDIT_ROTATE_RIGHT,EDIT_DELE
  EDIT_ZOOM_IN=40,EDIT_ZOOM_OUT,EDIT_ZOOM_100,EDIT_FIT };
 static Surface *selected(void){return activeTree?activeTree->surfaceSelection[0]:NULL;}
 static int live_surface(Surface *s){if(!activeTree||!s)return 0;for(int i=0;i<activeTree->surfacesQ;i++)if(activeTree->linearSurfaceTree[i]==s)return 1;return s==&activeTree->baseSurface;}
-static int ordinary(Surface *s){return live_surface(s)&&!IsSurfaceBase(s)&&s->type==SURFACE_COMPONENT&&!(s->opts&SURFACE_OPT_GENERIC)&&isfinite(s->globalPos.x)&&isfinite(s->globalPos.y)&&isfinite(s->globalRotation)&&isfinite(s->size.x)&&isfinite(s->size.y)&&s->size.x>0&&s->size.y>0;}
+static int ordinary(Surface *s){return live_surface(s)&&!IsSurfaceBase(s)&&s->type==SURFACE_COMPONENT&&!(s->opts&SURFACE_OPT_GENERIC)&&isfinite(s->globalPos.x)&&isfinite(s->globalPos.y)&&isfinite(s->globalRotation)&&isfinite(s->origin.x)&&isfinite(s->origin.y)&&isfinite(s->size.x)&&isfinite(s->size.y)&&s->size.x>0&&s->size.y>0;}
 static int movable(Surface *s){return ordinary(s)&&!s->children&&!IsSurfaceAnchored(s)&&!(s->opts&(SURFACE_OPT_FIXED_X|SURFACE_OPT_FIXED_Y))&&!s->leftCut&&!s->rightCut;}
+static int delete_ok(Surface *s){
+    if(!ordinary(s)||s->children)return 0;
+    int visited=0,dependent=0;
+    for(Anchor *a=activeTree->anchors;a;a=a->next){
+        if(++visited>20000)return 0;
+        /* Original static dependency helper is refSurface==s for a leaf. */
+        if(a->refSurface==s){
+            if(++dependent>1024||IsAnchorReferencedByAnchor(a,treeList,treeListQ)||IsAnchorReferencedBySurface(a)||(a->opts&ANCHOR_OPT_FIXED_BY_ENGINE))return 0;
+        }
+    }
+    return 1;
+}
 static int duplicate_ok(Surface *s){return ordinary(s)&&!s->children&&!IsSurfaceAnchored(s)&&!(s->opts&SURFACE_OPT_FIXED_X)&&!s->leftCut&&!s->rightCut&&!s->boundariesAnchors.top&&!s->boundariesAnchors.bottom&&!s->boundariesAnchors.left&&!s->boundariesAnchors.right&&!s->cutoutAnchors.top&&!s->cutoutAnchors.bottom&&!s->cutoutAnchors.left&&!s->cutoutAnchors.right&&s->size.x<9990&&strncmp(s->sourcePath,"/panelmaster/",13)==0&&FileExists(s->sourcePath);}
 static int anchor_editable(Anchor *a){return a&&a->tree==activeTree&&!(a->opts&ANCHOR_OPT_FIXED_BY_ENGINE)&&(a->constraint==ANCHOR_CONSTRAINT_NONE||a->constraint==ANCHOR_CONSTRAINT_OFFSET||a->constraint==ANCHOR_CONSTRAINT_SURFACE);}
 static int pair_ok(void){Surface *s=selected(),*r=activeTree?activeTree->surfaceSelection[1]:NULL;return movable(s)&&live_surface(r)&&s!=r&&isfinite(r->globalRotation)&&isfinite(r->globalPos.x)&&isfinite(r->globalPos.y)&&isfinite(r->size.x)&&isfinite(r->size.y)&&r->size.x>0&&r->size.y>0&&!r->leftCut&&!r->rightCut;}
 static int reparent_ok(int root){Surface *s=selected(),*p=activeTree?(root?&activeTree->baseSurface:activeTree->surfaceSelection[1]):NULL;if(!movable(s)||!live_surface(p)||p==s||s->parent==p)return 0;int depth=0;for(Surface *q=p;q;q=q->parent){if(q==s||++depth>256)return 0;}return 1;}
-static int children_ok(Surface *s){if(!live_surface(s)||!s->children||fmodf(fabsf(s->globalRotation),90)>.001)return 0;int count=0;for(Surface *c=s->children;c;c=c->next)if(++count>256||!movable(c))return 0;return 1;}
+static int children_ok(Surface *s){if(!live_surface(s)||!s->children||!isfinite(s->globalRotation)||!isfinite(s->globalPos.x)||!isfinite(s->globalPos.y)||fmodf(fabsf(s->globalRotation),90)>.001)return 0;int count=0;for(Surface *c=s->children;c;c=c->next)if(++count>256||!movable(c))return 0;return 1;}
 static int rail_ok(Surface *r){if(!live_surface(r)||r->type!=SURFACE_EXTENSIBLE||strcmp(r->id,"DinRiel")||fabs(r->globalRotation)>.001)return 0;int count=0;double width=0;for(Surface *s=r->children;s;s=s->next){if(++count>256||!ordinary(s)||s->children||IsSurfaceAnchored(s)||(s->opts&SURFACE_OPT_FIXED_X)||fabs(s->globalRotation)>.001)return 0;width+=s->size.x;}return count>=2&&width+10*(count-1)<=r->size.x;}
+static int view_ok(OG_Viewport *v){return v&&isfinite(v->camera.zoom)&&v->camera.zoom>0&&isfinite(v->camera.target.x)&&isfinite(v->camera.target.y)&&isfinite(v->camera.offset.x)&&isfinite(v->camera.offset.y)&&isfinite(v->camera.rotation)&&v->size.width>0&&v->size.height<0;}
 static int allowed(int action){
-    if(OG.modalViewport)return 0;
+    if(OG.modalViewport||!pm_edit_workspace_idle())return 0;
     Surface *s=selected();OG_Viewport *view=OG_GetViewportByName("Workspace_Main");
     switch(action){
       case EDIT_RENAME:return live_surface(s)&&!IsSurfaceBase(s);
       case EDIT_DUPLICATE:return duplicate_ok(s);
       case EDIT_ROTATE_LEFT:case EDIT_ROTATE_RIGHT:return movable(s);
-      case EDIT_DELETE:return ordinary(s)&&!s->children;
+      case EDIT_DELETE:return delete_ok(s);
       case EDIT_TINT:return ADIGUN_EDIT_TINT_PERSISTENCE&&ordinary(s);
       case EDIT_ALIGN_LEFT:case EDIT_ALIGN_CENTER_X:case EDIT_ALIGN_RIGHT:case EDIT_ALIGN_TOP:case EDIT_ALIGN_CENTER_Y:case EDIT_ALIGN_BOTTOM:return pair_ok();
       case EDIT_REPARENT_ROOT:return reparent_ok(1);case EDIT_REPARENT_PAIR:return reparent_ok(0);
@@ -53,8 +68,8 @@ static int allowed(int action){
       case EDIT_SHIFT_DOWN:return live_surface(s)&&!IsSurfaceBase(s)&&s->next;
       case EDIT_CHILDREN_AHEAD:case EDIT_CHILDREN_BEHIND:return children_ok(s);
       case EDIT_ARRANGE_RAIL:return rail_ok(s);
-      case EDIT_ZOOM_IN:case EDIT_ZOOM_OUT:case EDIT_ZOOM_100:return view&&isfinite(view->camera.zoom)&&view->camera.zoom>0;
-      case EDIT_FIT:return view&&activeTree;
+      case EDIT_ZOOM_IN:case EDIT_ZOOM_OUT:case EDIT_ZOOM_100:return view_ok(view);
+      case EDIT_FIT:return view_ok(view)&&activeTree;
     }return 0;
 }
 static void bounds(Surface *s,double *v){
@@ -81,8 +96,12 @@ EMSCRIPTEN_KEEPALIVE int pm_edit_command(int action,double value,const char *tex
     float z=action==EDIT_ZOOM_100?1:v->camera.zoom*(action==EDIT_ZOOM_IN?1.25f:.8f);z=fmaxf(.02f,fminf(20,z));
     Vector2 center={v->size.width/2,-v->size.height/2},before=GetScreenToWorld2D(center,v->camera);v->camera.zoom=z;Vector2 after=GetScreenToWorld2D(center,v->camera);v->camera.target=Vector2Add(v->camera.target,Vector2Subtract(before,after));return 1;
 }
+EMSCRIPTEN_KEEPALIVE int pm_edit_set_tool(int mode){
+    if(mode<0||mode>1||!OG_GetViewportByName("Workspace_Main"))return 0;
+    return pm_edit_workspace_reset();
+}
 EMSCRIPTEN_KEEPALIVE int pm_edit_pan(double dx,double dy){
-    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v||OG.modalViewport||!isfinite(dx)||!isfinite(dy)||fabs(dx)>10000||fabs(dy)>10000||!isfinite(v->camera.zoom)||v->camera.zoom<=0)return 0;
+    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!view_ok(v)||OG.modalViewport||!pm_edit_workspace_idle()||!isfinite(dx)||!isfinite(dy)||fabs(dx)>10000||fabs(dy)>10000||!isfinite(v->camera.zoom)||v->camera.zoom<=0)return 0;
     Vector2 a=GetScreenToWorld2D((Vector2){0,0},v->camera),b=GetScreenToWorld2D((Vector2){dx,dy},v->camera),next=Vector2Subtract(v->camera.target,Vector2Subtract(b,a));if(!isfinite(next.x)||!isfinite(next.y)||fabs(next.x)>10000000||fabs(next.y)>10000000)return 0;v->camera.target=next;return 1;
 }
 EMSCRIPTEN_KEEPALIVE const char *pm_edit_state(void){
@@ -94,7 +113,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_edit_state(void){
     Surface *s=selected();cJSON_AddStringToObject(j,"selected_uuid",live_surface(s)?pm_uuid_for_surface(s):"");cJSON_AddStringToObject(j,"selected_name",live_surface(s)?s->name:"");
     if(ordinary(s))cJSON_AddNumberToObject(j,"rgb",((unsigned)s->skin.tint.r<<16)|((unsigned)s->skin.tint.g<<8)|s->skin.tint.b);
     cJSON_AddBoolToObject(j,"tint_persistence",ADIGUN_EDIT_TINT_PERSISTENCE!=0);
-    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");cJSON_AddBoolToObject(caps,"select",v&&!OG.modalViewport);cJSON_AddBoolToObject(caps,"pan",v&&!OG.modalViewport);if(v){cJSON_AddNumberToObject(j,"viewport_width",v->size.width);cJSON_AddNumberToObject(j,"viewport_height",-v->size.height);cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"camera_x",v->camera.target.x);cJSON_AddNumberToObject(j,"camera_y",v->camera.target.y);}
+    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");cJSON_AddBoolToObject(caps,"select",view_ok(v)&&!OG.modalViewport);cJSON_AddBoolToObject(caps,"pan",view_ok(v)&&!OG.modalViewport);if(v){cJSON_AddNumberToObject(j,"viewport_width",v->size.width);cJSON_AddNumberToObject(j,"viewport_height",-v->size.height);cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"camera_x",v->camera.target.x);cJSON_AddNumberToObject(j,"camera_y",v->camera.target.y);}
     if(activeTree&&activeTree->anchorSelection[0]){cJSON_AddStringToObject(j,"anchor_name",activeTree->anchorSelection[0]->name);cJSON_AddBoolToObject(j,"anchor_locked",IsAnchorLocked(activeTree->anchorSelection[0]));}
     out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
 }

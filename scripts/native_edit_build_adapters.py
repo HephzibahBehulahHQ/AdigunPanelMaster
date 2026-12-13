@@ -25,3 +25,21 @@ def adapt_saver(source: str, bridge: Path) -> str:
     segment=segment.replace(anchor,'    AdigunSerializePartTint(j, s);\n'+anchor)
     include='#include '+json.dumps(str((bridge/'native-edit-saver.inc').resolve()))+'\n'
     return source[:start]+include+segment+source[end:]
+
+
+def adapt_workspace(source: str, bridge: Path) -> str:
+    required=['static State currentState;','static Vector2 *drawingExtensiblePoints[2];','void WorkspaceCancelDrawingExtensible(){']
+    if any(source.count(anchor)!=1 for anchor in required) or 'pm_edit_workspace_reset' in source:
+        raise ValueError('Original native workspace state anchors changed')
+    # Original cancel frees draft coordinates but leaves dangling pointers.
+    # Keep ownership exact and make subsequent tool changes/cancel safe.
+    start=source.index('void WorkspaceCancelDrawingExtensible(){');end=source.index('\n}',start)+2
+    segment=source[start:end]
+    for i in range(2):
+        old=f'    if (drawingExtensiblePoints[{i}]) free(drawingExtensiblePoints[{i}]);'
+        fixed=f'    if (drawingExtensiblePoints[{i}]) {{ free(drawingExtensiblePoints[{i}]); drawingExtensiblePoints[{i}] = NULL; }}'
+        if segment.count(old)!=1:
+            raise ValueError('Original native draft endpoint ownership changed')
+        segment=segment.replace(old,fixed)
+    source=source[:start]+segment+source[end:]
+    return source+'\n#include '+json.dumps(str((bridge/'native-edit-workspace.inc').resolve()))+'\n'

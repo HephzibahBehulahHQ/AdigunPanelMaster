@@ -7,10 +7,10 @@ const canvas=document.getElementById('canvas'),originalCursor=canvas?.style.curs
 function module(){return typeof Module==='object'&&Module?.cadReady?Module:null;}
 function state(){const m=module();if(!m)return{ready:false,actions:{},mode,error:'native_unavailable'};try{const result=JSON.parse(m.ccall('pm_edit_state','string',[],[]));if(!result||typeof result.actions!=='object')throw Error();return{...result,ready:true,mode};}catch{return{ready:false,actions:{},mode,error:'native_unavailable'};}}
 function changed(action,ok){const result={action,ok,state:state()};window.dispatchEvent(new CustomEvent('adigun-native-edit-change',{detail:result}));return ok;}
-function resetDrag(){if(drag&&canvas?.hasPointerCapture?.(drag.id))canvas.releasePointerCapture(drag.id);drag=null;}
+function resetDrag(){if(drag&&canvas?.hasPointerCapture?.(drag.id))canvas.releasePointerCapture(drag.id);drag=null;if(canvas)canvas.style.cursor=mode==='pan'?'grab':originalCursor;}
 function setMode(next){resetDrag();mode=next;if(canvas){canvas.style.cursor=mode==='pan'?'grab':originalCursor;canvas.style.touchAction=mode==='pan'?'none':originalTouch;}canvas?.focus();}
-function run(action,args={}){const current=state();if(!current.ready||!Object.hasOwn(current.actions,action)||current.actions[action]!==true)return false;
- if(action==='select'||action==='pan'){setMode(action);return changed(action,true);}if(!Object.hasOwn(commands,action))return false;
+function run(action,args={}){if(!args||typeof args!=='object'||Array.isArray(args))return false;const current=state();if(!current.ready||!Object.hasOwn(current.actions,action)||current.actions[action]!==true)return false;
+ if(action==='select'||action==='pan'){if(module().ccall('pm_edit_set_tool','number',['number'],[action==='pan'?1:0])!==1)return false;globalThis.AdigunLayoutTools?.cancel(false);globalThis.AdigunDrawingAnnotations?.cancel(false);setMode(action);return changed(action,true);}if(!Object.hasOwn(commands,action))return false;
  let value=0,text='';
  if(action==='rename'){if(typeof args.name!=='string'||!args.name.trim()||new TextEncoder().encode(args.name).length>128||/[\x00-\x1f\x7f]/.test(args.name))return false;text=args.name;}
  if(action==='tint'){const rgb=args.rgb;if(typeof rgb==='string'&&/^#[0-9a-f]{6}$/i.test(rgb))value=parseInt(rgb.slice(1),16);else if(Number.isInteger(rgb)&&rgb>=0&&rgb<=0xffffff)value=rgb;else return false;}
