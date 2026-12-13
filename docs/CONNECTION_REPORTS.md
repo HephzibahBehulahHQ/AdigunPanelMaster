@@ -1,0 +1,11 @@
+# Graph connection reports
+
+Run `python -m backend --format documents --output-dir /tmp/new-panel-report` after installing the project. The output directory must not exist; project files are never replaced. Supply `--graph design.json` to compile another validated DesignGraph, or `--contact NO` to inspect the reference fault instead of its NC correction.
+
+The compiler emits original validated identities and citations in graph.json, one parts.csv row per graph component, every declared terminal in terminals.csv, paginated connections-NNN.svg reports and a SHA-256 manifest. Each SVG row corresponds to one actual wire and names its exact source and destination terminals; it does not infer extra connections, component ratings or physical routing. Open terminals are explicitly marked in the schedule. The two reference motor components are currently disconnected in this bounded graph; their power circuits must not be inferred from the illustration.
+
+This is a logical connection report, not a standardized electrical-symbol sheet, physical layout, rated manufacturing BOM or certification. Native mechanical surfaces are not yet bound to these electrical identities. Reports are not yet exposed in the Studio. The next integration needs explicit electrical/native identity mapping rather than guessing that a drawn mechanical breaker is an electrically rated device.
+
+SVG labels use bounded visible text with ellipses and full text in tooltips/data attributes; exact values remain in graph.json and CSV. XML-sensitive text is escaped and XML-invalid characters fail explicitly. CSV prefixes potentially executable spreadsheet cells with an apostrophe; graph.json retains exact canonical values. Graph component/wire/tag arrays are sorted by ID for reproducible document hashing; original tuple order is not a document meaning. Files contain no generation timestamp. Reports are limited to 4096 components, 8192 wires and 32768 terminals; each SVG holds at most 24 wires. Large-source ingestion and manufacturing pagination still need dedicated acceptance.
+
+Tests verify wire/terminal coverage, isolated terminals, NO/NC output differences, source hashes, repeatability, pagination, XML safety and spreadsheet text safety. A real Chromium task opens the generated SVG and captures its visible reference connection.
