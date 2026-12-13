@@ -130,6 +130,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await restoredFrame.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
  const reopened=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.deepEqual(reopened,moved,'Original native files must restore all captured geometry and anchors');
+ fs.writeFileSync('.work/native-snapshot.json',JSON.stringify(moved));
+ fs.writeFileSync('.work/native-reopened-snapshot.json',JSON.stringify(reopened));
  await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});
  await restoredPage.close();
  report.native_project_roundtrip={passed:true,files:[...files.keys()],part:{id:part.id,x_mm:part.x_mm,y_mm:part.y_mm,rotation_deg:part.rotation_deg}};
