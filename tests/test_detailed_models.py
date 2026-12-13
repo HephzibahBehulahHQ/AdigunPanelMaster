@@ -52,6 +52,12 @@ class DetailedConversionTests(unittest.TestCase):
                 self.assertAlmostEqual(native['width'], source['reviewed_model_bounds_mm'][0], places=4)
                 self.assertAlmostEqual(native['height'], source['reviewed_model_bounds_mm'][1], places=4)
                 self.assertEqual(mesh['units'], 'mm')
+                self.assertEqual(mesh['bounds_mm']['min'][2], 0)
+                self.assertEqual(mesh['provenance']['source_to_native_translation_mm'], native['adigun_detailed_source']['source_to_native_translation_mm'])
+                for axis, key in [(0, 'x'), (1, 'y')]:
+                    native_values = [p[key] for p in native['skin']['points']]
+                    self.assertLessEqual(abs(min(native_values)-min(v[axis] for v in mesh['vertices'])), .11)
+                    self.assertLessEqual(abs(max(native_values)-max(v[axis] for v in mesh['vertices'])), .11)
                 self.assertEqual(mesh['native_catalog_id'], native['id'])
                 self.assertEqual(mesh['provenance']['source_sha256'], source['source_sha256'])
                 self.assertTrue(all(0 <= i < len(mesh['vertices']) for tri in mesh['triangles'] for i in tri))
