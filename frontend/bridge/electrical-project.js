@@ -26,9 +26,9 @@ globalThis.AdigunElectricalProject={
  exportBytes:()=>bytes?bytes.slice():null,
  getDesign:()=>design?JSON.parse(JSON.stringify(design)):null,
  createFromTemplate:async(value)=>{
-  const token=sequence;if(design)throw Error('Existing electrical design retained');
+  const token=sequence;if(design||AdigunBindingInspection.exportBytes())throw Error('Existing electrical work retained');
   const next=await AdigunElectricalDesign.parseDesign(JSON.stringify(value));
-  if(design||token!==sequence)throw Error('Electrical project changed');
+  if(design||token!==sequence||AdigunBindingInspection.exportBytes())throw Error('Electrical project changed');
   sequence++;apply(next,new TextEncoder().encode(JSON.stringify(next,null,2)));clearIncompatibleReport();return next;
  },
  createNew:async(project)=>{
