@@ -6,7 +6,7 @@ const HASH=/^[0-9a-f]{64}$/;
 const kinds=['source','breaker','contactor','overload','motor','plc','sensor','terminal'];
 function requireValue(test){if(!test)throw Error('Invalid binding report');}
 function text(value,max=8192){requireValue(typeof value==='string'&&value.length>0&&value.length<=max&&!value.includes('\0'));}
-function exact(value,keys){requireValue(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).sort().join('|')===keys.slice().sort().join('|'));}
+function exact(value,keys){requireValue(value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key)));}
 function number(value,positive=false){requireValue(typeof value==='number'&&Number.isFinite(value)&&Math.abs(value)<=1e8&&(!positive||value>=0));}
 function index(value){requireValue(Number.isInteger(value)&&value>=0);}
 function citation(value){exact(value,['document','clause','locator']);Object.values(value).forEach(value=>text(value));}

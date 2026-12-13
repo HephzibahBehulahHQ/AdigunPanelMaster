@@ -15,5 +15,6 @@ assert.equal(api.resolveRows(parsed,{...snapshot,trees:[{tree_index:0,surfaces:[
 const mismatch=structuredClone(report);mismatch.bindings[0].surface.id='Different';assert.equal(api.resolveRows(mismatch,snapshot,registry)[0].state,'catalog');
 for(const change of [r=>r.graph_sha256=['a'.repeat(64)],r=>r.bindings[0].instance_uuid=[uuid],r=>r.units='px',r=>r.extra=true,r=>r.bindings.push(structuredClone(r.bindings[0])),r=>r.bindings[0].surface.x_mm=Infinity,r=>r.bindings[0].surface.width_mm=-1,r=>r.bindings[0].electrical_citation=null]){const bad=structuredClone(report);change(bad);assert.throws(()=>api.validateReport(bad));}
 assert.throws(()=>api.parseReport(' '.repeat(2*1024*1024+1)));
+const joined=structuredClone(report);joined.bindings[0].mapping_citation={'clause|document|locator':'not citation fields'};assert.throws(()=>api.validateReport(joined));
 assert.throws(()=>api.resolveRows(parsed,snapshot,{version:1,instances:[registry.instances[0],registry.instances[0]]}));
 console.log('PASS: binding report contracts, exact UUID matching, live geometry, nonmutation and unsafe/mismatched input rejection');
