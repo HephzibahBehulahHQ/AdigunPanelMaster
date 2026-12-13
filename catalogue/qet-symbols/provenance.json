@@ -1,0 +1,14 @@
+{
+  "program_repository": "qelectrotech/qelectrotech-source-mirror",
+  "program_commit": "1fa041ee921cc15c2a50d003eeed0653456ee261",
+  "program_license": "GPL-2.0 (metadata only; no program code adopted)",
+  "collection_repository": "qelectrotech/qelectrotech-elements",
+  "collection_commit": "c74a97a96baf055309b4976e2c2ce9506f621cb5",
+  "collection_gitlink_path": "elements",
+  "collection_license_path": "ELEMENTS.LICENSE",
+  "collection_license_blob_sha1": "ed97f9c283ae6353c78e0cc5b3c798ea732f2d3b",
+  "collection_license_sha256": "67b8bb50d99553e3e238f75810702105c205ce95d279a4b44de2a8033e375fd1",
+  "collection_redistribution_terms": "CC-BY-3.0 with source attribution; original no-ML-training clause retained",
+  "usage": "Runtime schematic symbol rendering and connectivity; not ML training, not physical CAD or simulation",
+  "adopted_parts": []
+}
