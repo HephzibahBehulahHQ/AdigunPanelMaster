@@ -1,0 +1,5 @@
+# Mean Well LRS-150-24 community mechanical housing
+
+Original model copyright Chris Palmer 2018, NopSCADlib, GPL-3.0-or-later. Standalone analytic BRep mechanical-housing modification copyright HB Elektroniker 2026, GPL-3.0-or-later. See upstream/COPYING. Unrelated application code is not relicensed.
+
+This model covers the six actual authored casing panels, panel thicknesses, screw bores, explicit polygon cutouts and perforation pattern only. It is an industrial PANEL-MOUNT supply housing, NOT a DIN rail supply and NOT a complete device. Source PCB, terminals, heatsink and earth-strap/screw internals are intentionally not adopted by this scoped housing converter; no undocumented connector/pin/rating is invented. Source holes are community tap-pilot bores, not manufacturer-exact threaded solids. Original mechanical drawing corroborates 159 x 97 x 30 mm overall dimensions (page 4, edition 2025-04-07, +/-1mm tolerance); source perforations/cutouts/bores remain community approximation. Official artwork is not redistributed. Native back Z0 is a visualization datum, not a verified mounting datum/cutout or certification. Runtime admission remains false.

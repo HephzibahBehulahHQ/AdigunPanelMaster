@@ -1,0 +1,3 @@
+# In-progress source conversion checkpoint
+
+This is preserved work in progress, not an admitted runtime part. The original six-panel source geometry and dimension reference are retained with GPL notices. First full conversion passed physical topology/bounds but correctly failed the shared raw mesh vertex budget. The candidate-only converter now welds only coordinates identical after the existing 1e-7mm output rounding, without increasing vertex/triangle budgets. A separate optimized perforated-face construction/readback/HLR/mesh run is in progress. Until generated files and deterministic/source-only tests pass, no ready geometry or UI placement is claimed. Existing CCM300/PZEM021 candidates are unchanged.

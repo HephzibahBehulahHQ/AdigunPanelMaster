@@ -1,0 +1,34 @@
+{
+  "format": "adigun-industrial-candidate-source-v1",
+  "source_repository": "https://github.com/nophead/NopSCADlib",
+  "source_commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "source_license": "GPL-3.0-or-later",
+  "source_copyright": "Chris Palmer, 2018",
+  "runtime_admitted": false,
+  "files": [
+    {
+      "upstream_path": "vitamins/psus.scad",
+      "local_file": "upstream/vitamins__psus.scad",
+      "git_blob_sha1": "f379f19b0472d18978810653b9681d9cfcbc816b",
+      "sha256": "c1817c04b4c3623775c8dbae14ce5ae622021fd288886077da850b837b154b5b"
+    },
+    {
+      "upstream_path": "vitamins/psu.scad",
+      "local_file": "upstream/vitamins__psu.scad",
+      "git_blob_sha1": "017a7b8faf4fe83fa33d6fee4c3c11564652e36e",
+      "sha256": "36302422261ef522241a80e8edc907115dfd19c98dd033c7547226bcd29c721e"
+    },
+    {
+      "upstream_path": "vitamins/screws.scad",
+      "local_file": "upstream/vitamins__screws.scad",
+      "git_blob_sha1": "b5c68f814705ec3eaa41b804c8ed6399c12dd91b",
+      "sha256": "0783374a9ee82de4ea7cc58c7afe4215d66dc5446348d3d394b8c3de5cc78f45"
+    },
+    {
+      "upstream_path": "vitamins/screw.scad",
+      "local_file": "upstream/vitamins__screw.scad",
+      "git_blob_sha1": "c8d241164a0dffa908d20571483536c6b5dc7860",
+      "sha256": "b2c955c8a6e582aad5fbc5ba7efecc05c61d3a49701bf0d22d849e74ffc18539"
+    }
+  ]
+}

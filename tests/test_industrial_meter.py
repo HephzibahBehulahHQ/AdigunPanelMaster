@@ -1,5 +1,5 @@
 """Exact licensed PZEM-021 body conversion: no terminal or cutout inventions."""
-import gzip,hashlib,importlib.util,json,tempfile,unittest,zipfile,io
+import gzip,hashlib,importlib.util,json,tempfile,unittest,zipfile,io,subprocess,sys,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 FOLDER=ROOT/'catalogue/industrial-candidates/pzem021'
@@ -25,6 +25,7 @@ class MeterTests(unittest.TestCase):
             # Rebuild from the exported corresponding source alone, not this tree.
             with tempfile.TemporaryDirectory() as fresh:
                 with zipfile.ZipFile(io.BytesIO(bundle)) as z:z.extractall(fresh)
-                entry=Path(fresh)/FOLDER.relative_to(ROOT)/'generate_pzem021.py';s=importlib.util.spec_from_file_location('pzem_fresh',entry);fresh_model=importlib.util.module_from_spec(s);s.loader.exec_module(fresh_model)
-                fresh_out=Path(fresh)/'result';fresh_model.generate(fresh_out);self.assertEqual(files,{f.name:f.read_bytes() for f in fresh_out.iterdir()})
+                entry=Path(fresh)/FOLDER.relative_to(ROOT)/'generate_pzem021.py';fresh_out=Path(fresh)/'result'
+                subprocess.run([sys.executable,str(entry),'--output',str(fresh_out)],cwd=fresh,check=True,stdout=subprocess.DEVNULL)
+                self.assertEqual(files,{f.name:f.read_bytes() for f in fresh_out.iterdir()})
 if __name__=='__main__':unittest.main()
