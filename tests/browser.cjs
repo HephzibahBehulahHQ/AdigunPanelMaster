@@ -9,6 +9,11 @@ const browser=await chromium.launch({executablePath:process.env.PANELMASTER_BROW
 const context=await browser.newContext();
 const page=await context.newPage();page.setDefaultTimeout(15000);
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
+if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
+ page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ page.on('response',response=>{if(response.status()>=400)errors.push(`HTTP ${response.status()}: ${response.url()}`);});
+}
+
 const report={scope:'Landing and Studio shell; CAD startup only when explicitly required',viewports:[],passed:false};
 try{
 for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
