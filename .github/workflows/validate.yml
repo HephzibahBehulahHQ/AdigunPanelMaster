@@ -3,6 +3,7 @@ on:
   push:
     branches: [feat/panelmaster-foundation]
     paths:
+      - 'frontend/**'
       - 'schemas/**'
       - 'engines/**'
       - 'backend/**'
@@ -17,7 +18,7 @@ permissions:
   contents: read
 jobs:
   deterministic-core:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +36,7 @@ jobs:
   upstream-native-build:
     permissions:
       contents: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,7 +77,7 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual upstream native startup capture evidence'
           git push origin HEAD:feat/panelmaster-foundation
   browser-cad:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

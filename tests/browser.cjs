@@ -36,6 +36,13 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await page.setViewportSize({width:1280,height:800});await page.goto('http://127.0.0.1:8765/frontend/#studio');
  const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ await frame.locator('#example').click();
+ const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
+ assert.equal(native.units,'mm');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
+ const [download]=await Promise.all([page.waitForEvent('download'),frame.locator('#snapshot').click()]);
+ const saved=await download.path();assert.deepEqual(JSON.parse(fs.readFileSync(saved,'utf8')),native);
+ report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
+ await page.screenshot({path:'.work/browser-native.png'});
 }
 assert.deepEqual(errors,[]);report.passed=true;
 }finally{fs.mkdirSync('.work',{recursive:true});fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();}
