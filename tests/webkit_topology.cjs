@@ -21,6 +21,8 @@ const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
   receipt.scopedVerification={pythonReceiptsAndCsvEqual:true,sourceReplay:true,sourcePreserved:true};
   await probe.close();
   await require('./topology_panel.cjs')({context,base,errors});
+  await require('./engineering_workflow.cjs')({context,base,errors});
+  receipt.visibleEngineeringWorkflow={computedFailCorrectPassUndo:true,sourceExports:true,nativePreserved:true};
   assert.deepEqual(errors,[],'WebKit topology must not produce page or console errors');
   receipt.passed=true;
  }catch(error){

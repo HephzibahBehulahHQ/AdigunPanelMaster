@@ -7,6 +7,7 @@ module.exports=async({context,base,errors=[]})=>{
  const state=()=>frame.locator('body').evaluate(()=>({design:AdigunElectricalProject.getDesign(),geometry:JSON.parse(Module.ccall('pm_snapshot','string',[],[])),ids:JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))}));
  const idle=()=>frame.locator('#workflow-panel[aria-busy="false"]').waitFor();
  const download=async(id,path)=>{const [file]=await Promise.all([page.waitForEvent('download'),frame.locator('#workflow-'+id).click()]);await file.saveAs(path);await idle();};
+ await frame.locator('#project-menu').focus();await page.keyboard.press('ArrowDown');assert.equal(await frame.locator('#new-project').evaluate(n=>n===document.activeElement),true);await page.keyboard.press('Escape');
  await action('example');await action('add-breaker');const before=await state(),bounds=await page.locator('.workspace').boundingBox();
  await action('workflow-menu');await frame.locator('#workflow-panel').waitFor();await frame.locator('#workflow-load').click();await idle();
  assert.equal((await state()).design.graph.components.length,4);assert.equal((await state()).design.graph.wires[0].contact,'NO');assert.equal(await frame.locator('#workflow-load').isDisabled(),true);
