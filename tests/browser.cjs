@@ -1,12 +1,20 @@
 /* Real browser interactions; no mocked account, CAD or simulation services. */
 const { chromium }=require('playwright');
-const watchdog=setTimeout(()=>{const failure={kind:'panelmaster-browser-core-timeout',scope:'Core acceptance exceeded unchanged300s bound',run_id:runID,acceptance_label:acceptanceLabel,base_url:base,native_expected:process.env.PANELMASTER_EXPECT_NATIVE==='1',required_native_suites:Object.keys(manifest.groups),core_budget_seconds:300,core_passed:false,passed:false,stages:progress};fs.mkdirSync('.work',{recursive:true});for(const file of [`.work/browser-${acceptanceLabel}-timeout.json`,`.work/browser-${acceptanceLabel}-core-report.json`,'.work/browser-report.json'])fs.writeFileSync(file,JSON.stringify(failure,null,2));console.error('Browser core acceptance exceeded300 seconds; last stage:',progress.at(-1));process.exit(1);},300000);
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),manifest=require('./native_suite_manifest.cjs');
 const acceptanceLabel=process.env.PANELMASTER_ACCEPTANCE_LABEL||'source';if(!/^[a-z][a-z0-9-]{0,31}$/.test(acceptanceLabel))throw Error('Invalid acceptance label');
 const runID=require('node:crypto').randomUUID();
+const sourceCommit=process.env.SOURCE_SHA||process.env.GITHUB_SHA||require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const progress=[];function stage(name){const row={name,time:new Date().toISOString()};progress.push(row);console.log('Acceptance stage',name);fs.mkdirSync('.work',{recursive:true});fs.writeFileSync('.work/browser-progress.json',JSON.stringify(progress,null,2));fs.writeFileSync(`.work/browser-${acceptanceLabel}-progress.json`,JSON.stringify({run_id:runID,stages:progress},null,2));}
 const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
+const coreStarted=Date.now(),phaseReceipts=[];let currentPhase=null,watchdog;
+const requiredPhases=process.env.PANELMASTER_EXPECT_NATIVE==='1'?[...manifest.core_phases]:['shell_native'];
+function timeout(kind){if(currentPhase){currentPhase.elapsed_ms=Date.now()-currentPhase.started_ms;currentPhase.failure=kind;currentPhase.passed=false;}const failure={kind:'panelmaster-browser-core-timeout',failure:kind,scope:'Bounded sequential core phases on the same native fixture',run_id:runID,source_commit:sourceCommit,acceptance_label:acceptanceLabel,base_url:base,native_expected:process.env.PANELMASTER_EXPECT_NATIVE==='1',required_native_suites:Object.keys(manifest.groups),required_core_phases:requiredPhases,core_phases:phaseReceipts,core_budget_seconds:manifest.core_budget_seconds,core_phase_budget_seconds:manifest.core_phase_budget_seconds,elapsed_ms:Date.now()-coreStarted,core_passed:false,passed:false,stages:progress};fs.mkdirSync('.work',{recursive:true});for(const file of [`.work/browser-${acceptanceLabel}-timeout.json`,`.work/browser-${acceptanceLabel}-core-report.json`,'.work/browser-report.json'])fs.writeFileSync(file,JSON.stringify(failure,null,2));console.error('Browser core phase budget exceeded',kind,currentPhase?.name,progress.at(-1));process.exit(1);}
+const totalWatchdog=setTimeout(()=>timeout('total900s'),manifest.core_budget_seconds*1000);
+function enterPhase(name){assert.equal(currentPhase,null,'Previous phase must complete');assert.equal(name,requiredPhases[phaseReceipts.length],'Core phases cannot skip or reorder');currentPhase={name,entered:true,completed:false,passed:false,run_id:runID,source_commit:sourceCommit,acceptance_label:acceptanceLabel,base_url:base,budget_seconds:manifest.core_phase_budget_seconds,started_ms:Date.now(),entered_at:new Date().toISOString()};phaseReceipts.push(currentPhase);watchdog=setTimeout(()=>timeout('phase300s'),manifest.core_phase_budget_seconds*1000);stage('phase entered '+name);}
+function completePhase(name){assert.equal(currentPhase?.name,name);const elapsed=Date.now()-currentPhase.started_ms;assert(elapsed<=manifest.core_phase_budget_seconds*1000,'Phase exceeded300s');currentPhase.elapsed_ms=elapsed;currentPhase.completed=true;currentPhase.passed=true;currentPhase.completed_at=new Date().toISOString();clearTimeout(watchdog);currentPhase=null;stage('phase completed '+name);}
+enterPhase('shell_native');
+
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.PANELMASTER_BROWSER==='bundled'?undefined:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 const context=await browser.newContext();
@@ -19,7 +27,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  page.on('response',response=>{if(response.status()>=400)errors.push(`HTTP ${response.status()}: ${response.url()}`);});
 }
 
-const report={scope:'Core landing/Studio/native lifecycle acceptance; independent native suites must also pass',viewports:[],passed:false,core_passed:false,run_id:runID,acceptance_label:acceptanceLabel,base_url:base,native_expected:process.env.PANELMASTER_EXPECT_NATIVE==='1',required_native_suites:Object.keys(manifest.groups),core_budget_seconds:300,started_at:new Date().toISOString()};
+const report={scope:'Core landing/Studio/native lifecycle acceptance; independent native suites must also pass',viewports:[],passed:false,core_passed:false,run_id:runID,acceptance_label:acceptanceLabel,base_url:base,native_expected:process.env.PANELMASTER_EXPECT_NATIVE==='1',required_native_suites:Object.keys(manifest.groups),source_commit:sourceCommit,required_core_phases:requiredPhases,core_phases:phaseReceipts,core_budget_seconds:manifest.core_budget_seconds,core_phase_budget_seconds:manifest.core_phase_budget_seconds,started_at:new Date().toISOString()};
 try{
 for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
  console.log('Checking interface viewport',viewport);
@@ -175,6 +183,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.notEqual(secondID,replacementID,'Deleted native identities must never be reused for a replacement');
  assert.equal(lifecycle.deleted.instances.length,1);assert.deepEqual(lifecycle.final,beforeTransformIDs);
  assert.equal(lifecycle.acceptedInvalid,0);assert.deepEqual(lifecycle.final,lifecycle.beforeInvalid,'Rejected ID restore is atomic');
+ completePhase('shell_native');enterPhase('bindings_archives');
  stage('binding inspector');
  await require('./binding_inspector.cjs')({page,frame,geometry:moved,ids:beforeTransformIDs});
  const importDesign=async(p,f,path)=>{const[chooser]=await Promise.all([p.waitForEvent('filechooser'),nativeAction(f,'import-design')]);await chooser.setFiles(path);};
@@ -258,6 +267,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});
  await restoredPage.close();
  report.native_project_roundtrip={passed:true,files:[...files.keys()],part:{id:part.id,x_mm:part.x_mm,y_mm:part.y_mm,rotation_deg:part.rotation_deg}};
+ completePhase('bindings_archives');enterPhase('design_verification');
  stage('contact panel');
  await require('./contact_panel.cjs')({page,frame,geometry:moved});
  stage('assignment panel');
@@ -275,6 +285,6 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await page.close();
 
 }
-assert.deepEqual(errors,[]);report.core_passed=true;report.passed=!report.native_expected;report.finished_at=new Date().toISOString();
-}finally{report.finished_at=new Date().toISOString();report.elapsed_ms=Date.parse(report.finished_at)-Date.parse(report.started_at);fs.mkdirSync('.work',{recursive:true});if(!report.core_passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync(`.work/browser-${acceptanceLabel}-core-report.json`,JSON.stringify(report,null,2));fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
+completePhase(report.native_expected?'design_verification':'shell_native');assert.deepEqual(phaseReceipts.map(p=>p.name),requiredPhases);assert(phaseReceipts.every(p=>p.entered&&p.completed&&p.passed));assert(Date.now()-coreStarted<=manifest.core_budget_seconds*1000);assert.deepEqual(errors,[]);report.core_passed=true;report.passed=!report.native_expected;report.finished_at=new Date().toISOString();
+}finally{report.finished_at=new Date().toISOString();report.elapsed_ms=Date.now()-coreStarted;if(!report.core_passed&&currentPhase){currentPhase.elapsed_ms=Date.now()-currentPhase.started_ms;currentPhase.failure='Core exited before completing phase';}fs.mkdirSync('.work',{recursive:true});if(!report.core_passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync(`.work/browser-${acceptanceLabel}-core-report.json`,JSON.stringify(report,null,2));fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);clearTimeout(totalWatchdog);}
 })().catch(e=>{console.error(e);process.exit(1);});

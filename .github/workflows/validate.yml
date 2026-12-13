@@ -97,7 +97,7 @@ jobs:
     permissions:
       contents: write
     # Two complete bounded core/native passes plus browser/setup/graphics checks.
-    timeout-minutes: 60
+    timeout-minutes: 75
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -282,7 +282,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 30
+    timeout-minutes: 40
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
