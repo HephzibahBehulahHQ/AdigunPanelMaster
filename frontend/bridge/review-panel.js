@@ -60,8 +60,8 @@ function refresh(){
  }
  status();
 }
-function close(focus=true){panel.hidden=true;trigger.setAttribute('aria-expanded','false');document.body.classList.remove('review-open');if(focus)trigger.focus();}
-function open(){if(!Module.cadReady)return;native('pm_close_panels',null);panel.hidden=false;trigger.setAttribute('aria-expanded','true');document.body.classList.add('review-open');rebuild();$('review-title').focus();}
+function close(focus=true){panel.hidden=true;trigger.setAttribute('aria-expanded','false');document.body.classList.toggle('review-open',!!document.querySelector('.graph-review:not([hidden])'));if(focus)trigger.focus();}
+function open(){if(!Module.cadReady)return;globalThis.AdigunConnectionsView?.prepareForEditor();native('pm_close_panels',null);panel.hidden=false;trigger.setAttribute('aria-expanded','true');document.body.classList.add('review-open');rebuild();$('review-title').focus();}
 trigger.addEventListener('click',()=>panel.hidden?open():close());$('review-close').addEventListener('click',()=>close());
 $('review-import').addEventListener('click',()=>$('review-file').click());
 $('review-file').addEventListener('change',async()=>{const file=$('review-file').files[0];if(!file)return;
@@ -75,7 +75,7 @@ $('review-previous').addEventListener('click',()=>{if(page>0){page--;rebuild();}
 $('review-next').addEventListener('click',()=>{if(report&&(page+1)*PAGE_SIZE<report.bindings.length){page++;rebuild();}});
 for(const id of ['properties','components','trees','hierarchy','extensibles','quick-library','close-panels','close-menu'])$(id).addEventListener('click',()=>close(false),true);
 $('canvas').addEventListener('dblclick',()=>close(false),true);
-window.addEventListener('keydown',event=>{if(panel.hidden)return;if(event.key==='Escape'){event.preventDefault();close();event.stopImmediatePropagation();}else if(panel.contains(document.activeElement))event.stopImmediatePropagation();},true);
+window.addEventListener('keydown',event=>{if(panel.hidden)return;if(event.key==='Escape'&&(!document.activeElement?.closest('.graph-review')||panel.contains(document.activeElement))){event.preventDefault();close();event.stopImmediatePropagation();}else if(panel.contains(document.activeElement))event.stopImmediatePropagation();},true);
 function preferences(){
  let source=document.documentElement;try{source=parent.document.documentElement;}catch{}
  locale=Object.hasOwn(labels,source.lang)?source.lang:'en';panel.lang=locale;panel.dataset.theme=source.dataset.theme==='light'?'light':'dark';

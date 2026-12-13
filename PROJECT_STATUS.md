@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — synchronized connection inspection
 
-Branch feat/synchronized-connection-view adds a bounded graph-derived connection/terminal projection and safe SVG export. Local 44-test suite passes, including exact compiler-compatible endpoint/terminal coverage, pagination, Unicode ordering, source preservation and markup/empty-graph cases. Studio synchronization/layout and real-browser evidence are pending. It is not merged or deployed; the verified public source below is unchanged. This is logical inspection, not IEC symbols or physical routing.
+Branch feat/synchronized-connection-view adds a bounded graph-derived connection/terminal projection and safe SVG export. Local 44-test suite passes, including exact compiler-compatible endpoint/terminal coverage, pagination, Unicode ordering, source preservation and markup/empty-graph cases. A closed floating Studio view now follows the approved workspace graph, with wire selection/source details, terminal inventory, page/zoom/SVG export controls and four languages/themes. Wide layouts can pair it with one editing pane; narrow layouts keep one pane and preserve drafts. Browser evidence is pending. It is not merged or deployed; the verified public source below is unchanged. This is logical inspection, not IEC symbols or physical routing.
 
 ## Done — Studio logical topology authoring
 
