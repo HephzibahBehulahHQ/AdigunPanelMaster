@@ -143,3 +143,17 @@ class ApprovedContactTests(unittest.TestCase):
         self.assertNotEqual(candidate.bindings.graph_sha256, reassigned.bindings.graph_sha256)
         restored = editor.undo(design_digest(candidate))
         self.assertEqual(restored.bindings.bindings, reassigned.bindings.bindings)
+
+    def test_javascript_engine_matches_python_preview_approval_and_undo(self):
+        editor = ContactEditor(self.design)
+        preview = editor.preview(self.edit, design_digest(self.design))
+        approved = editor.approve(preview.proposal_sha256)
+        restored = editor.undo(design_digest(approved))
+        result = subprocess.run(['node', 'tests/contact_editor.cjs'], input=json.dumps({
+            'design': self.design.model_dump(mode='json'), 'edit': self.edit.model_dump(mode='json')}),
+            text=True, capture_output=True, check=True)
+        browser = json.loads(result.stdout)
+        self.assertEqual(browser['before'], design_digest(self.design))
+        self.assertEqual(browser['preview'], preview.model_dump(mode='json'))
+        self.assertEqual(ElectricalDesign.model_validate(browser['approved']), approved)
+        self.assertEqual(ElectricalDesign.model_validate(browser['restored']), restored)

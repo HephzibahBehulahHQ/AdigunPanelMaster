@@ -219,6 +219,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});
  await restoredPage.close();
  report.native_project_roundtrip={passed:true,files:[...files.keys()],part:{id:part.id,x_mm:part.x_mm,y_mm:part.y_mm,rotation_deg:part.rotation_deg}};
+ await require('./contact_panel.cjs')({page,frame,geometry:moved});
+ report.approved_contact_edit={passed:true,preview_non_mutating:true,native_geometry_unchanged:true,python_fail_pass_undo_verified:true};
 
  await page.screenshot({path:'.work/browser-native.png'});
 }

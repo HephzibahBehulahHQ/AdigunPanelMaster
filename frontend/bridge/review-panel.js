@@ -85,6 +85,7 @@ function preferences(){
 }
 try{new MutationObserver(preferences).observe(parent.document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});}catch{}
 globalThis.AdigunBindingInspection={
+ close,
  exportBytes:()=>reportBytes?reportBytes.slice():null,
  restoreBytes:(bytes)=>{
   const next=bytes?AdigunGraphReview.parseReport(new TextDecoder('utf-8',{fatal:true}).decode(bytes)):null;

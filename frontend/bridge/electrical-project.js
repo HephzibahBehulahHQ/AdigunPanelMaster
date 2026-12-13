@@ -10,7 +10,7 @@ const labels={
 const $=id=>document.getElementById(id);let design=null,bytes=null,sequence=0,locale='en';
 function status(message){$('action-status').textContent=message;$('action-status').title=message;}
 function acceptsReport(report){return !design||AdigunElectricalDesign.reportMatches(report,design);}
-function apply(next,raw){design=next;bytes=raw?raw.slice():null;$('export-design').disabled=!design;}
+function apply(next,raw){design=next;bytes=raw?raw.slice():null;$('export-design').disabled=!design;window.dispatchEvent(new Event('adigun-electrical-change'));}
 function clearIncompatibleReport(){const raw=AdigunBindingInspection.exportBytes();if(raw&&design&&!acceptsReport(AdigunGraphReview.parseReport(new TextDecoder('utf-8',{fatal:true}).decode(raw)))){AdigunBindingInspection.restoreBytes(null);return true;}return false;}
 $('import-design').addEventListener('click',()=>$('design-file').click());
 $('design-file').addEventListener('change',async()=>{
@@ -24,6 +24,13 @@ function preferences(){let source=document.documentElement;try{source=parent.doc
 try{new MutationObserver(preferences).observe(parent.document.documentElement,{attributes:true,attributeFilter:['lang']});}catch{}
 globalThis.AdigunElectricalProject={
  exportBytes:()=>bytes?bytes.slice():null,
+ getDesign:()=>design?JSON.parse(JSON.stringify(design)):null,
+ commitEdited:async(next,expected)=>{
+  const token=sequence,current=design;if(!current)throw Error('No active electrical design');
+  const checked=await AdigunElectricalDesign.parseDesign(JSON.stringify(next));
+  if(await AdigunContactEditing.designDigest(current)!==expected||token!==sequence)throw Error('Electrical project changed');
+  sequence++;apply(checked,new TextEncoder().encode(JSON.stringify(checked,null,2)));clearIncompatibleReport();
+ },
  acceptsReport,
  restoreBytes:async raw=>{const token=++sequence;const next=raw?await AdigunElectricalDesign.parseDesign(new TextDecoder('utf-8',{fatal:true}).decode(raw)):null;if(token!==sequence)return;apply(next,raw);},
 };
