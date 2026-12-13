@@ -1,0 +1,27 @@
+{
+  "scope": "Landing and Studio shell; CAD startup only when explicitly required",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 800,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "native_runtime_initialized": true
+}
