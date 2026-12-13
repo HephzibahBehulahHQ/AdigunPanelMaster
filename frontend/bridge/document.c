@@ -73,3 +73,6 @@ EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_point(double x,double y){
  static char out[128];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");if(!v||!position(x,y))return "null";Vector2 p=GetWorldToScreen2D((Vector2){x,y},v->camera);p.x+=v->pos.x;p.y+=v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H);snprintf(out,sizeof(out),"{\"x\":%.9g,\"y\":%.9g}",p.x,p.y);return out;
 }
 EMSCRIPTEN_KEEPALIVE int pm_document_workspace_ready(void){OG_Viewport *root=OG_GetViewportByName("Workspace"),*canvas=OG_GetViewportByName("Workspace_Main");return root&&canvas&&!root->hidden&&!canvas->hidden;}
+EMSCRIPTEN_KEEPALIVE const char *pm_document_interaction_state(void){
+ static char out[768];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");Vector2 mouse=GetMousePosition(),world=v?GetScreenToWorld2D((Vector2){mouse.x-v->pos.x,mouse.y-v->pos.y-(v->noTitleBar?0:OG_VIEWPORT_TITLE_H)},v->camera):(Vector2){0};snprintf(out,sizeof(out),"{\"shown_editor\":%d,\"focus\":\"%s\",\"switched\":%s,\"left_down\":%s,\"mouse\":[%.9g,%.9g],\"world\":[%.9g,%.9g],\"canvas\":[%.9g,%.9g,%.9g,%.9g]}",shown_editor,OG.viewports.tail?OG.viewports.tail->title:"",OG.viewportJustSwitched?"true":"false",IsMouseButtonDown(MOUSE_LEFT_BUTTON)?"true":"false",mouse.x,mouse.y,world.x,world.y,v?v->pos.x:0,v?v->pos.y:0,v?v->size.width:0,v?-v->size.height:0);return out;
+}
