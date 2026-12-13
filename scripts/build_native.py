@@ -19,6 +19,7 @@ SDK = ROOT / ".work/raylib-sdk"
 lock = json.loads((ROOT / "docs/NATIVE_SDK_LOCK.json").read_text())["raylib"]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--fetch-sdk", action="store_true")
+parser.add_argument("--platform", choices=("native", "web"), default="native")
 args = parser.parse_args()
 if not (SDK / "src/raylib.h").exists():
     if not args.fetch_sdk:
@@ -52,6 +53,10 @@ manifest = json.loads((VENDOR / "UPSTREAM.json").read_text())
 for row in manifest["files"]:
     if hashlib.sha256((VENDOR / row["path"]).read_bytes()).hexdigest() != row["sha256"]:
         raise SystemExit("Upstream native source changed: " + row["path"])
+if args.platform == "web":
+    subprocess.run(["make", "-C", str(SDK / "src"), "PLATFORM=PLATFORM_WEB", "RAYLIB_BUILD_MODE=RELEASE", "-j2"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts/build_web.py"), str(SDK)], check=True)
+    raise SystemExit(0)
 subprocess.run(["make", "-C", str(SDK / "src"), "PLATFORM=PLATFORM_DESKTOP", "RAYLIB_BUILD_MODE=RELEASE", "-j2"], check=True)
 # Run the original statics/native build functions with only local SDK search paths added.
 code = """

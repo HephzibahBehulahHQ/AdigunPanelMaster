@@ -11,3 +11,4 @@ __pycache__/
 /vendor/panelmaster/origami/build/
 /vendor/panelmaster/origami/statics/
 /vendor/panelmaster/dist/
+/frontend/native/*

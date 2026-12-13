@@ -74,3 +74,33 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual upstream native startup capture evidence'
           git push origin HEAD:feat/panelmaster-foundation
+  browser-cad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.10'
+      - run: python scripts/build_native.py --fetch-sdk --platform web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
+      - run: node tests/browser.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_EXPECT_NATIVE: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panelmaster-browser-candidate
+          path: |
+            frontend/
+            .work/browser-*.png
+            .work/browser-report.json
+          retention-days: 7
