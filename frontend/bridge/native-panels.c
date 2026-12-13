@@ -44,6 +44,9 @@ static void layout(void){
   OG_Viewport *v=views[i];v->pos=(Vector2){i?w-pw-12:12,top};
   if((int)v->size.width!=pw||(int)-v->size.height!=ph)OG_ResizeViewport(v,pw,ph);
   char caption[320];Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;snprintf(caption,sizeof(caption),"%s%s%.180s",headers[locale][i],i&&selected?" · ":"",i&&selected?selected->name:"");
+  if(MeasureTextEx(OG.defaultFont,caption,OG_VIEWPORT_TITLE_H,1).x>pw-8){
+   size_t length=strlen(caption);while(length&&MeasureTextEx(OG.defaultFont,caption,OG_VIEWPORT_TITLE_H,1).x>pw-26){length--;while(length&&((unsigned char)caption[length]&0xc0)==0x80)length--;caption[length]=0;}strcat(caption,"...");
+  }
   if(!v->header||strcmp(v->header,caption))OG_SetHeader(v,caption);
   v->hidden=!(enabled&&workspace_visible()&&wanted[i]&&(w>=760||chosen==i));last_shown[i]=!v->hidden;
  }
