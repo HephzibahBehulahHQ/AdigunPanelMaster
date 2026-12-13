@@ -20,6 +20,17 @@ assert.throws(()=>api.validate(fixture({...assembly,surface_trees:[{surfaces:[{i
 assert.throws(()=>api.validate(fixture({...assembly,surface_trees:[{surfaces:[{id:'Missing',opts:0,parent:-1}],anchors_constraints:[]}]})));
 console.log('PASS: native package reference, drawing scope, hierarchy cycle and source-file guards');
 
+// Original extensible source files declare strip width, not fixed-part height.
+const encoder=new TextEncoder(),railSource=fs.readFileSync('vendor/panelmaster/components/dist/DinRiel.mwc');
+const railAssembly={...assembly,surface_trees:[{name:'Panel',anchors:[
+ {name:'Axis',type:0,opts:0,val:-40},{name:'Start',type:1,opts:0,val:-180},{name:'End',type:1,opts:0,val:180}],anchors_constraints:[],surfaces:[
+ {id:'DinRiel',name:'Rail',type:1,opts:0,parent:-1,anchors:['Axis','Start','End'],pos:{x:0,y:-40},size:{w:360,h:35},rotation:0,anchor_align:0,left_cut:0,right_cut:0}]}]};
+function railFixture(value=railAssembly){const result=fixture(value);result.set('DinRiel.mwc',new Uint8Array(railSource));return result;}
+assert.equal(api.validate(railFixture()).assembly,'project.mwa');assert.deepEqual(api.unpack(api.pack(railFixture())).get('DinRiel.mwc'),new Uint8Array(railSource),'Actual extensible source bytes are preserved');
+for(const change of [r=>r.surface_trees[0].surfaces[0].anchors[2]='Missing',r=>r.surface_trees[0].surfaces[0].anchors=['Start','Axis','End'],r=>r.surface_trees[0].surfaces[0].anchor_align=99,r=>r.surface_trees[0].surfaces[0].size.w=0,r=>r.surface_trees[0].anchors.push({...r.surface_trees[0].anchors[0]}),r=>r.surface_trees[0].surfaces[0].parent=1]){const value=structuredClone(railAssembly);change(value);assert.throws(()=>api.validate(railFixture(value)));}
+for(const change of [r=>r.type=9,r=>r.width=0,r=>r.width='35',r=>r.type=0]){const value=JSON.parse(railSource);change(value);const files=railFixture();files.set('DinRiel.mwc',encoder.encode(JSON.stringify(value)));assert.throws(()=>api.validate(files));}
+console.log('PASS: original extensible width schema, exact source bytes, anchor/geometry guards and ordered native parents');
+
 (async()=>{
  const example={...assembly,surface_trees:[{surfaces:[{id:'Generic',name:'Part',opts:8,parent:-1}],anchors_constraints:[]}]};
  const original=fixture(example),uuid='cfddc04a-962b-40ae-9b4f-2aa860191bad';
