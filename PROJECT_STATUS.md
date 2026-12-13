@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — visible project start and component access
 
-Owner reported being unable to find components or start a project. Branch fix/visible-project-start prioritizes a visible empty-canvas New project/Open ZIP entry, a labelled Components dock command and a floating chooser for the actual two public native templates and four freely placeable public components. Native DIN/duct tools retain their anchor workflow. Original vendor geometry/source files are unchanged. Code is a WIP; native/browser verification and deployment are pending. The separate assignment engine/CLI remains recoverable in open PR #34 and is not included in this branch. Current public release below is unchanged.
+Owner reported being unable to find components or start a project. Branch fix/visible-project-start prioritizes a visible empty-canvas New project/Open ZIP entry, a labelled Components dock command and a floating chooser for the actual two public native templates and four freely placeable public components. Native DIN/duct tools retain their anchor workflow. Original vendor geometry/source files are unchanged. Local 45-test suite and JavaScript syntax checks pass. Actual-browser tasks now cover visible start, native template creation, all four catalog placements/movement/deletion, replacement protection and chooser bounds without canvas resize at five sizes. Final native/browser CI and deployment are pending; this is not yet a live fix. See docs/STARTING_A_NATIVE_PROJECT.md. The separate assignment engine/CLI remains recoverable in open PR #34 and is not included in this branch. Current public release below is unchanged.
 
 ## Done — synchronized logical connection inspection
 
