@@ -24,7 +24,7 @@
     ],
     "statusCopy": "public/status-copy.json",
     "studioUrl": "https://adigunpanelmaster.hephzibahbehulah.com/#studio",
-    "scope": "Native mechanical panel preview; full industrial platform and server accounts remain incomplete."
+    "scope": "Native mechanical panel preview; full industrial platform remains incomplete."
   },
   "features": {
     "languages": [
@@ -40,13 +40,13 @@
       "mode": null
     },
     "accounts": {
-      "enabled": false,
-      "provider": null,
-      "emailPassword": false,
+      "enabled": true,
+      "provider": "Supabase",
+      "emailPassword": true,
       "profileAvatar": false,
       "guestAccess": {
-        "enabled": false,
-        "trialMinutes": null,
+        "enabled": true,
+        "trialMinutes": 4,
         "permanentSaving": false
       }
     },

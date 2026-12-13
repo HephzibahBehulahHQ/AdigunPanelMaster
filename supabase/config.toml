@@ -1,0 +1,5 @@
+project_id = "adigunpanelmaster"
+
+[functions.adigunpanelmaster-accounts]
+verify_jwt = false
+entrypoint = "./functions/adigunpanelmaster-accounts/index.ts"

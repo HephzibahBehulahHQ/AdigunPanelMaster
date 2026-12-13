@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## Account rollout candidate
+
+The account candidate adds one server-owned four-minute Studio lease, verified sign-in and registration, revocable product session tickets and an Account status indicator. It uses an independently named PanelMaster namespace and function in the company provider explicitly selected by the owner. Lessons and native local files remain outside the account transport. The candidate must pass hosted verification before claiming production account access. The original account contract and browser UI patterns were adapted from the owner’s DrawSheet commit 9fd6a9e52b122278c68dd613065519c3d14b4fbc.
+
 ## Release packaging repair
 
 Merged source561e991 passed all deterministic/native/browser tasks in49110711869, including Chromium/WebKit, but publication failed before copying or committing any site files: adding frontend/native/ to the browser artifact changed its common root and moved browser-report.json/site under .work/. The existing publisher expects those at the artifact root. The scoped repair keeps compiled-engine diagnostics in a separate artifact and restores the release artifact's previous layout. No runtime bytes or publisher acceptance/source/hash/CNAME/main-lease guards change. Source561e991 is merged but not verified live; sourcefab914ff remains the last verified public app until recovery finishes. No failed check is treated as a release success.
