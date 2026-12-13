@@ -23,7 +23,7 @@ for name,digest in build['files'].items():
 site=ROOT/'.work/site'
 if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
-for name in ['index.html','app.css','app.js','attribution.html']:
+for name in ['index.html','app.css','app.js','attribution.html','panel-account.mjs','panel-account-client.mjs','panel-account-panel.mjs']:
     shutil.copy2(source/name,site/name)
 # Keep every compiled engine/data/index set under one immutable source path.
 # Old cached HTML/engine files cannot be mixed with a newer WASM payload.
@@ -59,6 +59,6 @@ for name in ['app.css','app.js']:
     html=html.replace('./'+name,'./'+target)
 (site/'index.html').write_text(html)
 revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
+receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':True,'trial':True,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
 (site/'release.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print('Packaged root landing and /#studio candidate:',site)

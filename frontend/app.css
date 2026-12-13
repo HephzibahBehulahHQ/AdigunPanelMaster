@@ -30,3 +30,14 @@ body:not(.in-studio):not(.in-lesson){overflow:hidden}body:not(.in-studio):not(.i
 @media(max-width:400px){body.in-lesson input{min-height:36px;padding:6px 8px}body.in-lesson #sizing{gap:6px;margin:7px 0}body.in-lesson .results{margin:6px 0;padding:6px 0}body.in-lesson .results span{font-size:10px}body.in-lesson .results output{font-size:22px}}
 
 .native-preview-image{min-height:0;display:block}.native-preview-actions{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 8px;font-size:12px}.native-preview-actions button{font-size:11px;min-height:32px;padding:4px 8px}.native-preview-actions a{font-size:11px}body:not(.in-studio):not(.in-lesson) .product-bar>.primary{display:none}#native-film{color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:12px;width:min(1100px,96vw);max-height:92dvh;padding:12px;overflow:auto}#native-film::backdrop{background:#000b}.film-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.film-heading h2{font-size:18px;margin:0}#native-film video{display:block;width:100%;max-height:70dvh;margin:10px 0;background:#070e1f}#native-film>a{font-size:12px}@media(max-width:400px){.native-preview-actions{gap:6px;padding:3px 4px}.native-preview-actions a,.native-preview-actions button{font-size:9px}.native-preview-actions button{max-width:45%;line-height:1.2}.film-heading h2{font-size:14px}}
+
+#account{position:relative}
+.account-status-dot{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;background:#8993a2;pointer-events:none}
+.account-status-dot.signed-in{background:#16c660}
+#studio-account-access{width:min(360px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:20px;overflow:auto;border-radius:12px}
+#studio-account-access::backdrop{background:#07101bd9;backdrop-filter:blur(4px)}
+#studio-account-access h2{margin:0 0 12px;font-size:1.15rem}
+#studio-account-access label,#account-content label{display:grid;gap:4px;margin-bottom:8px}
+#studio-account-access input,#account-content input{width:100%;min-width:0}
+#studio-account-access button,#account-content button{margin:0 4px 4px 0}
+#studio-account-access a{display:inline-block;margin-left:8px;color:inherit}

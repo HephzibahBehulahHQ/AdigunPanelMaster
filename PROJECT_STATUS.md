@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## Account rollout candidate
+
+The account candidate adds one server-owned four-minute Studio lease, verified sign-in and registration, revocable product session tickets and an Account status indicator. It uses an independently named PanelMaster namespace and function in the company provider explicitly selected by the owner. Lessons and native local files remain outside the account transport. The candidate must pass hosted verification before claiming production account access. The original account contract and browser UI patterns were adapted from the owner’s DrawSheet commit 9fd6a9e52b122278c68dd613065519c3d14b4fbc.
+
 ## Done — first visible engineering workflow
 
 PR #44 merged at fab914ff67660f8f7db8e32c43d2c9db6ea7d55a. Tested PR merge source 6ba46c44031d0bf25989668f89b34bb0e0251fc8 has the exact tree of head 14d3992; validation 49100541053 and final-head CodeQL passed. All five merged-source release jobs in 49101683341 passed. The existing publisher produced c5c79eeb1ce92b175c4f3610db476eb177d499f8, with actual public browser tasks and normal-TLS readback of all 55 files. An independent normal-TLS invocation also verified all 55 files with zero mismatches.
