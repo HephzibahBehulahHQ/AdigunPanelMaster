@@ -1,6 +1,6 @@
 {
   "kind": "panelmaster-webassembly",
-  "source_commit": "d72512f454fba211e92b3043973c8c03a924db1f",
+  "source_commit": "7b9dfa87bb0a2fd6b2ee7fa38afdef47c2afb07e",
   "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
   "scope": "Development browser build; not complete service/release acceptance",
   "files": {
@@ -12,5 +12,5 @@
     "index.html": "88a41b7b59d8744caf4657be1a90e6186a67b7b5e46353756e2c7998adb92a0f",
     "engine.wasm": "28201207949398fb0b549706e1d435436255ac7718ed14d29037aa3154e741aa"
   },
-  "entrypoint": "d72512f454fba211e92b3043973c8c03a924db1f/index.html"
+  "entrypoint": "7b9dfa87bb0a2fd6b2ee7fa38afdef47c2afb07e/index.html"
 }
