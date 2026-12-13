@@ -71,9 +71,9 @@ The form offers required source fields, non-mutating preview/cancel, explicit pr
 
 ## Done — verified public development preview
 
-Verified application source: 1d73826a8ab8a96a0adb867b70114a7a3a2b5cab. Publication: 667ada89c311078d7a7acf9acb189f43ab3baa06. All five jobs in run 49088687142 passed, including actual public browser tasks and normal-TLS SHA-256 readback of all 39 files. Retained public evidence is in docs/evidence/live-browser.
+Previous verified application source: 8f2139b8f64e4641d1bbfb89a9f81b8d9c12af8f. Publication: cf3d48c86b943691a3b673196bcc5b1df2eadeb5. All five release jobs in run 49094328574 passed; that release manifest contains 50 files. Merged source b993da07af428f0bf3bddc95d5b9c06aa994079b is currently going through release run 49097985144. Publication and live verification must pass before claiming the newer source is live.
 
-Landing: https://adigunpanelmaster.hephzibahbehulah.com/?v=1d73826a . Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=1d73826a#studio . Documentation commits may follow without changing the published application source. Existing main/root Pages publishing, CNAME adigunpanelmaster.hephzibahbehulah.com and coming-soon availability are preserved. Account, server trial and BOT services remain unconfigured and disabled.
+Landing: https://adigunpanelmaster.hephzibahbehulah.com/?v=8f2139b8 . Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=8f2139b8#studio . Documentation commits may follow without changing the published application source. Existing main/root Pages publishing, CNAME adigunpanelmaster.hephzibahbehulah.com and coming-soon availability are preserved. Account, server trial and BOT services remain unconfigured and disabled.
 
 PR #24 merged at a97e88d6f016dfcb1f5a889d745b5ec2bab35e32. Its import/export/save/reopen commands are verified on the public release above. Both candidate runs 49069683372 and 49069687542 passed core, actual native and browser jobs for source 1f405263eff7298526656bf17356b880eb448565. CodeQL passed before merge. Candidate captures and reports are in docs/evidence/browser.
 
@@ -114,4 +114,3 @@ Next: deliver the observed end-to-end video workflows and visible shared-model v
 The adopted template is HephzibahBehulahHQ.github.io revision e98e2ade0489adde60a4f5c1030bc9ec091162a0 with local provenance. Apache-2.0 native source/notices and IBM Plex OFL are retained; SVG/DXF helper redistribution terms remain unresolved for complete-release review. Public help/media remain unimported. docs/COMPONENT_REUSE_AUDIT.md records reference candidates; those banks have not been adopted or represented as 20,000 working parts. Outerport remains a design reference, not a fork of proprietary internals.
 
 ESTIMATED FINISH TIME (whole task): unknown. ETA (Europe/Berlin): pending; no supported complete-product date.
-
