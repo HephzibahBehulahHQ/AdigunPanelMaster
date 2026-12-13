@@ -8,9 +8,16 @@ from pathlib import Path
 import json
 
 def adapt_contextmenus(source: str, bridge: Path) -> str:
-    required=['static void RenameSurface(char *name){','static void AlignSurfaces(char *offsetString){','static void FreeSurfaceContextMenu(int opt, void *param){','static void SurfaceContextMenu(char *opt, void *param){']
+    required=['static void DuplicateSurface(char *copiesString){','static void RenameSurface(char *name){','static void AlignSurfaces(char *offsetString){','static void FreeSurfaceContextMenu(int opt, void *param){','static void SurfaceContextMenu(char *opt, void *param){']
     if any(source.count(anchor)!=1 for anchor in required) or 'pm_edit_context_action' in source:
         raise ValueError('Original native context action anchors changed')
+    # Original generic duplication copies tint, but source-backed duplication
+    # omitted it. Preserve actual instance RGB through the original menu too.
+    start=source.index('static void DuplicateSurface(char *copiesString){');end=source.index('\n}',start)+2
+    segment=source[start:end];anchor='        newSurface->opts = srcSurface->opts;'
+    if segment.count(anchor)!=1:raise ValueError('Original duplicate instance-copy anchor changed')
+    segment=segment.replace(anchor,anchor+'\n        newSurface->skin.tint = srcSurface->skin.tint;')
+    source=source[:start]+segment+source[end:]
     return source+'\n#include '+json.dumps(str((bridge/'native-edit-context.inc').resolve()))+'\n'
 
 def adapt_saver(source: str, bridge: Path) -> str:

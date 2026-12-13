@@ -14,7 +14,8 @@ def function(source,signature):
 class EditAdapterTests(unittest.TestCase):
     def test_context_enum_access_is_append_only_and_guarded(self):
         source=(VENDOR/'src/contextmenus.c').read_text();patched=adapters.adapt_contextmenus(source,BRIDGE)
-        self.assertTrue(patched.startswith(source));self.assertIn('native-edit-context.inc',patched)
+        expected=source.replace('        newSurface->opts = srcSurface->opts;','        newSurface->opts = srcSurface->opts;\n        newSurface->skin.tint = srcSurface->skin.tint;',1)
+        self.assertTrue(patched.startswith(expected));self.assertIn('native-edit-context.inc',patched)
         with self.assertRaises(ValueError):adapters.adapt_contextmenus(source.replace('static void RenameSurface(char *name){','changed'),BRIDGE)
         with self.assertRaises(ValueError):adapters.adapt_contextmenus(source+'\nint pm_edit_context_action;',BRIDGE)
     def test_saver_composes_existing_work_and_preserves_generic_logic(self):
