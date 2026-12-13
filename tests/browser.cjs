@@ -143,6 +143,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const archive=require('../frontend/bridge/package.js');
  const files=archive.unpack(new Uint8Array(fs.readFileSync('.work/native-roundtrip.zip')));
  archive.validate(files);
+ assert.ok(files.has(archive.REPORT_FILE),'Imported report is included in the saved project');
+ assert.deepEqual(Buffer.from(files.get(archive.REPORT_FILE)),fs.readFileSync('.work/review-first.json'),'Saved report retains exact authored bytes');
  const restoredPage=await context.newPage();restoredPage.setDefaultTimeout(15000);
  restoredPage.on('pageerror',e=>errors.push(e.message));
  restoredPage.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
@@ -156,6 +158,15 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.deepEqual(reopened,moved,'Original native files must restore all captured geometry and anchors');
  const restoredIDs=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[])));
  assert.deepEqual(restoredIDs,beforeTransformIDs,'Saved IDs survive original native project reopening');
+ assert.equal(await restoredFrame.locator('#review-panel').isVisible(),false,'Project reopening keeps the canvas unobstructed');
+ await restoredFrame.locator('#graph-review').click();
+ await restoredFrame.locator('.review-select').waitFor();await restoredFrame.locator('.review-select').click();
+ assert.equal(await restoredFrame.locator('body').evaluate(()=>Module.ccall('pm_selected_instance_id','string',[],[])),beforeTransformIDs.instances[0].uuid,'Restored report selects the original persisted native instance');
+ const restoredReport=await restoredFrame.locator('body').evaluate(()=>Array.from(AdigunBindingInspection.exportBytes()));
+ assert.deepEqual(Buffer.from(restoredReport),fs.readFileSync('.work/review-first.json'));
+ await page.screenshot({path:'.work/browser-project-report-restored.png'});
+ await restoredFrame.locator('#review-close').click();
+ report.project_binding_report_roundtrip={passed:true,authored_bytes_preserved:true,restored_uuid:beforeTransformIDs.instances[0].uuid};
  report.native_instance_identity={passed:true,stable_after_move_rename_and_reopen:true,deleted_id_not_reused:true,instances:restoredIDs.instances};
  fs.writeFileSync('.work/native-identity-lifecycle.json',JSON.stringify({
   before:{snapshot:beforeTransformGeometry,registry:beforeTransformIDs},moved:{snapshot:moved,registry:beforeTransformIDs},
