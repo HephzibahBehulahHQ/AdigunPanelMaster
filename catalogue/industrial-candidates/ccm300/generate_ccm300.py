@@ -89,12 +89,23 @@ def stable_step(shape):
     return normalized.encode()
 
 
+def source_archive(source):
+    source_paths=[Path(__file__),HERE/'parameters.json',HERE/'source-manifest.json',HERE/'NOTICE.md',ROOT/'scripts/compile_detailed_models.py',ROOT/'scripts/detailed_model_policy.py',ROOT/'catalogue/detailed-models/converter-requirements.txt']+[HERE/r['local_file'] for r in source['files']]
+    archive=io.BytesIO()
+    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
+        for path in sorted(source_paths):
+            info=zipfile.ZipInfo(str(path.relative_to(ROOT)),date_time=(2000,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED;info.external_attr=0o644<<16;z.writestr(info,path.read_bytes())
+    corresponding=archive.getvalue()
+    return corresponding
+
+
 def generate(output):
     import cadquery as cq
     import rfc8785
     for name,wanted in VERSIONS.items():
         if importlib.metadata.version(name)!=wanted:raise ValueError('Offline SDK version mismatch: '+name)
     source,p=checked_inputs()
+    corresponding=source_archive(source)
     body,holes=build_body(p)
     raw=stable_step(body)
     with tempfile.TemporaryDirectory(prefix='adigun-transformer-readback-') as tmp:
@@ -116,6 +127,7 @@ def generate(output):
     provenance=native['adigun_detailed_source']
     provenance['source_representation']='Published OpenSCAD parametric definition; local corresponding source reproduces derived BRep.'
     provenance['derivation']={'generator_sha256':digest(Path(__file__).read_bytes()),'parameter_sha256':digest((HERE/'parameters.json').read_bytes()),'derived_brep_sha256':digest(raw),'converter_support_sha256':digest((ROOT/'scripts/compile_detailed_models.py').read_bytes()),'source_files':source['files'],'source_axis_rotation_x_deg':-90,'source_nominal_envelope_mm':[120,120,88],'mechanical_body_bounds_mm':[120,106,88],'terminal_keepout_height_mm':14,'terminal_keepout_is_physical_geometry':False}
+    provenance['corresponding_source_bundle']={'file':'CCM300-corresponding-source.zip','sha256':digest(corresponding),'license':'GPL-3.0-or-later','requires_project_export_companion':True,'copying_file':'COPYING'}
     material={'source':provenance,'deflection_mm':.1,'converter':VERSIONS}
     identity='APM_DETAIL_'+digest(rfc8785.dumps(material))[:40]
     native['id']=identity;mesh['native_catalog_id']=identity;mesh['provenance']=provenance
@@ -123,14 +135,6 @@ def generate(output):
     # into the SAME normalized native mesh frame; never add them as terminals.
     keepouts=[{'min':[-60,53,23],'max':[60,67,65]},{'min':[-39.5,53,0],'max':[39.5,67,88]}]
     receipt={'format':'adigun-industrial-transformer-candidate-v1','native_catalog_id':identity,'source_id':part['id'],'license':'GPL-3.0-or-later','rights_scope':'Model/source collection only; unrelated product code not relicensed.','runtime_admitted':False,'body_bounds_native_mm':[120,106,88],'nominal_device_envelope_native_mm':{'min':[-60,-53,0],'max':[60,67,88]},'terminal_keepout_boxes_native_mm':keepouts,'mounting_hole_diameter_mm':p['mounting_clearance_diameter_mm'],'source_mounting_centres_mm':holes,'brep_valid':True,'brep_solids':1,'brep_sha256':digest(raw),'native_points':len(native['skin']['points']),'native_lines':len(native['skin']['LOD'][0]['lines']),'mesh_vertices':len(mesh['vertices']),'mesh_triangles':len(mesh['triangles']),'capabilities':caps,'limitations':limits,'provenance':provenance,'identity_material':material}
-    # Ship corresponding source for the modified model, with the exact
-    # independent support helpers and pinned SDK requirements needed to rebuild.
-    source_paths=[Path(__file__),HERE/'parameters.json',HERE/'source-manifest.json',HERE/'NOTICE.md',ROOT/'scripts/compile_detailed_models.py',ROOT/'scripts/detailed_model_policy.py',ROOT/'catalogue/detailed-models/converter-requirements.txt']+[HERE/r['local_file'] for r in source['files']]
-    archive=io.BytesIO()
-    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
-        for path in sorted(source_paths):
-            info=zipfile.ZipInfo(str(path.relative_to(ROOT)),date_time=(2000,1,1,0,0,0));info.compress_type=zipfile.ZIP_STORED;info.external_attr=0o644<<16;z.writestr(info,path.read_bytes())
-    corresponding=archive.getvalue()
     receipt['corresponding_source_file']='CCM300-corresponding-source.zip'
     receipt['corresponding_source_sha256']=digest(corresponding)
     output=Path(output);output.mkdir(parents=True,exist_ok=True)

@@ -60,6 +60,24 @@ class IndustrialBodyTests(unittest.TestCase):
             self.assertEqual(native['adigun_detailed_source']['license'],'GPL-3.0-or-later')
             self.assertAlmostEqual(native['width'],120,places=4);self.assertAlmostEqual(native['height'],106,places=4)
             self.assertNotIn('cutout',native)
+            bundle=native['adigun_detailed_source']['corresponding_source_bundle']
+            self.assertTrue(bundle['requires_project_export_companion'])
+            self.assertEqual(hashlib.sha256(actual[bundle['file']]).hexdigest(),bundle['sha256'])
+            self.assertEqual(bundle['sha256'],a['corresponding_source_sha256'])
+            import zipfile,io
+            with zipfile.ZipFile(io.BytesIO(actual[bundle['file']])) as archive:
+                self.assertIn('catalogue/industrial-candidates/ccm300/generate_ccm300.py',archive.namelist())
+                self.assertIn('catalogue/industrial-candidates/ccm300/upstream/COPYING',archive.namelist())
+                self.assertTrue(all(not p.startswith('/') and '..' not in p.split('/') for p in archive.namelist()))
+                # Corresponding source can rebuild independently of the working
+                # repository's other code/data, using the declared offline SDK.
+                import subprocess,sys
+                with tempfile.TemporaryDirectory() as source_root:
+                    archive.extractall(source_root)
+                    rebuilt=Path(source_root)/'rebuilt'
+                    generator=Path(source_root)/'catalogue/industrial-candidates/ccm300/generate_ccm300.py'
+                    subprocess.run([sys.executable,str(generator),'--output',str(rebuilt)],check=True,stdout=subprocess.DEVNULL,timeout=90,cwd=source_root)
+                    self.assertEqual(actual,{p.name:p.read_bytes() for p in rebuilt.iterdir()})
             self.assertAlmostEqual(mesh['bounds_mm']['max'][1],53,places=4)
             self.assertTrue(all(v[1]<=53.00001 for v in mesh['vertices']),'Keepout must not masquerade as invented terminal geometry')
             self.assertEqual(a['nominal_device_envelope_native_mm']['max'][1],67)
