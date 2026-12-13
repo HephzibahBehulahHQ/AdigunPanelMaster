@@ -9,7 +9,7 @@ function text(v,max=4096){if(typeof v!=='string'||v.length>max||/[\u0000-\u0008\
 function style(v){exact(v,STYLE);if(!/^#[0-9a-f]{6}$/.test(v.stroke)||!(v.fill==='none'||/^#[0-9a-f]{6}$/.test(v.fill)))throw Error('Invalid drawing colour');numeric(v.stroke_mm,.01,100);numeric(v.font_mm,.1,1000);numeric(v.opacity,0,1);return v;}
 function empty(){return{kind:'adigun-drawing-annotations',version:1,units:'mm',annotations:[]};}
 function validate(value,trees){
- const v=typeof value==='string'?JSON.parse(value):clone(value);exact(v,['kind','version','units','annotations']);
+ const raw=typeof value==='string'?value:JSON.stringify(value);if(encoder.encode(raw).length>MAX_BYTES)throw Error('Drawing annotations exceed 2 MiB');const v=JSON.parse(raw);exact(v,['kind','version','units','annotations']);
  if(v.kind!=='adigun-drawing-annotations'||v.version!==1||v.units!=='mm'||!Array.isArray(v.annotations)||v.annotations.length>MAX_ITEMS||encoder.encode(JSON.stringify(v)).length>MAX_BYTES)throw Error('Unsupported drawing annotation document');
  const ids=new Set();for(const a of v.annotations){exact(a,['id','tree_index','tree_name','type','points','text','style','rotation_deg','locked']);if(!UUID.test(a.id)||ids.has(a.id)||!Number.isInteger(a.tree_index)||a.tree_index<0||a.tree_index>99||!TYPES.includes(a.type)||typeof a.locked!=='boolean')throw Error('Invalid drawing annotation identity');ids.add(a.id);text(a.tree_name,256);if(!a.tree_name.length)throw Error('Missing native tree reference');
   if(trees&&(trees[a.tree_index]?.name!==a.tree_name))throw Error('Drawing native tree reference changed');
@@ -40,7 +40,7 @@ class Editor{
  move(dx,dy){numeric(dx);numeric(dy);return this.commit(v=>{for(const a of v.annotations)if(this.selected.includes(a.id)&&!a.locked)a.points=a.points.map(p=>[p[0]+dx,p[1]+dy]);});}
  remove(){return this.commit(v=>{v.annotations=v.annotations.filter(a=>!this.selected.includes(a.id)||a.locked);});}
  copy(){this.clipboard=this.document.annotations.filter(a=>this.selected.includes(a.id)).map(clone);if(this.clipboard.length>128||encoder.encode(JSON.stringify(this.clipboard)).length>256*1024){this.clipboard=[];throw Error('Drawing clipboard budget exceeded');}return this.clipboard.length;}
- cut(){this.copy();return this.remove();}
+ cut(){const wanted=this.selected.slice();try{this.selected=wanted.filter(id=>!this.document.annotations.find(a=>a.id===id)?.locked);this.copy();return this.remove();}finally{this.selected=wanted.filter(id=>this.document.annotations.some(a=>a.id===id));}}
  paste(context){if(!this.clipboard.length)return false;const rows=this.clipboard.map(a=>({...clone(a),id:crypto.randomUUID(),tree_index:context.tree_index,tree_name:context.tree_name,locked:false,points:a.points.map(p=>[p[0]+10,p[1]+10])}));this.commit(v=>v.annotations.push(...rows));this.selected=rows.map(a=>a.id);return true;}
  undo(){if(!this.past.length)return false;this.future.push(this.document);this.document=this.past.pop();this.revision++;this.selected=[];return true;}
  redo(){if(!this.future.length)return false;this.past.push(this.document);this.document=this.future.pop();this.revision++;this.selected=[];return true;}
