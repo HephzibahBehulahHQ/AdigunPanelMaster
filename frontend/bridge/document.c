@@ -51,7 +51,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_document_state(void){
  out=cJSON_PrintUnformatted(root);cJSON_Delete(root);return out;
 }
 static int shown_editor=-1;
-EMSCRIPTEN_KEEPALIVE int pm_document_close_editor(void){OG_CloseViewportByName("DocumentEditor");OG_CloseViewportByName("TitleBlockEditor");shown_editor=-1;return 1;}
+EMSCRIPTEN_KEEPALIVE int pm_document_close_editor(void){for(int i=0;i<5;i++){OG_Viewport *v=OG.viewportsToShow[i];if(v&&(!strcmp(v->title,"DocumentEditor")||!strcmp(v->title,"DocumentEditor_Canvas")||!strcmp(v->title,"TitleBlockEditor")||!strcmp(v->title,"TitleBlockEditor_Canvas")))OG.viewportsToShow[i]=NULL;}OG_CloseViewportByName("DocumentEditor");OG_CloseViewportByName("TitleBlockEditor");shown_editor=-1;return 1;}
 EMSCRIPTEN_KEEPALIVE int pm_document_resize_editor(void){
  if(shown_editor<0)return 0;OG_Viewport *v=OG_GetViewportByName(shown_editor?"TitleBlockEditor":"DocumentEditor");if(!v||!v->layout)return 0;
  int w=GetScreenWidth()-28,h=GetScreenHeight()-178;if(w<100)w=100;if(h<16)h=16;v->pos=(Vector2){14,130};v->layout->size=(Vector2){w,h};v->noTitleBar=true;v->noBorder=true;v->hideCmd=true;v->resizable=false;OG_ResizeViewport(v,w,1);return 1;
