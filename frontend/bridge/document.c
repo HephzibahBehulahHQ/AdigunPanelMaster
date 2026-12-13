@@ -51,12 +51,13 @@ EMSCRIPTEN_KEEPALIVE const char *pm_document_state(void){
  out=cJSON_PrintUnformatted(root);cJSON_Delete(root);return out;
 }
 static int shown_editor=-1;
-EMSCRIPTEN_KEEPALIVE int pm_document_close_editor(void){OG_CloseViewportByName("DocumentEditor");OG_CloseViewportByName("TitleBlockEditor");shown_editor=-1;return 1;}
+static int restore_workspace=0;
+EMSCRIPTEN_KEEPALIVE int pm_document_close_editor(void){for(int i=0;i<5;i++){OG_Viewport *v=OG.viewportsToShow[i];if(v&&(!strcmp(v->title,"DocumentEditor")||!strcmp(v->title,"DocumentEditor_Canvas")||!strcmp(v->title,"TitleBlockEditor")||!strcmp(v->title,"TitleBlockEditor_Canvas")))OG.viewportsToShow[i]=NULL;}OG_CloseViewportByName("DocumentEditor");OG_CloseViewportByName("TitleBlockEditor");if(restore_workspace){OG_OpenViewportByName("Workspace");OG_OpenViewportByName("Workspace_Main");}restore_workspace=0;shown_editor=-1;return 1;}
 EMSCRIPTEN_KEEPALIVE int pm_document_resize_editor(void){
  if(shown_editor<0)return 0;OG_Viewport *v=OG_GetViewportByName(shown_editor?"TitleBlockEditor":"DocumentEditor");if(!v||!v->layout)return 0;
  int w=GetScreenWidth()-28,h=GetScreenHeight()-178;if(w<100)w=100;if(h<16)h=16;v->pos=(Vector2){14,130};v->layout->size=(Vector2){w,h};v->noTitleBar=true;v->noBorder=true;v->hideCmd=true;v->resizable=false;OG_ResizeViewport(v,w,1);return 1;
 }
-EMSCRIPTEN_KEEPALIVE int pm_document_show_editor(int kind){if(kind<0||kind>1||(kind==0&&mainDocument.pagesQ<1)||(kind==1&&!activeTitleBlock))return 0;pm_document_close_editor();shown_editor=kind;pm_document_resize_editor();OG_OpenViewportByName(kind?"TitleBlockEditor":"DocumentEditor");OG_OpenViewportByName(kind?"TitleBlockEditor_Canvas":"DocumentEditor_Canvas");return 1;}
+EMSCRIPTEN_KEEPALIVE int pm_document_show_editor(int kind){if(kind<0||kind>1||(kind==0&&mainDocument.pagesQ<1)||(kind==1&&!activeTitleBlock))return 0;OG_Viewport *workspace=OG_GetViewportByName("Workspace");int was_open=restore_workspace||(workspace&&!workspace->hidden);pm_document_close_editor();for(int i=0;i<5;i++){OG_Viewport *v=OG.viewportsToShow[i];if(v&&(!strcmp(v->title,"Workspace")||!strcmp(v->title,"Workspace_Main")))OG.viewportsToShow[i]=NULL;}OG_CloseViewportByName("Workspace");restore_workspace=was_open;shown_editor=kind;pm_document_resize_editor();OG_OpenViewportByName(kind?"TitleBlockEditor":"DocumentEditor");OG_OpenViewportByName(kind?"TitleBlockEditor_Canvas":"DocumentEditor_Canvas");return 1;}
 EMSCRIPTEN_KEEPALIVE int pm_document_add_dimensions(int tree_index){
  if(tree_index<0||tree_index>=treeListQ)return 0;SurfaceTree *t=treeList[tree_index];if(t->annotationsQ>9998)return 0;
  Anchor *top=GetAnchorByName(t,"TopMost"),*bottom=GetAnchorByName(t,"BottomMost"),*left=GetAnchorByName(t,"LeftMost"),*right=GetAnchorByName(t,"RightMost");if(!top||!bottom||!left||!right||top->type!=bottom->type||left->type!=right->type)return 0;
@@ -71,3 +72,4 @@ EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_bounds(void){
 EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_point(double x,double y){
  static char out[128];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");if(!v||!position(x,y))return "null";Vector2 p=GetWorldToScreen2D((Vector2){x,y},v->camera);p.x+=v->pos.x;p.y+=v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H);snprintf(out,sizeof(out),"{\"x\":%.9g,\"y\":%.9g}",p.x,p.y);return out;
 }
+EMSCRIPTEN_KEEPALIVE int pm_document_workspace_ready(void){OG_Viewport *root=OG_GetViewportByName("Workspace"),*canvas=OG_GetViewportByName("Workspace_Main");return root&&canvas&&!root->hidden&&!canvas->hidden;}
