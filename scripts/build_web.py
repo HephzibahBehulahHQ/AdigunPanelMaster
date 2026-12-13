@@ -118,6 +118,42 @@ code=code.replace(delete_anchor,'    pm_identity_deleted(s);\n'+delete_anchor)
 code='#include "surfaces.h"\nextern void pm_identity_created(Surface*);\nextern void pm_identity_deleted(Surface*);\n'+code
 derived=ROOT/'.work/web_surfaces.c';derived.write_text(code)
 sources[sources.index(str(original))]=str(derived)
+# Read-only native-format context for reviewed template transitions. Reuse the
+# original serializer directly; no temporary project save or misleading save log.
+original=VENDOR/'src/saver.c'
+code=original.read_text()
+if code.count('static cJSON *serializeTree(SurfaceTree *t)')!=1:
+    raise SystemExit('Upstream native tree serializer anchor changed')
+code += r"""
+extern const char *pm_instance_ids(void);
+extern const char *pm_uuid_for_surface(Surface *surface);
+char *AdigunSerializeLayoutContext(void) {
+    cJSON *root=cJSON_CreateObject();
+    cJSON_AddStringToObject(root,"kind","adigun-original-native-layout-context");
+    cJSON_AddStringToObject(root,"template_source",templateSourcePath);
+    cJSON_AddNumberToObject(root,"pages",mainDocument.pagesQ);
+    cJSON_AddNumberToObject(root,"title_blocks",titleBlocksQ);
+    cJSON_AddBoolToObject(root,"has_stickers",stickers!=NULL);
+    cJSON *trees=cJSON_AddArrayToObject(root,"surface_trees");
+    cJSON *sources=cJSON_AddArrayToObject(root,"instance_sources");
+    for(int i=0;i<treeListQ;i++){
+        cJSON_AddItemToArray(trees,serializeTree(treeList[i]));
+        for(int j=0;j<treeList[i]->surfacesQ;j++){
+            Surface *s=treeList[i]->linearSurfaceTree[j];if(IsSurfaceBase(s))continue;
+            cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(sources,row);
+            cJSON_AddStringToObject(row,"uuid",pm_uuid_for_surface(s));
+            cJSON_AddStringToObject(row,"source",s->sourcePath);
+        }
+    }
+    const char *ids=pm_instance_ids();
+    if(!ids){cJSON_Delete(root);return NULL;}
+    cJSON_AddStringToObject(root,"instance_ids",ids);
+    char *result=cJSON_PrintUnformatted(root);cJSON_Delete(root);return result;
+}
+"""
+derived=ROOT/'.work/web_saver.c';derived.write_text(code)
+sources[sources.index(str(original))]=str(derived)
+
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']

@@ -27,3 +27,10 @@ EMSCRIPTEN_KEEPALIVE const char *pm_native_ui_snapshot(void) {
     }
     output=cJSON_PrintUnformatted(root);cJSON_Delete(root);return output;
 }
+
+/* Full original native tree fields (not just display geometry); intended for
+   layout-only template review, with document/media presence recorded as blockers. */
+extern char *AdigunSerializeLayoutContext(void);
+EMSCRIPTEN_KEEPALIVE const char *pm_native_layout_context(void) {
+    static char *output;free(output);output=AdigunSerializeLayoutContext();return output;
+}
