@@ -12,7 +12,7 @@ Actual browser tests create the metal-template mounting panel through the visibl
 
 ## In progress — reviewed component property edits
 
-Branch feat/component-property-edits extends the existing atomic topology transaction with update_component: an exact expected component and replacement with the same identity. Native assignments and connections are retained; dangling terminals reject without cascades. Kind changes on bound components require explicit unbinding and review. Local 59-test suite passes, including exact browser/Python proposal/approval/undo equality and actual CLI property editing. The Studio editing control is not yet integrated or validated; this work is not merged/live. Current public release below is unchanged.
+Branch feat/component-property-edits extends the existing atomic topology transaction with update_component: an exact expected component and replacement with the same identity. Native assignments and connections are retained; dangling terminals reject without cascades. Kind changes on bound components require explicit unbinding and review. Local 59-test suite passes, including exact browser/Python proposal/approval/undo equality and actual CLI property editing. Electrical authoring now has an Edit component properties operation with explicit existing-component selection, read-only identity, current-source inspection, editable declared kind/terminals/current and source citation, plus optional explicit unbinding. Four labels/locales are present. Actual-browser acceptance is still pending; this work is not merged/live. Current public release below is unchanged.
 
 ## Done — cited native UUID assignment authoring
 

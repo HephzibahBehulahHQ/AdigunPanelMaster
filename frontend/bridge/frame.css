@@ -33,3 +33,5 @@ body{display:block;position:relative;background:#070e1f}canvas{position:absolute
 #start-card{top:auto;bottom:54px;width:max-content;max-width:calc(100% - 112px);padding:4px}#start-heading{display:none}body.start-empty .native-dock{display:none}@media(max-height:420px){#start-card{top:auto;bottom:54px;width:max-content;padding:4px}}
 
 #assignment-form{display:grid;gap:8px}#assignment-panel input,#assignment-panel select{box-sizing:border-box;min-width:0;min-height:44px;width:100%;padding:10px;border:1px solid #33536a;border-radius:6px;background:#102234;color:#e3edf4;font:inherit}#assignment-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11px monospace}#assignment-panel[data-theme=light] input,#assignment-panel[data-theme=light] select{background:#fff;color:#102234}#assignment-close{width:44px;flex-shrink:0}#assignment-panel p{overflow-wrap:anywhere;line-height:1.5}
+
+#topology-current-properties{white-space:pre-wrap;overflow-wrap:anywhere;font:11px monospace}#topology-property-unbind{width:24px;height:24px}
