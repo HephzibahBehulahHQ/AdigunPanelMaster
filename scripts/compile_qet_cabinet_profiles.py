@@ -75,7 +75,7 @@ def compile_bank(output):
             w,h=(xmax-xmin)*SCALE,(ymax-ymin)*SCALE
             if abs(w-record['widthMm'])>.1 or abs(h-record['heightMm'])>.1:raise ValueError('Source view axes/bounds do not match declared width and height')
             if w>record['widthMm']+.002 or h>record['heightMm']+.002:raise ValueError('Source geometry exceeds nominal native bounds')
-            material={'qet_path':entry['path'],'qet_sha256':entry['sha256'],'dimension_record':record,'conversion':'qet-front-linework-v1','source_units_per_mm':2}
+            material={'qet_path':entry['path'],'qet_sha256':entry['sha256'],'dimension_record':record,'conversion':'qet-front-linework-v1','converter_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'source_units_per_mm':2}
             identity='APM_DETAIL_'+hashlib.sha256(rfc8785.dumps(material)).hexdigest()[:40]
             native_points=[];lookup={};native_lines=[]
             def point(p):
@@ -86,7 +86,7 @@ def compile_bank(output):
                 x,y=point(a),point(b)
                 if x!=y:native_lines.append({'A':x,'B':y})
             if not 20<=len(native_points)<=10000 or len(native_lines)>20000:raise ValueError('Native geometry budget exceeded')
-            body={'version':0,'type':0,'id':identity,'width':record['widthMm'],'height':record['heightMm'],'skin':{'points':native_points,'LOD':[{'zoom':0,'lines':native_lines}]},'adigun_detailed_source':{'source_sha256':entry['sha256'],'identity_material':material,'license':'CC-BY-3.0','geometry':'Illustrative source front linework; not manufacturer-exact CAD','verified_cutouts':False,'verified_terminal_locations':False,'electrical_execution':False}}
+            body={'version':0,'type':0,'id':identity,'width':record['widthMm'],'height':record['heightMm'],'skin':{'points':native_points,'LOD':[{'zoom':0,'lines':native_lines}]},'adigun_detailed_source':{'source_sha256':entry['sha256'],'identity_material':material,'license':'CC-BY-3.0','source_notice':''.join(root.find('informations').itertext()) if root.find('informations') is not None else 'QElectroTech contributors; see ELEMENTS.LICENSE','geometry':'Illustrative source front linework; not manufacturer-exact CAD','verified_cutouts':False,'verified_terminal_locations':False,'electrical_execution':False}}
             (output/(identity+'.mwc')).write_bytes(rfc8785.dumps(body))
             accepted.append({'id':identity,'file':identity+'.mwc','label':'WAGO '+code,'source_sha256':entry['sha256'],'width':record['widthMm'],'height':record['heightMm'],'source_depth':record['depthMm'],'qet_path':entry['path'],'segments':len(native_lines),'points':len(native_points)})
         except ValueError as error:deferred.append({'order_code':code,'qet_path':entry['path'],'reason':str(error)})

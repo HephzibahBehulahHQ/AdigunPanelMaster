@@ -146,6 +146,7 @@ qet_parts=[]
 for row in qet_report['accepted']:
     profile=json.loads((qet_assets/row['file']).read_text())
     qet_parts.append({**row,'skin':profile['skin'],'source':profile['adigun_detailed_source']})
+(OUT/'qet-ELEMENTS.LICENSE.txt').write_bytes((ROOT/'catalogue/qelectrotech/upstream/ELEMENTS.LICENSE').read_bytes())
 (OUT/'qet-cabinet-index.json').write_text(json.dumps({'format':'adigun-qet-cabinet-index-v1','units':'mm','parts':qet_parts},separators=(',',':'))+'\n')
 source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 manifest = {'kind':'panelmaster-webassembly','source_commit':source_commit,'upstream_revision':'4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1','scope':'Development browser build; not complete service/release acceptance','files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.iterdir() if p.is_file() and p.name!='build.json'}}
