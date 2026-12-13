@@ -68,3 +68,5 @@ body.menu-open nav{z-index:40}
 @media(min-width:1000px) and (min-height:500px){body.start-empty.review-open #start-card{display:flex}}
 
 #starter-catalog-tools{display:flex;gap:6px;min-width:0}#starter-catalog-tools>input,#starter-catalog-tools>select{flex:1;min-width:0;width:50%;box-sizing:border-box;min-height:44px;margin:6px 0 12px;padding:8px;background:var(--review-card);color:var(--review-fg);border:1px solid var(--review-border);border-radius:6px;font:inherit}#starter-panel{color-scheme:dark}#starter-panel[data-theme=light]{color-scheme:light}
+
+@media(max-width:700px),(max-height:420px){body.start-empty nav #action-status{display:none}}
