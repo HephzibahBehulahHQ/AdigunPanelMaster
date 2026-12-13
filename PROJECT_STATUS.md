@@ -2,6 +2,14 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## Latest publication and component-source direction
+
+PR #48 repair source46141cdf9cb865d87b0484aab553cb04f738fc1a passed all five release jobs in49112873160. Publication7b282b2529782d64640ac1421818bfec1bc27f98 and independent normal-TLS readback verified all58files with zero mismatches; public browser tasks passed. This is the source-backed terminal-envelope increment, not the full videos. PR #49 merged the completed populated-layout increment atf6b3be66dc9340fbc08d27c9f57d9dc270697101; its merged-source release gate49115826583 is running. Do not treat that increment as live until public verification finishes.
+
+The owner rejected generic/placeholder components and requested our library use real named components from open sources. QElectroTech source1fa041ee921cc15c2a50d003eeed0653456ee261 pins its separate elements collection toc74a97a96baf055309b4976e2c2ce9506f621cb5. That collection has9028.elmt definitions, not9028adopted/ready physical CAD parts. The separate element CC-BY3licence/attribution and no-ML-training clause are retained; program GPLcode is not being copied. Named electrical symbols, ports and cabinet-front graphics are being audited for actual schema/source/dimensions. Drawing units must not be relabelled physical millimetres. Actual named industrial geometry research continues; no fictional Adigun example device families are being created as substitutes.
+
+Current root candidate branch feat/native-document-model-integration combines cabinet, strict document/PDF storage, clear-rights detailed source models and native inventory. Local72Python tests plus native ZIP/document/inventory Node contracts pass. Original agent branches/local commits and all proof are preserved. Native document viewport/hover-focus recovery and combined compiled Studio/3D acceptance remain gated. CLI API token expired; connected GitHub reads and normal git transport remain usable, so no user credential request is needed.
+
 ## Active integration and division of labour
 
 The owner reaffirmed the complete VIDEO_REFERENCE_REVIEW.md and OWNER_BUILD_PROMPT.md scope and explicitly requested division of labour. No reduction to terminal outlines or a similar-looking interface is authorized. Root coordinates integration/release on feat/video-workflow-integration. The first coordinator candidate failed the existing wide paired-connection inspector test; its source is retained and a compatibility correction is under validation, without weakening that assertion; separate recoverable worktrees/branches isolate the following unfinished increments.
