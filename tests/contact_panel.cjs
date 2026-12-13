@@ -43,5 +43,5 @@ module.exports=async({page,frame,geometry})=>{
  }
  await page.setViewportSize({width:1280,height:800});await frame.locator('#contact-title').press('Escape');assert.equal(await frame.locator('#contact-panel').isVisible(),false);assert.equal(await frame.locator('#project-menu').evaluate(el=>el===document.activeElement),true);
  assert.deepEqual((await capture()).geometry,geometry);
- await importDesign('.work/review-first.design.json');await frame.locator('#graph-review').click();const[chooser]=await Promise.all([page.waitForEvent('filechooser'),frame.locator('#review-import').click()]);await chooser.setFiles('.work/review-first.design-report.json');await frame.locator('#review-panel[aria-busy="false"]').waitFor();await frame.locator('#review-close').click();
+ await importDesign('.work/review-first.design.json');assert.equal(await frame.locator('#contact-document').inputValue(),'','New documents do not inherit another design citation draft');await frame.locator('#graph-review').click();const[chooser]=await Promise.all([page.waitForEvent('filechooser'),frame.locator('#review-import').click()]);await chooser.setFiles('.work/review-first.design-report.json');await frame.locator('#review-panel[aria-busy="false"]').waitFor();await frame.locator('#review-close').click();
 };
