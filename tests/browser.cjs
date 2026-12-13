@@ -100,7 +100,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const [download]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'snapshot')]);
  const saved=await download.path();assert.deepEqual(JSON.parse(fs.readFileSync(saved,'utf8')),native);
  await page.locator('.studio-status a[href="#home"]').click();
- await page.locator('#home').waitFor();await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
+ await page.locator('#home').waitFor();await page.locator('.intro .actions a[href="#studio"]').click();await page.locator('#studio').waitFor();
  const retained=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.deepEqual(retained,native,'Landing/Studio navigation must preserve mounted native work');
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
