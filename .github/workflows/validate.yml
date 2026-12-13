@@ -185,6 +185,8 @@ jobs:
             .work/native-identity-lifecycle.json
             .work/native-snapshot.json
             .work/native-reopened-snapshot.json
+            .work/source-catalogue-ui-report.json
+            .work/source-catalogue-ui.zip
             .work/source-catalogue-native-report.json
             .work/source-catalogue-all.zip
             .work/webkit-topology-report.json
