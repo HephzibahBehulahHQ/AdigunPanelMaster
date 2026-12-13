@@ -1,5 +1,5 @@
 {
-  "source_commit": "661b3b7346e8dddb80bd0d7bfe0c62c05a627a10",
+  "source_commit": "229a94c86bf6ecf0b782f8eaaff393250951c75b",
   "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
   "scope": "Unbranded upstream startup/File-menu smoke; not final product GUI/workflow acceptance"
 }
