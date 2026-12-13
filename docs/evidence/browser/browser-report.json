@@ -22,7 +22,7 @@
       "passed": true
     }
   ],
-  "passed": true,
+  "passed": false,
   "native_runtime_initialized": true,
   "visible_project_start": {
     "passed": true,
@@ -99,7 +99,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "7ae1cc8c-00ca-4174-b147-00003850724a"
+    "restored_uuid": "2836c584-7314-4c1a-9455-7a69a8c4adb5"
   },
   "native_instance_identity": {
     "passed": true,
@@ -107,7 +107,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "7ae1cc8c-00ca-4174-b147-00003850724a",
+        "uuid": "2836c584-7314-4c1a-9455-7a69a8c4adb5",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -154,31 +154,5 @@
     "python_browser_receipts_and_csv_equal": true,
     "source_replay": true,
     "authored_and_native_data_preserved": true
-  },
-  "visible_engineering_workflow": {
-    "passed": true,
-    "computed_fail_correct_pass_undo": true,
-    "source_linked_exports": true,
-    "native_preservation": true
-  },
-  "native_layout": {
-    "passed": true,
-    "two_point_drawing_and_cancel": true,
-    "real_anchors_and_hierarchy": true,
-    "physical_dimensions_and_uuid_save_reopen": true
-  },
-  "synchronized_connection_view": {
-    "passed": true,
-    "approved_changes_and_undo": true,
-    "svg_and_terminal_inventory": true,
-    "inspection_preserves_data": true
-  },
-  "topology_authoring": {
-    "passed": true,
-    "blank_to_connected": true,
-    "explicit_removal_undo": true,
-    "compiled_connections_verified": true,
-    "zip_roundtrip": true,
-    "native_geometry_and_bytes_preserved": true
   }
 }
