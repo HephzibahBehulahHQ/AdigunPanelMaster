@@ -257,6 +257,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./topology_panel.cjs')({context,base,errors});
  await require('./native_layout_tools.cjs')({context,base});
  await require('./engineering_workflow.cjs')({context,base,errors});
+ await require('./native_pointer_editing.cjs')({context,base,errors});
  await require('./populated_cabinet.cjs')({context,base,errors});
  await require('./source_catalogue_ui.cjs')({context,base,errors});
  await require('./source_catalogue_native.cjs')({context,base,errors});

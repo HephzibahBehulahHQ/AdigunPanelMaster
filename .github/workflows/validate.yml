@@ -187,6 +187,8 @@ jobs:
             .work/native-reopened-snapshot.json
             .work/source-catalogue-ui-report.json
             .work/source-catalogue-ui.zip
+            .work/native-pointer-editing-report.json
+            .work/native-pointer-editing.zip
             .work/populated-cabinet-report.json
             .work/populated-cabinet.zip
             .work/source-catalogue-native-report.json
