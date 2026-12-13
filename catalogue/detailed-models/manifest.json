@@ -1,0 +1,140 @@
+{
+  "format": "adigun-detailed-source-models-v1",
+  "upstream_repository": "https://github.com/FreeCAD/FreeCAD-library",
+  "upstream_commit": "abe9eaf5243196137c68b25dda740b30dae6a423",
+  "asset_license_file": "sources/freecad/LICENSE-Assets.txt",
+  "parts": [
+    {
+      "id": "EZ9F16110",
+      "category": "breaker",
+      "file": "EZ9F16110.step.gz",
+      "upstream_path": "Electrical Parts/Breakers/Schneider_EZ9F16110_MCB/Schneider_EZ9F16110_MCB.step",
+      "upstream_blob_sha1": "2787e2f2c286916695fdddc37cfeec4cedda4110",
+      "source_sha256": "58325292174a9bdb2d1d7397c930e6c5230701db28e7b55f7f85e33cdf79c604",
+      "source_bytes": 117417,
+      "compression": "gzip",
+      "source_history_author": "Charles Fox",
+      "source_history_commit": "6ca91d1dc7aeedc40d40b4d37e65163b332941db",
+      "license": "CC-BY-3.0",
+      "reviewed_model_bounds_mm": [
+        18,
+        83.5,
+        72
+      ],
+      "reviewed_solids": 5,
+      "projection_direction": [
+        0,
+        0,
+        1
+      ],
+      "limitations": "Independent community approximation: 18\u00d782\u00d772 mm nominal body; the model clip extends the Y bounds to 83.5 mm. Screw locations, wire openings, clip and profile detail include estimates.",
+      "capabilities": {
+        "community_detailed_geometry": true,
+        "manufacturer_exact_geometry": false,
+        "verified_cutouts": false,
+        "verified_terminal_locations": false,
+        "electrical_execution": false,
+        "native_placement_tested": false
+      }
+    },
+    {
+      "id": "IRM-60-ST",
+      "category": "power-supply",
+      "file": "IRM-60-ST.step.gz",
+      "upstream_path": "Electrical Parts/Power Supplies/IRM-60 ST series power supply/IRM-60 ST power supply.step",
+      "upstream_blob_sha1": "d141a5a984560ed1da305b1a35f79658768504c1",
+      "source_sha256": "9f84ef45e24e32bd9c1b0b2491df16170d9c8c15f42de88f41c86fa38412057a",
+      "source_bytes": 1250047,
+      "compression": "gzip",
+      "source_history_author": "WladIMirG",
+      "source_history_commit": "6f071a4bab37fff7784092548e6dbff21499b751",
+      "license": "CC-BY-3.0",
+      "reviewed_model_bounds_mm": [
+        52,
+        109,
+        33.5
+      ],
+      "reviewed_solids": 1,
+      "projection_direction": [
+        0,
+        0,
+        1
+      ],
+      "limitations": "Community STEP model for Mean Well IRM-60 ST. Bounds are measured from this asset, not independently verified manufacturer fit/cutout data. Voltages share the mechanical model; no voltage variant is inferred.",
+      "capabilities": {
+        "community_detailed_geometry": true,
+        "manufacturer_exact_geometry": false,
+        "verified_cutouts": false,
+        "verified_terminal_locations": false,
+        "electrical_execution": false,
+        "native_placement_tested": false
+      }
+    },
+    {
+      "id": "LAY37-emergency-button",
+      "category": "button",
+      "file": "LAY37-emergency-button.step.gz",
+      "upstream_path": "Electrical Parts/Electrical Switches/EmergencyButton-Disk_LAY37.step",
+      "upstream_blob_sha1": "aa18717a1734b574f41ef3bcbb98fd8e7c102dc4",
+      "source_sha256": "72429e36faa736a3bd863292944d296f86491631824cb9203664fddb1b696cfd",
+      "source_bytes": 15019946,
+      "compression": "gzip",
+      "source_history_author": "WladIMirG",
+      "source_history_commit": "6f071a4bab37fff7784092548e6dbff21499b751",
+      "license": "CC-BY-3.0",
+      "reviewed_model_bounds_mm": [
+        58,
+        58,
+        76.5
+      ],
+      "reviewed_solids": 10,
+      "projection_direction": [
+        0,
+        0,
+        1
+      ],
+      "limitations": "Community LAY37 emergency-button assembly with disk. Bounds come from the STEP asset. No verified mounting bore, contact block, terminal map or electrical rating is inferred.",
+      "capabilities": {
+        "community_detailed_geometry": true,
+        "manufacturer_exact_geometry": false,
+        "verified_cutouts": false,
+        "verified_terminal_locations": false,
+        "electrical_execution": false,
+        "native_placement_tested": false
+      }
+    },
+    {
+      "id": "DIN-rail",
+      "category": "mounting-hardware",
+      "file": "DIN-rail.step.gz",
+      "upstream_path": "Mechanical Parts/Mountings/DIN rail EN60715/din_rail.step",
+      "upstream_blob_sha1": "815c30a4f8952adb83b689d1d2b26f20bbe70fb9",
+      "source_sha256": "b0fc1c394788449b7477b3c75fdc326639620a005696a9e111cb7458120a3f38",
+      "source_bytes": 40713,
+      "compression": "gzip",
+      "source_history_author": "Charles Fox",
+      "source_history_commit": "4ac697daeacaff35e43889cff6da0816ebd91d6f",
+      "license": "CC-BY-3.0",
+      "reviewed_model_bounds_mm": [
+        100,
+        35,
+        7.5
+      ],
+      "reviewed_solids": 1,
+      "projection_direction": [
+        0,
+        0,
+        1
+      ],
+      "limitations": "Community fixed 100 mm rail sample. Do not treat it as a new parametric rail or infer a certified rail profile; the existing native extensible rail remains separate.",
+      "capabilities": {
+        "community_detailed_geometry": true,
+        "manufacturer_exact_geometry": false,
+        "verified_cutouts": false,
+        "verified_terminal_locations": false,
+        "electrical_execution": false,
+        "native_placement_tested": false
+      }
+    }
+  ]
+}
