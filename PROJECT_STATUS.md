@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — browser contact editor
 
-Branch feat/studio-contact-editor adds a matching browser contact-edit engine with isolated caller data and serialized asynchronous edits. Local 36-test suite passes, including exact Python/JavaScript proposal, approval and undo equality and rejection of a concurrent stale undo. A closed-by-default floating Studio form and guarded project-state commits are implemented locally, with cited preview/approval/cancel/undo and four control languages. Browser tests now exercise actual preview/cancel/approve/undo, exported design checks in the independent Python drainage engine, native geometry equality, four languages, viewport bounds and Escape focus. CI and persistent history are pending. It is not merged or deployed.
+Branch feat/studio-contact-editor adds a matching browser contact-edit engine with isolated caller data and serialized asynchronous edits. Local 36-test suite passes, including exact Python/JavaScript proposal, approval and undo equality and rejection of a concurrent stale undo. A closed-by-default floating Studio form and guarded project-state commits are implemented locally, with cited preview/approval/cancel/undo and four control languages. Browser tests now exercise actual preview/cancel/approve/undo, exported design checks in the independent Python drainage engine, approved ZIP save/fresh-tab reopen with exact design/native bytes, native geometry equality, four languages, viewport bounds and Escape focus. CI and persistent history are pending. It is not merged or deployed.
 
 ## In progress — approved contact-edit engine
 

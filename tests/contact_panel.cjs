@@ -15,6 +15,19 @@ module.exports=async({page,frame,geometry})=>{
  await frame.locator('#contact-preview').click();await frame.locator('#contact-proposal').waitFor();await frame.locator('#contact-approve').click();
  await frame.locator('#contact-status').filter({hasText:'Contact change applied'}).waitFor();assert.equal(await frame.locator('#contact-undo').isEnabled(),true);
  const[approvedDownload]=await Promise.all([page.waitForEvent('download'),action('export-design')]);await approvedDownload.saveAs('.work/contact-approved.json');
+
+ const[editedProject]=await Promise.all([page.waitForEvent('download'),action('save-project')]);await editedProject.saveAs('.work/contact-approved-project.zip');
+ const archive=require('../frontend/bridge/package.js'),saved=await archive.verify(archive.unpack(new Uint8Array(fs.readFileSync('.work/contact-approved-project.zip'))));
+ assert.deepEqual(Buffer.from(saved.files.get(archive.DESIGN_FILE)),fs.readFileSync('.work/contact-approved.json'),'ZIP stores the actual approved design');
+ const prior=archive.unpack(new Uint8Array(fs.readFileSync('.work/native-roundtrip.zip')));
+ for(const[name,bytes]of prior)if(/[.](mwa|mwt|mwc)$/.test(name))assert.deepEqual(saved.files.get(name),bytes,'Logical edit preserves original native file bytes');
+ const reopenedPage=await page.context().newPage();reopenedPage.setDefaultTimeout(15000);const failures=[];reopenedPage.on('pageerror',error=>failures.push(error.message));
+ await reopenedPage.goto(page.url());const reopenedFrame=reopenedPage.frameLocator('#cad');await reopenedFrame.locator('#status').waitFor({state:'hidden',timeout:90000});
+ const[openChooser]=await Promise.all([reopenedPage.waitForEvent('filechooser'),(async()=>{await reopenedFrame.locator('#project-menu').click();await reopenedFrame.locator('#open-project').click();})()]);await openChooser.setFiles('.work/contact-approved-project.zip');
+ await reopenedFrame.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
+ assert.deepEqual(Buffer.from(await reopenedFrame.locator('body').evaluate(()=>Array.from(AdigunElectricalProject.exportBytes()))),fs.readFileSync('.work/contact-approved.json'));
+ assert.deepEqual(await reopenedFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),geometry);
+ assert.equal(await reopenedFrame.locator('#contact-panel').isVisible(),false,'Reopening keeps the editing form closed');assert.deepEqual(failures,[]);await reopenedPage.close();
  assert.deepEqual((await capture()).geometry,geometry,'Logical edit does not alter native geometry');
  await frame.locator('#contact-undo').click();await frame.locator('#contact-status').filter({hasText:'Previous contact data restored'}).waitFor();
  const[undoneDownload]=await Promise.all([page.waitForEvent('download'),action('export-design')]);await undoneDownload.saveAs('.work/contact-undone.json');
