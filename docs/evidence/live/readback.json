@@ -1,10 +1,11 @@
 {
   "url": "https://adigunpanelmaster.hephzibahbehulah.com/",
-  "source_commit": "799c47b325a539ad9e20e46d8e74c0bb4a927d4a",
+  "source_commit": "d72512f454fba211e92b3043973c8c03a924db1f",
   "verified_files": 26,
   "failed_files": [],
   "tls": "Default certificate validation; no bypass",
   "scope": "Live package bytes; browser task verification is a separate step",
-  "published_commit": "57db90d4fad24f3b0b15bfb1c86ce63ce269b5b3",
-  "main_validation_run": 49050540183
+  "published_commit": "0d97297f29c1d5d4e56e5b146c5fe3e4a4a58e53",
+  "main_validation_run": 49051127669,
+  "live_browser_scope": "Public site reached; mobile loading-status layout regression found; hotfix pending"
 }
