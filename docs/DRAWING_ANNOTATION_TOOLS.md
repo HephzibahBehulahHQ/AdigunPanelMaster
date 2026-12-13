@@ -94,6 +94,12 @@ for this editor's SVG, not an arbitrary third-party SVG importer.
 `node tests/drawing_annotation_model.cjs` passes genuine geometric/style/history/
 clipboard/source validation and malformed replacement tests. Independent Python
 XML parsing accepts all generated primitive types and escaped Unicode text.
+Exact source616a274 passed a real publishedf6 native-engine overlay check for
+imported markup camera projection, real viewport resize/Fit and unchanged native
+geometry/UUIDs, with errors[]. Its source SHA-bound report and inspected capture
+are in docs/evidence/drawing-annotations/616a274. Interactive drawing correctly
+stays disabled on that old engine; this is not new compiled-C acceptance.
+
 C -Wall/-Wextra/-Werror syntax passes against the actual native headers with
 the existing harmless Emscripten annotation macro stub. These checks do **not**
 establish compiled native UI success.

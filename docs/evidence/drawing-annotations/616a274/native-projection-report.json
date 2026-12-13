@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "scope": "Published f6 real C with local annotation source overlay; imported markup view/projection/native preservation only. New drawing input/ZIP not established.",
+  "source": "f6b3be66dc9340fbc08d27c9f57d9dc270697101",
+  "nativeGeometryAndUuidPreserved": true,
+  "actualCameraProjectionChanged": true,
+  "errors": [],
+  "local_source_files_sha256": {
+    "frontend/bridge/drawing-annotation-model.js": "5a8e28a4c9ed1f233035a43acca5fd4a4ecdd3f7e48fc77be848bc708f6295c6",
+    "frontend/bridge/drawing-annotations.js": "a7bf014bb38f1dafae221ec6aacd8b062a3e1b21e95fd3f15f5ed8e85285e2ed",
+    "frontend/bridge/drawing-annotations.css": "fc65b82f906d17a02070e0d478eacbf031e898335aee08e3437c66055f813ab7",
+    "frontend/bridge/drawing-annotation-input.c": "35fec676dcf359e55166035ae0d8316f73f7e04ff5e0af4b3c27e950af37fbce"
+  },
+  "source_checkpoint": "616a274081ae3a79a29a0e93f7fd54f9416c6667",
+  "not_established": [
+    "compiled new drawing input",
+    "genuine new drawing toolbar pointer creation",
+    "native project ZIP annotation restoration"
+  ]
+}
