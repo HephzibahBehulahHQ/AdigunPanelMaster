@@ -5,7 +5,7 @@ function aggregate(core,receipts){
  const required=Object.keys(manifest.groups),results={};
  const validCore=core?.core_passed===true&&core?.native_expected===true&&typeof core.run_id==='string'&&core.run_id.length>0&&same(core.required_native_suites,required);
  for(const name of required){const receipt=receipts[name],group=manifest.groups[name];
-  const valid=validCore&&receipt?.run_id===core.run_id&&receipt?.base_url===core.base_url&&receipt?.acceptance_label===core.acceptance_label&&receipt?.suite===name&&receipt?.passed===true&&receipt?.budget_seconds===group.budget_seconds&&same(receipt?.required_modules,group.modules)&&Array.isArray(receipt?.modules)&&receipt.modules.length===group.modules.length&&receipt.modules.every((row,index)=>row.name===group.modules[index]&&row.passed===true&&Number.isFinite(row.elapsed_ms)&&row.elapsed_ms>=0);
+  const valid=validCore&&receipt?.run_id===core.run_id&&receipt?.base_url===core.base_url&&receipt?.acceptance_label===core.acceptance_label&&receipt?.suite===name&&receipt?.passed===true&&receipt?.budget_seconds===group.budget_seconds&&Number.isFinite(receipt.elapsed_ms)&&receipt.elapsed_ms>=0&&receipt.elapsed_ms<=group.budget_seconds*1000&&same(receipt?.required_modules,group.modules)&&Array.isArray(receipt?.modules)&&receipt.modules.length===group.modules.length&&receipt.modules.every((row,index)=>row.name===group.modules[index]&&row.passed===true&&Number.isFinite(row.elapsed_ms)&&row.elapsed_ms>=0);
   results[name]=valid?receipt:{suite:name,passed:false,status:receipt?'failed_or_stale':'pending'};
  }
  const complete=validCore&&required.every(name=>results[name].passed===true);
