@@ -1,6 +1,6 @@
 # Detailed model integration patch (integrator-owned shared files)
 
-This branch owns only new detailed model assets, converter/staging helpers, bridge modules and focused tests. Root/other agents own shared files; apply the following additive changes there without removing current modules.
+The runtime bank currently permits only EZ9F16110 and DIN-rail. IRM-60-ST and LAY37 are quarantined; do not stage or distribute their geometry. The staging helper has an explicit allowlist, source-policy checks and stale derived-file cleanup. This branch owns only new detailed model assets, converter/staging helpers, bridge modules and focused tests. Root/other agents own shared files; apply the following additive changes there without removing current modules.
 
 1. In `scripts/build_web.py`, stage before the emcc command: `from stage_detailed_models import stage_detailed_models` (scripts path is already available when this script runs); call `detailed_assets = stage_detailed_models(OUT, ROOT/'.work/detailed-native')`. The helper requires only Python stdlib and checked generated assets, never CadQuery at normal web-build/runtime.
 2. Add `frontend/bridge/detailed-models.c` to emcc sources, preserving all current bridge sources. Add `--preload-file <detailed_assets>@/panelmaster/components/detailed` to the emcc inputs, preserving current preloads. Copy `detailed-models.js`, `detailed-models-renderer.js` and `detailed-models.css` to `OUT` with current bridge assets. New C exports use EMSCRIPTEN_KEEPALIVE as existing bridges do.

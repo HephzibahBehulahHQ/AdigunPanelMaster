@@ -35,7 +35,8 @@
         "verified_terminal_locations": false,
         "electrical_execution": false,
         "native_placement_tested": false
-      }
+      },
+      "runtime_distribution": "allowed"
     },
     {
       "id": "IRM-60-ST",
@@ -68,7 +69,9 @@
         "verified_terminal_locations": false,
         "electrical_execution": false,
         "native_placement_tested": false
-      }
+      },
+      "runtime_distribution": "quarantined",
+      "license_review_note": "Repository LICENSE-Assets claims CC-BY-3.0 for all parts/STEP exports, but the paired FCStd Document.xml License property says All rights reserved, with blank CreatedBy. Not treated as rights-clear. Research source retained; no runtime staging."
     },
     {
       "id": "LAY37-emergency-button",
@@ -101,7 +104,9 @@
         "verified_terminal_locations": false,
         "electrical_execution": false,
         "native_placement_tested": false
-      }
+      },
+      "runtime_distribution": "quarantined",
+      "license_review_note": "Repository LICENSE-Assets claims CC-BY-3.0 for all parts/STEP exports, but the paired FCStd Document.xml License property says All rights reserved, with blank CreatedBy. Not treated as rights-clear. Research source retained; no runtime staging."
     },
     {
       "id": "DIN-rail",
@@ -134,7 +139,19 @@
         "verified_terminal_locations": false,
         "electrical_execution": false,
         "native_placement_tested": false
-      }
+      },
+      "runtime_distribution": "allowed"
     }
-  ]
+  ],
+  "runtime_distribution_policy": {
+    "allowed_source_ids": [
+      "EZ9F16110",
+      "DIN-rail"
+    ],
+    "quarantined_source_ids": [
+      "IRM-60-ST",
+      "LAY37-emergency-button"
+    ],
+    "reason": "Two older FCStd source documents retain All rights reserved metadata despite the repository-wide CC-BY-3.0 claim. Quarantine pending resolution or replacement; preserve research and source history."
+  }
 }

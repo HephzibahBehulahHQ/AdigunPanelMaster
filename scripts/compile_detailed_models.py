@@ -14,6 +14,11 @@ import math
 from pathlib import Path
 import tempfile
 
+if __package__:
+    from .detailed_model_policy import runtime_allowed
+else:
+    from detailed_model_policy import runtime_allowed
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'catalogue/detailed-models/manifest.json'
 VERSIONS = {'cadquery': '2.7.0', 'cadquery-ocp': '7.8.1.1.post1', 'rfc8785':'0.1.4'}
@@ -139,6 +144,10 @@ def compile_models(output, manifest_path=MANIFEST, only=None):
     output.mkdir(parents=True, exist_ok=True)
     results = []
     for part in manifest['parts']:
+        if not runtime_allowed(part):
+            if only and part['id'] in only:
+                raise ValueError('Quarantined or unreviewed runtime source: '+part['id'])
+            continue
         if only and part['id'] not in only:
             continue
         identity, native, mesh = convert(part, manifest, source_bytes(manifest_path, part))
@@ -147,7 +156,7 @@ def compile_models(output, manifest_path=MANIFEST, only=None):
         packed_mesh = compressed(mesh)
         (output/mesh_name).write_bytes(packed_mesh)
         n, m = json.loads(native), json.loads(mesh)
-        results.append({'source_id': part['id'], 'category': part['category'], 'native_catalog_id': identity,
+        results.append({'source_id': part['id'], 'category': part['category'], 'runtime_distribution':part['runtime_distribution'], 'native_catalog_id': identity,
                         'native_file': native_name, 'native_sha256': hashlib.sha256(native).hexdigest(),
                         'mesh_file': identity+'.mesh.json', 'mesh_source_file': mesh_name, 'mesh_sha256': hashlib.sha256(mesh).hexdigest(),
                         'mesh_source_sha256': hashlib.sha256(packed_mesh).hexdigest(),

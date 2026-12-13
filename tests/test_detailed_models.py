@@ -6,6 +6,9 @@ from pathlib import Path
 import tempfile
 import unittest
 from scripts.compile_detailed_models import MANIFEST, compile_models, source_bytes
+from scripts.detailed_model_policy import runtime_allowed
+from unittest.mock import patch
+import scripts.stage_detailed_models as staging
 
 SDK_AVAILABLE = importlib.util.find_spec('cadquery') is not None
 
@@ -24,6 +27,27 @@ class DetailedSourceIntegrityTests(unittest.TestCase):
             self.assertFalse(part['capabilities']['verified_cutouts'])
             self.assertFalse(part['capabilities']['verified_terminal_locations'])
             self.assertTrue(part['source_history_author'])
+            self.assertEqual(runtime_allowed(part),part['id'] in {'EZ9F16110','DIN-rail'})
+            if not runtime_allowed(part):self.assertIn('All rights reserved',part['license_review_note'])
+
+    def test_quarantined_sources_cannot_be_staged(self):
+        for source in ['IRM-60-ST','LAY37-emergency-button']:
+            with tempfile.TemporaryDirectory() as directory:
+                fake=Path(directory)/'generated';fake.mkdir()
+                (fake/'detailed-models.json').write_text(json.dumps({'format':'adigun-detailed-catalogue-v1','parts':[{'source_id':source,'runtime_distribution':'allowed'}]}))
+                with patch.object(staging,'GENERATED',fake):
+                    with self.assertRaisesRegex(ValueError,'Quarantined'):
+                        staging.stage_detailed_models(Path(directory)/'web',Path(directory)/'native')
+
+    def test_staging_removes_only_stale_derived_detailed_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            web=Path(directory)/'web';native=Path(directory)/'native';web.mkdir();native.mkdir()
+            stale_mesh=web/('APM_DETAIL_'+'0'*40+'.mesh.json');stale_part=native/('APM_DETAIL_'+'0'*40+'.mwc')
+            stale_mesh.write_text('stale');stale_part.write_text('stale');(web/'keep.txt').write_text('keep')
+            staging.stage_detailed_models(web,native)
+            self.assertFalse(stale_mesh.exists());self.assertFalse(stale_part.exists());self.assertTrue((web/'keep.txt').exists())
+            self.assertEqual(len(list(web.glob('APM_DETAIL_*.mesh.json'))),2)
+            self.assertEqual(len(list(native.glob('APM_DETAIL_*.mwc'))),2)
 
     def test_changed_source_fingerprint_is_rejected(self):
         manifest = json.loads(MANIFEST.read_text())
@@ -46,7 +70,10 @@ class DetailedConversionTests(unittest.TestCase):
             first, second = Path(first), Path(second)
             self.assertEqual({p.name:p.read_bytes() for p in first.iterdir()}, {p.name:p.read_bytes() for p in second.iterdir()})
             manifest = json.loads(MANIFEST.read_text())
-            for record, source in zip(a['parts'], manifest['parts']):
+            self.assertEqual({p['source_id'] for p in a['parts']},{'EZ9F16110','DIN-rail'})
+            source_by_id={p['id']:p for p in manifest['parts']}
+            for record in a['parts']:
+                source=source_by_id[record['source_id']]
                 native = json.loads((first/record['native_file']).read_text())
                 mesh = json.loads(gzip.decompress((first/record['mesh_source_file']).read_bytes()))
                 self.assertGreater(record['native_points'], 20, 'Detailed assets must not collapse to four-point boxes')

@@ -7,8 +7,14 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
+
+if __package__:
+    from .detailed_model_policy import runtime_allowed
+else:
+    from detailed_model_policy import runtime_allowed
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERATED = ROOT/'catalogue/detailed-models/generated'
@@ -21,7 +27,19 @@ def stage_detailed_models(web_output: Path, preload_output: Path):
     web_output, preload_output = Path(web_output), Path(preload_output)
     web_output.mkdir(parents=True, exist_ok=True)
     preload_output.mkdir(parents=True, exist_ok=True)
+    # Remove only product-owned derived detailed files so a prior research
+    # build cannot accidentally redistribute a now-quarantined mesh/profile.
+    for directory, pattern in [(web_output,r'APM_DETAIL_[0-9a-f]{40}\.mesh\.json'),(preload_output,r'APM_DETAIL_[0-9a-f]{40}\.mwc')]:
+        for path in directory.iterdir():
+            if path.is_file() and re.fullmatch(pattern,path.name):path.unlink()
+    source_policy = json.loads((ROOT/'catalogue/detailed-models/manifest.json').read_text())
+    sources = {p['id']:p for p in source_policy['parts']}
     for part in report['parts']:
+        source = sources.get(part.get('source_id'))
+        if not runtime_allowed(part) or not source or not runtime_allowed(source):
+            raise ValueError('Quarantined or unreviewed detailed source cannot be staged')
+        if part['provenance']['source_sha256'] != source['source_sha256']:
+            raise ValueError('Staged model does not match allowed source')
         identity = part['native_catalog_id']
         if len(identity) != 51 or not identity.startswith('APM_DETAIL_') or any(c not in '0123456789abcdef' for c in identity[11:]):
             raise ValueError('Invalid native ID')
