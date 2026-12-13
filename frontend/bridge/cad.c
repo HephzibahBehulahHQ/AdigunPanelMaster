@@ -120,6 +120,13 @@ static int pm_camera_saved = 0;
 static Camera2D pm_desktop_camera;
 static float pm_left_split = 0.225f, pm_right_split = 0.79f;
 
+/* External HTML actions do not pass through OG's native pointer dispatch.
+   Explicitly invalidate its existing cached viewport textures after UI changes. */
+EMSCRIPTEN_KEEPALIVE int pm_view_invalidate(void) {
+    for (OG_Viewport *v = OG.viewports.head; v; v = v->next) v->needsRedraw = true;
+    return 1;
+}
+
 EMSCRIPTEN_KEEPALIVE int pm_view_resize(int width, int height, int focus, int fit) {
     if (width < 160 || width > 4096 || height < 64 || height > 4096) return 0;
     if (GetScreenWidth() != width || GetScreenHeight() != height) SetWindowSize(width, height);
@@ -153,6 +160,7 @@ EMSCRIPTEN_KEEPALIVE int pm_view_resize(int width, int height, int focus, int fi
         main->camera.zoom = fmaxf(main->minZoom, fminf(main->maxZoom, zoom));
         main->camera.target = activeTree->baseSurface.globalPos;
     }
+    pm_view_invalidate();
     return 1;
 }
 

@@ -59,7 +59,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
- const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});assert.equal(await frame.locator('body').evaluate(()=>typeof Module._pm_view_resize),'function','The compiled owned native resize bridge is required');await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});assert.equal(await frame.locator('body').evaluate(()=>typeof Module._pm_view_resize),'function','The compiled owned native resize bridge is required');assert.equal(await frame.locator('body').evaluate(()=>typeof Module._pm_view_invalidate),'function','Original cached native viewport textures must be invalidated after host actions');await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  async function nativeAction(target,id){
   const before=await target.locator('canvas').boundingBox();
   await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
