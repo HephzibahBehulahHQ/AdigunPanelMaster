@@ -202,6 +202,7 @@ jobs:
       - run: python scripts/verify_live_release.py
         env:
           SOURCE_SHA: ${{ github.sha }}
+      - run: python -m pip install .
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.cjs
@@ -210,7 +211,7 @@ jobs:
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
       - run: python scripts/check_project_archive.py
-      - run: python -m pip install . && python scripts/check_native_bindings.py
+      - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
       - name: Preserve synthetic live task evidence on a dedicated branch
         env:
