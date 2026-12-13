@@ -19,7 +19,8 @@ static const char *paths[]={"/panelmaster/components/dist/MetalCabinet_500x600.m
 static char *reviewContext,*reviewFile,*reviewGeometry;
 static int reviewed=-1;
 static void freeTree(SurfaceTree *t){
- if(!t)return;Anchor *a=t->anchors;while(a){Anchor *next=a->next;DeleteAnchorForced(a);a=next;}
+ if(!t)return;
+ Anchor *a=t->anchors;while(a){Anchor *next=a->next;DeleteAnchorForced(a);a=next;}
  ClearSurfaceTree(t);ClearSurfaceSkin(&t->baseSurface.skin);free(t->baseSurface.id);free(t->baseSurface.name);free(t->linearSurfaceTree);free(t);
 }
 static cJSON *named(cJSON *rows,const char *name){cJSON *row; cJSON_ArrayForEach(row,rows){cJSON *n=cJSON_GetObjectItem(row,"name");if(cJSON_IsString(n)&&!strcmp(n->valuestring,name))return row;}return NULL;}
