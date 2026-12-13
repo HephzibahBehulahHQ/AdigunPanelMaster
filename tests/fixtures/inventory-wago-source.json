@@ -1,0 +1,56 @@
+{
+  "format": "adigun-native-catalogue-v1",
+  "units": "mm",
+  "geometry_model": "dimensioned-front-envelope-v1",
+  "source_context": {
+    "repository": "HephzibahBehulahHQ/adigunEplanAI",
+    "commit": "9c285ef47a73afc70505aa1c5f508f542a0ca82d",
+    "path": "packages/component-library/wago-mapped-terminal-batch.json",
+    "blob_sha1": "f0cd6d9cba2eb039edeebf1acb29554027425a11",
+    "file_sha256": "2adb9ea5fb1e8e2d8c24b6536f34c2f6ef4f1293a21ba6cab3c0810a26840f1a"
+  },
+  "parts": [
+    {
+      "native_catalog_id": "APM_WAGO_a6a856662155790ec0e854e95a118c92b3272007",
+      "manufacturer": "WAGO",
+      "order_code": "2000-1209",
+      "width_mm": 3.5,
+      "height_mm": 48.5,
+      "source_depth_mm": 32.9,
+      "mounting": "DIN-35 rail",
+      "topology": "common",
+      "source_record": {
+        "orderCode": "2000-1209",
+        "topology": "common",
+        "levelCount": 1,
+        "clampCount": 2,
+        "mounting": "DIN-35 rail",
+        "connectionTechnology": "Push-in CAGE CLAMP",
+        "actuationMethod": "Operating tool",
+        "finish": "light gray",
+        "widthMm": 3.5,
+        "heightMm": 48.5,
+        "depthMm": 32.9,
+        "nominalCrossSectionMm2": 1.0,
+        "dimensionPage": 2,
+        "revision": "27.10.2026",
+        "retrievedAt": "2026-11-23",
+        "datasheetSha256": "8daa06b97bf237412421c23eed288594964ceba157af60f935fa04ff2c5c37ed",
+        "nominalVoltage": 800.0,
+        "ratedCurrent": 13.5,
+        "ratingPage": 1,
+        "ratingStandard": "IEC/EN 60947-7-1"
+      },
+      "file": "APM_WAGO_a6a856662155790ec0e854e95a118c92b3272007.mwc",
+      "sha256": "883c670692ae720fab408e163e953d06c0c0a716b7f777b88b111160dea26b7c"
+    }
+  ],
+  "not_evaluated": [
+    "manufacturer CAD detail",
+    "mounting anchor position",
+    "cutouts",
+    "physical terminal positions",
+    "electrical execution",
+    "hardware suitability"
+  ]
+}
