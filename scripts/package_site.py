@@ -25,6 +25,8 @@ if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
 for name in ['index.html','app.css','app.js','attribution.html']:
     shutil.copy2(source/name,site/name)
+for name in ['studio-toolbar-layout.js','studio-toolbar-layout.css']:
+    shutil.copy2(source/'bridge'/name,site/name)
 # Keep every compiled engine/data/index set under one immutable source path.
 # Old cached HTML/engine files cannot be mixed with a newer WASM payload.
 native=site/'native'
