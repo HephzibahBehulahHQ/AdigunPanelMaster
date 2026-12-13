@@ -1,0 +1,15 @@
+{
+  "format": "adigun-component-source-provenance-v1",
+  "source_repository": "HephzibahBehulahHQ/adigunEplanAI",
+  "source_commit": "9c285ef47a73afc70505aa1c5f508f542a0ca82d",
+  "source_path": "packages/component-library/wago-mapped-terminal-batch.json",
+  "source_git_blob_sha1": "f0cd6d9cba2eb039edeebf1acb29554027425a11",
+  "local_sha256": "2adb9ea5fb1e8e2d8c24b6536f34c2f6ef4f1293a21ba6cab3c0810a26840f1a",
+  "record_count": 766,
+  "reuse": "Owner-authorized factual metadata snapshot; no manufacturer artwork/CAD/PDF bundled",
+  "source_review": "Reference-bank declarations retained; local native placement/electrical validation pending",
+  "manufacturer": "WAGO",
+  "units": "mm",
+  "rows_missing_voltage_or_current": 51,
+  "ready_native_parts": 0
+}
