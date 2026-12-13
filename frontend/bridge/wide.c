@@ -123,7 +123,9 @@ EMSCRIPTEN_KEEPALIVE int pm_fit_view(void){
     float zoom=fminf(centre.width/w,centre.height/h);
     float minimum=v->minZoom>0?v->minZoom:.02f;
     if(!isfinite(zoom)||zoom<minimum)return 0;
-    if(zoom>6)zoom=6;
+    float maximum=v->maxZoom>0?fminf(6,v->maxZoom):6;
+    if(maximum<minimum)return 0;
+    if(zoom>maximum)zoom=maximum;
     Vector2 position={v->pos.x,v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H)};
     Vector2 target_axes={(xmin+xmax)*.5f+(v->camera.offset.x+position.x-centre.x-centre.width*.5f)/zoom,
                          (ymin+ymax)*.5f+(v->camera.offset.y+position.y-centre.y-centre.height*.5f)/zoom};
