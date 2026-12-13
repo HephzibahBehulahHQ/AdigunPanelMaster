@@ -1,0 +1,16 @@
+{
+  "scope": "Actual native import and re-save of custom same-ID .mwc; inventory references are not loaded-definition attestation",
+  "passed": true,
+  "uuid_preserved": true,
+  "native_dimensions_and_positions_preserved": true,
+  "custom_source_bytes_preserved": true,
+  "loaded_definition_verified": false,
+  "proof_environment": "Unpublished local source overlay using actual C/WebAssembly; not a merged-source, packaged or live-release receipt",
+  "native_compiled_source": "42395305ff1fb4833d0b924ab40fad55ec6f0393",
+  "javascript_source": "6f04ecc078d5cfe527763be690ed787dee455efe",
+  "javascript_files_sha256": {
+    "native-inventory-panel.js": "e28ac1d3517ed665aa4071a3bcf397d481551484a4b86d3c7db0fe0ade728b22",
+    "native-inventory.css": "74d4535414b44ae7e31fea69581a95da2e1deb5d35fa9784d6f80fca003a55e6",
+    "native-inventory.js": "4bd1a16b35f4ccb8d2d29be87ffc027268b98dba584808fcb0835cf5e6419647"
+  }
+}
