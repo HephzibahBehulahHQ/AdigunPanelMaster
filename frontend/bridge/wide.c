@@ -141,6 +141,18 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     cJSON *j=cJSON_CreateObject();
     cJSON_AddNumberToObject(j,"width_px",v->size.width);cJSON_AddNumberToObject(j,"height_px",-v->size.height);
     cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"grid_mm",inspectorSettings.gridSpacing);
+    Vector2 p=OG_GetMouseViewportPosition(v);cJSON_AddNumberToObject(j,"x_mm",p.x);cJSON_AddNumberToObject(j,"y_mm",p.y);
+    OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
+    OG_Viewport *palette=OG_GetViewportByName("Adigun_NativePalette"),*inspector=OG_GetViewportByName("Adigun_NativeInspector");
+    cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden)||(palette && !palette->hidden)||(inspector && !inspector->hidden));
+    out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
+}
+
+/* Explicit diagnostic export: source geometry is intentionally absent from
+   the compact viewport getter polled by HUDs and annotation tools. */
+EMSCRIPTEN_KEEPALIVE const char *pm_fit_geometry_json(void){
+    static char *out;free(out);out=NULL;
+    cJSON *j=cJSON_CreateObject();
     /* Read-only source facts for projected-fit verification; no fabricated
        centred bounding rectangle or independent geometry model. */
     cJSON *facts=cJSON_AddArrayToObject(j,"fit_surfaces");
@@ -152,10 +164,6 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
         cJSON_AddNumberToObject(row,"origin_x",s->origin.x);cJSON_AddNumberToObject(row,"origin_y",s->origin.y);
         cJSON_AddNumberToObject(row,"rotation",s->globalRotation);
     }
-    Vector2 p=OG_GetMouseViewportPosition(v);cJSON_AddNumberToObject(j,"x_mm",p.x);cJSON_AddNumberToObject(j,"y_mm",p.y);
-    OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
-    OG_Viewport *palette=OG_GetViewportByName("Adigun_NativePalette"),*inspector=OG_GetViewportByName("Adigun_NativeInspector");
-    cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden)||(palette && !palette->hidden)||(inspector && !inspector->hidden));
     out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
 }
 

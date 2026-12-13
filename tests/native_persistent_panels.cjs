@@ -36,7 +36,7 @@ module.exports=async({context,base,errors=[],artifactDirectory='.work'})=>{
  // Fit genuine source bounds through the authoritative native projection,
  // independently deriving rotated/source-origin corners in the browser test.
  const beforeFit=await geometry();assert.equal(await call('pm_fit_view','number'),1);await frames();
- const fitted=JSON.parse(await call('pm_view_json'));panels=await state();assert(fitted.fit_surfaces.length>0);
+ const fitted=JSON.parse(await call('pm_fit_geometry_json'));panels=await state();assert(fitted.fit_surfaces.length>0);
  for(const source of fitted.fit_surfaces)for(const sx of [-1,1])for(const sy of [-1,1]){
   const angle=source.rotation*Math.PI/180,x=sx*source.width/2-source.origin_x,y=sy*source.height/2-source.origin_y;
   const projected=JSON.parse(await call('pm_layout_point','string',['number','number','number'],[source.x+x*Math.cos(angle)-y*Math.sin(angle),source.y+x*Math.sin(angle)+y*Math.cos(angle),0]));
