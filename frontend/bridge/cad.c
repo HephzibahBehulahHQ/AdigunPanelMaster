@@ -90,6 +90,18 @@ EMSCRIPTEN_KEEPALIVE int pm_move_selected(double x, double y, double rotation) {
     return 1;
 }
 
+EMSCRIPTEN_KEEPALIVE int pm_rename_selected(const char *name) {
+    if(!activeTree||!name||!name[0]||strlen(name)>128)return 0;
+    Surface *part=activeTree->surfaceSelection[0];if(!part||IsSurfaceBase(part))return 0;
+    return SetSurfaceName(part,(char*)name)==0;
+}
+EMSCRIPTEN_KEEPALIVE int pm_delete_selected(void) {
+    if(!activeTree||!activeTree->surfaceSelection[0]||IsSurfaceBase(activeTree->surfaceSelection[0]))return 0;
+    if(DeleteSurface(activeTree->surfaceSelection[0])!=0)return 0;
+    for(int i=0;i<SURFACE_SELECTION_BUF_LEN;i++)activeTree->surfaceSelection[i]=NULL;
+    Solver();return 1;
+}
+
 EMSCRIPTEN_KEEPALIVE const char *pm_save_project(void) {
     static unsigned sequence = 0;
     static char directory[128];
