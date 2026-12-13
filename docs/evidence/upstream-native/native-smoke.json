@@ -10,5 +10,12 @@
     "width": 1280,
     "height": 800,
     "sha256": "ee0e4526463c3f81888d860912b99e53654c323c67b0a270bd3834c8afd7b5ba"
-  }
+  },
+  "file_menu_entries_observed": [
+    "New Panel",
+    "Open Panel"
+  ],
+  "menu_ocr_raw": "File Taw Heln\new Panel\nDpen Panel\new Title Block\nDpen Title Block\n",
+  "visible_window": true,
+  "process_alive_after_capture": true
 }
