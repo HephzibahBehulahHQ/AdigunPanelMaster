@@ -265,7 +265,13 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./detailed_models_ui.cjs')({context,base,errors});
  await require('./native_inventory_panel.cjs')({context,base,errors});
  await require('./native_inventory_source_reference.cjs')({context,base,errors});
- await require('./live_assembly_native.cjs')({context,base,errors});
+ const live3DReady=await frame.locator('body').evaluate(()=>!!globalThis.AdigunLiveAssemblyView?.available());
+ if(fs.existsSync('frontend/bridge/native-panels.c'))assert(live3DReady,'Native panel sources are present: require fresh compiled 3D/palette/Inspector APIs rather than accepting a disabled entry');
+ if(live3DReady){
+  await require('./live_assembly_native.cjs')({context,base,errors});
+  await require('./live_assembly_panels_native.cjs')({context,base,errors});
+  report.live_native_assembly={passed:true,native_panel_api_available:true,source_triangles_and_authored_plate:true,projected_pointer_drop:true,native_inspector_input:true,uuid_zip_reopen:true,scope:'Actual tested native APIs and original Inspector; source-back-bounds Z0 is visualization, not a verified mounting plane.'};
+ }else report.live_native_assembly=await require('./live_assembly_unavailable.cjs')({context,base,errors});
  await require('./source_catalogue_native.cjs')({context,base,errors});
  report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};
  report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};

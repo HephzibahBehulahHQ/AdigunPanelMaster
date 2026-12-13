@@ -44,7 +44,7 @@ loop = main[loop_start:loop_end]
 if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderFrame()) break;') != 1:
     raise SystemExit('Upstream frame adapter anchors changed')
 body = loop[loop.index('{')+1:loop.rindex('}')]
-body = body.replace('if (OG_UpdateFrame()) break;', 'pm_native_input_observe(0); pm_wide_view_tick(); if (!pm_assembly_mode_active() && OG_UpdateFrame()) return; pm_native_input_observe(1);').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+body = body.replace('if (OG_UpdateFrame()) break;', 'pm_native_input_observe(0); pm_wide_view_tick(); if (OG_UpdateFrame()) return; pm_native_input_observe(1);').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
 main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nextern void pm_native_input_observe(int);\nextern int pm_assembly_mode_active(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
@@ -73,6 +73,10 @@ for filename, expected in [('loader.c', 2), ('sidepanel.c', 3)]:
     derived = ROOT/'.work'/('web_'+filename)
     code=code.replace(resource_prefix, '"/panelmaster/data/%s",')
     if filename=='sidepanel.c':
+        drop_anchor='    Vector2 workspaceMousePos = OG_GetMouseViewportPosition(workspace);'
+        if code.count(drop_anchor)!=1: raise SystemExit('Native palette projection anchor changed')
+        code=code.replace(drop_anchor,(ROOT/'frontend/bridge/assembly-palette-resolve.inc').read_text().rstrip())
+        code=code.replace('static void DraggingComponentState(OG_Viewport *v){','extern int pm_assembly_native_palette_point(const char*, Vector2*);\nstatic void DraggingComponentState(OG_Viewport *v){')
         code+='\nvoid AdigunSidePanelTab(int tab){if(tab>=0 && tab<3)activeTab=tab;}\n'
     derived.write_text(code)
     sources[sources.index(str(original))] = str(derived)
@@ -80,6 +84,9 @@ for filename in ['workspace.c','treeview.c']:
     original=VENDOR/'src'/filename
     code=original.read_text()
     if filename=='workspace.c':
+        update_anchor='static void Update(OG_Viewport *v){'
+        if code.count(update_anchor)!=1: raise SystemExit('Workspace input ownership anchor changed')
+        code=code.replace(update_anchor,'extern int pm_assembly_mode_active(void);\n'+update_anchor+'\n    if(pm_assembly_mode_active())return;')
         start=code.index('    // Draw camera zoom and offset')
         end=code.index('    if (currentState == OFFSET_TOOL_MODE_STATE)',start)
         code=code[:start]+code[end:]
@@ -171,7 +178,7 @@ subprocess.run(command, cwd=VENDOR, check=True)
 for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('panel-coordinator.js','panel-coordinator.js'),('cabinet-views.js','cabinet-views.js'),('document-package.js','document-package.js'),('model-source-storage.js','model-source-storage.js'),('document-panel.js','document-panel.js'),('document-panel.css','document-panel.css'),('detailed-models.js','detailed-models.js'),('detailed-models-renderer.js','detailed-models-renderer.js'),('detailed-models.css','detailed-models.css'),('native-inventory.js','native-inventory.js'),('native-inventory-panel.js','native-inventory-panel.js'),('native-inventory.css','native-inventory.css')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
 
-for source_name, target_name in [('live-assembly.js', 'live-assembly.js'), ('assembly-storage.js', 'assembly-storage.js'), ('authored-plate.js', 'authored-plate.js'), ('plate-storage.js', 'plate-storage.js'), ('live-assembly-renderer.js', 'live-assembly-renderer.js'), ('live-assembly-panel.js', 'live-assembly-panel.js'), ('live-assembly-entry.js', 'live-assembly-entry.js'), ('live-assembly.css', 'live-assembly.css'), ('vendor/earcut/earcut.js', 'earcut.js'), ('vendor/earcut/LICENSE', 'earcut-LICENSE.txt'), ('vendor/earcut/PROVENANCE.json', 'earcut-PROVENANCE.json')]:
+for source_name, target_name in [('live-assembly.js', 'live-assembly.js'), ('assembly-storage.js', 'assembly-storage.js'), ('authored-plate.js', 'authored-plate.js'), ('plate-storage.js', 'plate-storage.js'), ('live-assembly-renderer.js', 'live-assembly-renderer.js'), ('live-assembly-native-panels.js', 'live-assembly-native-panels.js'), ('live-assembly-panel.js', 'live-assembly-panel.js'), ('live-assembly-entry.js', 'live-assembly-entry.js'), ('live-assembly.css', 'live-assembly.css'), ('vendor/earcut/earcut.js', 'earcut.js'), ('vendor/earcut/LICENSE', 'earcut-LICENSE.txt'), ('vendor/earcut/PROVENANCE.json', 'earcut-PROVENANCE.json')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())
