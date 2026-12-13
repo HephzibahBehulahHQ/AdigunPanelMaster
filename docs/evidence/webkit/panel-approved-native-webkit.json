@@ -1,0 +1,468 @@
+{
+  "source": "local candidate",
+  "engine": "webkit",
+  "scope": "Approved floating interface, original native renderer/UUID/project APIs; no fake engine/account/provider",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "en",
+      "nativeHostLabel": "Open native cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 1440,
+        "height_px": 807,
+        "zoom": 0.9872727394104004,
+        "grid_mm": 20,
+        "x_mm": 681.6758422851562,
+        "y_mm": -413.76611328125,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 1440,
+        "height": 807
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 164,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "de",
+      "nativeHostLabel": "Natives Schaltschrankbeispiel öffnen",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 1440,
+        "height_px": 807,
+        "zoom": 0.9872727394104004,
+        "grid_mm": 20,
+        "x_mm": 681.6758422851562,
+        "y_mm": -413.76611328125,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 1440,
+        "height": 807
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 164,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "yo",
+      "nativeHostLabel": "Ṣí àpẹẹrẹ pánẹ́ẹ̀lì gidi",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 1440,
+        "height_px": 807,
+        "zoom": 0.9872727394104004,
+        "grid_mm": 20,
+        "x_mm": 681.6758422851562,
+        "y_mm": -413.76611328125,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 1440,
+        "height": 807
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 164,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "locale": "pcm",
+      "nativeHostLabel": "Open di real cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 1440,
+        "height_px": 807,
+        "zoom": 0.9872727394104004,
+        "grid_mm": 20,
+        "x_mm": 681.6758422851562,
+        "y_mm": -413.76611328125,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 1440,
+        "height": 807
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 164,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "en",
+      "nativeHostLabel": "Open native cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 390,
+        "height_px": 723,
+        "zoom": 0.600000023841858,
+        "grid_mm": 20,
+        "x_mm": 265,
+        "y_mm": -615.8333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 390,
+        "height": 723
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 126,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "de",
+      "nativeHostLabel": "Natives Schaltschrankbeispiel öffnen",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 390,
+        "height_px": 723,
+        "zoom": 0.600000023841858,
+        "grid_mm": 20,
+        "x_mm": 265,
+        "y_mm": -615.8333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 390,
+        "height": 723
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 126,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "yo",
+      "nativeHostLabel": "Ṣí àpẹẹrẹ pánẹ́ẹ̀lì gidi",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 390,
+        "height_px": 723,
+        "zoom": 0.600000023841858,
+        "grid_mm": 20,
+        "x_mm": 265,
+        "y_mm": -615.8333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 390,
+        "height": 723
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 126,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "pcm",
+      "nativeHostLabel": "Open di real cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 390,
+        "height_px": 723,
+        "zoom": 0.600000023841858,
+        "grid_mm": 20,
+        "x_mm": 265,
+        "y_mm": -615.8333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 390,
+        "height": 723
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 126,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "en",
+      "nativeHostLabel": "Open native cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 320,
+        "height_px": 414,
+        "zoom": 0.27272728085517883,
+        "grid_mm": 20,
+        "x_mm": 454.6666564941406,
+        "y_mm": -788.3333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 320,
+        "height": 414
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 90,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "de",
+      "nativeHostLabel": "Natives Schaltschrankbeispiel öffnen",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 320,
+        "height_px": 414,
+        "zoom": 0.27272728085517883,
+        "grid_mm": 20,
+        "x_mm": 454.6666564941406,
+        "y_mm": -788.3333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 320,
+        "height": 414
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 90,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "yo",
+      "nativeHostLabel": "Ṣí àpẹẹrẹ pánẹ́ẹ̀lì gidi",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 320,
+        "height_px": 414,
+        "zoom": 0.27272728085517883,
+        "grid_mm": 20,
+        "x_mm": 454.6666564941406,
+        "y_mm": -788.3333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 320,
+        "height": 414
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 90,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "pcm",
+      "nativeHostLabel": "Open di real cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 320,
+        "height_px": 414,
+        "zoom": 0.27272728085517883,
+        "grid_mm": 20,
+        "x_mm": 454.6666564941406,
+        "y_mm": -788.3333129882812,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 320,
+        "height": 414
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 90,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "en",
+      "nativeHostLabel": "Open native cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 568,
+        "height_px": 203,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1240,
+        "y_mm": -547.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 568,
+        "height": 203
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 65,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "de",
+      "nativeHostLabel": "Natives Schaltschrankbeispiel öffnen",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 568,
+        "height_px": 203,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1240,
+        "y_mm": -547.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 568,
+        "height": 203
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 65,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "yo",
+      "nativeHostLabel": "Ṣí àpẹẹrẹ pánẹ́ẹ̀lì gidi",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 568,
+        "height_px": 203,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1240,
+        "y_mm": -547.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 568,
+        "height": 203
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 65,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "locale": "pcm",
+      "nativeHostLabel": "Open di real cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 568,
+        "height_px": 203,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1240,
+        "y_mm": -547.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 568,
+        "height": 203
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 65,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "locale": "en",
+      "nativeHostLabel": "Open native cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 844,
+        "height_px": 297,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1875,
+        "y_mm": -767.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 844,
+        "height": 297
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 59,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "locale": "de",
+      "nativeHostLabel": "Natives Schaltschrankbeispiel öffnen",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 844,
+        "height_px": 297,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1875,
+        "y_mm": -767.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 844,
+        "height": 297
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 59,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "locale": "yo",
+      "nativeHostLabel": "Ṣí àpẹẹrẹ pánẹ́ẹ̀lì gidi",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 844,
+        "height_px": 297,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1875,
+        "y_mm": -767.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 844,
+        "height": 297
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 59,
+      "preservedGeometryAndIdentities": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "locale": "pcm",
+      "nativeHostLabel": "Open di real cabinet example",
+      "theme": "light",
+      "nativeView": {
+        "width_px": 844,
+        "height_px": 297,
+        "zoom": 0.20000000298023224,
+        "grid_mm": 20,
+        "x_mm": 1875,
+        "y_mm": -767.5,
+        "panels_open": false
+      },
+      "canvas": {
+        "width": 844,
+        "height": 297
+      },
+      "actualUuid": "05edc3d5-6b15-4f97-a887-7d7471fbe67c",
+      "visibleNativeComponentPixels": 59,
+      "preservedGeometryAndIdentities": true
+    }
+  ],
+  "pageErrors": []
+}
