@@ -10,6 +10,10 @@ The empty canvas now has a compact floating New project/Open saved ZIP/Component
 
 Actual browser tests create the metal-template mounting panel through the visible UI, place/move/delete all four components and verify IDs/positive native dimensions. An attempted replacement preserves the existing panel. The chooser fits five sizes without resizing the canvas; at least 90% of the wide default canvas remains unobstructed. A first candidate's extra start card failed the coverage guard; the passing version replaces the empty dock with compact entry controls. The larger component banks remain unadopted. This does not establish a complete circuit designer or full product acceptance.
 
+## In progress — native rail/duct layout workflow
+
+Branch feat/native-layout-tools adds original-engine rail/duct creation from explicit endpoints, anchor-based resize, selected-component attachment and live UUID hierarchy inspection. This is native C adapter WIP: source is checkpointed but compilation, geometry/constraint/identity/rollback/save-reopen tests and the visible drawing workflow are pending. It is not merged/live. Current public release below is unchanged; do not infer a larger component catalogue from this work.
+
 ## Owner priority — deliver the observed combined workflow
 
 The owner supplied three PanelMaster videos and reaffirmed that their actual workflow, together with Outerport's pipeline, is the intended product. Preserve existing work; add functionality and usability. docs/VIDEO_REFERENCE_REVIEW.md records inspected moments, the public-site evidence and acceptance tasks. Four sample parts and isolated authoring forms are not parity. Next work prioritises visible cabinet/door layout, categorised visual component choices, rail/duct/anchor/hierarchy tasks and the shared-model artifact/Verify/Run workflow. Rich catalogue, document/export and synchronised schematic/3D/simulation/AI workflows remain unfinished. The Windows Desktop folder was not inspected; the uploaded videos and public website content were the available references.
