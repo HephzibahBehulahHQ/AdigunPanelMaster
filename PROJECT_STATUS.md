@@ -22,6 +22,10 @@ Merged-source run 49055972549 passed core, full native build and browser checks,
 
 All 26 published files passed normal TLS-verified hash readback for merged source c6fcd4dbcf687ced7a57ffac0b58ce32f9c4a765. All five jobs in run 49055972549 passed, including actual public-site browser/native ZIP verification. Live captures and reports are retained in docs/evidence/live-browser; the wide default capture was visually inspected after publication. Native project tasks use desktop size; mobile editing, touch, WebKit and full specialist localization are not established. Green checks do not establish full product or owner visual acceptance.
 
+## Current compiler work
+
+Work branch: feat/graph-document-compiler. A deterministic compiler now produces graph JSON, paginated logical connection SVGs, all-terminal schedules and source-linked parts CSV with a hash manifest. This is separate from the live Studio and does not claim complete electrical schematics, physical routing or rated manufacturing parts. Twelve local Python tests pass, including endpoint/page coverage, open terminals, NO/NC changes and safe user text. Actual SVG browser rendering and candidate CI are pending. See docs/CONNECTION_REPORTS.md.
+
 ## Next
 
 Connect authoritative native geometry to the canonical graph and genuine synchronized engineering views. Full electrical/P&ID sheets, 3D/routing, vendor-backed sizing, PLC/HMI/process execution, ingestion, recordings, full help/search/localization, independently configured accounts/server-issued 240000 ms trials/BOT, privacy/security and final platform/release acceptance remain pending. Default canvas stays open and large; engineering review views must be genuine collapsible/floating panels.
