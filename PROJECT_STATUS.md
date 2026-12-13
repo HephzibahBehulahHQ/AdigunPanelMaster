@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — fixed native inspector side
 
-Scoped fix/pin-native-properties-right keeps the actual native Properties editor at the right and the original component/extensible panels at the left, matching the owner's MultiEditor reference. This changes viewport positions only; native surfaces, geometry, controls and archive formats remain unchanged. Native source/model checks pass locally. Compiled GUI position/selection checks, merge and publication remain pending. The preceding preview and toolbar increments remain separate release candidates.
+Scoped fix/pin-native-properties-right keeps the actual native Properties editor at the right and the original component/extensible panels at the left, matching the owner's MultiEditor reference. This changes viewport positions only; native surfaces, geometry, controls and archive formats remain unchanged. Native source/model checks pass locally. Compiled GUI position/selection checks, merge and publication remain pending. Release layout checks now wait for the real native ready state and menu APIs before asserting, fixing the late live-startup race without weakening layout or geometry assertions; eight real local viewport/theme cases pass. The preceding preview and toolbar increments remain separate release candidates.
 
 ## In progress — owner-requested MultiEditor workspace arrangement
 
