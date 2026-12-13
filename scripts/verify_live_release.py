@@ -5,24 +5,32 @@ import hashlib
 import json
 import os
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
+import subprocess
 
 origin='https://adigunpanelmaster.hephzibahbehulah.com/'
 source=os.environ['SOURCE_SHA']
 if len(source)!=40 or any(c not in '0123456789abcdef' for c in source):
     raise SystemExit('Invalid expected source SHA')
+def fetch(url,timeout=20):
+    # Curl uses the normal system TLS/proxy configuration. No certificate,
+    # authentication or network policy override is used.
+    result=subprocess.run(['curl','--fail','--silent','--show-error','--proto','=https',
+                           '--max-time',str(timeout),url],capture_output=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.decode('utf-8',errors='replace').strip())
+    return result.stdout
 receipt=None
+deadline=time.monotonic()+150
 for attempt in range(40):
     try:
-        with urllib.request.urlopen(origin+'release.json?v='+source,timeout=20) as response:
-            candidate=json.load(response)
+        candidate=json.loads(fetch(origin+'release.json?v='+source))
         if candidate.get('source_commit')==source:
             receipt=candidate
             break
-    except (urllib.error.URLError,ValueError) as error:
-        print('Waiting for expected live release:',type(error).__name__,flush=True)
+    except (RuntimeError,ValueError) as error:
+        print('Waiting for expected live release:',str(error)[:200],flush=True)
+    if time.monotonic()>=deadline: break
     time.sleep(3)
 if receipt is None:
     raise SystemExit('Expected source receipt did not become live')
@@ -34,8 +42,7 @@ def check(item):
     parsed=urllib.parse.urlsplit(name)
     if parsed.scheme or parsed.netloc or name.startswith('/') or '..' in name.split('/'):
         raise ValueError('Unsafe release receipt path')
-    with urllib.request.urlopen(origin+urllib.parse.quote(name)+'?v='+source,timeout=45) as response:
-        actual=hashlib.sha256(response.read()).hexdigest()
+    actual=hashlib.sha256(fetch(origin+urllib.parse.quote(name)+'?v='+source,45)).hexdigest()
     if actual!=digest:
         raise ValueError('Live package byte mismatch: '+name)
     return name
