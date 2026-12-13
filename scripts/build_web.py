@@ -42,6 +42,18 @@ adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 sources = [str(p) for d in source_dirs for p in sorted((VENDOR / d).glob('*.c')) if p != VENDOR / 'src/main.c']
+# raylib applies custom factors when BeginBlendMode enters RL_BLEND_CUSTOM.
+# Configure them first: the initial equation is otherwise zero (invalid WebGL).
+# Keep the pinned upstream file exact and adapt only the browser build copy.
+original = VENDOR/'src/utils.c'
+code = original.read_text()
+blend_anchor = '    BeginBlendMode(BLEND_CUSTOM);\n    rlSetBlendFactors(RL_ONE, RL_ZERO, RL_FUNC_ADD);'
+if code.count(blend_anchor) != 1:
+    raise SystemExit('Upstream polygon blend adapter anchor changed')
+derived = ROOT/'.work/web_utils.c'
+derived.write_text(code.replace(blend_anchor,
+    '    rlSetBlendFactors(RL_ONE, RL_ZERO, RL_FUNC_ADD);\n    BeginBlendMode(BLEND_CUSTOM);'))
+sources[sources.index(str(original))] = str(derived)
 # Browser resource paths are virtual filesystem paths, not executable paths.
 for filename, expected in [('loader.c', 2), ('sidepanel.c', 3)]:
     original = VENDOR/'src'/filename
