@@ -1,6 +1,6 @@
 /* Combined actual-C preservation gate. Requires root includes/bank/menu integration. */
 const assert=require('node:assert/strict');
-module.exports=async({context,base,errors=[]})=>{
+module.exports=async({context,base,errors=[],artifactDirectory=null})=>{
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});
  const command=async id=>{await frame.locator('#project-menu').click();await frame.locator('#'+id).click();};
  await command('new-project');await frame.locator('#starter-metal').click();
@@ -15,7 +15,7 @@ module.exports=async({context,base,errors=[]})=>{
  const after=await frame.locator('body').evaluate(()=>AdigunSchematicWorkspace.snapshot());assert.notEqual(after.instances[0].x,before.instances[0].x);assert.notEqual(after.instances[0].y,before.instances[0].y);
  for(const locale of ['de','yo','pcm','en']){await page.locator('#language').click();await page.locator(`#languages [data-value="${locale}"]`).click();await page.waitForFunction(lang=>document.querySelector('#cad').contentDocument.querySelector('#qet-workspace').lang===lang,locale);}
  assert.deepEqual(await native(),original,'Real schematic gestures must preserve all actual native C cabinet geometry and UUIDs');assert.deepEqual(await frame.locator('#canvas').boundingBox(),canvasBefore,'Schematic overlay must not resize the native canvas');
- await frame.locator('#qet-back').click();assert.deepEqual(await native(),original);assert.equal(await frame.locator('#qet-workspace').isVisible(),false);
+ if(artifactDirectory)await page.screenshot({path:artifactDirectory+'/qet-native-1280x800.png'});await frame.locator('#qet-back').click();assert.deepEqual(await native(),original);assert.equal(await frame.locator('#qet-workspace').isVisible(),false);
  await command('schematic-menu');assert.deepEqual(await frame.locator('body').evaluate(()=>AdigunSchematicWorkspace.snapshot()),after,'Closing and reopening mode preserves schematic work');
  await frame.locator('#qet-back').click();await page.close();
 };
