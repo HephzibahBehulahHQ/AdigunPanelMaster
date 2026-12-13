@@ -53,7 +53,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "36e5e045-6a02-48e3-b97b-1698cf99cbe8"
+    "restored_uuid": "4020296f-0803-470b-9a19-0db25ee49807"
   },
   "native_instance_identity": {
     "passed": true,
@@ -61,7 +61,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "36e5e045-6a02-48e3-b97b-1698cf99cbe8",
+        "uuid": "4020296f-0803-470b-9a19-0db25ee49807",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
