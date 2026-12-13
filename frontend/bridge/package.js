@@ -3,10 +3,10 @@
 (function(root){
 'use strict';
 const LIMIT=16*1024*1024,MAX_FILES=64,encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
-const ID_FILE='adigun-identities.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-function filename(name){if(name===ID_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
+function filename(name){if(name===ID_FILE||name===REPORT_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
 function pack(files){
  if(!(files instanceof Map)||files.size<2||files.size>MAX_FILES)throw Error('Invalid native package file count');
  const entries=[];let total=0,localSize=0,centralSize=0;
@@ -43,7 +43,15 @@ function unpack(input){
 function validate(files){
  const objects=new Map();let nodes=0;
  function bound(value,depth=0){if(++nodes>200000||depth>64)throw Error('Native JSON exceeds parse budget');if(typeof value==='number'&&(!Number.isFinite(value)||Math.abs(value)>1e8))throw Error('Nonfinite native value');if(typeof value==='string'&&value.length>8192)throw Error('Native string exceeds limit');if(value&&typeof value==='object')for(const child of Object.values(value))bound(child,depth+1);}
- for(const[name,data]of files){const value=JSON.parse(decoder.decode(data));bound(value);if(!value||Array.isArray(value)||typeof value!=='object'||![0,1].includes(value.version))throw Error('Unsupported native file version');if(name.endsWith('.mwt')&&(!Array.isArray(value.surfaces)||value.surfaces.some(s=>!(s.width>0&&s.height>0))))throw Error('Invalid native panel dimensions');if(name.endsWith('.mwc')&&(!(value.height>0)||(value.type===0&&!(value.width>0))))throw Error('Invalid native component dimensions');objects.set(name,value);}
+ for(const[name,data]of files){
+  filename(name);
+  if(name===REPORT_FILE){
+   if(data.length>2*1024*1024)throw Error('Binding report exceeds 2 MiB');
+   const review=typeof module!=='undefined'&&module.exports?require('./graph-review.js'):root.AdigunGraphReview;
+   const value=review.parseReport(decoder.decode(data));bound(value);objects.set(name,value);continue;
+  }
+  const value=JSON.parse(decoder.decode(data));bound(value);if(!value||Array.isArray(value)||typeof value!=='object'||![0,1].includes(value.version))throw Error('Unsupported native file version');if(name.endsWith('.mwt')&&(!Array.isArray(value.surfaces)||value.surfaces.some(s=>!(s.width>0&&s.height>0))))throw Error('Invalid native panel dimensions');if(name.endsWith('.mwc')&&(!(value.height>0)||(value.type===0&&!(value.width>0))))throw Error('Invalid native component dimensions');objects.set(name,value);
+ }
  const assemblies=[...objects].filter(([name])=>name.endsWith('.mwa'));if(assemblies.length!==1)throw Error('Expected exactly one native assembly');
  const[name,assembly]=assemblies[0];filename(assembly.template);if(!assembly.template.endsWith('.mwt')||!objects.has(assembly.template))throw Error('Native panel template is missing');
  if(!Array.isArray(assembly.title_blocks)||assembly.title_blocks.length||!assembly.main_document||!Array.isArray(assembly.main_document.pages)||assembly.main_document.pages.length)throw Error('Attached drawings/title blocks are not supported by this panel-only package yet');
@@ -60,8 +68,10 @@ function validate(files){
   }
  }
  const identities=objects.get(ID_FILE)||null;
+ const report=objects.get(REPORT_FILE)||null;
+ if(report&&!identities)throw Error('Stored binding report requires native instance identities');
  if(identities)validateIdentities(identities,assembly,files);
- return {assembly:name,files,identities};
+ return {assembly:name,files,identities,report};
 }
 function exactKeys(value,keys){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!==keys.sort().join('|'))throw Error('Invalid instance identity fields');}
 function validateIdentities(metadata,assembly,files){
@@ -93,5 +103,5 @@ async function sealIdentities(files,registry){
  output.set(ID_FILE,encoder.encode(JSON.stringify({version:1,kind:'adigun-native-identities',native_files_sha256:hashes,instances:registry.instances})));
  await verify(output);return output;
 }
-const api={pack,unpack,validate,verify,sealIdentities,crc32,ID_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
+const api={pack,unpack,validate,verify,sealIdentities,crc32,ID_FILE,REPORT_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
 })(globalThis);

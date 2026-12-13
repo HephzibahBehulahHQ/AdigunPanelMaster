@@ -27,11 +27,12 @@ action('instance-ids',()=>download(call('pm_instance_ids','string'),'application
 action('save-project',async()=>{
  const directory=call('pm_save_project','string');if(!directory)throw Error('Panel-only ZIP requires an open panel without attached drawings, title blocks or images');
  const files=new Map();for(const name of Module.FS.readdir(directory)){if(name==='.'||name==='..')continue;files.set(name,Module.FS.readFile(directory+'/'+name));}
+ const report=AdigunBindingInspection.exportBytes();if(report)files.set(AdigunNativePackage.REPORT_FILE,report);
  // Use the same guards before export and import, so an unsupported project is
  // never presented as a successfully restorable package.
  const registry=JSON.parse(call('pm_instance_ids','string'));
  const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
- download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files');
+ download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':''));
 });
 action('open-project',()=>{if(call('pm_has_work'))throw Error('Current drawing retained. Open the saved ZIP in a fresh Studio tab.');$('open-file').click();});
 $('open-file').addEventListener('change',async()=>{
@@ -41,10 +42,11 @@ $('open-file').addEventListener('change',async()=>{
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities&&!call('pm_restore_instance_ids','number',['string'],[JSON.stringify(validated.identities)]))throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
-  status('Native assembly reopened · editable geometry in mm');
+  AdigunBindingInspection.restoreBytes(validated.files.get(AdigunNativePackage.REPORT_FILE)||null);
+  status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':''));
  }catch(e){status(e.message);}finally{$('open-file').value='';}
 });
 action('fit',()=>{call('pm_fit_view');status('Native project fitted to the available canvas');});

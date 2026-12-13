@@ -8,7 +8,7 @@ const labels={
  pcm:{title:'Graph bindings',exportIDs:'Export part IDs JSON',import:'Import report',refresh:'Check again',clear:'Clear report',close:'Close',empty:'Import version 2 binding report to inspect the real CAD parts.',scope:'Read-only · this report no dey inside project ZIP',ready:'Native part dey',missing:'Native part no dey',catalog:'Catalog don change · check am again',choose:'Select native part',selected:'Selected',position:'Position',size:'Size',rotation:'Rotation',sources:'Sources',graph:'Graph source',invalid:'This report no fit open. Use version 2 binding JSON (2 MiB max).',unavailable:'Native geometry never ready',page:'Page',previous:'Previous',next:'Next',counts:'{n} / {total} report parts dey for CAD',noRows:'No bound part dey inside this report.'}
 };
 const $=id=>document.getElementById(id),panel=$('review-panel'),trigger=$('graph-review');
-let report=null,page=0,locale='en',error='',rows=[],cards=[],loadSequence=0,reportName='';
+let report=null,page=0,locale='en',error='',rows=[],cards=[],loadSequence=0,reportName='',reportBytes=null;
 const PAGE_SIZE=20,t=()=>labels[locale];
 function native(name,type='string',types=[],args=[]){if(!Module.cadReady)throw Error('Native CAD unavailable');return Module.ccall(name,type,types,args);}
 function context(){return {snapshot:JSON.parse(native('pm_snapshot')),registry:JSON.parse(native('pm_instance_ids'))};}
@@ -66,11 +66,11 @@ trigger.addEventListener('click',()=>panel.hidden?open():close());$('review-clos
 $('review-import').addEventListener('click',()=>$('review-file').click());
 $('review-file').addEventListener('change',async()=>{const file=$('review-file').files[0];if(!file)return;
  const sequence=++loadSequence;panel.setAttribute('aria-busy','true');
- try{if(file.size>2*1024*1024)throw Error('Large report');const next=AdigunGraphReview.parseReport(await file.text());if(sequence!==loadSequence)return;report=next;reportName=file.name;panel.dataset.reportFile=file.name;page=0;error='';rebuild();}
+ try{if(file.size>2*1024*1024)throw Error('Large report');const bytes=new Uint8Array(await file.arrayBuffer());const next=AdigunGraphReview.parseReport(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(sequence!==loadSequence)return;report=next;reportBytes=bytes;reportName=file.name;panel.dataset.reportFile=file.name;page=0;error='';rebuild();}
  catch{if(sequence===loadSequence){error='invalid';status();}}finally{if(sequence===loadSequence){$('review-file').value='';panel.setAttribute('aria-busy','false');}}
 });
 $('review-refresh').addEventListener('click',()=>{error='';refresh();});
-$('review-clear').addEventListener('click',()=>{loadSequence++;report=null;reportName='';delete panel.dataset.reportFile;panel.setAttribute('aria-busy','false');page=0;error='';rebuild();});
+$('review-clear').addEventListener('click',()=>{loadSequence++;report=null;reportBytes=null;reportName='';delete panel.dataset.reportFile;panel.setAttribute('aria-busy','false');page=0;error='';rebuild();});
 $('review-previous').addEventListener('click',()=>{if(page>0){page--;rebuild();}});
 $('review-next').addEventListener('click',()=>{if(report&&(page+1)*PAGE_SIZE<report.bindings.length){page++;rebuild();}});
 for(const id of ['properties','components','trees','hierarchy','extensibles','quick-library','close-panels','close-menu'])$(id).addEventListener('click',()=>close(false),true);
@@ -84,5 +84,14 @@ function preferences(){
  rebuild();
 }
 try{new MutationObserver(preferences).observe(parent.document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});}catch{}
+globalThis.AdigunBindingInspection={
+ exportBytes:()=>reportBytes?reportBytes.slice():null,
+ restoreBytes:(bytes)=>{
+  const next=bytes?AdigunGraphReview.parseReport(new TextDecoder('utf-8',{fatal:true}).decode(bytes)):null;
+  loadSequence++;report=next;reportBytes=bytes?bytes.slice():null;reportName=bytes?AdigunNativePackage.REPORT_FILE:'';
+  if(bytes)panel.dataset.reportFile=reportName;else delete panel.dataset.reportFile;
+  panel.setAttribute('aria-busy','false');page=0;error='';close(false);rebuild();
+ }
+};
 preferences();setInterval(()=>{if(!panel.hidden&&document.visibilityState==='visible'&&(!window.frameElement||window.frameElement.getClientRects().length))refresh();},500);
 })();
