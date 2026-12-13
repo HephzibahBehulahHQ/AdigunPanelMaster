@@ -1,3 +1,9 @@
+# Current scoped release checkpoint — native search (WIP)
+
+Owner reopened this product on13December2026. Former empty-repository/announcement-only acceptance is obsolete. Fresh main299061bf contains a real published native WebAssembly development preview at https://adigunpanelmaster.hephzibahbehulah.com/ and /#studio. Native snapshot and sample breaker placement were independently verified in actual public Chromium; physical units/model are preserved. Mobile landing1543px at320×568 fails the fixed viewport gate.
+
+Current source checkpoint adds four-language native command search, delegating to the existing Project host buttons. No replacement model, provider write, auth, trial, BOT, CNAME or publisher change. This WIP has syntax checks only; functional search/responsive fixes and complete native media are pending. Existing account/trial/BOT services remain truthfully unavailable. Full account/privacy/licensing acceptance is not claimed. Current branch codex/panel-native-controls-dec13. Prior product state follows as historical context.
+
 # AdigunPanel Master current status
 
 Updated 13 December 2026. Sole current status; requirements: docs/ACCEPTANCE.md. Full goal active and incomplete. Current work branch: fix/stable-studio-toolbar. Spice remains paused after its separate merged/published PR #12 handoff.
