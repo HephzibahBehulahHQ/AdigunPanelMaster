@@ -112,3 +112,77 @@ EMSCRIPTEN_KEEPALIVE int pm_open_project(const char *filename) {
     OG_OpenViewportByName("Workspace");
     return treeListQ > 0;
 }
+
+/* Browser presentation adapter only: original OG layout, Camera2D and renderer.
+   No surface, anchor, hierarchy, solver or persisted-project state is changed. */
+static int pm_canvas_focus = 0;
+static int pm_camera_saved = 0;
+static Camera2D pm_desktop_camera;
+static float pm_left_split = 0.225f, pm_right_split = 0.79f;
+
+EMSCRIPTEN_KEEPALIVE int pm_view_resize(int width, int height, int focus, int fit) {
+    if (width < 160 || width > 4096 || height < 64 || height > 4096) return 0;
+    if (GetScreenWidth() != width || GetScreenHeight() != height) SetWindowSize(width, height);
+    OG_Viewport *host = OG_GetViewportByName("Workspace");
+    OG_Viewport *main = OG_GetViewportByName("Workspace_Main");
+    if (!host || !host->layout || !main || !main->container) return 0;
+    OG_LayoutLine *left = main->container->lines[OG_LAYOUT_LINE_LEFT];
+    OG_LayoutLine *right = main->container->lines[OG_LAYOUT_LINE_RIGHT];
+    if (!pm_canvas_focus) {
+        pm_left_split = left->t;
+        pm_right_split = right->t;
+    }
+    if (focus && !pm_canvas_focus) {
+        pm_desktop_camera = main->camera;
+        pm_camera_saved = 1;
+    } else if (!focus && pm_canvas_focus && pm_camera_saved) {
+        main->camera.target = pm_desktop_camera.target;
+        main->camera.zoom = pm_desktop_camera.zoom;
+        main->camera.rotation = pm_desktop_camera.rotation;
+    }
+    pm_canvas_focus = focus != 0;
+    host->pos = (Vector2){0, 20};
+    host->size.width = (float)width;
+    host->layout->size = (Vector2){(float)width, (float)(height - 40)};
+    left->t = focus ? 0.005f : pm_left_split;
+    right->t = focus ? 0.995f : pm_right_split;
+    if (fit && focus && activeTree && activeTree->baseSurface.size.x > 0 && activeTree->baseSurface.size.y > 0) {
+        float zoom = fminf((width * 0.99f) / (activeTree->baseSurface.size.x + 40),
+                           (height - 40.0f) / (activeTree->baseSurface.size.y + 40));
+        /* Original native zoom limits/renderer are retained. */
+        main->camera.zoom = fmaxf(main->minZoom, fminf(main->maxZoom, zoom));
+        main->camera.target = activeTree->baseSurface.globalPos;
+    }
+    return 1;
+}
+
+EMSCRIPTEN_KEEPALIVE const char *pm_view_snapshot(void) {
+    static char *value = NULL;
+    free(value); value = NULL;
+    OG_Viewport *host = OG_GetViewportByName("Workspace");
+    OG_Viewport *main = OG_GetViewportByName("Workspace_Main");
+    cJSON *root = cJSON_CreateObject();
+    cJSON_AddStringToObject(root, "kind", "original-native-renderer-view");
+    cJSON_AddNumberToObject(root, "screen_width", GetScreenWidth());
+    cJSON_AddNumberToObject(root, "screen_height", GetScreenHeight());
+    cJSON_AddBoolToObject(root, "focus", pm_canvas_focus);
+    if (host && host->layout && main) {
+        cJSON_AddNumberToObject(root, "layout_width", host->layout->size.x);
+        cJSON_AddNumberToObject(root, "layout_height", host->layout->size.y);
+        cJSON_AddNumberToObject(root, "x", main->pos.x);
+        cJSON_AddNumberToObject(root, "y", main->pos.y + (main->noTitleBar ? 0 : OG_VIEWPORT_TITLE_H));
+        cJSON_AddNumberToObject(root, "width", main->size.width);
+        cJSON_AddNumberToObject(root, "height", -main->size.height);
+        cJSON_AddNumberToObject(root, "zoom", main->camera.zoom);
+        cJSON_AddNumberToObject(root, "target_x", main->camera.target.x);
+        cJSON_AddNumberToObject(root, "target_y", main->camera.target.y);
+        if (activeTree && activeTree->surfaceSelection[0]) {
+            Vector2 point = GetWorldToScreen2D(activeTree->surfaceSelection[0]->globalPos, main->camera);
+            cJSON_AddNumberToObject(root, "selected_screen_x", point.x);
+            cJSON_AddNumberToObject(root, "selected_screen_y", point.y);
+        }
+    }
+    value = cJSON_PrintUnformatted(root);
+    cJSON_Delete(root);
+    return value;
+}

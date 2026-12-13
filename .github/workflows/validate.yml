@@ -146,6 +146,7 @@ jobs:
           include-hidden-files: true
           path: |
             .work/site/
+            frontend/native/
             .work/browser-*.png
             .work/browser-report.json
             .work/native-roundtrip.zip

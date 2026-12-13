@@ -59,7 +59,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
- const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});assert.equal(await frame.locator('body').evaluate(()=>typeof Module._pm_view_resize),'function','The compiled owned native resize bridge is required');await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  async function nativeAction(target,id){
   const before=await target.locator('canvas').boundingBox();
   await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
@@ -95,11 +95,28 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await frame.locator('#native-x').fill('30');await frame.locator('#native-y').fill('45');await frame.locator('#native-transform-apply').click();
  const mobileMoved=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  const mobilePart=mobileMoved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');assert.equal(mobilePart.x_mm,30);assert.equal(mobilePart.y_mm,45);
+ await page.waitForTimeout(600);await page.screenshot({path:'.work/browser-native-mobile.png'});
  await search('move','move-selected');await frame.locator('#native-x').fill('25');await frame.locator('#native-y').fill('40');await frame.locator('#native-transform-apply').click();
  for(const locale of ['de','yo','pcm','en']){await page.locator('#language').click();await page.locator(`#languages [data-value="${locale}"]`).click();await page.waitForFunction(lang=>document.querySelector('#cad').contentDocument.documentElement.lang===lang,locale);assert.deepEqual(await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),moved,'Language preserves the original native model');}
  await page.locator('#theme').click();await page.locator('#themes [data-value="light"]').click();await page.waitForFunction(()=>document.querySelector('#cad').contentDocument.documentElement.dataset.theme==='light');
  assert.deepEqual(await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),moved,'Theme preserves the original native model');
  await page.locator('#theme').click();await page.locator('#themes [data-value="dark"]').click();
+
+ const nativeViews=[];
+ for(const viewport of [{width:320,height:568},{width:568,height:320},{width:844,height:390},{width:390,height:844},{width:1440,height:900}]){
+  await page.setViewportSize(viewport);await page.waitForTimeout(700);
+  const view=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_snapshot','string',[],[])));
+  const canvas=await frame.locator('canvas').evaluate(c=>({width:c.width,height:c.height,cssWidth:c.clientWidth,cssHeight:c.clientHeight}));
+  assert.ok(Math.abs(view.layout_width-canvas.cssWidth)<=1,'Original native layout follows the real canvas width');
+  assert.ok(view.x>=0&&view.y>=0&&view.x+view.width<=canvas.cssWidth+2&&view.y+view.height<=canvas.cssHeight+2,'Original native drawing viewport is on screen');
+  assert.ok(view.selected_screen_x>=0&&view.selected_screen_x<view.width&&view.selected_screen_y>=0&&view.selected_screen_y<view.height,'Original renderer projects the selected real component inside its viewport');
+  const capture=await frame.locator('canvas').screenshot();
+  const signal=await page.evaluate(async({png,view})=>{const image=new Image();image.src='data:image/png;base64,'+png;await image.decode();const probe=document.createElement('canvas');probe.width=image.width;probe.height=image.height;const ctx=probe.getContext('2d');ctx.drawImage(image,0,0);const cx=view.x+view.selected_screen_x,cy=view.y+view.selected_screen_y,x=Math.max(0,Math.floor(cx-24)),y=Math.max(0,Math.floor(cy-24)),w=Math.min(48,probe.width-x),h=Math.min(48,probe.height-y);if(w<=0||h<=0)return 0;const data=ctx.getImageData(x,y,w,h).data;let count=0;for(let i=0;i<data.length;i+=4)if(data[i]>170&&data[i+1]>170&&data[i+2]>170&&Math.max(data[i],data[i+1],data[i+2])-Math.min(data[i],data[i+1],data[i+2])<40)count++;return count;},{png:capture.toString('base64'),view});
+  assert.ok(signal>5,'Actual rendered native component pixels are visible after paint');
+  await page.screenshot({path:`.work/browser-native-view-${viewport.width}x${viewport.height}.png`});nativeViews.push({...viewport,native:view,canvas,renderedComponentPixels:signal});
+  assert.deepEqual(await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),moved,'Responsive view never changes native geometry/anchors');
+ }
+ report.native_responsive_views=nativeViews;
  await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(700);
 
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);

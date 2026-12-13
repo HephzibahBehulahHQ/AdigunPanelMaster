@@ -1,6 +1,6 @@
 # AdigunPanel Master current status
 
-Owner reopened full product content on13December2026. Former empty-repository/announcement-only acceptance is obsolete. Current branch: codex/panel-native-controls-dec13. This scoped checkpoint is WIP, not merged/deployed. Existing public development preview: https://adigunpanelmaster.hephzibahbehulah.com/ and /#studio; published package source7b9dfa87bb0a2fd6b2ee7fa38afdef47c2afb07e, main publication299061bf0d8682b3b2ab54eeaa3dbc3025c710ce.
+Owner reopened full product content on13December2026. Former empty-repository/announcement-only acceptance is obsolete. Current branch: feat/panel-owned-resize-dec13 (continuing codex/panel-native-controls-dec13 checkpoints). This scoped checkpoint is WIP, not merged/deployed. Existing public development preview: https://adigunpanelmaster.hephzibahbehulah.com/ and /#studio; published package source7b9dfa87bb0a2fd6b2ee7fa38afdef47c2afb07e, main publication299061bf0d8682b3b2ab54eeaa3dbc3025c710ce.
 
 ## Current scoped source
 
@@ -12,6 +12,10 @@ Original PanelMaster C/vendor/model/solver/physical units and native formats are
 - At reviewed implementation14725074a68327241efd13c907c8a2561f6c82b3: Chromium and WebKit each20/20landing/lesson cases (1440×900,390×844,320×568,568×320,844×390 ×en/de/yo/pcm) pass; real current changes6.368→12.736A with doubled power and visible results/help above footer.
 - Each browser8/8native1440/320×4locale cases pass: genuine cabinet/breaker creation, UI-driven25mm/40mm/90degree transform, original model preserved through locale/theme and landing/Studio navigation, native ZIP save/reopen with exact geometry/anchor equality. Both settled native renders inspected; no page errors.
 - Local tests reuse hash-verified published original engine/WASM/data from7b9dfa87 with current product-owned host files. A fresh complete native source build/full exact-head CI is still required before merge. One immediate post-resize blank capture was diagnostic only; settled rendering is correct. Native media must use settled actual frames.
+
+## Blocking native mobile visual finding
+
+The settled320px screenshot exposed the original Workspace layout hardcoded1230px: numeric/ZIP tests passed but the visible cabinet was offscreen. Release is blocked. An ownedCbridge now resizes the original OG layout, offers compact native canvas focus with original panels retained, and uses the original Camera2D renderer/zoom limits. Desktop camera target/zoom/rotation are saved/restored; originalvendorC/solver/geometry/camera algorithms are unchanged. This bridge needs a real compiled candidate, actual native viewport/pixel assertions and settled320/shortlandscape inspection in both engines before acceptance. Existing validation now preserves only the compiled native candidate in its diagnostic artifact even on a failed browser task (not the SDK/build tree), so the genuine result can be inspected without downloading a full build. The feat work branch uses the existing checked CI; no PR/merge/publication until its actual mobile renderer is verified. No scaled static image or JS geometry substitute.
 
 ## Remaining before scoped publication
 
