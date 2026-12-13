@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxcursor-dev libxrandr-dev libxinerama-dev libxi-dev xvfb xauth xdotool imagemagick
+      - run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxcursor-dev libxrandr-dev libxinerama-dev libxi-dev xvfb xauth xdotool imagemagick tesseract-ocr
       - run: python scripts/build_native.py --fetch-sdk
       - run: xvfb-run -a -s '-screen 0 1280x800x24' python scripts/smoke_native.py
         env:
@@ -55,6 +55,7 @@ jobs:
             .work/native-baseline.png
             .work/native-menu.png
             .work/native-startup.log
+            .work/native-menu-ocr.txt
           retention-days: 3
       - name: Save synthetic upstream baseline evidence on the work branch
         if: success() && github.event_name == 'push' && github.actor != 'github-actions[bot]'

@@ -2,7 +2,6 @@
 from pathlib import Path
 import hashlib
 import json
-import os
 import struct
 import subprocess
 import time
@@ -28,12 +27,17 @@ with (out / "native-startup.log").open("w") as log:
         if window is None:
             raise RuntimeError("Native app window did not appear")
         time.sleep(1)
-        subprocess.run(["xdotool", "windowsize", window, "1280", "800"], check=True)
+        subprocess.run(["xdotool", "windowfocus", "--sync", window], check=True)
         time.sleep(0.5)
         for name, click in [("native-baseline.png", False), ("native-menu.png", True)]:
             if click:
-                subprocess.run(["xdotool", "mousemove", "--window", window, "25", "10", "click", "1"], check=True)
-                time.sleep(0.3)
+                # Immediate-mode UI must observe both edges in separate frames.
+                subprocess.run(["xdotool", "mousemove", "--sync", "--window", window, "25", "10"], check=True)
+                time.sleep(0.2)
+                subprocess.run(["xdotool", "mousedown", "1"], check=True)
+                time.sleep(0.2)
+                subprocess.run(["xdotool", "mouseup", "1"], check=True)
+                time.sleep(0.5)
             path = out / name
             subprocess.run(["import", "-window", window, str(path)], check=True)
             raw = path.read_bytes()
@@ -45,6 +49,16 @@ with (out / "native-startup.log").open("w") as log:
             report[name] = {"width": width, "height": height, "sha256": hashlib.sha256(raw).hexdigest()}
         if process.poll() is not None:
             raise RuntimeError("Native process exited during capture")
+        # A live window alone cannot establish that the menu actually opened.
+        text = subprocess.run(
+            ["tesseract", str(out / "native-menu.png"), "stdout", "--psm", "11"],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        (out / "native-menu-ocr.txt").write_text(text)
+        normalized = " ".join(text.lower().split())
+        if "new panel" not in normalized or "open panel" not in normalized:
+            raise RuntimeError("File menu entries were not observed in the actual capture")
+        report["file_menu_entries_observed"] = ["New Panel", "Open Panel"]
         report["visible_window"] = True
         report["process_alive_after_capture"] = True
         print(json.dumps(report, indent=2))
