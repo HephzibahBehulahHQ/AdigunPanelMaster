@@ -1,11 +1,11 @@
 import copy
 import unittest
 from pydantic import ValidationError
-from engines.bindings import graph_digest, snapshot_digest, resolve_bindings
+from engines.bindings import graph_digest, snapshot_digest, resolve_bindings, resolve_persistent_bindings
 from engines.documents import compile_documents
 from engines.drainage import reference_graph
 from schemas.graph import DesignGraph
-from schemas.native import NativeSnapshot, NativeBindingSet
+from schemas.native import NativeSnapshot, NativeBindingSet, NativeInstanceRegistry, PersistentBindingSet
 
 
 def fixture():
@@ -80,6 +80,80 @@ class BindingTests(unittest.TestCase):
         import json
         graph, _, _ = fixture()
         self.assertEqual(graph_digest(graph), json.loads(compile_documents(graph)["manifest.json"])["graph_sha256"])
+
+
+def persistent_fixture():
+    graph, snapshot, old = fixture()
+    uuids = ("cfddc04a-962b-40ae-9b4f-2aa860191bad", "e479ef3e-0b23-444b-8ab6-a6dfbb76d7f0")
+    registry = NativeInstanceRegistry.model_validate({"instances": [
+        {"uuid": uuid, "tree_index": row.tree_index, "surface_name": row.surface_name, "catalog_id": row.catalog_id}
+        for uuid, row in zip(uuids, old.bindings)]})
+    mapping = PersistentBindingSet.model_validate({"graph_sha256": graph_digest(graph), "bindings": [
+        {"component_id": row.component_id, "instance_uuid": uuid, "catalog_id": row.catalog_id, "citation": row.citation.model_dump()}
+        for uuid, row in zip(uuids, old.bindings)]})
+    return graph, snapshot, registry, mapping
+
+
+class PersistentBindingTests(unittest.TestCase):
+    def test_move_and_rename_follow_uuid_without_rematching_catalog_copies(self):
+        graph, snapshot, registry, mapping = persistent_fixture()
+        before = snapshot.model_dump_json()
+        geometry = snapshot.model_dump()
+        geometry["trees"][0]["surfaces"][0].update(name="Renamed", x_mm=120, rotation_deg=180)
+        ids = registry.model_dump(mode="json")
+        ids["instances"][0]["surface_name"] = "Renamed"
+        report = resolve_persistent_bindings(graph, NativeSnapshot.model_validate(geometry), NativeInstanceRegistry.model_validate(ids), mapping)
+        self.assertEqual([(b["component_id"], b["surface"]["x_mm"]) for b in report["bindings"]], [("QF1", 120), ("QF2", -40)])
+        self.assertEqual(report["bindings"][0]["instance_uuid"], str(mapping.bindings[0].instance_uuid))
+        self.assertEqual(snapshot.model_dump_json(), before)
+
+    def test_delete_or_replace_does_not_fall_back_to_identical_catalog_part(self):
+        graph, snapshot, registry, mapping = persistent_fixture()
+        ids = registry.model_dump(mode="json")
+        ids["instances"] = ids["instances"][1:]
+        geometry = snapshot.model_dump()
+        geometry["trees"][0]["surfaces"] = geometry["trees"][0]["surfaces"][1:]
+        with self.assertRaisesRegex(ValueError, "UUID is missing"):
+            resolve_persistent_bindings(graph, NativeSnapshot.model_validate(geometry), NativeInstanceRegistry.model_validate(ids), mapping)
+        ids = registry.model_dump(mode="json")
+        ids["instances"][0]["uuid"] = "15da8a79-5e23-44f2-b73c-f0f4528c01b5"
+        with self.assertRaisesRegex(ValueError, "UUID is missing"):
+            resolve_persistent_bindings(graph, snapshot, NativeInstanceRegistry.model_validate(ids), mapping)
+
+    def test_registry_geometry_and_expected_catalog_are_cross_checked(self):
+        graph, snapshot, registry, mapping = persistent_fixture()
+        for field in ("surface_name", "catalog_id"):
+            ids = registry.model_dump(mode="json")
+            ids["instances"][0][field] = "Wrong"
+            with self.assertRaisesRegex(ValueError, "registry does not match"):
+                resolve_persistent_bindings(graph, snapshot, NativeInstanceRegistry.model_validate(ids), mapping)
+        data = mapping.model_dump(mode="json")
+        data["bindings"][0]["catalog_id"] = "Wrong"
+        with self.assertRaisesRegex(ValueError, "catalog changed"):
+            resolve_persistent_bindings(graph, snapshot, registry, PersistentBindingSet.model_validate(data))
+
+    def test_stale_graph_and_duplicate_uuid_bindings_are_rejected(self):
+        graph, snapshot, registry, mapping = persistent_fixture()
+        data = graph.model_dump()
+        data["revision"] += 1
+        with self.assertRaisesRegex(ValueError, "graph changed"):
+            resolve_persistent_bindings(DesignGraph.model_validate(data), snapshot, registry, mapping)
+        data = mapping.model_dump(mode="json")
+        data["bindings"][1]["instance_uuid"] = data["bindings"][0]["instance_uuid"]
+        with self.assertRaises(ValidationError):
+            PersistentBindingSet.model_validate(data)
+        data = registry.model_dump(mode="json")
+        data["instances"][1]["uuid"] = data["instances"][0]["uuid"]
+        with self.assertRaises(ValidationError):
+            NativeInstanceRegistry.model_validate(data)
+
+    def test_persistent_json_roundtrip_preserves_identities_and_provenance(self):
+        graph, snapshot, registry, mapping = persistent_fixture()
+        reopened = PersistentBindingSet.model_validate_json(mapping.model_dump_json())
+        report = resolve_persistent_bindings(graph, snapshot, registry, reopened)
+        self.assertEqual(report, resolve_persistent_bindings(graph, snapshot, registry, mapping))
+        self.assertTrue(all(b["mapping_citation"] and b["electrical_citation"] for b in report["bindings"]))
+        self.assertEqual(report["unbound_components"], ["P1", "P2", "PLC1", "THR1"])
 
 
 if __name__ == "__main__":

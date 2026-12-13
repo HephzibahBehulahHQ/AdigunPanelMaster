@@ -36,6 +36,10 @@ PR #13 merged at 4a077ce424b1dbca58f470f729348773e6a96e45. Product-owned native 
 
 Candidate source e39b34a37957387d247488079118f4c25fb2b691 passed run 49058919711. Actual browser tasks verified stable IDs through move/rotation, rename and reopening; deletion/replacement produced a distinct ID, and invalid ID restoration left the registry unchanged. Independent Python ZIP/UUID/SHA-256 checks and seventeen Python tests pass. All five jobs in merged-source run 49059165830 passed, including actual public Studio identity lifecycle/save/reopen, the native binding report and hash readback of all 26 public files. Current live evidence is retained in docs/evidence/live-browser. See docs/PERSISTENT_NATIVE_IDENTITIES.md. Existing graph bindings remain conservative source-bound review mappings; UUID graph binding and graph-sidecar persistence are not yet integrated.
 
+## Persistent UUID graph binding work
+
+Work branch: feat/persistent-graph-bindings. Version 2 graph bindings resolve explicit persistent UUIDs against current native geometry and catalog identity. Movement/rename can update the reported geometry without rematching a name or catalog copy; deletion/replacement and graph changes fail explicitly. Twenty-two local Python tests pass. Actual native lifecycle captures and CLI version dispatch are in validation. This is read-only resolver work, not Studio graph editing or graph persistence in project ZIPs; not merged or deployed yet.
+
 ## Next
 
 Connect persistent instance UUIDs to graph bindings and graph-sidecar persistence, then implement genuine synchronized engineering views. Full electrical/P&ID sheets, 3D/routing, vendor-backed sizing, PLC/HMI/process execution, ingestion, recordings, full help/search/localization, independently configured accounts/server-issued 240000 ms trials/BOT, privacy/security and final platform/release acceptance remain pending. Default canvas stays open and large; engineering review views must be genuine collapsible/floating panels.

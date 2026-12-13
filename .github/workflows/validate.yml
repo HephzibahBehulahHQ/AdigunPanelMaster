@@ -121,6 +121,7 @@ jobs:
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
       - run: python scripts/check_project_archive.py
       - run: python -m pip install . && python scripts/check_native_bindings.py
+      - run: python scripts/check_persistent_bindings.py
       - name: Preserve browser test evidence
         if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]'
         env:
@@ -140,6 +141,7 @@ jobs:
           python -c 'from pathlib import Path; [p.unlink() for p in Path("docs/evidence/browser").glob("browser-*.png")]'
           cp .work/browser-*.png .work/browser-report.json docs/evidence/browser/
           if [ -f .work/native-binding-report.json ]; then cp .work/native-binding-report.json docs/evidence/browser/; fi
+          if [ -f .work/persistent-binding-report.json ]; then cp .work/persistent-binding-report.json docs/evidence/browser/; fi
           python -c 'import json,os,pathlib; pathlib.Path("docs/evidence/browser/source.json").write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"passed":json.loads(pathlib.Path(".work/browser-report.json").read_text()).get("passed",False),"scope":"Browser test evidence; inspect passed flag, not complete-product acceptance"},indent=2)+"\n")'
           git add docs/evidence/browser
           if git diff --cached --quiet; then exit 0; fi
@@ -156,6 +158,8 @@ jobs:
             .work/browser-report.json
             .work/native-roundtrip.zip
             .work/native-binding-report.json
+            .work/persistent-binding-report.json
+            .work/native-identity-lifecycle.json
             .work/native-snapshot.json
             .work/native-reopened-snapshot.json
           retention-days: 7
@@ -206,6 +210,7 @@ jobs:
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
       - run: python scripts/check_project_archive.py
       - run: python -m pip install . && python scripts/check_native_bindings.py
+      - run: python scripts/check_persistent_bindings.py
       - name: Preserve synthetic live task evidence on a dedicated branch
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -217,7 +222,7 @@ jobs:
             exit 0
           fi
           mkdir -p docs/evidence/live-browser
-          cp .work/browser-*.png .work/browser-report.json .work/live-readback-report.json .work/native-binding-report.json docs/evidence/live-browser/
+          cp .work/browser-*.png .work/browser-report.json .work/live-readback-report.json .work/native-binding-report.json .work/persistent-binding-report.json docs/evidence/live-browser/
           python -c 'import json,os,pathlib; pathlib.Path("docs/evidence/live-browser/source.json").write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"scope":"Synthetic real live-browser task; not complete-product acceptance"},indent=2)+"\n")'
           git add docs/evidence/live-browser
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual live native project workflow verification'
@@ -233,6 +238,8 @@ jobs:
             .work/live-readback-report.json
             .work/native-roundtrip.zip
             .work/native-binding-report.json
+            .work/persistent-binding-report.json
+            .work/native-identity-lifecycle.json
             .work/native-snapshot.json
             .work/native-reopened-snapshot.json
           retention-days: 7
