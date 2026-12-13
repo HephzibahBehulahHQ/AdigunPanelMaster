@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — visible engineering workflow
+
+The owner reaffirmed the demonstrated PanelMaster/Outerport end-to-end workflows as the priority. Branch feat/visible-engineering-workflow begins a visible, source-linked drainage workflow with schematic/parts/trace/evidence views and reviewed correction/re-run, retaining the native canvas and shared shell. The first checkpoint adds an explicit educational NO reference document and a guarded create-from-template transport API that refuses to replace an existing electrical design. No new visible control or full workflow is claimed at this checkpoint. The original local/drainage-verification checkpoint 120c552 and its backup branch remain intact. Existing merged release b993da07 is still being verified independently; do not cancel its checks or release.
+
 ## Done — visible native project start and components
 
 PR #35 merged at d832251d0613b2a85ebec397ae501aed9eb2c7e6. Candidate 832fab27a65143f0dd085db78ed4a8708b88eca9 passed native/core/source-and-packaged browser run 49083726751 and CodeQL; desktop/phone empty-canvas and chooser captures were visually inspected. All five merged-source release jobs passed in run 49084056924, including actual public creation/placement/editing/save-reopen tasks and normal-TLS SHA-256 readback of all 37 files. Public evidence is retained in docs/evidence/live-browser.
