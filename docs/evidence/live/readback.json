@@ -1,0 +1,12 @@
+{
+  "source_commit": "6d535f67a4ae31630344325aad2b45367361b7f4",
+  "published_commit": "90dacd158ebd0b3ad1332748dd72616bcb17d4d1",
+  "verified_files": 23,
+  "failed_files": [],
+  "url": "https://adigunpanelmaster.hephzibahbehulah.com/",
+  "validation_run": 49048283699,
+  "pages_run": 49048443443,
+  "pages_build": 1459419159,
+  "direct_live_browser": "Executor Chromium certificate trust error; not claimed; no trust bypass",
+  "browser_package_acceptance": "Passed in CI on exact main source and packaged root route"
+}

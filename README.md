@@ -21,3 +21,7 @@ NC produces a passing reference trace. NO computes the physical input inversion,
 The native PanelMaster code will be integrated with its original license/formats and verified geometry. Outerport's proprietary code is not available to fork; its broader capabilities require our own engineering. Source/asset references are recorded in [provenance](docs/PROVENANCE.json). This product has no runtime, build or account connection to Adigun Spice or any other HB product.
 
 The existing CNAME and public availability metadata are preserved. No production application has been deployed by this checkpoint.
+
+## Live development preview
+
+[Landing page](https://adigunpanelmaster.hephzibahbehulah.com/?v=90dacd15) · [Native Studio](https://adigunpanelmaster.hephzibahbehulah.com/?v=90dacd15#studio). Includes the HB shell, sizing lesson and real native browser CAD example/geometry export. Account, Trial and BOT menus are present; their backend actions remain disabled. The complete combined engineering product is still in development; PROJECT_STATUS.md records tested scope and remaining work.
