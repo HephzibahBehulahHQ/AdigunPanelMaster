@@ -78,7 +78,11 @@ for filename in ['workspace.c','treeview.c']:
     if filename=='workspace.c':
         update_anchor='static void Update(OG_Viewport *v){'
         if code.count(update_anchor)!=1:raise SystemExit('Upstream native workspace input observer anchor changed')
-        code='#include "origami.h"\nextern void pm_native_workspace_input_tick(OG_Viewport*,int);\n'+code.replace(update_anchor,update_anchor+'\n    pm_native_workspace_input_tick(v,currentState);')
+        # A native floating Inspector can hide the release edge from a drag.
+        # Cancel only a latched gesture after the real button is already up;
+        # normal scoped-release handling and all native edit callbacks stay intact.
+        recovery='''\n    if(currentState>=MOVING_SURFACE_STATE && currentState<=MOVING_ANNOTATION_EXTENSION_STATE && !IsMouseButtonDown(MOUSE_BUTTON_LEFT) && !OG_IsMouseButtonReleased(v,MOUSE_BUTTON_LEFT)){\n        currentState=IDLE_STATE;targetSurface=NULL;targetAnchor=NULL;targetAnnotation=NULL;\n    }'''
+        code='#include "origami.h"\nextern void pm_native_workspace_input_tick(OG_Viewport*,int);\n'+code.replace(update_anchor,update_anchor+'\n    pm_native_workspace_input_tick(v,currentState);'+recovery)
         start=code.index('    // Draw camera zoom and offset')
         end=code.index('    if (currentState == OFFSET_TOOL_MODE_STATE)',start)
         code=code[:start]+code[end:]
