@@ -270,7 +270,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 15
+    timeout-minutes: 30
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -291,6 +291,17 @@ jobs:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
+          PANELMASTER_ACCEPTANCE_LABEL: live
+      - name: Exercise every required independent live native suite
+        run: |
+          node tests/native_workflows.cjs engineering
+          node tests/native_workflows.cjs editing
+          node tests/native_workflows.cjs catalogue
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_EXPECT_NATIVE: '1'
+          PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
+          PANELMASTER_ACCEPTANCE_LABEL: live
       - run: python scripts/check_project_archive.py
       - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
@@ -319,6 +330,7 @@ jobs:
             .work/browser-*.png
             .work/browser-report.json
             .work/browser-progress.json
+            .work/browser-live-*.json
             .work/live-readback-report.json
             .work/native-roundtrip.zip
             .work/native-binding-report.json
