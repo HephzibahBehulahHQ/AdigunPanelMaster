@@ -9,6 +9,8 @@
 #include "cJSON.h"
 extern void Solver(void);
 
+EMSCRIPTEN_KEEPALIVE int pm_has_work(void) { return treeListQ > 0; }
+
 EMSCRIPTEN_KEEPALIVE int pm_load_example(void) {
     /* Do not silently replace an existing user's drawing. */
     if (treeListQ != 0) return 0;

@@ -56,6 +56,10 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.equal(native.units,'mm');assert.equal(native.library_loaded,true,'Real native component library loaded');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
  const [download]=await Promise.all([page.waitForEvent('download'),frame.locator('#snapshot').click()]);
  const saved=await download.path();assert.deepEqual(JSON.parse(fs.readFileSync(saved,'utf8')),native);
+ await page.locator('.studio-status a[href="#home"]').click();
+ await page.locator('#home').waitFor();await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
+ const retained=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
+ assert.deepEqual(retained,native,'Landing/Studio navigation must preserve mounted native work');
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
  await page.screenshot({path:'.work/browser-native.png'});
 }
