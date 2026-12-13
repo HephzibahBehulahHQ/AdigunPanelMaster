@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — Studio topology forms
 
-Branch feat/studio-topology-authoring adds closed-by-default floating controls for explicit blank creation, component/terminal declarations, real wire endpoints/PLC tags and explicit removal/unbinding with cited preview/approval/undo. Existing electrical data cannot be silently replaced by blank creation; native geometry is preserved. Local syntax checks and the 42-test suite pass. Real-browser interaction/ZIP evidence and final CI are pending; this is WIP, not merged or deployed. Generic graphical sheets, native assignment authoring and persistent/global history remain pending.
+Branch feat/studio-topology-authoring adds closed-by-default floating controls for explicit blank creation, component/terminal declarations, real wire endpoints/PLC tags and explicit removal/unbinding with cited preview/approval/undo. Existing electrical data cannot be silently replaced by blank creation; native geometry is preserved. Local syntax checks and the 42-test suite pass. Actual browser tasks now cover blank creation, component/wire/tag approval, invalid dependent removal without history loss, explicit removal/undo, independent compilation, original native bytes, four locales/themes, responsive close targets and ZIP reopen. Final CI evidence is pending; this is WIP, not merged or deployed. Generic graphical sheets, native assignment authoring and persistent/global history remain pending.
 
 ## In progress — atomic topology authoring
 

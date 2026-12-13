@@ -221,6 +221,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  report.native_project_roundtrip={passed:true,files:[...files.keys()],part:{id:part.id,x_mm:part.x_mm,y_mm:part.y_mm,rotation_deg:part.rotation_deg}};
  await require('./contact_panel.cjs')({page,frame,geometry:moved});
  report.approved_contact_edit={passed:true,preview_non_mutating:true,native_geometry_unchanged:true,python_fail_pass_undo_verified:true};
+ await require('./topology_panel.cjs')({context,base,errors});
+ report.topology_authoring={passed:true,blank_to_connected:true,explicit_removal_undo:true,compiled_connections_verified:true,zip_roundtrip:true,native_geometry_and_bytes_preserved:true};
 
  await page.screenshot({path:'.work/browser-native.png'});
 }
