@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — visible project start and component access
+
+Owner reported being unable to find components or start a project. Branch fix/visible-project-start prioritizes a visible empty-canvas New project/Open ZIP entry, a labelled Components dock command and a floating chooser for the actual two public native templates and four freely placeable public components. Native DIN/duct tools retain their anchor workflow. Original vendor geometry/source files are unchanged. Local 45-test suite and JavaScript syntax checks pass. Actual-browser tasks now cover visible start, native template creation, all four catalog placements/movement/deletion, replacement protection and chooser bounds without canvas resize at five sizes. Final native/browser CI and deployment are pending; this is not yet a live fix. See docs/STARTING_A_NATIVE_PROJECT.md. The separate assignment engine/CLI remains recoverable in open PR #34 and is not included in this branch. Current public release below is unchanged.
+
 ## Done — synchronized logical connection inspection
 
 PR #32 merged at 9e5272a02194e1a3568af3fe70e313240dee3473. Candidate source 92951fb8a90b91ff5629b30d5886df3a80186088 passed core, actual native and source/packaged browser run 49080737579; subsequent head changes contain only captured evidence. CodeQL passed before merge. The evidence-only PR workflow requested approval; it was not represented as a passing run. All five merged-source release jobs passed in run 49081293612, including actual public browser tasks and normal-TLS SHA-256 readback of all 36 published files. Desktop and phone captures were visually inspected.

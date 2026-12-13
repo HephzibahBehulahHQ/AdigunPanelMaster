@@ -56,7 +56,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
- const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:500,y:250}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:100,y:300}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  async function nativeAction(target,id){
   const before=await target.locator('canvas').boundingBox();
   await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
@@ -65,7 +65,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  }
  await frame.locator('#project-menu').focus();await page.keyboard.press('ArrowDown');
  await frame.locator('#project-actions').waitFor();
- assert.equal(await frame.locator('#example').evaluate(e=>e===document.activeElement),true);
+ assert.equal(await frame.locator('#new-project').evaluate(e=>e===document.activeElement),true);
  await page.keyboard.press('Escape');assert.equal(await frame.locator('#project-actions').isVisible(),false);
 
  // Default HB view is an actual full-size native camera, not a cropped sidebar editor.
@@ -78,15 +78,42 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
   const canvas=await frame.locator('canvas').boundingBox();
   const view=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
   assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,`Native camera fills the entire canvas: ${JSON.stringify(view)} / ${JSON.stringify(canvas)}`);
-  const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
+  const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status,#start-card')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
   for(let i=0;i<hud.length;i++)for(let j=i+1;j<hud.length;j++){const a=hud[i],b=hud[j];assert.ok(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=1||Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<=1,`Floating native HUD controls cannot overlap: ${a.id}, ${b.id}`);}
   if(size.width>=1920){const parentArea=await page.locator('.studio-toolbar,.studio-status>span,.studio-status>a').evaluateAll(items=>items.reduce((sum,e)=>{const r=e.getBoundingClientRect();return sum+r.width*r.height;},0));const area=hud.reduce((sum,r)=>sum+r.w*r.h,0)+parentArea;assert.ok(area/(canvas.width*canvas.height)<=.10,'At least 90% of the wide default canvas remains unobstructed');}
   await page.screenshot({path:`.work/browser-native-empty-${size.width}x${size.height}.png`});
 
+  await frame.locator('#start-new').click();
+  const chooser=await frame.locator('#starter-panel').boundingBox(),canvasBounds=await frame.locator('canvas').boundingBox();
+  assert.ok(chooser.x>=canvasBounds.x&&chooser.y>=canvasBounds.y&&chooser.x+chooser.width<=canvasBounds.x+canvasBounds.width+1&&chooser.y+chooser.height<=canvasBounds.y+canvasBounds.height+1,'Project chooser fits native canvas');
+  assert.deepEqual(canvasBounds,canvas,'Opening New project never resizes native canvas');
+  assert.equal(await frame.locator('#starter-metal').isEnabled(),true);
+  await page.screenshot({path:`.work/browser-start-${size.width}x${size.height}.png`});
+  await frame.locator('#starter-close').click();
+
  }
  await page.setViewportSize({width:1280,height:800});
  await frame.locator('body').evaluate(async()=>{for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}throw Error('Desktop native resize did not settle');});
- await nativeAction(frame,'example');
+ await frame.locator('#start-new').click();
+ await frame.locator('#starter-metal').click();
+ await frame.locator('#start-card').waitFor({state:'hidden'});
+ const placements=[];
+ for(const [key,catalog] of [['breaker','Breaker2P'],['relay','Relay'],['selector','GreenSelectorWCollar_22mm'],['controller','Controller_96x96mm']]){
+  await frame.locator('#quick-library').click();
+  await frame.locator('#starter-'+key).click();
+  const snapshot=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
+  const part=snapshot.trees.flatMap(t=>t.surfaces).find(s=>s.id===catalog);
+  assert.ok(part,`Named catalog command creates actual ${catalog}`);assert.ok(part.width_mm>0&&part.height_mm>0);
+  placements.push(part);
+  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_move_selected','number',['number','number','number'],[30,20,90])),1);
+  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_delete_selected','number',[],[])),1);
+ }
+ const retainedStart=await frame.locator('body').evaluate(()=>Module.ccall('pm_snapshot','string',[],[]));
+ await nativeAction(frame,'new-project');await frame.locator('#starter-plastic').click();
+ assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_snapshot','string',[],[])),retainedStart,'New project cannot silently replace existing native work');
+ assert.ok((await frame.locator('#starter-result').textContent()).includes('retained'));
+ await frame.locator('#starter-close').click();
+ report.visible_project_start={passed:true,actual_placements:placements};
  const cameraBeforePanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
  await frame.locator('#properties').click();
  const cameraWithPanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
