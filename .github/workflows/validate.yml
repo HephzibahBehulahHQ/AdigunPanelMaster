@@ -132,6 +132,7 @@ jobs:
           fi
           git merge --ff-only FETCH_HEAD
           mkdir -p docs/evidence/browser
+          python -c 'from pathlib import Path; [p.unlink() for p in Path("docs/evidence/browser").glob("browser-*.png")]'
           cp .work/browser-*.png .work/browser-report.json docs/evidence/browser/
           python -c 'import json,os,pathlib; pathlib.Path("docs/evidence/browser/source.json").write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"passed":json.loads(pathlib.Path(".work/browser-report.json").read_text()).get("passed",False),"scope":"Browser test evidence; inspect passed flag, not complete-product acceptance"},indent=2)+"\n")'
           git add docs/evidence/browser
@@ -168,3 +169,57 @@ jobs:
         env:
           SOURCE_SHA: ${{ github.sha }}
           GH_TOKEN: ${{ github.token }}
+
+  verify-live-preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [publish-development-preview]
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python scripts/verify_live_release.py
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_EXPECT_NATIVE: '1'
+          PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
+      - run: python scripts/check_project_archive.py
+      - name: Preserve synthetic live task evidence on a dedicated branch
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          proof_branch="evidence/live-$SOURCE_SHA"
+          existing=$(git ls-remote origin "refs/heads/$proof_branch")
+          if [ -n "$existing" ]; then
+            echo 'Existing source evidence branch retained; latest run artifacts remain available.'
+            exit 0
+          fi
+          mkdir -p docs/evidence/live-browser
+          cp .work/browser-*.png .work/browser-report.json .work/live-readback-report.json docs/evidence/live-browser/
+          python -c 'import json,os,pathlib; pathlib.Path("docs/evidence/live-browser/source.json").write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"scope":"Synthetic real live-browser task; not complete-product acceptance"},indent=2)+"\n")'
+          git add docs/evidence/live-browser
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual live native project workflow verification'
+          git push origin "HEAD:$proof_branch"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panelmaster-live-task-evidence
+          include-hidden-files: true
+          path: |
+            .work/browser-*.png
+            .work/browser-report.json
+            .work/live-readback-report.json
+            .work/native-roundtrip.zip
+          retention-days: 7
