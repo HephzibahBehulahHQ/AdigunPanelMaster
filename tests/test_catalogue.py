@@ -24,9 +24,12 @@ class SourceCatalogueTests(unittest.TestCase):
         files = compile_terminal_catalogue(self.rows, self.source)
         manifest = json.loads(files['catalogue.json'])
         self.assertEqual(len(manifest['parts']), 766)
-        self.assertEqual(len(files), 767)
-        for part in manifest['parts']:
+        self.assertEqual(len(files), 768)
+        index = json.loads(files['native-index.json'])['parts']
+        for offset, part in enumerate(manifest['parts']):
             body = json.loads(files[part['file']])
+            self.assertEqual(index[offset], {'id': body['id'], 'file': part['file'],
+                'label': 'WAGO '+part['order_code'], 'width': body['width'], 'height': body['height']})
             self.assertEqual(hashlib.sha256(files[part['file']]).hexdigest(), part['sha256'])
             self.assertEqual(body['id'], part['native_catalog_id'])
             self.assertLessEqual(len(part['file']), 100)

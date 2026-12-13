@@ -2,7 +2,7 @@
    Deliberately bounded: flat panel-only JSON files, no compression/encryption/ZIP64. */
 (function(root){
 'use strict';
-const LIMIT=16*1024*1024,MAX_FILES=64,encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+const LIMIT=16*1024*1024,MAX_FILES=1024,encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',DESIGN_FILE='adigun-electrical-design.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}

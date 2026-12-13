@@ -56,4 +56,9 @@ def compile_terminal_catalogue(rows: list[dict], source: dict) -> dict[str, byte
                 'not_evaluated': ['manufacturer CAD detail', 'mounting anchor position', 'cutouts',
                                   'physical terminal positions', 'electrical execution', 'hardware suitability']}
     files['catalogue.json'] = (json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False)+'\n').encode()
+    index = {'format': 'adigun-native-catalogue-index-v1', 'geometry_model': MODEL,
+             'parts': [{'id': p['native_catalog_id'], 'file': p['file'],
+                        'label': 'WAGO '+p['order_code'], 'width': p['width_mm'], 'height': p['height_mm']}
+                       for p in entries]}
+    files['native-index.json'] = (json.dumps(index, ensure_ascii=False, indent=2, allow_nan=False)+'\n').encode()
     return files
