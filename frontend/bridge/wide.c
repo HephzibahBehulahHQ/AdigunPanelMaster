@@ -94,6 +94,21 @@ EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
     if(v->hidden)OG_ToggleViewport(v);else OG_SetViewportOnTop(v);
     return !v->hidden;
 }
+/* Read-only native viewport geometry for real browser layout verification. */
+EMSCRIPTEN_KEEPALIVE const char *pm_side_panel_state(void) {
+    static char *output=NULL;free(output);output=NULL;
+    OG_Viewport *v=OG_GetViewportByName("Workspace_SidePanel");
+    if(!v)return "null";
+    cJSON *root=cJSON_CreateObject();
+    cJSON_AddBoolToObject(root,"visible",!v->hidden);
+    cJSON_AddNumberToObject(root,"x",v->pos.x);
+    cJSON_AddNumberToObject(root,"y",v->pos.y);
+    cJSON_AddNumberToObject(root,"width",fabsf(v->size.width));
+    cJSON_AddNumberToObject(root,"height",fabsf(v->size.height));
+    cJSON_AddNumberToObject(root,"viewport_width",GetScreenWidth());
+    cJSON_AddNumberToObject(root,"viewport_height",GetScreenHeight());
+    output=cJSON_PrintUnformatted(root);cJSON_Delete(root);return output;
+}
 EMSCRIPTEN_KEEPALIVE void pm_close_panels(void) {
     OG_CloseViewportByName("Workspace_SidePanel");OG_CloseViewportByName("Workspace_TreeView");
 }
