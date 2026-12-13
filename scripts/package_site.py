@@ -36,6 +36,8 @@ entry={**build,'entrypoint':build['source_commit']+'/index.html'}
 (native/'build.json').write_text(json.dumps(entry,indent=2)+'\n')
 shutil.copytree(ROOT/'assets',site/'assets')
 shutil.copytree(ROOT/'public',site/'public')
+# Expose the canonical product status at its standard URL; keep legacy public paths.
+shutil.copytree(ROOT/'public/.well-known',site/'.well-known')
 notices=site/'notices'
 notices.mkdir()
 for original,name in [

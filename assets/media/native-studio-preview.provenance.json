@@ -1,0 +1,19 @@
+{
+  "kind": "Actual Chromium screenshot of native PanelMaster WebAssembly renderer",
+  "interfaceSource": "1bce7809a837e1a92eb78e99c4610672feaaa673",
+  "compiledNativeSource": "4a077ce424b1dbca58f470f729348773e6a96e45",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "image": "native-studio-preview.png",
+  "sha256": "9f311391fe09807066863b371696ad100c8906b18054967bcca9cc5c0bd8defc",
+  "actions": [
+    "Load actual bundled cabinet",
+    "Place native Breaker2P",
+    "Rotate selected native component90 degrees",
+    "Fit native camera"
+  ],
+  "scope": "Generic physical sample in millimetres. No electrical rating, certification, account or AI result.",
+  "rights": "Product-owned screen capture; native software retains original Apache-2.0 and bundled notices."
+}
