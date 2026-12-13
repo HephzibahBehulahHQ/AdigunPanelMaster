@@ -33,7 +33,11 @@ static InstanceID *lookup(Surface *surface) {
 EMSCRIPTEN_KEEPALIVE int pm_select_instance(const char *uuid) {
     if(!uuid)return 0;
     for(InstanceID *entry=identities;entry;entry=entry->next)if(strcmp(entry->uuid,uuid)==0){
-        activeTree=entry->surface->tree;SelectSurface(entry->surface,false,false);return 1;
+        /* Compare addresses against the live model before dereferencing an entry. */
+        for(int i=0;i<treeListQ;i++)for(int j=0;j<treeList[i]->surfacesQ;j++)if(treeList[i]->linearSurfaceTree[j]==entry->surface){
+            activeTree=treeList[i];SelectSurface(entry->surface,false,false);return 1;
+        }
+        return 0;
     }return 0;
 }
 static int valid_uuid(const char *value) {

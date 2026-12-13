@@ -65,12 +65,13 @@ function validate(files){
 }
 function exactKeys(value,keys){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!==keys.sort().join('|'))throw Error('Invalid instance identity fields');}
 function validateIdentities(metadata,assembly,files){
+ if(files.get(ID_FILE).length>2*1024*1024)throw Error('Instance identity metadata exceeds 2 MiB');
  exactKeys(metadata,['version','kind','instances','native_files_sha256']);
  if(metadata.version!==1||metadata.kind!=='adigun-native-identities'||!Array.isArray(metadata.instances)||metadata.instances.length>10000)throw Error('Unsupported instance identity metadata');
  const hashes=metadata.native_files_sha256,native=[...files.keys()].filter(name=>name!==ID_FILE);
  if(!hashes||typeof hashes!=='object'||Array.isArray(hashes)||Object.keys(hashes).length!==native.length||native.some(name=>typeof hashes[name]!=='string'||!/^[0-9a-f]{64}$/.test(hashes[name])))throw Error('Identity metadata must hash every native file');
  const parts=new Map();assembly.surface_trees.forEach((tree,index)=>tree.surfaces.forEach(surface=>{
-  if(typeof surface.name!=='string'||!surface.name.length)throw Error('Native instance name is missing');
+  if(typeof surface.name!=='string'||!surface.name.length||surface.name.includes('\0'))throw Error('Native instance name is missing or unsupported');
   const key=JSON.stringify([index,surface.name]);if(parts.has(key))throw Error('Native instance names must be unique within a tree');parts.set(key,surface.id);
  }));
  const seen=new Set(),ids=new Set();
