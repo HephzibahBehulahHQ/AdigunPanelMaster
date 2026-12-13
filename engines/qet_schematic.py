@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 
 import rfc8785
 
-from engines.qet_symbols import UNITS, digest, number, text
+from engines.qet_symbols import UNITS, MODEL, digest, number, text, svg_arc_path, COLLECTION, COMMIT, QUARANTINED_BLOBS
 
 SVG = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', SVG)
@@ -24,6 +24,12 @@ MAX_SVG = 16 * 1024 * 1024
 def exact(value, fields):
     if not isinstance(value, dict) or set(value) != set(fields):
         raise ValueError('Unsupported schematic fields')
+
+
+def coordinate(value, *, positive=False):
+    if type(value) not in {int,float}:
+        raise ValueError('Schematic coordinates must be JSON numbers')
+    return number(value, positive=positive)
 
 
 def canonical_uuid(value):
@@ -39,13 +45,35 @@ def canonical_uuid(value):
 
 
 def bank_index(bank):
+    if not isinstance(bank, dict):
+        raise ValueError('Schematic symbol bank object required')
     if bank.get('format') != 'adigun-qet-symbol-bank-v1' or bank.get('units') != UNITS or not isinstance(bank.get('definitions'), list) or not 1 <= len(bank['definitions']) <= 4096:
         raise ValueError('Unsupported schematic symbol bank')
+    if bank.get('source_program_code_adopted') is not False:
+        raise ValueError('Symbol data bank must not imply GPL program-code adoption')
     index = {}
     for definition in bank['definitions']:
-        if definition.get('format') != 'adigun-schematic-symbol-v1' or definition.get('units') != UNITS or definition.get('id') != 'QET_'+digest(definition['identity_material']) or definition['id'] in index:
+        if not isinstance(definition, dict):
+            raise ValueError('Symbol definition object required')
+        material = definition.get('identity_material')
+        if not isinstance(material, dict) or set(material) != {'source', 'importer', 'normalized_sha256'}:
+            raise ValueError('Normalized source-symbol identity material required')
+        source = material['source']
+        if not isinstance(source, dict) or source.get('repository') != COLLECTION or source.get('commit') != COMMIT or source.get('blob_sha1') in QUARANTINED_BLOBS or material['importer'] != MODEL:
+            raise ValueError('Unsupported source-symbol provenance/importer')
+        payload = {k: v for k, v in definition.items() if k not in {'id', 'identity_material'}}
+        if material['normalized_sha256'] != digest(payload):
+            raise ValueError('Source symbol primitives/terminals differ from normalized identity')
+        if definition.get('format') != 'adigun-schematic-symbol-v1' or definition.get('units') != UNITS or definition.get('id') != 'QET_'+digest(material) or definition['id'] in index:
             raise ValueError('Invalid or duplicate source symbol identity')
+        caps, licence = definition.get('capabilities', {}), definition.get('licence', {})
+        if definition.get('physical_mm_scale') is not None or caps.get('source_graphical_primitives') is not True or caps.get('source_terminal_positions') is not bool(definition.get('terminals')) or any(caps.get(k) is not False for k in ['physical_cad','manufacturer_verified','device_simulation','whole_device_terminal_coverage_verified']) or licence.get('id') != 'CC-BY-3.0' or licence.get('ml_training_permitted') is not False:
+            raise ValueError('Schematic source capability/licence contract changed')
+        if definition.get('terminals') != [p for p in definition.get('primitives', []) if p.get('type')=='terminal']:
+            raise ValueError('Schematic terminal index differs from source primitives')
         index[definition['id']] = definition
+    if 'definition_sha256' in bank and bank['definition_sha256'] != {key: digest(d) for key, d in index.items()}:
+        raise ValueError('Definition fingerprint index differs from source-symbol content')
     return index
 
 
@@ -53,11 +81,11 @@ def document_model(value, bank):
     if len(rfc8785.dumps(value)) > MAX_DOCUMENT:
         raise ValueError('Schematic document exceeds 2 MiB')
     exact(value, ['kind', 'version', 'units', 'view_box', 'instances', 'connections'])
-    if value['kind'] != 'adigun-schematic-document' or value['version'] != 1 or value['units'] != UNITS:
+    if value['kind'] != 'adigun-schematic-document' or type(value['version']) is not int or value['version'] != 1 or value['units'] != UNITS:
         raise ValueError('Unsupported schematic document')
     if not isinstance(value['view_box'], list) or len(value['view_box']) != 4:
         raise ValueError('Explicit schematic view box required')
-    view = [number(v, positive=i > 1) for i, v in enumerate(value['view_box'])]
+    view = [coordinate(v, positive=i > 1) for i, v in enumerate(value['view_box'])]
     if not isinstance(value['instances'], list) or len(value['instances']) > 4096 or not isinstance(value['connections'], list) or len(value['connections']) > 8192:
         raise ValueError('Schematic count budget exceeded')
     definitions, instances = bank_index(bank), {}
@@ -66,7 +94,7 @@ def document_model(value, bank):
         canonical_uuid(instance['id'])
         if instance['id'] in instances or instance['definition_id'] not in definitions:
             raise ValueError('Duplicate instance or unsupported source definition')
-        number(instance['x']); number(instance['y']); text(instance['label'], 512)
+        coordinate(instance['x']); coordinate(instance['y']); text(instance['label'], 512)
         if type(instance['rotation_deg']) is not int or instance['rotation_deg'] not in {0, 90, 180, 270}:
             raise ValueError('Only explicit schematic quarter-turns are supported')
         instances[instance['id']] = instance
@@ -91,7 +119,7 @@ def document_model(value, bank):
         if not isinstance(wire['waypoints'], list) or len(wire['waypoints']) > 128:
             raise ValueError('Wire waypoint budget exceeded')
         for point in wire['waypoints']:
-            exact(point, ['x', 'y']); number(point['x']); number(point['y'])
+            exact(point, ['x', 'y']); coordinate(point['x']); coordinate(point['y'])
     model = copy.deepcopy(value)
     model['view_box'] = view
     return model
@@ -168,23 +196,7 @@ def paint(primitive):
     return attrs
 
 
-def arc_path(p):
-    cx, cy = p['x']+p['width']/2, p['y']+p['height']/2
-    rx, ry = p['width']/2, p['height']/2
-    def point(a):
-        a = math.radians(a)
-        return cx+rx*math.cos(a), cy-ry*math.sin(a)
-    start = point(p['start_deg']); sweep = p['sweep_deg']
-    segments = [sweep] if abs(sweep) < 360 else [sweep/2, sweep/2]
-    path, angle = 'M '+n(start[0])+' '+n(start[1]), p['start_deg']
-    for segment in segments:
-        angle += segment
-        end = point(angle)
-        path += f' A {n(rx)} {n(ry)} 0 {int(abs(segment)>180)} {int(segment<0)} {n(end[0])} {n(end[1])}'
-    return path
-
-
-def draw_definition(parent, definition, label):
+def draw_definition(parent, definition, label, instance_rotation=0):
     primitives = sorted(definition['primitives'], key=lambda p: (p['type']=='dynamic_text', p.get('z', 0), p['source_index']))
     source_label = any(p['type']=='dynamic_text' and p.get('info_name')=='label' for p in primitives)
     for p in primitives:
@@ -201,10 +213,11 @@ def draw_definition(parent, definition, label):
         elif kind == 'polygon':
             add(parent, 'polygon' if p['closed'] else 'polyline', {**attrs, 'points': ' '.join(n(q['x'])+','+n(q['y']) for q in p['points'])})
         elif kind == 'arc':
-            add(parent, 'path', {**attrs, 'd': arc_path(p)})
+            add(parent, 'path', {**attrs, 'd': p.get('svg_path') or svg_arc_path(p)})
         elif kind in {'text', 'dynamic_text'}:
             value = label if label and kind=='dynamic_text' and p.get('info_name')=='label' else p['text']
-            group = add(parent, 'g', {'transform': f'translate({n(p["x"])} {n(p["y"])}) rotate({n(p["rotation_deg"])})'})
+            text_rotation = p['rotation_deg']-instance_rotation if p.get('keep_visual_rotation') else p['rotation_deg']
+            group = add(parent, 'g', {'transform': f'translate({n(p["x"])} {n(p["y"])}) rotate({n(text_rotation)})'})
             size = p['font_points']*4/3
             anchor = {'AlignLeft': 'start', 'AlignHCenter': 'middle', 'AlignRight': 'end'}.get(p.get('horizontal_alignment'), 'start')
             baseline = {'AlignTop': 'text-before-edge', 'AlignVCenter': 'middle', 'AlignBottom': 'text-after-edge'}.get(p.get('vertical_alignment'), 'alphabetic')
@@ -232,7 +245,7 @@ def render_svg(document, bank):
         add(wires, 'polyline', {'data-wire-id': wire['wire_id'], 'points': ' '.join(n(p['x'])+','+n(p['y']) for p in wire['points']), 'fill': 'none', 'stroke': '#173845', 'stroke-width': '1.5'})
     for instance in doc['instances']:
         group = add(root, 'g', {'data-instance-id': instance['id'], 'data-definition-id': instance['definition_id'], 'transform': f'translate({n(instance["x"])} {n(instance["y"])}) rotate({instance["rotation_deg"]})'})
-        draw_definition(group, definitions[instance['definition_id']], instance['label'])
+        draw_definition(group, definitions[instance['definition_id']], instance['label'], instance['rotation_deg'])
     result = ET.tostring(root, encoding='unicode')
     if len(result.encode()) > MAX_SVG:
         raise ValueError('Schematic SVG exceeds 16 MiB')
@@ -252,7 +265,7 @@ def import_svg(raw, bank):
         raise ValueError('Editable Adigun schematic metadata required')
     payload = json.loads(metadata[0].text or '')
     exact(payload, ['kind', 'version', 'source_definitions_sha256', 'document'])
-    if payload['kind'] != 'adigun-schematic-svg-metadata' or payload['version'] != 1:
+    if payload['kind'] != 'adigun-schematic-svg-metadata' or type(payload['version']) is not int or payload['version'] != 1:
         raise ValueError('Unsupported editable schematic SVG metadata')
     doc = document_model(payload['document'], bank)
     definitions = bank_index(bank)
@@ -272,3 +285,12 @@ def import_svg(raw, bank):
     if graphics(root) != graphics(expected):
         raise ValueError('SVG drawing differs from its editable document metadata')
     return doc
+
+
+def validate_bank_against_sources(bank, directory):
+    from engines.qet_symbols import compile_local_bank
+    bank_index(bank)
+    expected = compile_local_bank(directory)
+    if digest(bank) != digest(expected):
+        raise ValueError('Compiled symbol bank differs from pinned local XML and licence notice')
+    return bank

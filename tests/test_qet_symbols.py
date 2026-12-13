@@ -88,6 +88,7 @@ class QetSymbolSourceTests(unittest.TestCase):
                     self.assertTrue(primitive['closed'])
                 if primitive['type']=='dynamic_text':
                     self.assertEqual(primitive['frame'], primitive['source_attributes'].get('frame', 'false')=='true')
+                    self.assertEqual(primitive['keep_visual_rotation'], primitive['source_attributes'].get('keep_visual_rotation', 'true')=='true')
         # Five selected vendor definitions leave names blank; the WAGO source
         # explicitly names six actual terminals. Both cases must remain exact.
         named = {p['name'] for d in self.bank['definitions'] for p in d['terminals'] if p['name']}

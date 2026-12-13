@@ -15,7 +15,7 @@ from pathlib import Path
 
 import rfc8785
 
-MODEL = 'adigun-qet-element-import-v1'
+MODEL = 'adigun-qet-element-import-v2'
 UNITS = 'qet-drawing-unit'
 MAX_XML = 256 * 1024
 MAX_NODES = 4096
@@ -40,7 +40,7 @@ def number(value, *, positive=False):
 
 
 def text(value, limit=8192):
-    if not isinstance(value, str) or len(value) > limit or any(0xD800 <= ord(c) <= 0xDFFF for c in value):
+    if not isinstance(value, str) or len(value) > limit or any((ord(c)<32 and c not in '\t\n\r') or 0xD800<=ord(c)<=0xDFFF or ord(c) in {0xFFFE,0xFFFF} for c in value):
         raise ValueError('Invalid QET text')
     return value
 
@@ -69,6 +69,25 @@ def style(value):
     return fields
 
 
+def svg_arc_path(p):
+    """Standard SVG arc data derived from declared QET CCW degree angles."""
+    def scalar(value):
+        return rfc8785.dumps(value).decode()
+    cx, cy = p['x']+p['width']/2, p['y']+p['height']/2
+    rx, ry = p['width']/2, p['height']/2
+    def point(angle):
+        angle = math.radians(angle)
+        return cx+rx*math.cos(angle), cy-ry*math.sin(angle)
+    start = point(p['start_deg']); sweep = p['sweep_deg']
+    parts = [sweep] if abs(sweep) < 360 else [sweep/2, sweep/2]
+    path, angle = 'M '+scalar(start[0])+' '+scalar(start[1]), p['start_deg']
+    for delta in parts:
+        angle += delta
+        end = point(angle)
+        path += f' A {scalar(rx)} {scalar(ry)} 0 {int(abs(delta)>180)} {int(delta<0)} {scalar(end[0])} {scalar(end[1])}'
+    return path
+
+
 def primitive(node, index):
     if node.tag not in TAGS:
         raise ValueError(f'Unsupported QET primitive: {node.tag}')
@@ -85,6 +104,10 @@ def primitive(node, index):
             raise ValueError('Unsupported QET polygon field')
     elif set(node.attrib) - fields[node.tag]:
         raise ValueError('Unsupported QET primitive field')
+    if node.tag != 'dynamic_text' and len(node):
+        raise ValueError('Nested QET primitive content is unsupported')
+    if node.tag == 'dynamic_text' and any(len(child) for child in node):
+        raise ValueError('Nested QET text content is unsupported')
     p = {'type': node.tag, 'source_index': index, 'source_attributes': dict(node.attrib)}
     if 'style' in node.attrib:
         p['paint'] = style(node.attrib['style'])
@@ -101,6 +124,7 @@ def primitive(node, index):
             p['sweep_deg'] = number(node.attrib.get('angle'))
             if abs(p['start_deg']) > 360 or not 0 < abs(p['sweep_deg']) <= 360:
                 raise ValueError('Unsupported QET arc range')
+            p['svg_path'] = svg_arc_path(p)
     elif node.tag == 'line':
         for key in ['x1', 'y1', 'x2', 'y2']:
             p[key] = number(node.attrib.get(key))
@@ -135,13 +159,13 @@ def primitive(node, index):
             p['text_from'], p['info_name'] = mode, text(node.findtext('info_name', ''), 128)
             if mode == 'ElementInfo' and not p['info_name']:
                 raise ValueError('QET element information key required')
-            if node.attrib.get('frame', 'false') not in {'true', 'false'} or node.attrib.get('keep_visual_rotation', 'false') not in {'true', 'false'}:
+            if node.attrib.get('frame', 'false') not in {'true', 'false'} or node.attrib.get('keep_visual_rotation', 'true') not in {'true', 'false'}:
                 raise ValueError('Invalid QET text-frame option')
             p['frame'] = node.attrib.get('frame', 'false') == 'true'
             p['text_width'] = number(node.attrib.get('text_width', -1))
             if p['text_width'] > 0:
                 raise ValueError('Wrapped QET dynamic text requires an explicit layout converter')
-            p['keep_visual_rotation'] = node.attrib.get('keep_visual_rotation', 'false') == 'true'
+            p['keep_visual_rotation'] = node.attrib.get('keep_visual_rotation', 'true') == 'true'
             p['source_uuid'] = source_uuid(node.attrib['uuid'])
             p['z'] = number(node.attrib.get('z', 0))
             p['horizontal_alignment'] = node.attrib.get('Halignment', 'AlignLeft')
@@ -207,9 +231,7 @@ def import_element(raw: bytes, source: dict):
             raise ValueError('Duplicate QET element information')
         info[key] = {'value': text(node.text or ''), 'source_attributes': dict(node.attrib)}
     kinds = {text(n.attrib['name'], 128): text(n.text or '') for n in root.findall('./kindInformations/kindInformation')}
-    material = {'source': source, 'importer': MODEL}
-    return {'format': 'adigun-schematic-symbol-v1', 'id': 'QET_'+digest(material),
-            'identity_material': material, 'source_uuid': source_uuid(root.find('uuid').attrib['uuid']),
+    payload = {'format': 'adigun-schematic-symbol-v1', 'source_uuid': source_uuid(root.find('uuid').attrib['uuid']),
             'names': names, 'source_information': text(root.findtext('informations', '')),
             'source_definition_attributes': dict(root.attrib), 'element_information': info, 'kind_information': kinds,
             'units': UNITS, 'view_box': [-hot_x, -hot_y, w, h], 'physical_mm_scale': None,
@@ -220,10 +242,15 @@ def import_element(raw: bytes, source: dict):
             'licence': {'id': 'CC-BY-3.0', 'notice': 'QElectroTech collection and named contributors; source information retained',
                         'url': 'https://creativecommons.org/licenses/by/3.0/', 'ml_training_permitted': False},
             'rendering_notes': ['Original conversion; text uses system sans-serif fonts and explicit point-to-unit presentation mapping, not bit-identical Qt font metrics; text annotation frames use documented renderer annotation bounds rather than claiming physical dimensions.']}
+    material = {'source': dict(source), 'importer': MODEL, 'normalized_sha256': digest(payload)}
+    return {'id': 'QET_'+digest(material), 'identity_material': material, **payload}
 
 
 def compile_local_bank(directory: Path):
     provenance = json.loads((directory/'provenance.json').read_text())
+    licence = (directory/'ELEMENTS.LICENSE').read_bytes()
+    if hashlib.sha256(licence).hexdigest() != provenance['collection_license_sha256'] or hashlib.sha1(b'blob '+str(len(licence)).encode()+b'\0'+licence).hexdigest() != provenance['collection_license_blob_sha1']:
+        raise ValueError('Pinned QET collection licence notice changed')
     definitions = []
     for row in provenance['adopted_parts']:
         if row.get('runtime_distribution', 'allowed') != 'allowed' or row['blob_sha1'] in QUARANTINED_BLOBS:
@@ -232,4 +259,5 @@ def compile_local_bank(directory: Path):
                   'path': row['path'], 'blob_sha1': row['blob_sha1'], 'sha256': row['sha256'], 'classification': row['classification']}
         definitions.append(import_element((directory/row['file']).read_bytes(), source))
     return {'format': 'adigun-qet-symbol-bank-v1', 'units': UNITS, 'definitions': definitions,
-            'licence_notice': (directory/'ELEMENTS.LICENSE').read_text(), 'source_program_code_adopted': False}
+            'licence_notice': licence.decode('utf-8'), 'source_program_code_adopted': False,
+            'definition_sha256': {d['id']: digest(d) for d in definitions}}
