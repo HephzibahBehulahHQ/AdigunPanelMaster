@@ -19,7 +19,7 @@ on:
   pull_request:
 concurrency:
   group: panelmaster-validation-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

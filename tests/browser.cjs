@@ -1,6 +1,6 @@
 /* Real browser interactions; no mocked account, CAD or simulation services. */
 const { chromium }=require('playwright');
-const watchdog=setTimeout(()=>{console.error('Browser acceptance exceeded 180 seconds');process.exit(1);},180000);
+const watchdog=setTimeout(()=>{console.error('Browser acceptance exceeded 240 seconds');process.exit(1);},240000);
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
@@ -256,6 +256,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  report.scoped_drainage_verification={passed:true,python_browser_receipts_and_csv_equal:true,source_replay:true,authored_and_native_data_preserved:true};
  await require('./topology_panel.cjs')({context,base,errors});
  await require('./native_layout_tools.cjs')({context,base});
+ await require('./engineering_workflow.cjs')({context,base,errors});
+ report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};
  report.native_layout={passed:true,two_point_drawing_and_cancel:true,real_anchors_and_hierarchy:true,physical_dimensions_and_uuid_save_reopen:true};
  report.synchronized_connection_view={passed:true,approved_changes_and_undo:true,svg_and_terminal_inventory:true,inspection_preserves_data:true};
  report.topology_authoring={passed:true,blank_to_connected:true,explicit_removal_undo:true,compiled_connections_verified:true,zip_roundtrip:true,native_geometry_and_bytes_preserved:true};
