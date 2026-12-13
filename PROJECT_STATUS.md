@@ -32,6 +32,10 @@ Canvas checks cover 2048×1098, 1280×800, 390×844, 667×375 and 320×640, actu
 
 Complete mobile editing, touch, WebKit, large-project performance, full specialist localization and final hardware/service/security acceptance are not established. Green checks establish the tested development scope, not full product or owner visual acceptance.
 
+## Project report storage work
+
+Work branch: feat/project-report-storage. An optional validated adigun-binding-report.json companion is now included in native ZIP saves and restored after native IDs load, with exact authored report bytes and native files retained. Existing project hashes cover the report; old native-only ZIPs remain accepted. Local companion/tamper checks pass; actual browser/independent Python combined save/reopen checks are in validation. This stores the read-only report, not a canonical editable electrical graph. Not merged or deployed yet.
+
 ## Next
 
 Implement project storage for reports/canonical electrical graphs and genuine synchronized engineering editing/views. Full electrical/P&ID sheets, 3D/routing, vendor-backed sizing, PLC/HMI/process execution, ingestion, recordings, full help/search/localization, independently configured accounts/server-issued 240000 ms trials/BOT, privacy/security and final platform/release acceptance remain pending. Default canvas stays open and large; engineering views must be genuine collapsible/floating panels.

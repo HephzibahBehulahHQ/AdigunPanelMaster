@@ -34,4 +34,13 @@ with zipfile.ZipFile(path) as archive:
     assert actual==expected and len(actual)==len(metadata['instances'])
     assert len({row['uuid'] for row in metadata['instances']})==len(metadata['instances'])
     assert all(uuid.UUID(row['uuid']).version==4 for row in metadata['instances'])
+    report_bytes=archive.read('adigun-binding-report.json')
+    assert report_bytes==(root/'.work/review-first.json').read_bytes()
+    report=json.loads(report_bytes)
+    assert report['format']=='adigun-native-binding-report-v2' and report['units']=='mm'
+    assert report['bindings'][0]['instance_uuid'] in {row['uuid'] for row in metadata['instances']}
+    with zipfile.ZipFile(root/'.work/native-only-roundtrip.zip') as native_only:
+        assert 'adigun-binding-report.json' not in native_only.namelist()
+        for name in ['project.mwa','Breaker2P.mwc','MetalCabinet_500x600.mwt']:
+            assert native_only.read(name)==archive.read(name)
 print('PASS: Python ZIP/JSON reader independently verifies original native source files and saved transform')
