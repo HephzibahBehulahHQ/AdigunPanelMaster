@@ -77,6 +77,7 @@ EMSCRIPTEN_KEEPALIVE int pm_native_panels_locale(int value){if(value<0||value>3)
 static void view_json(cJSON *root,const char *name,OG_Viewport *v){
  cJSON *j=cJSON_AddObjectToObject(root,name);if(!v)return;
  cJSON_AddBoolToObject(j,"visible",!v->hidden);cJSON_AddNumberToObject(j,"x",v->pos.x);cJSON_AddNumberToObject(j,"y",v->pos.y);cJSON_AddNumberToObject(j,"width",v->size.width);cJSON_AddNumberToObject(j,"height",-v->size.height+OG_VIEWPORT_TITLE_H);
+ cJSON *body=cJSON_AddObjectToObject(j,"body");cJSON_AddNumberToObject(body,"x",v->pos.x);cJSON_AddNumberToObject(body,"y",v->pos.y+OG_VIEWPORT_TITLE_H);cJSON_AddNumberToObject(body,"width",v->size.width);cJSON_AddNumberToObject(body,"height",-v->size.height);
  cJSON_AddStringToObject(j,"viewport",v->title);cJSON_AddStringToObject(j,"header",v->header?v->header:"");
  cJSON_AddNumberToObject(j,"ui_focus",v->ctx.focus);cJSON_AddNumberToObject(j,"number_edit",v->ctx.number_edit);cJSON_AddStringToObject(j,"number_edit_buffer",v->ctx.number_edit_buf);
 }
@@ -92,7 +93,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_native_panels_state(void){
  static char *output;free(output);output=NULL;cJSON *j=cJSON_CreateObject();
  cJSON_AddNumberToObject(j,"frames",frames);cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
  cJSON_AddStringToObject(j,"selected_uuid",last_uuid);Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;cJSON_AddStringToObject(j,"selected_name",selected?selected->name:"");cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
- cJSON_AddBoolToObject(j,"palette_wanted",wanted[0]);cJSON_AddBoolToObject(j,"inspector_wanted",wanted[1]);
+ cJSON_AddBoolToObject(j,"palette_dragging",AdigunPersistentPaletteDragging());cJSON_AddBoolToObject(j,"palette_wanted",wanted[0]);cJSON_AddBoolToObject(j,"inspector_wanted",wanted[1]);
  centre_json(j);view_json(j,"palette",palette);view_json(j,"inspector",inspector);
  output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"{}";
 }
