@@ -53,6 +53,26 @@ void pm_wide_view_tick(void) {
     }
 }
 
+/* Pace only offscreen texture repaint while an actual HTML graph editor is
+   visible. Native update/input/compositing and frame clocks still run each RAF. */
+int pm_texture_repaint_due(void){
+    static double last;static Vector2 mouse;static int previous_width,previous_height;
+    int review=0;
+#ifdef __EMSCRIPTEN__
+    review=EM_ASM_INT({return document.body.classList.contains('graph-review')?1:0;});
+#endif
+    double now=GetTime();Vector2 current=GetMousePosition();
+    int width=GetScreenWidth(),height=GetScreenHeight();
+    int urgent=!review||OG.modalViewport||IsWindowResized()||width!=previous_width||height!=previous_height||
+        current.x!=mouse.x||current.y!=mouse.y||GetMouseWheelMove()!=0;
+    for(int button=0;button<7&&!urgent;button++)urgent=IsMouseButtonDown(button)||IsMouseButtonPressed(button)||IsMouseButtonReleased(button);
+    for(int key=1;key<=348&&!urgent;key++)urgent=IsKeyDown(key)||IsKeyPressed(key)||IsKeyReleased(key);
+    for(OG_Viewport *v=OG.viewports.head;v&&!urgent;v=v->next)urgent=v->needsRedraw;
+    mouse=current;previous_width=width;previous_height=height;
+    if(urgent||now<last||now-last>=1.0/30.0-.001){last=now;return 1;}
+    return 0;
+}
+
 /* The dot grid uses the same native camera/world coordinates as snapping. */
 void pm_draw_grid(OG_Viewport *v) {
     if(!inspectorSettings.enableGrid || v->camera.zoom<=0) return;

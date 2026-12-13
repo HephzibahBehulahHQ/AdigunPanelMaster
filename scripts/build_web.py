@@ -147,7 +147,15 @@ hidden_render_guard='''    if(v->hidden && (pm_native_panel_fixed(v) ||
         strcmp(v->title,"Workspace_TreeView_Tabs")==0))return;
 '''
 code=code.replace(hidden_render_anchor,hidden_render_anchor+hidden_render_guard,1)
-code='#include \"origami.h\"\nextern int pm_native_panel_fixed(OG_Viewport*);\n'+code
+# Gate texture refresh only: the native compositor and EndDrawing input poll
+# below this exact source block must continue at the browser RAF frequency.
+repaint_begin='bool OG_RenderFrame(){\n    for (OG_Viewport *v = OG.viewports.head; v != NULL; v = v->next){'
+repaint_end='    }\n    \n    BeginDrawing();\n    ClearBackground(OG_BG_C);'
+if code.count(repaint_begin)!=1 or code.count(repaint_end)!=1:
+    raise SystemExit('Upstream texture-only repaint adapter anchor changed')
+code=code.replace(repaint_begin,'bool OG_RenderFrame(){\n    if(pm_texture_repaint_due()){\n    for (OG_Viewport *v = OG.viewports.head; v != NULL; v = v->next){',1)
+code=code.replace(repaint_end,'    }\n    } /* Native compositor/input poll below run every RAF. */\n    \n    BeginDrawing();\n    ClearBackground(OG_BG_C);',1)
+code='#include \"origami.h\"\nextern int pm_native_panel_fixed(OG_Viewport*);\nextern int pm_texture_repaint_due(void);\n'+code
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
 sources[sources.index(str(original))]=str(derived)
