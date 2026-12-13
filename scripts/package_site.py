@@ -36,6 +36,8 @@ entry={**build,'entrypoint':build['source_commit']+'/index.html'}
 (native/'build.json').write_text(json.dumps(entry,indent=2)+'\n')
 shutil.copytree(ROOT/'assets',site/'assets')
 shutil.copytree(ROOT/'public',site/'public')
+# Preserve legacy public paths and expose the standard product identity endpoint.
+shutil.copytree(ROOT/'public/.well-known',site/'.well-known')
 notices=site/'notices'
 notices.mkdir()
 for original,name in [

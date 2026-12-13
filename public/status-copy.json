@@ -1,38 +1,30 @@
 {
-  "version": 1,
-  "defaultLocale": "en",
-  "locales": {
-    "en": {
-      "name": "AdigunPanelMaster",
-      "status": "Coming soon",
-      "summary": "A planned Elektroniker product. No application or native Studio is released.",
-      "access": "Accounts and Studio search are not available.",
-      "schedule": "No release date is announced.",
-      "source": "Product status and source code"
-    },
-    "de": {
-      "name": "AdigunPanelMaster",
-      "status": "Demnächst",
-      "summary": "Ein geplantes Produkt von Elektroniker. Es gibt noch keine veröffentlichte Anwendung und kein natives Studio.",
-      "access": "Konten und Studiosuche sind noch nicht verfügbar.",
-      "schedule": "Ein Veröffentlichungstermin ist nicht angekündigt.",
-      "source": "Produktstatus und Quellcode"
-    },
-    "yo": {
-      "name": "AdigunPanelMaster",
-      "status": "Ó ń bọ̀",
-      "summary": "Ọjà Elektroniker tí a ń gbero. Kò sí ohun èlò tàbí Studio abinibi tí a ti tú síta.",
-      "access": "Àkọọ́lẹ̀ àti ìwádìí Studio kò tíì wà.",
-      "schedule": "A kò tíì kéde ọjọ́ ìtúsílẹ̀.",
-      "source": "Ipò ọjà àti kóòdù orísun"
-    },
-    "pcm": {
-      "name": "AdigunPanelMaster",
-      "status": "E dey come",
-      "summary": "Na Elektroniker product wey we dey plan. No app or native Studio don come out yet.",
-      "access": "Account and Studio search never dey available.",
-      "schedule": "We never announce release date.",
-      "source": "Product status and source code"
-    }
+  "en": {
+    "name": "AdigunPanel Master",
+    "status": "Development preview",
+    "summary": "Real native parametric CAD with millimetre dimensions, panel-only project ZIPs and an educational motor-sizing lesson.",
+    "access": "Native CAD preview is available. Account, server trial and BOT services are not configured.",
+    "limits": "The complete industrial platform and account/privacy/licensing acceptance remain pending. Specialist native CAD stays in English."
+  },
+  "de": {
+    "name": "AdigunPanel Master",
+    "status": "Entwicklungsvorschau",
+    "summary": "Echte native parametrische CAD mit Millimetermaßen, nativen Panel-ZIPs und einer Lehrübung zur Motordimensionierung.",
+    "access": "Die native CAD-Vorschau ist verfügbar. Konto-, Server-Testzugang und BOT sind nicht konfiguriert.",
+    "limits": "Vollständige Industrieplattform sowie Konto-, Datenschutz- und Lizenzfreigabe stehen aus. Die native Fachoberfläche bleibt Englisch."
+  },
+  "yo": {
+    "name": "AdigunPanel Master",
+    "status": "Àwòkọ ìdàgbàsókè",
+    "summary": "CAD onípàràmítà gidi pẹ̀lú ìwọ̀n mm, ZIP iṣẹ́ pánẹ́ẹ̀lì àti ẹ̀kọ́ ìṣirò mọ́tò.",
+    "access": "Àwòkọ CAD gidi wà. Àkọọ́lẹ̀, ìdánwò olupin àti BOT kò tíì ní ìṣètò.",
+    "limits": "Pẹpẹ ilé-iṣẹ́ kíkún àti ìmúdájú àkọọ́lẹ̀, àṣírí àti ìwé-àṣẹ ṣì kù. Ojú iṣẹ́ CAD amọ̀ja ṣì jẹ́ Gẹ̀ẹ́sì."
+  },
+  "pcm": {
+    "name": "AdigunPanel Master",
+    "status": "Development preview",
+    "summary": "Real native parametric CAD with mm dimensions, panel-only project ZIP and lesson for motor sizing.",
+    "access": "Di native CAD preview dey available. Account, server trial and BOT services never get configuration.",
+    "limits": "Di full industrial platform plus account, privacy and licence acceptance still dey pending. Di specialist native CAD still dey English."
   }
 }

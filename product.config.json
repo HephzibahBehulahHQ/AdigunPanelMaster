@@ -2,8 +2,8 @@
   "schemaVersion": 3,
   "brandKey": "elektroniker",
   "product": {
-    "name": "AdigunPanelMaster",
-    "description": "Planned Elektroniker product; no application or native Studio is released.",
+    "name": "AdigunPanel Master",
+    "description": "Native parametric CAD development preview with physical millimetre geometry, panel-only project ZIPs and educational motor sizing. Account, server trial and BOT services are not configured.",
     "repository": "HephzibahBehulahHQ/AdigunPanelMaster",
     "legacyRepository": null
   },
@@ -11,23 +11,29 @@
     "corporateWebsiteRepository": "HephzibahBehulah/Hephzibahbehulah.github.io"
   },
   "availability": {
-    "status": "coming-soon",
-    "applicationImplemented": false,
-    "nativeStudioImplemented": false,
-    "productionPublisherConfigured": false,
-    "launchUrl": null,
+    "status": "development-preview",
+    "applicationImplemented": true,
+    "nativeStudioImplemented": true,
+    "productionPublisherConfigured": true,
+    "launchUrl": "https://adigunpanelmaster.hephzibahbehulah.com/",
     "statusLocales": [
       "en",
       "de",
       "yo",
       "pcm"
     ],
-    "statusCopy": "public/status-copy.json"
+    "statusCopy": "public/status-copy.json",
+    "scope": "Bounded native CAD preview; complete industrial platform, account/privacy and licensing acceptance remain pending."
   },
   "features": {
-    "languages": [],
-    "defaultLanguage": null,
-    "themeSwitcher": false,
+    "languages": [
+      "en",
+      "de",
+      "yo",
+      "pcm"
+    ],
+    "defaultLanguage": "en",
+    "themeSwitcher": true,
     "adigunBot": {
       "enabled": false,
       "mode": null
@@ -44,17 +50,24 @@
       }
     },
     "search": {
-      "enabled": false
+      "enabled": true
     },
     "projects": {
-      "localSaving": false,
+      "localSaving": true,
       "cloudSaving": false,
-      "ownerScopedAccess": false
-    }
+      "ownerScopedAccess": false,
+      "formats": [
+        "panel-only native ZIP (.mwa/.mwt/.mwc)",
+        "native geometry JSON snapshot"
+      ],
+      "limits": "ZIP excludes attached drawings, title blocks, images and constrained-anchor import. No cloud saving."
+    },
+    "languageScope": "Common shell, lesson and native host commands. The original specialist CAD canvas remains English; user data and IDs are preserved."
   },
   "links": {
-    "website": null,
+    "website": "https://adigunpanelmaster.hephzibahbehulah.com/",
     "documentation": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/main/README.md",
-    "support": "https://hephzibahbehulah.com/contact"
+    "support": "https://hephzibahbehulah.com/contact",
+    "studio": "https://adigunpanelmaster.hephzibahbehulah.com/#studio"
   }
 }

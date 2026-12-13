@@ -18,17 +18,20 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
 
 const report={scope:'Landing and Studio shell; CAD startup only when explicitly required',viewports:[],passed:false};
 try{
-for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
+for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640},{width:1440,height:900},{width:320,height:568},{width:568,height:320},{width:844,height:390}]){
  console.log('Checking interface viewport',viewport);
  await page.setViewportSize(viewport);await page.goto(base);
  await page.locator('#brands a').last().waitFor();
  assert.equal(await page.locator('#brands a').count(),5);
+ await page.evaluate(()=>document.fonts.ready);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1),true,'Landing fits the viewport');
+ assert.equal(await page.locator('.native-capture img').evaluate(image=>image.complete&&image.naturalWidth>0),true,'Genuine native capture is available');
+ await page.locator('a[href="#lesson"]').click();
  assert.equal(await page.locator('#current').textContent(),'6.368 A');
  await page.locator('#power').fill('3000');assert.equal(await page.locator('#current').textContent(),'12.736 A');assert.equal(await page.locator('#breaker').textContent(),'16 A');
  for(const lang of ['de','yo','pcm','en']){await page.locator('#language').click();await page.locator(`#languages [data-value="${lang}"]`).click();assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('#languages').isVisible(),false);}
  await page.locator('#theme').click();await page.locator('#themes [data-value="light"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  await page.locator('#theme').click();await page.locator('#themes [data-value="dark"]').click();
- await page.locator('a[href="#lesson"]').click();
  await page.locator('body.in-lesson').waitFor();
  const resultBounds=await page.locator('.results').boundingBox(),footerBounds=await page.locator('footer').boundingBox();
  assert.ok(resultBounds.y+resultBounds.height<=footerBounds.y,`Lesson result bottom ${resultBounds.y+resultBounds.height} must remain above footer ${footerBounds.y}`);
@@ -78,15 +81,27 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const retained=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.deepEqual(retained,native,'Landing/Studio navigation must preserve mounted native work');
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
- await nativeAction(frame,'add-breaker');
- const moved=await frame.locator('body').evaluate(()=>{
-  const ok=Module.ccall('pm_move_selected','number',['number','number','number'],[25,40,90]);
-  if(!ok)throw Error('Native selected-component transform failed');
-  return JSON.parse(Module.ccall('pm_snapshot','string',[],[]));
- });
+ const search=async(query,id)=>{await page.locator('#search').click();await page.locator('#native-search-query').fill(query);await page.locator(`[data-native-command="${id}"]`).click();};
+ await search('breaker','add-breaker');
+ await search('move','move-selected');
+ for(const [id,value]of [['native-x','25'],['native-y','40'],['native-angle','90']])await frame.locator('#'+id).fill(value);
+ await frame.locator('#native-transform-apply').click();
+ const moved=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  const part=moved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');
  assert.ok(part);assert.ok(Math.abs(part.width_mm-35.4)<0.0001);assert.ok(Math.abs(part.height_mm-86.3)<0.0001);
  assert.equal(part.x_mm,25);assert.equal(part.y_mm,40);assert.equal(part.rotation_deg,90);
+ await page.setViewportSize({width:320,height:568});
+ await search('move','move-selected');
+ await frame.locator('#native-x').fill('30');await frame.locator('#native-y').fill('45');await frame.locator('#native-transform-apply').click();
+ const mobileMoved=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
+ const mobilePart=mobileMoved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');assert.equal(mobilePart.x_mm,30);assert.equal(mobilePart.y_mm,45);
+ await search('move','move-selected');await frame.locator('#native-x').fill('25');await frame.locator('#native-y').fill('40');await frame.locator('#native-transform-apply').click();
+ for(const locale of ['de','yo','pcm','en']){await page.locator('#language').click();await page.locator(`#languages [data-value="${locale}"]`).click();await page.waitForFunction(lang=>document.querySelector('#cad').contentDocument.documentElement.lang===lang,locale);assert.deepEqual(await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),moved,'Language preserves the original native model');}
+ await page.locator('#theme').click();await page.locator('#themes [data-value="light"]').click();await page.waitForFunction(()=>document.querySelector('#cad').contentDocument.documentElement.dataset.theme==='light');
+ assert.deepEqual(await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),moved,'Theme preserves the original native model');
+ await page.locator('#theme').click();await page.locator('#themes [data-value="dark"]').click();
+ await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(700);
+
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');

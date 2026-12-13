@@ -1,10 +1,15 @@
 {
   "version": 1,
-  "name": "AdigunPanelMaster",
-  "description": "Planned Elektroniker product; no application or native Studio is released.",
+  "name": "AdigunPanel Master",
+  "description": "Native parametric CAD development preview with physical millimetre geometry, panel-only project ZIPs and educational motor sizing. Account, server trial and BOT services are not configured.",
   "division": "Elektroniker",
-  "status": "coming-soon",
-  "url": null,
+  "status": "development-preview",
+  "url": "https://adigunpanelmaster.hephzibahbehulah.com/",
   "repositoryUrl": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster",
-  "studioUrl": null
+  "studioUrl": "https://adigunpanelmaster.hephzibahbehulah.com/#studio",
+  "services": {
+    "accounts": false,
+    "serverTrial": false,
+    "bot": false
+  }
 }
