@@ -2,7 +2,7 @@
 
 Owner reopened this product on13December2026. Former empty-repository/announcement-only acceptance is obsolete. Fresh main299061bf contains a real published native WebAssembly development preview at https://adigunpanelmaster.hephzibahbehulah.com/ and /#studio. Native snapshot and sample breaker placement were independently verified in actual public Chromium; physical units/model are preserved. Mobile landing1543px at320×568 fails the fixed viewport gate.
 
-Current source checkpoint adds four-language native command search, delegating to the existing Project host buttons. No replacement model, provider write, auth, trial, BOT, CNAME or publisher change. This WIP has syntax checks only; functional search/responsive fixes and complete native media are pending. Existing account/trial/BOT services remain truthfully unavailable. Full account/privacy/licensing acceptance is not claimed. Current branch codex/panel-native-controls-dec13. Prior product state follows as historical context.
+Current WIP adds four-language native command search, delegating to existing Project host buttons, plus fixed landing/explicit lesson views and a complete genuine native capture (currently the independently audited pre-search preview; refresh this actual capture after final UI verification). No replacement model, provider write, auth, trial, BOT, CNAME or publisher change. This WIP has syntax checks only; functional search/responsive fixes and complete native media are pending. Existing account/trial/BOT services remain truthfully unavailable. Full account/privacy/licensing acceptance is not claimed. Current branch codex/panel-native-controls-dec13. Prior product state follows as historical context.
 
 # AdigunPanel Master current status
 
