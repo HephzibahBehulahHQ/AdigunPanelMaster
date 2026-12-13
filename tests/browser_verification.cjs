@@ -14,7 +14,7 @@ for polarity in ('NO','NC'):
     rows.append({'design':design.model_dump(mode='json'),'receipt':receipt,'csv':trace_csv(receipt).decode()})
 print(json.dumps(rows,allow_nan=False))
 `],{encoding:'utf8',timeout:30000}));
- const result=await frame.locator('body').evaluate(async fixtures=>{
+ const result=await frame.locator('body').evaluate(async (_body,fixtures)=>{
   const state=()=>JSON.stringify({design:AdigunElectricalProject.getDesign(),native:Module.ccall('pm_snapshot','string',[],[]),ids:Module.ccall('pm_instance_ids','string',[],[])}),before=state(),rows=[];
   for(const sample of fixtures){
    const receipt=await AdigunDrainageVerification.verifyDesign(sample.design,{},sample.receipt.design_sha256);
