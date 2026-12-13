@@ -30,11 +30,19 @@ static cJSON *preflight(cJSON *target){
  if(!treeListQ)problem(issues,"empty_project",NULL);
  if(mainDocument.pagesQ||titleBlocksQ||stickers)problem(issues,"documents_or_media",NULL);
  if(ghostTree)problem(issues,"ghost_projection",NULL);
- if(!cJSON_IsArray(rows)||cJSON_GetArraySize(rows)>TREELISTS_Q)problem(issues,"invalid_template",NULL);
- cJSON *row;cJSON_ArrayForEach(row,rows){cJSON *anchors=cJSON_GetObjectItem(row,"anchors");if(!cJSON_IsArray(anchors)||cJSON_GetArraySize(anchors))problem(issues,"unsupported_template_anchors",NULL);}
+ if(!cJSON_IsArray(rows)||cJSON_GetArraySize(rows)<1||cJSON_GetArraySize(rows)>TREELISTS_Q){problem(issues,"invalid_template",NULL);return issues;}
+ cJSON *row;cJSON_ArrayForEach(row,rows){
+  cJSON *name=cJSON_GetObjectItem(row,"name"),*width=cJSON_GetObjectItem(row,"width"),*height=cJSON_GetObjectItem(row,"height"),*anchors=cJSON_GetObjectItem(row,"anchors");
+  if(!cJSON_IsString(name)||!name->valuestring[0]||!cJSON_IsNumber(width)||!cJSON_IsNumber(height)){problem(issues,"invalid_template",NULL);return issues;}
+  if(!cJSON_IsArray(anchors)||cJSON_GetArraySize(anchors))problem(issues,"unsupported_template_anchors",NULL);
+ }
  for(int i=0;i<treeListQ;i++){
   SurfaceTree *t=treeList[i];row=named(rows,t->baseSurface.id);
-  if(!row){if(t->surfacesQ!=1||t->anchorsQ!=4||t->annotations)problem(issues,"removed_view_contains_work",t->baseSurface.id);continue;}
+  if(!row){
+   int work=t->surfacesQ!=1||t->anchorsQ!=4||t->annotations||strcmp(t->baseSurface.name,t->baseSurface.id)||t->baseSurface.skin.label.text[0];
+   for(Anchor *a=t->anchors;a;a=a->next)if(!(a->opts&ANCHOR_OPT_FIXED_BY_ENGINE)||a->constraint!=ANCHOR_CONSTRAINT_NONE||a->refA||a->refB||a->refSurface)work=1;
+   if(work)problem(issues,"removed_view_contains_work",t->baseSurface.id);continue;
+  }
   double w=cJSON_GetObjectItem(row,"width")->valuedouble,h=cJSON_GetObjectItem(row,"height")->valuedouble;
   if(!(w>0&&h>0&&isfinite(w)&&isfinite(h)))problem(issues,"invalid_dimensions",t->baseSurface.id);
   for(Anchor *a=t->anchors;a;a=a->next)if(a->constraint!=ANCHOR_CONSTRAINT_NONE||a->refA||a->refB||a->refSurface)problem(issues,"constrained_anchor",t->baseSurface.id);
