@@ -22,7 +22,7 @@
       "passed": true
     }
   ],
-  "passed": true,
+  "passed": false,
   "native_runtime_initialized": true,
   "visible_project_start": {
     "passed": true,
@@ -99,7 +99,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "53caa6c9-a963-4c70-ab74-e317a3fa472e"
+    "restored_uuid": "c96a206a-4f9b-4d5b-b7b4-d3db63629e0b"
   },
   "native_instance_identity": {
     "passed": true,
@@ -107,7 +107,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "53caa6c9-a963-4c70-ab74-e317a3fa472e",
+        "uuid": "c96a206a-4f9b-4d5b-b7b4-d3db63629e0b",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -148,19 +148,5 @@
     "preview_non_mutating": true,
     "native_geometry_unchanged": true,
     "python_fail_pass_undo_verified": true
-  },
-  "synchronized_connection_view": {
-    "passed": true,
-    "approved_changes_and_undo": true,
-    "svg_and_terminal_inventory": true,
-    "inspection_preserves_data": true
-  },
-  "topology_authoring": {
-    "passed": true,
-    "blank_to_connected": true,
-    "explicit_removal_undo": true,
-    "compiled_connections_verified": true,
-    "zip_roundtrip": true,
-    "native_geometry_and_bytes_preserved": true
   }
 }
