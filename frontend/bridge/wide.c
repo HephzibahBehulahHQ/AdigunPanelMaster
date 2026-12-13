@@ -56,30 +56,40 @@ void pm_wide_view_tick(void) {
 
 /* Pace only offscreen texture repaint while an actual HTML graph editor is
    visible. Native update/input/compositing and frame clocks still run each RAF. */
-static unsigned long repaint_full,repaint_cached;
+static unsigned long repaint_full,repaint_cached,repaint_urgent;
+static unsigned int repaint_reason;
 static int repaint_review_active;
 int pm_texture_repaint_due(void){
-    static double last;static Vector2 mouse;static int previous_width,previous_height;
-    int review=0;
+    static double last;static Vector2 mouse;static int previous_width,previous_height,previous_full;
+    int review=0,native_focus=1;
 #ifdef __EMSCRIPTEN__
     review=EM_ASM_INT({return document.querySelector('.graph-review:not([hidden])')?1:0;});
+    native_focus=EM_ASM_INT({return document.activeElement===document.getElementById('canvas')?1:0;});
 #endif
     repaint_review_active=review;
     double now=GetTime();Vector2 current=GetMousePosition();
     int width=GetScreenWidth(),height=GetScreenHeight();
-    int urgent=!review||OG.modalViewport||IsWindowResized()||width!=previous_width||height!=previous_height||
-        current.x!=mouse.x||current.y!=mouse.y||GetMouseWheelMove()!=0;
-    for(int button=0;button<7&&!urgent;button++)urgent=IsMouseButtonDown(button)||IsMouseButtonPressed(button)||IsMouseButtonReleased(button);
-    for(int key=1;key<=348&&!urgent;key++)urgent=IsKeyDown(key)||IsKeyPressed(key)||IsKeyReleased(key);
-    for(OG_Viewport *v=OG.viewports.head;v&&!urgent;v=v->next)urgent=v->needsRedraw;
-    mouse=current;previous_width=width;previous_height=height;
-    if(urgent||now<last||now-last>=1.0/30.0-.001){last=now;repaint_full++;return 1;}
-    repaint_cached++;return 0;
+    unsigned int reason=(!review?1:0)|(OG.modalViewport?2:0)|
+        ((IsWindowResized()||width!=previous_width||height!=previous_height)?4:0);
+    if(native_focus){
+        if(current.x!=mouse.x||current.y!=mouse.y||GetMouseWheelMove()!=0)reason|=8;
+        for(int button=0;button<7;button++)if(IsMouseButtonDown(button)||IsMouseButtonPressed(button)||IsMouseButtonReleased(button))reason|=8;
+        for(int key=1;key<=348;key++)if(IsKeyDown(key)||IsKeyPressed(key)||IsKeyReleased(key))reason|=16;
+    }
+    for(OG_Viewport *v=OG.viewports.head;v;v=v->next)if(v->needsRedraw)reason|=32;
+    mouse=current;previous_width=width;previous_height=height;repaint_reason=reason;
+    /* On slow software GPUs a texture frame may already exceed 33ms. Still
+       leave one cached composite between nonurgent full repaints, so the HTML
+       editor receives headroom rather than consuming every RAF in textures. */
+    if(reason||(!previous_full&&(now<last||now-last>=1.0/30.0-.001))){
+        last=now;previous_full=1;repaint_full++;if(reason)repaint_urgent++;return 1;
+    }
+    previous_full=0;repaint_cached++;return 0;
 }
-
-/* Read-only observation of actual repaint decisions, never advances counters. */
+/* Read-only observation of actual repaint decisions, never advances counters.
+   Reason bits:1 nonreview,2 modal,4 resize,8 native mouse,16 native key,32 dirty. */
 EMSCRIPTEN_KEEPALIVE const char *pm_texture_repaint_stats(void){
-    static char out[160];snprintf(out,sizeof(out),"{\"full_frames\":%lu,\"cached_frames\":%lu,\"review_active\":%s}",repaint_full,repaint_cached,repaint_review_active?"true":"false");return out;
+    static char out[240];snprintf(out,sizeof(out),"{\"full_frames\":%lu,\"cached_frames\":%lu,\"urgent_frames\":%lu,\"reason_mask\":%u,\"review_active\":%s}",repaint_full,repaint_cached,repaint_urgent,repaint_reason,repaint_review_active?"true":"false");return out;
 }
 
 /* The dot grid uses the same native camera/world coordinates as snapping. */
