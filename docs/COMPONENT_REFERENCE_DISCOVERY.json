@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "scope": "initial source tree discovery only; candidate path counts are not component counts",
+  "repositories": [
+    {
+      "repository": "AdigunSimulator",
+      "files": 4565,
+      "tree_truncated": false,
+      "candidates": 3727,
+      "paths": [
+        "docs/EXAMPLE_CATALOGUE.md",
+        "docs/part-library-evidence.md",
+        "docs/requirements/real-components-draw-properties.txt",
+        "examples/158-component-property-audit.adigun.json",
+        "examples/158-component-property-audit/README.md",
+        "examples/195-bot-explain-component.adigun.json",
+        "examples/195-bot-explain-component/README.md",
+        "js/bcp-native-parts.mjs",
+        "js/bot-component-explainer.mjs",
+        "js/component-edit.mjs",
+        "js/component-placement.mjs",
+        "js/component-properties-ui.mjs",
+        "js/component-property-audit.mjs",
+        "js/ladder-components.mjs",
+        "js/native-catalogue-parts.mjs",
+        "js/native-eeprom-parts.mjs"
+      ]
+    },
+    {
+      "repository": "AdigunSPs",
+      "files": 216,
+      "tree_truncated": false,
+      "candidates": 15,
+      "paths": [
+        "docs/COMPONENTS.md",
+        "docs/component-bank/README.md",
+        "docs/component-bank/inventory.csv",
+        "docs/component-bank/inventory.json",
+        "docs/industrial-catalog.md",
+        "scripts/export-component-bank.js",
+        "scripts/import-doepke-catalog.ps1",
+        "scripts/import-finder-catalog.ps1",
+        "scripts/verify-live-component-bank.js",
+        "src/doepke-catalog-data.js",
+        "src/finder-catalog-data.js",
+        "src/industrial-catalog.js",
+        "src/st-function-library.js",
+        "tests/industrial-catalog.test.js",
+        "tests/industrial-components.test.js"
+      ]
+    },
+    {
+      "repository": "AdigunElectroCAD",
+      "files": 392,
+      "tree_truncated": false,
+      "candidates": 78,
+      "paths": [
+        "docs/COMPONENT-SYMBOL-AUDIT.md",
+        "docs/component-inventory.json",
+        "scripts/export-component-inventory.mjs",
+        "src/cad/componentGeometry.ts",
+        "src/cad/componentPropertyInput.ts",
+        "src/cad/componentSelection.ts",
+        "src/cad/componentStack.ts",
+        "src/cad/componentTopology.ts",
+        "src/cad/userSymbol.ts",
+        "src/catalog/abbS200Catalog.ts",
+        "src/catalog/abbS200mtCatalog.ts",
+        "src/catalog/abbS300Catalog.ts",
+        "src/catalog/abbS800Catalog.ts",
+        "src/catalog/abbSd200Catalog.ts",
+        "src/catalog/abbSh200Catalog.ts",
+        "src/catalog/abbSn201Catalog.ts"
+      ]
+    },
+    {
+      "repository": "adigunEplanAI",
+      "files": 3410,
+      "tree_truncated": false,
+      "candidates": 67,
+      "paths": [
+        "apps/web/public/eplan-symbols.js",
+        "apps/web/src/CatalogPanel.tsx",
+        "apps/web/src/ComponentLibrary.tsx",
+        "apps/web/src/CustomComponents.tsx",
+        "apps/web/src/CustomSymbols.tsx",
+        "apps/web/src/EngineeringSymbols.tsx",
+        "apps/web/src/ExampleLibrary.tsx",
+        "apps/web/src/SymbolArtwork.tsx",
+        "apps/web/src/compactComponentLibrary.ts",
+        "docs/3000-solid-engineering-projects-to-work-on/catalog.py",
+        "docs/agent/CATALOG_3000_HANDOFF.md",
+        "docs/architecture/component-library.md",
+        "docs/implementations/lapp-cable-library.md",
+        "docs/implementations/rittal-enclosure-library.md",
+        "docs/references/component-bank-inventory.md",
+        "docs/references/component-catalog-sources.md"
+      ]
+    },
+    {
+      "repository": "AdigunPowerLab",
+      "files": 493,
+      "tree_truncated": false,
+      "candidates": 113,
+      "paths": [
+        "docs/component-bank-abl6.csv",
+        "docs/component-bank-abl6.json",
+        "docs/component-bank-abt7pdu.csv",
+        "docs/component-bank-abt7pdu.json",
+        "docs/component-bank-altivar-320-compact.csv",
+        "docs/component-bank-altivar-320-compact.json",
+        "docs/component-bank-apc-smv.csv",
+        "docs/component-bank-apc-smv.json",
+        "docs/component-bank-apc-srv-tower.csv",
+        "docs/component-bank-apc-srv-tower.json",
+        "docs/component-bank-baseline.csv",
+        "docs/component-bank-baseline.json",
+        "docs/component-bank-chromalox-ns-nsl.csv",
+        "docs/component-bank-chromalox-ns-nsl.json",
+        "docs/component-bank-coverage.json",
+        "docs/component-bank-eaton-pv-2xl.csv"
+      ]
+    },
+    {
+      "repository": "AdigunAiAutoCad",
+      "files": 84,
+      "tree_truncated": false,
+      "candidates": 14,
+      "paths": [
+        "docs/components/ifm-pn2070.md",
+        "docs/components/phoenix-contact-2966171.md",
+        "docs/components/phoenix-contact-pt-16-n-pe-3212147.md",
+        "docs/components/schneider-electric-lc1d09bd.md",
+        "docs/components/siemens-3ru2126-4ab0.md",
+        "docs/components/siemens-s7-1200-cpu-1212c.md",
+        "docs/components/siemens-sitop-psu100c-6ep1332-5ba00.md",
+        "docs/reports/component-bank.csv",
+        "docs/reports/component-bank.json",
+        "docs/reports/project-library-validation.json",
+        "examples/real-projects/library.json",
+        "scripts/export-component-bank.js",
+        "scripts/project-library-validation.js",
+        "terminal-catalog.js"
+      ]
+    }
+  ]
+}

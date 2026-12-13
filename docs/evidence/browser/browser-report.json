@@ -1,0 +1,49 @@
+{
+  "scope": "Landing and Studio shell; CAD startup only when explicitly required",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 800,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "native_runtime_initialized": true,
+  "native_example_geometry": [
+    {
+      "width_mm": 450,
+      "height_mm": 550,
+      "surfaces": 1
+    },
+    {
+      "width_mm": 500,
+      "height_mm": 600,
+      "surfaces": 1
+    },
+    {
+      "width_mm": 500,
+      "height_mm": 600,
+      "surfaces": 1
+    },
+    {
+      "width_mm": 208,
+      "height_mm": 90,
+      "surfaces": 1
+    }
+  ]
+}

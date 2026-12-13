@@ -1,0 +1,62 @@
+"""Package the local browser candidate at the production root /#studio route.
+
+Does not publish, alter CNAME, enable service flags or claim acceptance.
+"""
+from pathlib import Path
+import hashlib
+import json
+import shutil
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[1]
+source=ROOT/'frontend'
+manifest=source/'native/build.json'
+if not manifest.exists():
+    raise SystemExit('Compile and verify the actual browser CAD before packaging')
+build=json.loads(manifest.read_text())
+if build.get('kind')!='panelmaster-webassembly':
+    raise SystemExit('Unexpected native build manifest')
+for name,digest in build['files'].items():
+    path=source/'native'/name
+    if path.parent!=source/'native' or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+        raise SystemExit('Native build integrity mismatch')
+site=ROOT/'.work/site'
+if site.exists():shutil.rmtree(site)
+site.mkdir(parents=True)
+for name in ['index.html','app.css','app.js','attribution.html']:
+    shutil.copy2(source/name,site/name)
+# Keep every compiled engine/data/index set under one immutable source path.
+# Old cached HTML/engine files cannot be mixed with a newer WASM payload.
+native=site/'native'
+native.mkdir()
+if len(build['source_commit'])!=40 or any(c not in '0123456789abcdef' for c in build['source_commit']):
+    raise SystemExit('Invalid native source identity')
+shutil.copytree(source/'native',native/build['source_commit'])
+entry={**build,'entrypoint':build['source_commit']+'/index.html'}
+(native/'build.json').write_text(json.dumps(entry,indent=2)+'\n')
+shutil.copytree(ROOT/'assets',site/'assets')
+shutil.copytree(ROOT/'public',site/'public')
+notices=site/'notices'
+notices.mkdir()
+for original,name in [
+ (ROOT/'vendor/panelmaster/LICENSE','PanelMaster-Apache-2.0.txt'),
+ (ROOT/'.work/raylib-sdk/LICENSE','raylib.txt'),
+ (ROOT/'vendor/panelmaster/libs/cjson/cJSON.h','cJSON.txt'),
+ (ROOT/'vendor/panelmaster/libs/ttf2mesh/ttf2mesh.h','ttf2mesh.txt'),
+ (ROOT/'docs/licenses/IBM-Plex-OFL.txt','IBM-Plex-OFL.txt'),
+]:
+ shutil.copy2(original,notices/name)
+shutil.copy2(ROOT/'CNAME',site/'CNAME')
+(site/'.nojekyll').write_text('')
+# Fingerprint actual bytes so a refreshed HTML document selects matching assets.
+html=(site/'index.html').read_text()
+for name in ['app.css','app.js']:
+    digest=hashlib.sha256((site/name).read_bytes()).hexdigest()[:12]
+    target=Path(name).stem+'.'+digest+Path(name).suffix
+    (site/name).rename(site/target)
+    html=html.replace('./'+name,'./'+target)
+(site/'index.html').write_text(html)
+revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
+(site/'release.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print('Packaged root landing and /#studio candidate:',site)

@@ -1,0 +1,164 @@
+name: Validate independent PanelMaster foundations
+on:
+  push:
+    branches: [feat/panelmaster-foundation, main]
+    paths:
+      - 'frontend/**'
+      - 'schemas/**'
+      - 'engines/**'
+      - 'backend/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'vendor/**'
+      - 'pyproject.toml'
+      - 'docs/NATIVE_SDK_LOCK.json'
+      - '.github/workflows/validate.yml'
+  pull_request:
+concurrency:
+  group: panelmaster-validation-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  deterministic-core:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/check_native_model.py
+      - run: python -m backend --contact NC > /tmp/reference-passing.json
+      - run: |
+          set +e
+          python -m backend --contact NO > /tmp/reference-failing.json
+          result=$?
+          test "$result" -eq 1
+  upstream-native-build:
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxcursor-dev libxrandr-dev libxinerama-dev libxi-dev xvfb xauth xdotool imagemagick tesseract-ocr
+      - run: python scripts/build_native.py --fetch-sdk
+      - run: xvfb-run -a -s '-screen 0 1280x800x24' python scripts/smoke_native.py
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-native-smoke
+          path: |
+            .work/native-smoke.json
+            .work/native-baseline.png
+            .work/native-menu.png
+            .work/native-startup.log
+            .work/native-menu-ocr.txt
+          retention-days: 3
+      - name: Save synthetic upstream baseline evidence on the work branch
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/feat/panelmaster-foundation' && github.actor != 'github-actions[bot]'
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          observed=$(git ls-remote origin refs/heads/feat/panelmaster-foundation | cut -f1)
+          if [ "$observed" != "$SOURCE_SHA" ]; then
+            echo 'Work branch advanced; preserving evidence as artifact without a stale branch write.'
+            exit 0
+          fi
+          test -f .work/native-baseline.png && test -f .work/native-menu.png || exit 0
+          mkdir -p docs/evidence/upstream-native
+          cp .work/native-baseline.png .work/native-menu.png .work/native-smoke.json docs/evidence/upstream-native/
+          python -c 'import json,os,pathlib; p=pathlib.Path("docs/evidence/upstream-native/source.json"); p.write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"upstream_revision":"4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1","scope":"Unbranded upstream startup/File-menu smoke; not final product GUI/workflow acceptance"},indent=2)+"\n")'
+          git add docs/evidence/upstream-native
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual upstream native startup capture evidence'
+          git push origin HEAD:feat/panelmaster-foundation
+  browser-cad:
+    permissions:
+      contents: write
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.10'
+      - run: python scripts/build_native.py --fetch-sdk --platform web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
+      - run: node tests/browser.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_EXPECT_NATIVE: '1'
+      - run: python scripts/package_site.py
+      - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/site > /tmp/panelmaster-package-http.log 2>&1 &
+      - run: node tests/browser.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_EXPECT_NATIVE: '1'
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - name: Preserve browser test evidence
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/feat/panelmaster-foundation' && github.actor != 'github-actions[bot]'
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          test -f .work/browser-report.json || exit 0
+          git fetch origin feat/panelmaster-foundation
+          observed=$(git rev-parse FETCH_HEAD)
+          changed=$(git diff --name-only "$SOURCE_SHA" "$observed" -- . ':!docs/evidence/upstream-native')
+          if [ -n "$changed" ]; then
+            echo 'Source advanced; retain artifact without changing the branch.'
+            exit 0
+          fi
+          git merge --ff-only FETCH_HEAD
+          mkdir -p docs/evidence/browser
+          cp .work/browser-*.png .work/browser-report.json docs/evidence/browser/
+          python -c 'import json,os,pathlib; pathlib.Path("docs/evidence/browser/source.json").write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"passed":json.loads(pathlib.Path(".work/browser-report.json").read_text()).get("passed",False),"scope":"Browser test evidence; inspect passed flag, not complete-product acceptance"},indent=2)+"\n")'
+          git add docs/evidence/browser
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual browser candidate test evidence'
+          git push origin HEAD:feat/panelmaster-foundation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panelmaster-browser-candidate
+          include-hidden-files: true
+          path: |
+            .work/site/
+            .work/browser-*.png
+            .work/browser-report.json
+          retention-days: 7
+
+  publish-development-preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [deterministic-core, upstream-native-build, browser-cad]
+    permissions:
+      contents: write
+      pages: write
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: panelmaster-browser-candidate
+          path: .work/release-artifact
+      - run: python scripts/publish_preview.py
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}

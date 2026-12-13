@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.work/
+*.egg-info/
+.env
+.env.*
+!.env.example
+/vendor/panelmaster/build/
+/vendor/panelmaster/statics/
+/vendor/panelmaster/origami/build/
+/vendor/panelmaster/origami/statics/
+/vendor/panelmaster/dist/
+/frontend/native/*

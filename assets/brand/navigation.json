@@ -1,0 +1,72 @@
+{
+  "company": {
+    "name": "Hephzibah Behulah",
+    "home": "https://hephzibahbehulah.com/",
+    "logo": "/assets/brand/hephzibah-behulah-official.jpg"
+  },
+  "brands": [
+    {
+      "icon": "⚡",
+      "name": "Elektroniker",
+      "url": "https://hephzibahbehulah.com/products?brand=Elektroniker"
+    },
+    {
+      "icon": "📈",
+      "name": "Trading",
+      "url": "https://hephzibahbehulah.com/products?brand=Trading"
+    },
+    {
+      "icon": "🤖",
+      "name": "AI",
+      "url": "https://hephzibahbehulah.com/products?brand=AI"
+    },
+    {
+      "icon": "✝️",
+      "name": "Evangelist",
+      "url": "https://hephzibahbehulah.com/products?brand=Evangelist"
+    },
+    {
+      "icon": "🏛️",
+      "name": "Politics",
+      "url": "https://hephzibahbehulah.com/products?brand=Politics"
+    }
+  ],
+  "footer": [
+    {
+      "name": "About",
+      "url": "https://hephzibahbehulah.com/about"
+    },
+    {
+      "name": "Contact",
+      "url": "https://hephzibahbehulah.com/contact"
+    },
+    {
+      "name": "Website",
+      "url": "https://hephzibahbehulah.com/"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/Hephzibahbehulah/"
+    },
+    {
+      "name": "X",
+      "url": "https://x.com/HephzibaBehulah"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/hephzibahbehulah/"
+    },
+    {
+      "name": "TikTok",
+      "url": "https://www.tiktok.com/@hephzibahbhehulah"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/isaacoluwoleadigun/"
+    }
+  ]
+}
