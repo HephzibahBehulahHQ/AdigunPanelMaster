@@ -114,7 +114,7 @@ if code.count(old_draw)!=1:raise SystemExit('Upstream viewport draw adapter anch
 # and always returns false. RAF owns this loop; never yield between native
 # input dispatch and EndDrawing/PollInputEvents.
 close_anchor='    return WindowShouldClose();'
-if code.count(close_anchor)!=1:
+if code.count(close_anchor)!=3:
     raise SystemExit('Upstream browser close-loop adapter anchor changed')
 code=code.replace(close_anchor,'    return false; /* Browser RAF owns lifecycle; no nested Asyncify wait. */')
 derived=ROOT/'.work/web_origami.c'
