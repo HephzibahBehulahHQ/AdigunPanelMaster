@@ -22,5 +22,6 @@
       "passed": true
     }
   ],
-  "passed": false
+  "passed": false,
+  "native_runtime_initialized": true
 }
