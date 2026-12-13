@@ -18,6 +18,7 @@ module.exports=async({context,base,errors=[],artifactDirectory='.work'})=>{
  const inspector=panels.inspector,frame=await page.locator('#cad').boundingBox();await page.mouse.move(frame.x+inspector.x+30,frame.y+inspector.y+40);await frames(4);assert.equal((await state()).focused_viewport,'Workspace_Main','Mere hover must not steal focus');
  // Locate the original native Microui numeric paint text, then edit via genuine
  // mouse/keyboard only. No pm_move_selected or other model edit after this point.
+ const originalTexts=JSON.parse(await call('pm_native_inspector_text')),general=originalTexts.find(r=>r.text==='General Properties');assert(general,'Original General Properties header must exist');await clickNative({x:frame.x+general.x+Math.max(2,general.width/2),y:frame.y+general.y+Math.max(2,general.height/2)});
  const texts=JSON.parse(await call('pm_native_inspector_text')),section=texts.findIndex(r=>r.text==='Surface Properties');assert(section>=0,'Original Surface Properties must be present');const field=texts.slice(section+1).find(r=>r.text==='42.00');assert(field,'Original native local X must show the selected actual part value');
  await clickNative({x:frame.x+field.x+Math.max(2,field.width/2),y:frame.y+field.y+Math.max(2,field.height/2)});panels=await state();assert.equal(panels.focused_viewport,'Adigun_NativeInspector');assert(panels.inspector.number_edit,'The genuine original number control must enter keyboard editing');
  const key=async name=>{await page.keyboard.down(name);await frames();await page.keyboard.up(name);await frames();};
