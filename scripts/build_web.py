@@ -113,6 +113,12 @@ new_draw="""    // Draw canvas, floating editors, then modal/context UI. Input o
         }
     }"""
 if code.count(old_draw)!=1:raise SystemExit('Upstream viewport draw adapter anchor changed')
+# The SDK WindowShouldClose web shim sleeps12ms for synchronous loops.
+# This application already uses RAF, so yielding inside Update would allow
+# native input transitions to be committed before the next real UI callback.
+close_anchor='    return WindowShouldClose();'
+if code.count(close_anchor)!=1:raise SystemExit('Upstream browser close-loop adapter anchor changed')
+code=code.replace(close_anchor,'    return false; /* RAF and the browser own page lifecycle; no synchronous close-loop sleep. */')
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
 sources[sources.index(str(original))]=str(derived)
