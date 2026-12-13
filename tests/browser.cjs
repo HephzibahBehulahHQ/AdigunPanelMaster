@@ -8,6 +8,8 @@ const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
 const browser=await chromium.launch({executablePath:process.env.PANELMASTER_BROWSER==='bundled'?undefined:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 const context=await browser.newContext();
 const page=await context.newPage();page.setDefaultTimeout(15000);
+// Delay the real manifest response; never substitute engine data.
+await page.route('**/native/build.json',async route=>{await new Promise(resolve=>setTimeout(resolve,600));await route.continue();});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
@@ -36,14 +38,18 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  const rect=await page.locator('.workspace').boundingBox();assert.ok(rect.height>30,'Workspace has usable height');
  for(const id of ['account','trial','bot']){
    await page.locator(`#${id}`).click();assert.equal(await page.locator(`#${id}-menu`).isVisible(),true);
+   if(id==='account')await page.waitForFunction(()=>!document.querySelector('#cad-status').textContent.includes('Checking'));
    const after=await page.locator('.workspace').boundingBox();assert.deepEqual(after,rect,'Dropdown must not shift canvas');
-   const panel=await page.locator(`#${id}-menu`).boundingBox();assert.ok(panel.x>=0&&panel.x+panel.width<=viewport.width+1,'Dropdown fits viewport');
+   const panel=await page.locator(`#${id}-menu`).boundingBox();assert.ok(panel.x>=0&&panel.x+panel.width<=viewport.width+1&&panel.y>=0&&panel.y+panel.height<=viewport.height+1,'Dropdown fits viewport in both axes');
    await page.keyboard.press('Escape');assert.equal(await page.locator(`#${id}-menu`).isVisible(),false);
  }
  await page.locator('#account').click();await page.locator('#trial').click();assert.equal(await page.locator('#account-menu').isVisible(),false);
  await page.mouse.move(1,viewport.height-2);await page.waitForTimeout(300);assert.equal(await page.locator('#trial-menu').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),true,'Studio document cannot scroll');
- await page.locator('#contacts summary').click();const footer=await page.locator('footer').boundingBox();const work=await page.locator('.workspace').boundingBox();assert.ok(work.y+work.height<=footer.y+1,'Footer does not overlap workspace');await page.locator('#contacts summary').click();
+ await page.locator('#contacts summary').click();const footer=await page.locator('footer').boundingBox();const work=await page.locator('.workspace').boundingBox();assert.ok(work.y+work.height<=footer.y+1,'Footer does not overlap workspace');
+ const lastLink=page.locator('#footer-links a').last();await lastLink.scrollIntoViewIfNeeded();
+ assert.equal(await lastLink.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('a')===e;}),true,'Final footer link remains visibly reachable');
+ await page.locator('#contacts summary').click();
  await page.screenshot({path:`.work/browser-studio-${viewport.width}x${viewport.height}.png`});
  report.viewports.push({...viewport,passed:true});
 }
