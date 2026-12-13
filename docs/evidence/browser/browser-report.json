@@ -46,13 +46,18 @@
       "surfaces": 1
     }
   ],
+  "project_binding_report_roundtrip": {
+    "passed": true,
+    "authored_bytes_preserved": true,
+    "restored_uuid": "0aab33a1-a63f-46c1-ab52-a4e81a5c7264"
+  },
   "native_instance_identity": {
     "passed": true,
     "stable_after_move_rename_and_reopen": true,
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "49e051a0-3bd2-49e7-8b9a-99f6ce7428d3",
+        "uuid": "0aab33a1-a63f-46c1-ab52-a4e81a5c7264",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -65,6 +70,7 @@
       "MetalCabinet_500x600.mwt",
       "Breaker2P.mwc",
       "project.mwa",
+      "adigun-binding-report.json",
       "adigun-identities.json"
     ],
     "part": {
