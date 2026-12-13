@@ -21,6 +21,12 @@ subprocess.run([sys.executable, 'build.py', 'statics'], cwd=VENDOR, check=True)
 # Explicit derivative adapter: retain the original sources untouched, suppress
 # the upstream startup mark, and set our own window title through build macros.
 main = (VENDOR / 'src/main.c').read_text()
+# requestAnimationFrame owns web pacing. A second native FPS wait before
+# raylib polls input can lose press transitions delivered during an async wait.
+fps_anchor='    OG_Init(PROJECT_TITLE, 60);'
+if main.count(fps_anchor)!=1:
+    raise SystemExit('Upstream browser frame pacing anchor changed')
+main=main.replace(fps_anchor,'    OG_Init(PROJECT_TITLE, 0); /* requestAnimationFrame owns browser pacing. */')
 old = 'OG.RenderBackground = &RenderBackground;'
 if main.count(old) != 1:
     raise SystemExit('Upstream background adapter anchor changed')
