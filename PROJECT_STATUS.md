@@ -4,6 +4,8 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — separate fresh projects from examples
 
+Owner-directed small releases: Unit1 is named File/Edit/View/Project/Components/Tools/Help menus and separate placement of existing quick controls. It changes no CAD C, solver, identities, models or project formats. Full work remains preserved on fix/native-workspace-menus at3873270 and the existing integration/checkpoint branches. Inspector/palette changes, expanded native editing, annotations and 3D are separate later units; none are claimed deployed here. Unit1 requires existing source/packaged/live workflows plus actual menu layout checks before release.
+
 The owner requested a fresh-project workflow distinct from sample content. Scoped fix/separate-examples is based on published main 8ed3ca5 (app source f6b3be6), keeping discovery/document/3D work separate. New project offers only empty metal/plastic templates; Project → Examples explicitly opens the populated sample chooser. The original C example/constructor remains intact, the old blank-template shortcut is labelled explicitly, four interface locales and the contextual coordinator are retained. Updated actual browser acceptance checks no sample option in New project, a new metal panel with zero placed identities, and the original full populated workflow via Examples. JavaScript syntax passes; source-overlay native proof and exact-source CI are pending. This change makes no 3D or simulation claim.
 
 ## Active integration and division of labour

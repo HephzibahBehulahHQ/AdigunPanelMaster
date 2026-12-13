@@ -35,6 +35,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
  await page.screenshot({path:`.work/browser-lesson-${viewport.width}x${viewport.height}.png`});
  await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
+ if(process.env.PANELMASTER_EXPECT_NATIVE==='1')await require('./native_ready.cjs')(page.frameLocator('#cad'));
  const rect=await page.locator('.workspace').boundingBox();assert.ok(rect.height>30,'Workspace has usable height');
  for(const id of ['account','trial','bot']){
    await page.locator(`#${id}`).click();assert.equal(await page.locator(`#${id}-menu`).isVisible(),true);
@@ -80,7 +81,20 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
   assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,`Native camera fills the entire canvas: ${JSON.stringify(view)} / ${JSON.stringify(canvas)}`);
   const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status,#start-card')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
   for(let i=0;i<hud.length;i++)for(let j=i+1;j<hud.length;j++){const a=hud[i],b=hud[j];assert.ok(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=1||Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<=1,`Floating native HUD controls cannot overlap: ${a.id}, ${b.id}`);}
-  if(size.width>=1920){const parentArea=await page.locator('.studio-toolbar,.studio-status>span,.studio-status>a').evaluateAll(items=>items.reduce((sum,e)=>{const r=e.getBoundingClientRect();return sum+r.width*r.height;},0));const area=hud.reduce((sum,r)=>sum+r.w*r.h,0)+parentArea;assert.ok(area/(canvas.width*canvas.height)<=.10,'At least 90% of the wide default canvas remains unobstructed');}
+  if(size.width>=1920){
+   // Parent bar and its embedded native menu share the same painted region.
+   // Measure their geometric union in page coordinates, rather than counting
+   // the reserved menu slot twice. Keep the original90% requirement.
+   const parent=await page.locator('.studio-toolbar,.studio-status>span,.studio-status>a').evaluateAll(items=>items.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height};}));
+   const boxes=hud.map(r=>({...r,x:r.x+canvas.x,y:r.y+canvas.y})).concat(parent).map(r=>({x1:Math.max(canvas.x,r.x),x2:Math.min(canvas.x+canvas.width,r.x+r.w),y1:Math.max(canvas.y,r.y),y2:Math.min(canvas.y+canvas.height,r.y+r.h)})).filter(r=>r.x2>r.x1&&r.y2>r.y1);
+   const xs=[...new Set(boxes.flatMap(r=>[r.x1,r.x2]))].sort((a,b)=>a-b);let area=0;
+   for(let i=1;i<xs.length;i++){
+    const spans=boxes.filter(r=>r.x1<xs[i]&&r.x2>xs[i-1]).map(r=>[r.y1,r.y2]).sort((a,b)=>a[0]-b[0]);let bottom=-Infinity,height=0;
+    for(const [top,end]of spans){height+=Math.max(0,end-Math.max(top,bottom));bottom=Math.max(bottom,end);}area+=(xs[i]-xs[i-1])*height;
+   }
+   report.native_canvas_coverage={viewport:size,painted_area_px:area,canvas_area_px:canvas.width*canvas.height,unobstructed_fraction:1-area/(canvas.width*canvas.height),measurement:'Union of every measured native HUD and parent bar rectangle; shared menu slot counted once'};
+   assert.ok(area/(canvas.width*canvas.height)<=.10,'At least 90% of the wide default canvas remains unobstructed: '+JSON.stringify(report.native_canvas_coverage));
+  }
   await page.screenshot({path:`.work/browser-native-empty-${size.width}x${size.height}.png`});
 
   await frame.locator('#start-new').click();
