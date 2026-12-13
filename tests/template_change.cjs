@@ -6,7 +6,7 @@ module.exports=async({context,base,errors=[]})=>{
  const call=(name,type,args=[],values=[])=>f.locator('body').evaluate((element,{name,type,args,values})=>Module.ccall(name,type,args,values),{name,type,args,values});
  const state=async()=>({geometry:JSON.parse(await call('pm_snapshot','string')),layout:JSON.parse(await call('pm_layout_state','string')),ids:JSON.parse(await call('pm_instance_ids','string')),semantic:JSON.parse(await call('pm_native_layout_context','string'))});
  const open=async()=>{await f.locator('#project-menu').click();await f.locator('#template-change-menu').click();};
- const preview=async choice=>{await f.locator('#template-change-choice').selectOption(String(choice));await f.locator('#template-change-review').click();return JSON.parse(await f.locator('#template-change-report').textContent());};
+ const preview=async choice=>{await f.locator('#template-change-choice').selectOption(String(choice));await f.locator('#template-change-review').click();return JSON.parse(await f.locator('#template-change-report').getAttribute('data-review'));};
  assert.equal(await call('pm_add_extensible','number',['number','number','number','number','number'],[0,-100,0,100,0]),1);assert.equal(await call('pm_place_catalog','number',['number'],[0]),1);const original=await state();assert.equal(original.ids.instances.length,2);assert(original.layout.instances.some(i=>i.parent_uuid),'Fixture has an actual rail parent');
  await open();let review=await preview(1);assert.equal(review.allowed,true,JSON.stringify(review));assert.deepEqual(await state(),original,'Preview is read-only');
  /* Stale review must never apply after an original-engine edit. */
