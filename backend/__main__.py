@@ -5,8 +5,8 @@ from io import StringIO
 from pathlib import Path
 from engines.documents import compile_documents
 from schemas.graph import DesignGraph
-from schemas.native import NativeSnapshot, NativeBindingSet
-from engines.bindings import resolve_bindings
+from schemas.native import NativeSnapshot, NativeBindingSet, NativeInstanceRegistry, PersistentBindingSet
+from engines.bindings import resolve_bindings, resolve_persistent_bindings
 from engines.drainage import reference_graph, simulate
 from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 
@@ -18,20 +18,33 @@ def main():
     parser.add_argument("--graph", type=Path, help="Validated design JSON for --format documents or binding-report")
     parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
     parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for --format binding-report")
-    parser.add_argument("--binding-file", type=Path, help="Explicit source-bound NativeBindingSet JSON")
+    parser.add_argument("--binding-file", type=Path, help="Explicit binding JSON: source-bound version 1 or persistent UUID version 2")
+    parser.add_argument("--instance-registry", type=Path, help="Actual pm_instance_ids JSON, required for version 2 binding reports")
     args = parser.parse_args()
     if args.graph and args.format not in ("documents", "binding-report"):
         parser.error("--graph requires --format documents or binding-report")
     if args.output_dir and args.format != "documents":
         parser.error("--output-dir requires --format documents")
-    if (args.native_snapshot or args.binding_file) and args.format != "binding-report":
-        parser.error("--native-snapshot and --binding-file require --format binding-report")
+    if (args.native_snapshot or args.binding_file or args.instance_registry) and args.format != "binding-report":
+        parser.error("--native-snapshot, --binding-file and --instance-registry require --format binding-report")
     if args.format == "binding-report":
         if not (args.graph and args.native_snapshot and args.binding_file):
             parser.error("--format binding-report requires --graph, --native-snapshot and --binding-file")
-        report = resolve_bindings(DesignGraph.model_validate_json(args.graph.read_bytes()),
-                                  NativeSnapshot.model_validate_json(args.native_snapshot.read_bytes()),
-                                  NativeBindingSet.model_validate_json(args.binding_file.read_bytes()))
+        graph = DesignGraph.model_validate_json(args.graph.read_bytes())
+        snapshot = NativeSnapshot.model_validate_json(args.native_snapshot.read_bytes())
+        binding_data = json.loads(args.binding_file.read_bytes())
+        if not isinstance(binding_data, dict):
+            parser.error("Binding JSON must be an object")
+        if binding_data.get("version", 1) == 2:
+            if not args.instance_registry:
+                parser.error("Version 2 binding reports require --instance-registry")
+            report = resolve_persistent_bindings(graph, snapshot,
+                NativeInstanceRegistry.model_validate_json(args.instance_registry.read_bytes()),
+                PersistentBindingSet.model_validate(binding_data))
+        else:
+            if args.instance_registry:
+                parser.error("--instance-registry is only used by version 2 bindings")
+            report = resolve_bindings(graph, snapshot, NativeBindingSet.model_validate(binding_data))
         print(json.dumps(report, indent=2, allow_nan=False))
         return
     if args.format == "documents":

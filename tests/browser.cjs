@@ -106,6 +106,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
  await nativeAction(frame,'add-breaker');
  const beforeTransformIDs=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[])));
+ const beforeTransformGeometry=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  const moved=await frame.locator('body').evaluate(()=>{
   const ok=Module.ccall('pm_move_selected','number',['number','number','number'],[25,40,90]);
   if(!ok)throw Error('Native selected-component transform failed');
@@ -119,14 +120,14 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
   const ids=()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[]));
   const first=ids().instances[0],call=(name,types=[],args=[])=>Module.ccall(name,'number',types,args);
   if(!call('pm_rename_selected',['string'],['identity-check']))throw Error('Native rename failed');
-  const renamed=ids();if(!call('pm_rename_selected',['string'],[first.surface_name]))throw Error('Native name restore failed');
-  if(!call('pm_add_breaker'))throw Error('Second native placement failed');const second=ids();
-  if(!call('pm_delete_selected'))throw Error('Native deletion failed');const deleted=ids();
+  const renamed=ids(),renamedSnapshot=JSON.parse(Module.ccall('pm_snapshot','string',[],[]));if(!call('pm_rename_selected',['string'],[first.surface_name]))throw Error('Native name restore failed');
+  if(!call('pm_add_breaker'))throw Error('Second native placement failed');const second=ids(),secondSnapshot=JSON.parse(Module.ccall('pm_snapshot','string',[],[]));
+  if(!call('pm_delete_selected'))throw Error('Native deletion failed');const deleted=ids(),deletedSnapshot=JSON.parse(Module.ccall('pm_snapshot','string',[],[]));
   if(!call('pm_add_breaker'))throw Error('Replacement native placement failed');const replacement=ids();
   if(!call('pm_delete_selected')||!call('pm_select_instance',['string'],[first.uuid]))throw Error('Native original instance selection failed');
   const beforeInvalid=ids();const invalid={version:1,instances:[{...first,uuid:'invalid'}]};
   const acceptedInvalid=call('pm_restore_instance_ids',['string'],[JSON.stringify(invalid)]);
-  return {first,renamed,second,deleted,replacement,beforeInvalid,acceptedInvalid,final:ids()};
+  return {first,renamed,renamedSnapshot,second,secondSnapshot,deleted,deletedSnapshot,replacement,beforeInvalid,acceptedInvalid,final:ids()};
  });
  assert.equal(lifecycle.first.uuid,beforeTransformIDs.instances[0].uuid,'Move and rotation retain the instance ID');
  assert.equal(lifecycle.renamed.instances[0].uuid,lifecycle.first.uuid,'Rename retains identity');
@@ -155,6 +156,11 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const restoredIDs=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[])));
  assert.deepEqual(restoredIDs,beforeTransformIDs,'Saved IDs survive original native project reopening');
  report.native_instance_identity={passed:true,stable_after_move_rename_and_reopen:true,deleted_id_not_reused:true,instances:restoredIDs.instances};
+ fs.writeFileSync('.work/native-identity-lifecycle.json',JSON.stringify({
+  before:{snapshot:beforeTransformGeometry,registry:beforeTransformIDs},moved:{snapshot:moved,registry:beforeTransformIDs},
+  renamed:{snapshot:lifecycle.renamedSnapshot,registry:lifecycle.renamed},second:{snapshot:lifecycle.secondSnapshot,registry:lifecycle.second},
+  deleted:{snapshot:lifecycle.deletedSnapshot,registry:lifecycle.deleted},reopened:{snapshot:reopened,registry:restoredIDs}
+ }));
  fs.writeFileSync('.work/native-snapshot.json',JSON.stringify(moved));
  fs.writeFileSync('.work/native-reopened-snapshot.json',JSON.stringify(reopened));
  await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});
