@@ -111,3 +111,57 @@ class PersistentBindingSet(StrictModel):
         if len({b.instance_uuid for b in self.bindings}) != len(self.bindings):
             raise ValueError("A native UUID cannot bind to multiple electrical components")
         return self
+
+
+class LayoutAnchor(StrictModel):
+    name: str = Field(min_length=1)
+    type: Literal[0, 1]
+    value_mm: float
+    locked: bool
+
+
+class LayoutInstance(StrictModel):
+    uuid: UUID4
+    tree_index: int = Field(strict=True, ge=0)
+    name: str = Field(min_length=1)
+    catalog_id: str = Field(min_length=1)
+    type: Literal[0, 1]
+    parent_uuid: UUID4 | None
+    anchors: tuple[LayoutAnchor, ...] = Field(max_length=3)
+
+
+class NativeLayout(StrictModel):
+    kind: Literal['adigun-native-layout']
+    version: Literal[1]
+    units: Literal['mm']
+    active_tree: int = Field(strict=True, ge=-1)
+    selected_uuid: Literal[''] | UUID4
+    instances: tuple[LayoutInstance, ...] = Field(max_length=10000)
+
+    @model_validator(mode='after')
+    def checked_hierarchy(self):
+        rows = {row.uuid: row for row in self.instances}
+        if len(rows) != len(self.instances) or len({(i.tree_index, i.name) for i in self.instances}) != len(rows):
+            raise ValueError('Native layout identities/selectors must be unique')
+        for row in self.instances:
+            if row.parent_uuid is not None:
+                parent = rows.get(row.parent_uuid)
+                if parent is None or parent.tree_index != row.tree_index:
+                    raise ValueError('Native parent must exist in the same tree')
+        done = set()
+        for row in self.instances:
+            path = set()
+            current = row.uuid
+            while current is not None and current not in done:
+                if current in path:
+                    raise ValueError('Native parent hierarchy must be acyclic')
+                path.add(current)
+                current = rows[current].parent_uuid
+            done.update(path)
+        if self.selected_uuid != '':
+            row = rows.get(self.selected_uuid)
+            if row is None or row.tree_index != self.active_tree:
+                raise ValueError('Native selection must belong to the active tree')
+        if self.active_tree == -1 and self.instances:
+            raise ValueError('Placed native parts require an active tree')
+        return self
