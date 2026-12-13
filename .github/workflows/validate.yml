@@ -186,6 +186,8 @@ jobs:
             .work/native-reopened-snapshot.json
             .work/source-catalogue-ui-report.json
             .work/source-catalogue-ui.zip
+            .work/populated-cabinet-report.json
+            .work/populated-cabinet.zip
             .work/source-catalogue-native-report.json
             .work/source-catalogue-all.zip
             .work/webkit-topology-report.json
