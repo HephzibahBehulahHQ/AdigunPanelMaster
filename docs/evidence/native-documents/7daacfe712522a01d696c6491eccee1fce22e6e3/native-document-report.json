@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Original native pages/live surface view/text/editable title block/PDF and ZIP fresh reopen; images, SVG/DXF exports and complete native specialist localization remain pending",
+  "pdfPageSizeMm": [
+    420,
+    297
+  ],
+  "pdfRespondsToRealGeometry": true,
+  "documentAndTitleBlockRestored": true
+}

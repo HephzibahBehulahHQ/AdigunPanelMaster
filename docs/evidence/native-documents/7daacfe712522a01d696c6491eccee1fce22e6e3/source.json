@@ -1,0 +1,57 @@
+{
+  "source_commit": "7daacfe712522a01d696c6491eccee1fce22e6e3",
+  "validation_run": 49117714608,
+  "browser_artifact": 16678740309,
+  "passed": true,
+  "scope": "Actual native document/drag/PDF/archive candidate acceptance; not full-product or live-release acceptance",
+  "files": {
+    "native-document-after.pdf": {
+      "sha256": "aa9891d4b9f819f357d9782bd3eeefdfe51fc4fae39d9365f3c853545011c3d5",
+      "bytes": 280295
+    },
+    "browser-native-titleblock-canvas.png": {
+      "sha256": "3083271a01eae0c32cc0e57b25a669e17fde39d4fd5d0259b533b1404d93fd5c",
+      "bytes": 55301
+    },
+    "README.md": {
+      "sha256": "17ac28529e3cace3d618cb38a6d6e553cc56ffc675093157852c6f5f611a4fe4",
+      "bytes": 1375
+    },
+    "native-document-project-reopened.zip": {
+      "sha256": "caad5acca881a16241498d409b24b3fb8a26a7c9501440ad7627adf25126e2dd",
+      "bytes": 202974
+    },
+    "native-document-before.pdf": {
+      "sha256": "6ca4f7d4e2991049e3dd578e07c17a0ff92ca2f7004f534ccae2e6001eb9c3fb",
+      "bytes": 280295
+    },
+    "browser-report.json": {
+      "sha256": "a4bd31d73f28f5066c015ff096f8538ab02ba33ce1713158be788e23f99d2b95",
+      "bytes": 4560
+    },
+    "native-document-report.json": {
+      "sha256": "68a919527e7f5f3e96d62707b8f1f865a3ecfd53ac154f872059252e1b781905",
+      "bytes": 330
+    },
+    "browser-documents-320x640.png": {
+      "sha256": "c63997736da2b8ad40e8308cdfea8cf6a152770ce8be99ee4d45489737c586bb",
+      "bytes": 44000
+    },
+    "browser-documents-1280x800.png": {
+      "sha256": "0460ed593b88bcb5de4f66ba4f85e931a7bc6584aba6864e7428427eb4555769",
+      "bytes": 105096
+    },
+    "browser-native-page-canvas.png": {
+      "sha256": "e1c68c66de06ef11237e7d4038baa6d579eddf51f04752382622f0c88dd06e02",
+      "bytes": 81474
+    },
+    "webkit-topology-report.json": {
+      "sha256": "49c66031b654ba6562aa6e29d88a10b08cf0f296199894590932bae46d39bae5",
+      "bytes": 609
+    },
+    "native-document-project.zip": {
+      "sha256": "caad5acca881a16241498d409b24b3fb8a26a7c9501440ad7627adf25126e2dd",
+      "bytes": 202974
+    }
+  }
+}

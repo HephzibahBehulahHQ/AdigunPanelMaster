@@ -1,0 +1,190 @@
+{
+  "scope": "Landing and Studio shell; CAD startup only when explicitly required",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 800,
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "native_runtime_initialized": true,
+  "visible_project_start": {
+    "passed": true,
+    "actual_placements": [
+      {
+        "id": "Breaker2P",
+        "name": "Breaker2P",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 0
+      },
+      {
+        "id": "Relay",
+        "name": "Relay",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 30,
+        "height_mm": 72,
+        "rotation_deg": 0
+      },
+      {
+        "id": "GreenSelectorWCollar_22mm",
+        "name": "GreenSelectorWCollar_22mm",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 28.5,
+        "height_mm": 43.8656005859375,
+        "rotation_deg": 0
+      },
+      {
+        "id": "Controller_96x96mm",
+        "name": "Controller_96x96mm",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 96,
+        "height_mm": 96.00000762939453,
+        "rotation_deg": 0
+      }
+    ]
+  },
+  "native_example_geometry": [
+    {
+      "width_mm": 450,
+      "height_mm": 550,
+      "surfaces": 1
+    },
+    {
+      "width_mm": 500,
+      "height_mm": 600,
+      "surfaces": 1
+    },
+    {
+      "width_mm": 500,
+      "height_mm": 600,
+      "surfaces": 1
+    },
+    {
+      "width_mm": 208,
+      "height_mm": 90,
+      "surfaces": 1
+    }
+  ],
+  "native_only_project_roundtrip": {
+    "passed": true,
+    "prior_inspection_cleared": true
+  },
+  "project_electrical_design_roundtrip": {
+    "passed": true,
+    "authored_bytes_preserved": true,
+    "native_only_clears_prior_design": true
+  },
+  "project_binding_report_roundtrip": {
+    "passed": true,
+    "authored_bytes_preserved": true,
+    "restored_uuid": "1df22164-b9cc-4e52-857d-ca5d31166072"
+  },
+  "native_instance_identity": {
+    "passed": true,
+    "stable_after_move_rename_and_reopen": true,
+    "deleted_id_not_reused": true,
+    "instances": [
+      {
+        "uuid": "1df22164-b9cc-4e52-857d-ca5d31166072",
+        "tree_index": 0,
+        "surface_name": "Breaker2P",
+        "catalog_id": "Breaker2P"
+      }
+    ]
+  },
+  "native_project_roundtrip": {
+    "passed": true,
+    "files": [
+      "MetalCabinet_500x600.mwt",
+      "Breaker2P.mwc",
+      "project.mwa",
+      "adigun-electrical-design.json",
+      "adigun-binding-report.json",
+      "adigun-identities.json"
+    ],
+    "part": {
+      "id": "Breaker2P",
+      "x_mm": 25,
+      "y_mm": 40,
+      "rotation_deg": 90
+    }
+  },
+  "native_assignment": {
+    "passed": true,
+    "explicit_uuid_and_source": true,
+    "stale_native_context_rejected": true,
+    "undo_and_zip_roundtrip": true
+  },
+  "component_properties": {
+    "passed": true,
+    "declared_source_review": true,
+    "dangling_terminal_and_bound_kind_rejected": true,
+    "undo_and_native_zip_roundtrip": true
+  },
+  "approved_contact_edit": {
+    "passed": true,
+    "preview_non_mutating": true,
+    "native_geometry_unchanged": true,
+    "python_fail_pass_undo_verified": true
+  },
+  "scoped_drainage_verification": {
+    "passed": true,
+    "python_browser_receipts_and_csv_equal": true,
+    "source_replay": true,
+    "authored_and_native_data_preserved": true
+  },
+  "source_catalogue": {
+    "source_count": 766,
+    "passed": true,
+    "native_dimensions_and_uuid_archive_preserved": true,
+    "scope": "Dimensioned front envelopes; no electrical model or manufacturer CAD claim"
+  },
+  "visible_engineering_workflow": {
+    "passed": true,
+    "computed_fail_correct_pass_undo": true,
+    "source_linked_exports": true,
+    "native_preservation": true
+  },
+  "native_layout": {
+    "passed": true,
+    "two_point_drawing_and_cancel": true,
+    "real_anchors_and_hierarchy": true,
+    "physical_dimensions_and_uuid_save_reopen": true
+  },
+  "synchronized_connection_view": {
+    "passed": true,
+    "approved_changes_and_undo": true,
+    "svg_and_terminal_inventory": true,
+    "inspection_preserves_data": true
+  },
+  "topology_authoring": {
+    "passed": true,
+    "blank_to_connected": true,
+    "explicit_removal_undo": true,
+    "compiled_connections_verified": true,
+    "zip_roundtrip": true,
+    "native_geometry_and_bytes_preserved": true
+  }
+}
