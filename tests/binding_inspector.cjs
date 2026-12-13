@@ -21,7 +21,7 @@ module.exports=async function({page,frame,geometry,ids}){
  assert.equal(moved.snapshot.trees.flatMap(t=>t.surfaces).find(s=>s.name===other.surface_name).x_mm,0,'Selecting QF1 must not move its identical catalog copy');
  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_rename_selected','number',['string'],['review-live-name'])),1);
  await frame.locator('#review-refresh').click();assert.equal(await frame.locator('.review-native-name').textContent(),'review-live-name');
- await frame.locator('body').evaluate(({name})=>{if(!Module.ccall('pm_rename_selected','number',['string'],[name])||!Module.ccall('pm_move_selected','number',['number','number','number'],[25,40,90]))throw Error('Native fixture restore failed');},{name:first.surface_name});
+ await frame.locator('body').evaluate((element,{name})=>{if(!Module.ccall('pm_rename_selected','number',['string'],[name])||!Module.ccall('pm_move_selected','number',['number','number','number'],[25,40,90]))throw Error('Native fixture restore failed');},{name:first.surface_name});
  const terms={en:'Refresh',de:'Aktualisieren',yo:'Tún wo',pcm:'Check again'};
  for(const locale of ['de','yo','pcm','en']){
   await page.locator('#language').click();await page.locator(`#languages [data-value="${locale}"]`).click();
@@ -48,5 +48,7 @@ module.exports=async function({page,frame,geometry,ids}){
  fs.writeFileSync('.work/review-invalid.json','{"format":"invalid"}');await importReport('.work/review-invalid.json');await frame.locator('#review-status').filter({hasText:'Cannot open this report'}).waitFor();assert.equal(await frame.locator('.review-select').isDisabled(),true,'Invalid import retains prior report');
  await importReport('.work/review-first.json');await frame.locator('.review-select').click();
  await frame.locator('#review-close').click();assert.equal(await frame.locator('#review-panel').isVisible(),false);
+ await frame.locator('#graph-review').click();await frame.locator('#review-title').press('Escape');assert.equal(await frame.locator('#review-panel').isVisible(),false);
+ assert.equal(await frame.locator('#graph-review').evaluate(e=>e===document.activeElement),true,'Escape returns focus to the inspection trigger');
  assert.deepEqual((await read()).snapshot,geometry,'Inspection, invalid imports, themes and responsive changes preserve native geometry');
 };

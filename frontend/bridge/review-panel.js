@@ -13,6 +13,7 @@ const PAGE_SIZE=20,t=()=>labels[locale];
 function native(name,type='string',types=[],args=[]){if(!Module.cadReady)throw Error('Native CAD unavailable');return Module.ccall(name,type,types,args);}
 function context(){return {snapshot:JSON.parse(native('pm_snapshot')),registry:JSON.parse(native('pm_instance_ids'))};}
 function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+function setText(node,value){if(node.textContent!==value)node.textContent=value;}
 function number(value){return new Intl.NumberFormat(locale==='pcm'?'en-NG':locale,{maximumSignificantDigits:9}).format(value);}
 function status(){
  const ready=rows.filter(row=>row.state==='ready').length;
@@ -49,11 +50,13 @@ function refresh(){
  catch{rows=report?report.bindings.map(binding=>({binding,instance:null,state:'unavailable'})):[];error='unavailable';}
  const matches=new Map(rows.map(row=>[row.binding.instance_uuid,row]));
  for(const card of cards){const row=matches.get(card.binding.instance_uuid),ready=row?.state==='ready',chosen=ready&&selected===card.binding.instance_uuid;
-  card.button.disabled=!ready;card.button.setAttribute('aria-pressed',String(chosen));card.button.setAttribute('aria-label',`${t().choose}: ${card.binding.component_id}`);
-  card.button.textContent=`${card.binding.component_id} · ${chosen?t().selected:t()[row?.state||'unavailable']}`;
-  card.name.textContent=ready?row.instance.surface.name:'—';card.name.title=card.name.textContent;
-  if(ready){const s=row.instance.surface;card.pose.textContent=`${t().position}: ${number(s.x_mm)}, ${number(s.y_mm)} mm\n${t().size}: ${number(s.width_mm)} × ${number(s.height_mm)} mm · ${t().rotation}: ${number(s.rotation_deg)}°`;}
-  else card.pose.textContent='—';
+  if(card.button.disabled===ready)card.button.disabled=!ready;
+  if(card.button.getAttribute('aria-pressed')!==String(chosen))card.button.setAttribute('aria-pressed',String(chosen));
+  card.button.setAttribute('aria-label',`${t().choose}: ${card.binding.component_id}`);
+  setText(card.button,`${card.binding.component_id} · ${chosen?t().selected:t()[row?.state||'unavailable']}`);
+  setText(card.name,ready?row.instance.surface.name:'—');if(card.name.title!==card.name.textContent)card.name.title=card.name.textContent;
+  if(ready){const s=row.instance.surface;setText(card.pose,`${t().position}: ${number(s.x_mm)}, ${number(s.y_mm)} mm\n${t().size}: ${number(s.width_mm)} × ${number(s.height_mm)} mm · ${t().rotation}: ${number(s.rotation_deg)}°`);}
+  else setText(card.pose,'—');
  }
  status();
 }
