@@ -6,6 +6,8 @@ on:
       - 'catalogue/industrial-candidates/**'
       - 'tests/test_industrial_transformer.py'
       - 'tests/industrial_transformer_identity.cjs'
+      - 'tests/test_industrial_meter.py'
+      - 'tests/industrial_meter_identity.cjs'
       - 'scripts/compile_detailed_models.py'
       - '.github/workflows/industrial-models.yml'
   pull_request:
@@ -13,6 +15,8 @@ on:
       - 'catalogue/industrial-candidates/**'
       - 'tests/test_industrial_transformer.py'
       - 'tests/industrial_transformer_identity.cjs'
+      - 'tests/test_industrial_meter.py'
+      - 'tests/industrial_meter_identity.cjs'
       - '.github/workflows/industrial-models.yml'
 permissions:
   contents: read
@@ -34,6 +38,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/industrial_transformer_identity.cjs
+      - run: python -m unittest discover -s tests -p test_industrial_meter.py -v
+      - run: node tests/industrial_meter_identity.cjs
       - run: python catalogue/industrial-candidates/ccm300/generate_ccm300.py --output .work/industrial-candidate
       - uses: actions/upload-artifact@v4
         with:
