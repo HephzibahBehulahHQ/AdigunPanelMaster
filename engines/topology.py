@@ -18,6 +18,12 @@ class AddWire(StrictModel):
     wire: Wire
 
 
+class UpdateComponent(StrictModel):
+    operation: Literal["update_component"]
+    expected: Component
+    component: Component
+
+
 class AddTag(StrictModel):
     operation: Literal["add_tag"]
     tag: PLCTag
@@ -43,7 +49,7 @@ class UnbindComponent(StrictModel):
     component_id: str = Field(strict=True, min_length=1)
 
 
-Operation = Annotated[AddComponent | AddWire | AddTag | RemoveComponent | RemoveWire | RemoveTag | UnbindComponent,
+Operation = Annotated[AddComponent | UpdateComponent | AddWire | AddTag | RemoveComponent | RemoveWire | RemoveTag | UnbindComponent,
                       Field(discriminator="operation")]
 
 
@@ -71,6 +77,7 @@ def new_design(project: str) -> ElectricalDesign:
 def apply_transaction(source: ElectricalDesign, transaction: TopologyTransaction) -> ElectricalDesign:
     data = source.graph.model_dump(mode="json")
     assignments = list(source.bindings.bindings)
+    changed_kinds = set()
     for op in transaction.operations:
         name = op.operation
         if name.startswith("add_"):
@@ -80,6 +87,15 @@ def apply_transaction(source: ElectricalDesign, transaction: TopologyTransaction
             if any(row["id"] == value.id for row in data[field]):
                 raise ValueError("Added identity already exists")
             data[field].append(value.model_dump(mode="json"))
+        elif name == "update_component":
+            if op.component.id != op.expected.id:
+                raise ValueError("Component edits preserve identity; renames require explicit rewiring")
+            index = next((i for i, row in enumerate(data["components"]) if row["id"] == op.expected.id), None)
+            if index is None or Component.model_validate(data["components"][index]) != op.expected:
+                raise ValueError("Component properties no longer match their expected source")
+            if op.component.kind != op.expected.kind:
+                changed_kinds.add(op.component.id)
+            data["components"][index] = op.component.model_dump(mode="json")
         elif name == "unbind_component":
             if not any(row.component_id == op.component_id for row in assignments):
                 raise ValueError("Explicit assignment to remove does not exist")
@@ -93,6 +109,8 @@ def apply_transaction(source: ElectricalDesign, transaction: TopologyTransaction
             data[field] = [row for row in data[field] if row["id"] != identity]
     # Validate the complete final graph once. Missing endpoints, PLC references
     # and live UUID assignments fail rather than silently deleting dependants.
+    if any(row.component_id in changed_kinds for row in assignments):
+        raise ValueError("Changing a bound component kind requires explicit unbinding and review")
     from schemas.native import PersistentBindingSet
     graph = DesignGraph.model_validate({**data, "revision": source.graph.revision + 1})
     checked = ElectricalDesign(graph=graph, bindings=PersistentBindingSet(

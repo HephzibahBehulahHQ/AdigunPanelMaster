@@ -10,6 +10,10 @@ The empty canvas now has a compact floating New project/Open saved ZIP/Component
 
 Actual browser tests create the metal-template mounting panel through the visible UI, place/move/delete all four components and verify IDs/positive native dimensions. An attempted replacement preserves the existing panel. The chooser fits five sizes without resizing the canvas; at least 90% of the wide default canvas remains unobstructed. A first candidate's extra start card failed the coverage guard; the passing version replaces the empty dock with compact entry controls. The larger component banks remain unadopted. This does not establish a complete circuit designer or full product acceptance.
 
+## In progress — reviewed component property edits
+
+Branch feat/component-property-edits extends the existing atomic topology transaction with update_component: an exact expected component and replacement with the same identity. Native assignments and connections are retained; dangling terminals reject without cascades. Kind changes on bound components require explicit unbinding and review. Local 59-test suite passes, including exact browser/Python proposal/approval/undo equality and actual CLI property editing. The Studio editing control is not yet integrated or validated; this work is not merged/live. Current public release below is unchanged.
+
 ## Done — cited native UUID assignment authoring
 
 PR #34 merged at b2b856537ed5de52952179ee605b2878a8ba0c99. Candidate source 62cec93055a6c1384ddfa056e8e15f7d1c0d2aa2 passed core, actual native and source/packaged browser run 49085703671. Subsequent candidate head changes contain only captured evidence; final-head CodeQL run 49086006386 passed. The evidence-only PR workflow requested approval and is not represented as a passing run. All five merged-source release jobs passed in run 49086199677, including actual public browser tasks and normal-TLS SHA-256 readback of all 39 files. Candidate desktop/phone form captures were visually inspected; final public captures/reports are retained in docs/evidence/live-browser.
