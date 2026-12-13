@@ -1,0 +1,32 @@
+{
+  "source_repository": "https://github.com/nophead/NopSCADlib",
+  "source_commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "license": "GPL-3.0-or-later",
+  "runtime_admitted": false,
+  "files": [
+    {
+      "path": "vitamins/psus.scad",
+      "file": "vitamins__psus.scad",
+      "git_blob_sha1": "f379f19b0472d18978810653b9681d9cfcbc816b",
+      "sha256": "c1817c04b4c3623775c8dbae14ce5ae622021fd288886077da850b837b154b5b"
+    },
+    {
+      "path": "vitamins/psu.scad",
+      "file": "vitamins__psu.scad",
+      "git_blob_sha1": "017a7b8faf4fe83fa33d6fee4c3c11564652e36e",
+      "sha256": "36302422261ef522241a80e8edc907115dfd19c98dd033c7547226bcd29c721e"
+    },
+    {
+      "path": "vitamins/panel_meters.scad",
+      "file": "vitamins__panel_meters.scad",
+      "git_blob_sha1": "37b951d9788391ca605022eafda2392fb0d7cc10",
+      "sha256": "8a51af818f05df5f604add1aa4da614119da4f02b3e7a4ceb73be254dc39730d"
+    },
+    {
+      "path": "vitamins/panel_meter.scad",
+      "file": "vitamins__panel_meter.scad",
+      "git_blob_sha1": "9cbb1e60d8eaca75d649dfd72dd3f1d485625a54",
+      "sha256": "6e9870adbf9d1ccc2b13a97cb1ac41f5ebacf1c932ce87ae9172b90ddf08d6d9"
+    }
+  ]
+}
