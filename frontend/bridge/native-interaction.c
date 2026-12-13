@@ -8,6 +8,7 @@
 EMSCRIPTEN_KEEPALIVE const char *pm_native_ui_snapshot(void) {
     static char *output;free(output);output=NULL;
     cJSON *root=cJSON_CreateObject();cJSON_AddStringToObject(root,"kind","adigun-native-ui-observation");
+    cJSON_AddStringToObject(root,"active_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
     const char *names[]={"ContextMenu","InputDialog","Workspace_SidePanel","Workspace_TreeView"};
     cJSON *views=cJSON_AddArrayToObject(root,"viewports");
     for(unsigned i=0;i<sizeof(names)/sizeof(names[0]);i++){
