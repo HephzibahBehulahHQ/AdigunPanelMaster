@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 module.exports=async({context,base,errors=[]})=>{
  const page=await context.newPage();page.setDefaultTimeout(20000);page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});
- const action=async id=>{await frame.locator('#project-menu').click();await frame.locator('#'+id).click();};
+ const action=async id=>{if(id!=='components')await frame.locator('#project-menu').click();await frame.locator('#'+id).click();};
  const state=()=>frame.locator('body').evaluate(()=>({geometry:JSON.parse(Module.ccall('pm_snapshot','string',[],[])),ids:JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))}));
  await action('catalogue-menu');await frame.locator('#catalogue-rows article').first().waitFor();assert.equal(await frame.locator('#catalogue-rows article').count(),24);assert.equal(await frame.locator('#catalogue-rows article button').first().isDisabled(),true);await frame.locator('#catalogue-close').click();
  await action('new-project');await frame.locator('#starter-metal').click();await action('components');await frame.locator('#starter-source-catalogue').click();await frame.locator('#catalogue-rows article button').first().waitFor();
