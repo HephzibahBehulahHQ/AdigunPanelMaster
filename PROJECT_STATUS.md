@@ -44,7 +44,9 @@ Twenty-two Python tests pass. Candidate source 303365adf90c5245610dd13e8277c51d1
 
 ## Studio binding inspection work
 
-Work branch: feat/studio-binding-inspector. A closed-by-default floating report inspector imports bounded version 2 binding reports, matches exact live native UUID/catalog identity, exposes current physical data/source citations and selects the actual component. New inspection labels follow en/de/yo/pcm and parent themes. Local report-contract/UUID matching tests and twenty-two Python tests pass. Actual import/selection, responsive panel bounds, locales/themes and native editing preservation are in validation. This is read-only inspection; project graph persistence and electrical editing remain pending. Not merged or deployed yet.
+Studio inspector PR #17 merged at 978d625b1f9e56ce2310249b256c2028ddfdb38f and published at 6d121a0e8800bb09e9eb9a2d08c995623c1df0f0. Candidate bc602062cf65c98c6bdc5b0ea0b7b868bf55c397 passed run 49063457664, including actual report export/import, native selection/move/rename, missing UUIDs, invalid/markup input, four locales, themes, responsive bounds and Escape focus return. Desktop/narrow captures were inspected. The panel is closed by default and read-only; graph persistence and electrical editing remain pending. See docs/STUDIO_BINDING_INSPECTION.md.
+
+Merged run 49063794591 passed core/native/browser/publication and public-byte readback. Its live browser task stopped in CI fixture setup because Python project installation occurred after the new fixture helper needed it. Work branch feat/live-inspector-validation moves that existing install before the browser task, without application or service changes. Final public browser verification is pending; do not treat publication as fully verified yet.
 
 ## Next
 
