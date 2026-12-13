@@ -109,7 +109,7 @@ jobs:
       - run: node tests/graph_review.cjs
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
       - run: python -m pip install . && python -m backend --format documents --output-dir .work/connection-report
       - run: node tests/documents.cjs
@@ -130,8 +130,15 @@ jobs:
         run: |
           node tests/common_landing_controls.cjs chromium
           node tests/common_native_controls.cjs chromium
+          node tests/common_landing_controls.cjs webkit
+          node tests/common_native_controls.cjs webkit
         env:
           PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - name: Exercise WebKit topology and retain graphics diagnostics
+        run: node tests/webkit_topology.cjs
+        env:
+          SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
       - run: python scripts/check_project_archive.py
       - run: python -m pip install . && python scripts/check_native_bindings.py
@@ -176,6 +183,10 @@ jobs:
             .work/native-identity-lifecycle.json
             .work/native-snapshot.json
             .work/native-reopened-snapshot.json
+            .work/webkit-topology-report.json
+            .work/webkit-topology-failure-*.png
+            .work/panel-approved-*.json
+            .work/panel-approved-*.png
           retention-days: 7
 
   publish-development-preview:
