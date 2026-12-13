@@ -14,7 +14,7 @@ function native(name,type='string',types=[],args=[]){if(!Module.cadReady)throw E
 function context(){return {snapshot:JSON.parse(native('pm_snapshot')),registry:JSON.parse(native('pm_instance_ids'))};}
 function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
 function setText(node,value){if(node.textContent!==value)node.textContent=value;}
-function number(value){return new Intl.NumberFormat(locale==='pcm'?'en-NG':locale,{maximumSignificantDigits:9}).format(value);}
+function number(value){return new Intl.NumberFormat(locale==='pcm'?'en-NG':locale,{maximumSignificantDigits:7}).format(value);}
 function status(){
  const ready=rows.filter(row=>row.state==='ready').length;
  const next=error?t()[error]:!report?t().empty:!report.bindings.length?t().noRows:t().counts.replace('{n}',ready).replace('{total}',report.bindings.length);

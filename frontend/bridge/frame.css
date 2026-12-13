@@ -20,5 +20,5 @@ body{display:block;position:relative;background:#070e1f}canvas{position:absolute
 .review-native-name,.review-pose{overflow-wrap:anywhere;margin:6px 0;white-space:pre-wrap;line-height:1.5}
 .review-card summary{cursor:pointer;min-height:32px;display:list-item;padding-top:8px}.review-uuid,.review-citation{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;line-height:1.5}
 #review-pager{display:flex;align-items:center;gap:4px;justify-content:space-between;margin-top:8px}#review-pager button{min-width:44px}#review-page{font-size:11px}
-@media(max-width:700px){.graph-review{right:60px;width:calc(100% - 120px)}}
+@media(max-width:700px){.graph-review{top:78px;bottom:48px;left:10px;right:10px;width:auto}body.review-open nav,body.review-open .native-dock,body.review-open .native-rail,body.review-open .native-pill{display:none}}
 @media(max-height:420px){.graph-review{top:78px;bottom:48px;left:10px;right:10px;width:auto}body.review-open nav,body.review-open .native-dock,body.review-open .native-rail,body.review-open .native-pill,body.menu-open .native-dock,body.menu-open .native-rail,body.menu-open .native-pill{display:none}}

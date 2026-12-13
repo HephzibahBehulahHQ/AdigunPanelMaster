@@ -17,6 +17,7 @@ module.exports=async function({page,frame,geometry,ids}){
  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_selected_instance_id','string',[],[])),first.uuid,'Report action selects its actual native UUID');
  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_move_selected','number',['number','number','number'],[30,45,90])),1);
  await frame.locator('#review-refresh').click();assert.ok((await frame.locator('.review-pose').textContent()).includes('30, 45 mm'));
+ assert.ok((await frame.locator('.review-pose').textContent()).includes('35.4 × 86.3 mm'),'Display matches meaningful native single-precision measurements');
  const moved=await read();assert.equal(moved.snapshot.trees.flatMap(t=>t.surfaces).find(s=>s.name===first.surface_name).x_mm,30);
  assert.equal(moved.snapshot.trees.flatMap(t=>t.surfaces).find(s=>s.name===other.surface_name).x_mm,0,'Selecting QF1 must not move its identical catalog copy');
  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_rename_selected','number',['string'],['review-live-name'])),1);
@@ -34,6 +35,7 @@ module.exports=async function({page,frame,geometry,ids}){
   await page.setViewportSize(size);
   const bounds=await frame.locator('#review-panel').evaluate(e=>{const r=e.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width,height:r.height,w:innerWidth,h:innerHeight};});
   assert.ok(bounds.left>=8&&bounds.right<=bounds.w-8&&bounds.top>=78&&bounds.bottom<=bounds.h-48&&bounds.width>0&&bounds.height>44,'Floating review panel fits between reserved bars');
+  if(size.width<=700)assert.ok(bounds.width>=bounds.w-21,'Narrow inspection uses the available width');
   const close=await frame.locator('#review-close').boundingBox();assert.ok(await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id==='cad',[close.x+close.width/2,close.y+close.height/2]),'Review close target remains exposed through the parent shell');
   await frame.locator('.review-select').scrollIntoViewIfNeeded();
   await page.screenshot({path:`.work/browser-graph-review-${size.width}x${size.height}.png`});
