@@ -8,7 +8,7 @@ The four original detailed sample parts and native DIN rail/duct definitions ret
 
 Authored electrical components appear only through exact reviewed UUID/catalog assignments in a schema/fingerprint-validated design. Missing UUIDs or changed catalogues reject the joined inventory instead of selecting another copy. Unbound native parts and unplaced authored components remain explicit. No electrical ratings, price, hardware compatibility, mounting datum or terminal positions are inferred.
 
-JSON retains canonical source text/IDs and native millimetres. CSV quotes every field and prefixes potentially executable textual spreadsheet cells while keeping negative numeric coordinates numeric. Selection locates the actual persistent native UUID, rechecking the current inventory before calling the native selection API.
+JSON retains canonical source text/IDs and full native millimetre precision. Cards format numbers to three decimal places for readability; their identity/source detail and downloaded data retain the original native values. CSV quotes every field and prefixes potentially executable textual spreadsheet cells while keeping negative numeric coordinates numeric. Selection locates the actual persistent native UUID, rechecking the current inventory before calling the native selection API.
 
 Controls support English, German, Yorùbá and Nigerian Pidgin, parent themes, local scrolling and Escape/focus return. The module optionally calls `AdigunPanelCoordinator.activate('AdigunNativeInventoryPanel')` when opening. Its exported API is `AdigunNativeInventoryPanel.open/close/refresh/setDetailedCatalogue`.
 
