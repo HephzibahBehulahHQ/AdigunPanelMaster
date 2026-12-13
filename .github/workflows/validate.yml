@@ -14,10 +14,14 @@ on:
       - 'docs/NATIVE_SDK_LOCK.json'
       - '.github/workflows/validate.yml'
   pull_request:
+concurrency:
+  group: panelmaster-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   deterministic-core:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +40,7 @@ jobs:
   upstream-native-build:
     permissions:
       contents: write
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -77,6 +82,7 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual upstream native startup capture evidence'
           git push origin HEAD:feat/panelmaster-foundation
   browser-cad:
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

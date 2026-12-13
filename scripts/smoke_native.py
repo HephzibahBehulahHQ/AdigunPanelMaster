@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import re
 import struct
 import subprocess
 import time
@@ -64,9 +65,12 @@ with (out / "native-startup.log").open("w") as log:
         (out / "native-menu-ocr.txt").write_text(text)
         print("Observed native menu OCR:", repr(text), flush=True)
         normalized = " ".join(text.lower().split())
-        if "new panel" not in normalized or "open panel" not in normalized:
+        # The upstream spaced pixel font loses N and confuses O/D in OCR.
+        # Require both distinct commands, tolerating only those leading glyphs.
+        if not re.search(r"\b(?:n)?ew panel\b", normalized) or not re.search(r"\b[od]?pen panel\b", normalized):
             raise RuntimeError("File menu entries were not observed in the actual capture")
         report["file_menu_entries_observed"] = ["New Panel", "Open Panel"]
+        report["menu_ocr_raw"] = text
         report["visible_window"] = True
         report["process_alive_after_capture"] = True
         print(json.dumps(report, indent=2))
