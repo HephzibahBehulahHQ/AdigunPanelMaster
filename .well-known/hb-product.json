@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "AdigunPanelMaster",
+  "description": "Design editable panels in native CAD, place and rotate components, search placed instances, and save or reopen original project ZIPs. Includes a free motor-sizing lesson.",
+  "division": "Elektroniker",
+  "status": "published",
+  "url": "https://adigunpanelmaster.hephzibahbehulah.com/",
+  "repositoryUrl": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster",
+  "studioUrl": "https://adigunpanelmaster.hephzibahbehulah.com/#studio",
+  "languages": [
+    "en",
+    "de",
+    "yo",
+    "pcm"
+  ],
+  "services": {
+    "accounts": false,
+    "trial": false,
+    "bot": false
+  },
+  "limitations": [
+    "Specialist C properties remain English.",
+    "No vendor rating, manufacturing or standards certification.",
+    "Server accounts, trials and AI are unavailable."
+  ]
+}
