@@ -135,6 +135,18 @@ code=code.replace(fixed_anchor,'if (!pm_native_panel_fixed(v) && OG_MouseInViewp
 exit_anchor='    // VIEWPORT EXIT\n    if (IsKeyPressed(KEY_ESCAPE)){'
 if code.count(exit_anchor)!=1:raise SystemExit('Upstream native fixed workspace exit anchor changed')
 code=code.replace(exit_anchor,'    // VIEWPORT EXIT\n    if (IsKeyPressed(KEY_ESCAPE) && strcmp(v->title, \"Workspace\") && strcmp(v->title, \"Workspace_Main\") && !pm_native_panel_fixed(v)){',1)
+# Hidden floating library/Inspector windows have no offscreen-export role.
+# Guard the private renderer itself so nested layout calls obey the same rule;
+# hidden main/document/export viewports retain their original render behaviour.
+hidden_render_anchor='static void RenderViewport(OG_Viewport *v){\n'
+if code.count(hidden_render_anchor)!=1:
+    raise SystemExit('Upstream hidden native panel render anchor changed')
+hidden_render_guard='''    if(v->hidden && (pm_native_panel_fixed(v) ||
+        strcmp(v->title,"Workspace_SidePanel")==0 ||
+        strcmp(v->title,"Workspace_SidePanel_Tabs")==0 ||
+        strcmp(v->title,"Workspace_TreeView_Tabs")==0))return;
+'''
+code=code.replace(hidden_render_anchor,hidden_render_anchor+hidden_render_guard,1)
 code='#include \"origami.h\"\nextern int pm_native_panel_fixed(OG_Viewport*);\n'+code
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
