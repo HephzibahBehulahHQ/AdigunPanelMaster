@@ -56,11 +56,11 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
- const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:100,y:300}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('#canvas').click({position:{x:100,y:300}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  async function nativeAction(target,id){
-  const before=await target.locator('canvas').boundingBox();
+  const before=await target.locator('#canvas').boundingBox();
   await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
-  assert.deepEqual(await target.locator('canvas').boundingBox(),before,'Native project menu must not shift the canvas');
+  assert.deepEqual(await target.locator('#canvas').boundingBox(),before,'Native project menu must not shift the canvas');
   await target.locator('#'+id).click();
  }
  await frame.locator('#project-menu').focus();await page.keyboard.press('ArrowDown');
@@ -75,7 +75,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
    for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}
    throw Error('Native viewport resize did not settle: '+Module.ccall('pm_view_json','string',[],[])+' / '+JSON.stringify(document.getElementById('canvas').getBoundingClientRect()));
   });
-  const canvas=await frame.locator('canvas').boundingBox();
+  const canvas=await frame.locator('#canvas').boundingBox();
   const view=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
   assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,`Native camera fills the entire canvas: ${JSON.stringify(view)} / ${JSON.stringify(canvas)}`);
   const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status,#start-card')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
@@ -84,7 +84,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
   await page.screenshot({path:`.work/browser-native-empty-${size.width}x${size.height}.png`});
 
   await frame.locator('#start-new').click();
-  const chooser=await frame.locator('#starter-panel').boundingBox(),canvasBounds=await frame.locator('canvas').boundingBox();
+  const chooser=await frame.locator('#starter-panel').boundingBox(),canvasBounds=await frame.locator('#canvas').boundingBox();
   assert.ok(chooser.x>=canvasBounds.x&&chooser.y>=canvasBounds.y&&chooser.x+chooser.width<=canvasBounds.x+canvasBounds.width+1&&chooser.y+chooser.height<=canvasBounds.y+canvasBounds.height+1,'Project chooser fits native canvas');
   assert.deepEqual(canvasBounds,canvas,'Opening New project never resizes native canvas');
   assert.equal(await frame.locator('#starter-metal').isEnabled(),true);
