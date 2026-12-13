@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — canonical electrical design format
 
-Branch feat/canonical-electrical-projects adds a versioned electrical-design document containing the complete graph and explicit persistent UUID assignments. Graph 1.1 uses RFC 8785 canonical bytes shared with ECMAScript; legacy 1.0 fingerprints remain unchanged. The CLI explicitly migrates an input graph and optional matching UUID mapping. Local 27-test suite passes, including independent Node canonicalization vectors, altered-contact fingerprint rejection, migration/source preservation and CLI roundtrip. Remote CI is pending. This branch is not merged or deployed; native ZIP integration and Studio electrical editing are still pending. No canvas or live service changes are claimed.
+Branch feat/canonical-electrical-projects adds a versioned electrical-design document containing the complete graph and explicit persistent UUID assignments. Graph 1.1 uses RFC 8785 canonical bytes shared with ECMAScript; legacy 1.0 fingerprints remain unchanged. The CLI explicitly migrates an input graph and optional matching UUID mapping. Local 28-test suite passes, including independent Node canonicalization vectors, altered-contact fingerprint rejection, migration/source preservation and CLI roundtrip. Remote CI is pending. This branch is not merged or deployed; native ZIP integration and Studio electrical editing are still pending. No canvas or live service changes are claimed.
 
 ## Done — current live development preview
 

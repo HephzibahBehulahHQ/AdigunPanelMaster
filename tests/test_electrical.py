@@ -27,6 +27,25 @@ class ElectricalDesignTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             make_electrical_design(source, bindings.model_copy(update={'graph_sha256': '0'*64}))
 
+    def test_explicit_assignments_preserved_and_missing_components_rejected(self):
+        graph = reference_graph()
+        mapping = PersistentBindingSet.model_validate({
+            'version': 2, 'graph_sha256': hashlib.sha256(graph.canonical_bytes()).hexdigest(),
+            'bindings': [{'component_id': graph.components[0].id,
+                'instance_uuid': '12345678-1234-4234-8234-123456789abc',
+                'catalog_id': 'reviewed-native-part',
+                'citation': {'document': 'Manual review', 'clause': 'Assignment', 'locator': 'Test fixture'}}]})
+        design = make_electrical_design(graph, mapping)
+        self.assertEqual(design.bindings.bindings, mapping.bindings)
+        data = design.model_dump(mode='json')
+        data['bindings']['bindings'][0]['component_id'] = 'MISSING'
+        with self.assertRaises(ValidationError):
+            ElectricalDesign.model_validate(data)
+        data = design.model_dump(mode='json')
+        data['bindings']['bindings'].append(dict(data['bindings']['bindings'][0]))
+        with self.assertRaises(ValidationError):
+            ElectricalDesign.model_validate(data)
+
     def test_fingerprint_detects_contact_change(self):
         data = make_electrical_design(reference_graph()).model_dump(mode='json')
         data['graph']['wires'][0]['contact'] = 'NO'
