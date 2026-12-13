@@ -2,7 +2,7 @@ import {test, mock} from 'node:test';
 import assert from 'node:assert/strict';
 import core from '../supabase/functions/adigunpanelmaster-accounts/account-core.mjs';
 import {createEdgeAccountHandler, PRODUCT_ORIGIN} from '../supabase/functions/adigunpanelmaster-accounts/edge-transport.mjs';
-import {createPanelAccount} from '../supabase/client/drawsheet-account.mjs';
+import {createPanelAccount} from '../frontend/panel-account-client.mjs';
 const endpoint='https://fqcbfnktdvqojyezxeis.supabase.co/functions/v1/adigunpanelmaster-accounts';
 const installationId='ffb7a09c-afbe-4c09-9bad-40dc2159e8ee';
 function fixture() {
