@@ -50,3 +50,29 @@ projection/inverse across four camera poses, plus outside/parallel rejection.
 JS syntax passes. Full native C/UI/pointer/Inspector/Solver/roundtrip acceptance
 is still pending root's newly compiled build; do not count a source-fixture
 projection contract as actual native input proof.
+
+## HTML/native keyboard ownership
+
+The new helper installs window capture listeners at module load, **before
+engine.js registers GLFW listeners**. While focus belongs to the active 3D
+canvas, HTML form or source cards, keydown/keypress/keyup stop immediate
+propagation without preventing browser default typing. Escape invokes the
+3D view's own close/review behavior directly and does not enter GLFW. No native
+Inspector focus, number-edit buffer or pending draft is cleared. A genuine
+pointerdown on the original #canvas must focus that canvas before the native
+panel route, immediately restoring original native keyboard editing.
+
+`tests/live_assembly_input_guard.cjs` passes actual Chromium keyboard typing into
+an HTML number input, preserved default input behavior, Escape ownership and
+actual canvas focus return. Its downstream event listener models the queue
+boundary only: it is not a compiled GLFW or native Inspector success claim.
+`tests/live_assembly_panels_native.cjs` adds the required actual typed 3D Z →
+native Inspector X unchanged check, followed by actual native Inspector X edit
+→ same UUID/source-triangle pixel changes. It remains pending root compilation.
+
+Source-card supplement visibility additionally requires `palette_mode===1`.
+It never covers the real original Extensibles palette (mode 2), original tree,
+anchor or other left auxiliary callbacks. The native panel agent provides
+those actual rectangles and centre reservations; root should switch the centre
+back to 2D before beginning original native extensible drawing, for which no
+admitted parametric 3D geometry/projection workflow is available yet.
