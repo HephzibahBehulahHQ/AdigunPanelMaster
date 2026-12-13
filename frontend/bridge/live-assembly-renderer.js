@@ -21,6 +21,17 @@ class LiveAssemblyRenderer extends root.AdigunDetailedMeshRenderer{
   const aspect=this.canvas.clientWidth/this.canvas.clientHeight,distance=this.radius*3.3/Math.min(1,aspect)/this.zoom,f=1/Math.tan(Math.PI/8),w=distance-depth;
   return[(rx*f/aspect/w+1)*this.canvas.clientWidth/2,(1-ry*f/w)*this.canvas.clientHeight/2,w];
  }
+ nativePointOnPlane(clientX,clientY,planeZ=0){
+  if(!this.visible||!this.viewEstablished||!Number.isFinite(planeZ))return null;
+  const rect=this.canvas.getBoundingClientRect(),width=this.canvas.clientWidth,height=this.canvas.clientHeight;
+  if(!(width>0&&height>0)||clientX<rect.left||clientX>rect.right||clientY<rect.top||clientY>rect.bottom)return null;
+  const aspect=width/height,distance=this.radius*3.3/Math.min(1,aspect)/this.zoom,f=1/Math.tan(Math.PI/8),c=Math.cos(this.yaw),s=Math.sin(this.yaw),p=Math.cos(this.pitch),q=Math.sin(this.pitch);
+  // Inverse of the exact shader camera Rx(pitch)*Ry(yaw), including centre.
+  const inverse=v=>{const ry=p*v[1]+q*v[2],rz=-q*v[1]+p*v[2];return[c*v[0]-s*rz,ry,s*v[0]+c*rz];};
+  const origin=inverse([0,0,distance]).map((n,i)=>n+this.centre[i]),direction=inverse([(2*(clientX-rect.left)/width-1)*aspect/f,(1-2*(clientY-rect.top)/height)/f,-1]);
+  if(Math.abs(direction[2])<1e-8)return null;const t=(planeZ-origin[2])/direction[2];if(!(t>0&&Number.isFinite(t)))return null;
+  const world=origin.map((n,i)=>n+t*direction[i]),native={x_mm:world[0],y_mm:-world[1],visualization_plane_z_mm:planeZ};if(![native.x_mm,native.y_mm].every(n=>Number.isFinite(n)&&Math.abs(n)<=100000))return null;return native;
+ }
  pick(clientX,clientY){
   if(!this.visible||!this.assembly?.vertices.length)return null;const rect=this.canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,projected=this.assembly.vertices.map(p=>this.project(p));let hit=null,depth=Infinity;
   this.assembly.triangles.forEach((t,index)=>{const [a,b,c]=t.map(i=>projected[i]),den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-10)return;const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,w=1-u-v;if(u<0||v<0||w<0)return;const d=1/(u/a[2]+v/b[2]+w/c[2]);if(d>0&&d<depth){depth=d;hit=index;}});
@@ -31,6 +42,14 @@ class LiveAssemblyController{
  constructor({renderer,bank,readInventory,callNative,onRefresh,onError}){this.renderer=renderer;this.bank=bank;this.readInventory=readInventory;this.callNative=callNative;this.onRefresh=onRefresh;this.onError=onError;this.settings=root.AdigunAssemblyStorage?.current()||root.AdigunLiveAssembly.emptySettings();this.active=false;this.busy=false;this.generation=0;this.treeIndex=0;this.boundaryCache=new Map();}
  async refresh(){if(this.busy||!this.active)return;this.busy=true;const generation=this.generation;try{const inventory=await this.readInventory(),definitions=new Map();for(const row of inventory.instances)if(row.tree_index===this.treeIndex&&this.bank.has(row.catalog_id)){const text=this.callNative('pm_assembly_definition','string',['string'],[row.instance_uuid]);if(text)definitions.set(row.instance_uuid,JSON.parse(text));}if(generation!==this.generation)return;let assembly=root.AdigunLiveAssembly.compile(inventory,definitions,this.bank,this.settings,this.treeIndex);const plate=root.AdigunPlateStorage?.get().plates.find(p=>p.tree_index===this.treeIndex);if(plate){const boundary=await this.inspectBoundary(this.treeIndex);assembly=root.AdigunAuthoredPlate.append(assembly,root.AdigunAuthoredPlate.compile(boundary,plate));}if(generation!==this.generation)return;this.inventory=inventory;this.assembly=assembly;this.renderer.loadAssembly(assembly);this.onRefresh?.(assembly);}catch(e){this.renderer.count=0;this.renderer.clear();this.onError?.(e);}finally{this.busy=false;}}
  async inspectBoundary(treeIndex=this.treeIndex){if(!root.AdigunAuthoredPlate)throw Error('Authored plate compiler unavailable');const text=this.callNative('pm_assembly_base_definition','string',['number'],[treeIndex]);if(!text)throw Error('Actual native boundary unavailable');const cached=this.boundaryCache.get(treeIndex);if(cached?.text===text)return cached.boundary;const boundary=await root.AdigunAuthoredPlate.inspect(JSON.parse(text));this.boundaryCache.set(treeIndex,{text,boundary});return boundary;}
+ async dropSource(choice,expectedID,point){
+  if(!this.active||!point||!Number.isFinite(point.x_mm)||!Number.isFinite(point.y_mm)||point.visualization_plane_z_mm!==0||!this.bank.has(expectedID)||!this.assembly?.authored_plate)throw Error('No reviewed native plate for this visualization-plane drop');
+  const boundary=await this.inspectBoundary(),setting=this.assembly.authored_plate.settings;root.AdigunAuthoredPlate.validateSetting(setting,boundary);
+  const a=boundary.rotation_deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),dx=point.x_mm-boundary.x_mm,dy=point.y_mm-boundary.y_mm,u=c*dx+s*dy,v=s*dx-c*dy,loop=boundary.loops[0].points;let inside=false;
+  for(let i=0,j=loop.length-1;i<loop.length;j=i++){const p=loop[i],q=loop[j];if((p[1]>v)!==(q[1]>v)&&u<(q[0]-p[0])*(v-p[1])/(q[1]-p[1])+p[0])inside=!inside;}if(!inside)throw Error('Drop outside reviewed native boundary');
+  if(this.callNative('pm_assembly_palette_target','number',['number','number','number'],[point.x_mm,point.y_mm,1])!==1||this.callNative('pm_assembly_drop_detailed','number',['number','string','number'],[choice,expectedID,this.treeIndex])!==1)throw Error('Native source drop rejected');
+  await this.refresh();return true;
+ }
  async authorPlate(setting){const boundary=await this.inspectBoundary(setting.tree_index);root.AdigunAuthoredPlate.compile(boundary,setting);const next=root.AdigunPlateStorage.get();next.plates=next.plates.filter(p=>p.tree_index!==setting.tree_index);next.plates.push(setting);root.AdigunPlateStorage.set(next);return this.refresh();}
  removePlate(treeIndex=this.treeIndex){const next=root.AdigunPlateStorage.get();next.plates=next.plates.filter(p=>p.tree_index!==treeIndex);root.AdigunPlateStorage.set(next);return this.refresh();}
  show(treeIndex){this.settings=root.AdigunAssemblyStorage?.current()||this.settings;this.treeIndex=treeIndex;this.active=true;this.renderer.setVisible(true);this.refresh();if(!this.timer)this.timer=setInterval(()=>this.refresh(),250);}
