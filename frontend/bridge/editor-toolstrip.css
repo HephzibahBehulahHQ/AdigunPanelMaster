@@ -17,3 +17,5 @@ html[data-theme=light] #editor-toolstrip .editor-tool-group{border-color:#92a8b8
 
 /* New/Open/Components live in the requested icon row; retain the old card only as a pre-toolbar fallback. */
 body.editor-toolstrip-ready #start-card{display:none}
+/* Native side panels no longer hide the requested quick-edit row in landscape. */
+body.editor-toolstrip-ready:not(.review-open):not(.layout-drawing) #native-icon-row{display:flex}
