@@ -38,6 +38,7 @@ static cJSON *preflight(cJSON *target){
  }
  for(int i=0;i<treeListQ;i++){
   SurfaceTree *t=treeList[i];row=named(rows,t->baseSurface.id);
+  if(fabs(t->baseSurface.globalRotation)>0.001||fabs(t->baseSurface.origin.x)>0.001||fabs(t->baseSurface.origin.y)>0.001)problem(issues,"rotated_or_offset_part",t->baseSurface.id);
   if(!row){
    int work=t->surfacesQ!=1||t->anchorsQ!=4||t->annotations||strcmp(t->baseSurface.name,t->baseSurface.id)||t->baseSurface.skin.label.text[0];
    for(Anchor *a=t->anchors;a;a=a->next)if(!(a->opts&ANCHOR_OPT_FIXED_BY_ENGINE)||a->constraint!=ANCHOR_CONSTRAINT_NONE||a->refA||a->refB||a->refSurface)work=1;
