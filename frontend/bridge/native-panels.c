@@ -117,11 +117,15 @@ EMSCRIPTEN_KEEPALIVE const char *pm_native_panels_state(void){
 
 /* Read-only original Microui paint commands let acceptance tests locate real
  * controls without guessed offsets or calling a model-changing test helper. */
-EMSCRIPTEN_KEEPALIVE const char *pm_native_inspector_text(void){
+static const char *native_text(OG_Viewport *view){
  static char *output;free(output);output=NULL;cJSON *array=cJSON_CreateArray();
- if(inspector){mu_Command *cmd=NULL;int count=0;while(mu_next_command(&inspector->ctx,&cmd)&&count<1024){if(cmd->type!=MU_COMMAND_TEXT)continue;count++;cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(array,row);cJSON_AddStringToObject(row,"text",cmd->text.str);cJSON_AddNumberToObject(row,"x",inspector->pos.x+cmd->text.pos.x);cJSON_AddNumberToObject(row,"y",inspector->pos.y+OG_VIEWPORT_TITLE_H+cmd->text.pos.y);Vector2 size=MeasureTextEx(*(Font*)cmd->text.font,cmd->text.str,OG.defaultFontSize,2);cJSON_AddNumberToObject(row,"width",size.x);cJSON_AddNumberToObject(row,"height",size.y);}}
+ if(view){mu_Command *cmd=NULL;int count=0;while(mu_next_command(&view->ctx,&cmd)&&count<1024){if(cmd->type!=MU_COMMAND_TEXT)continue;count++;cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(array,row);cJSON_AddStringToObject(row,"text",cmd->text.str);cJSON_AddNumberToObject(row,"x",view->pos.x+cmd->text.pos.x);cJSON_AddNumberToObject(row,"y",view->pos.y+OG_VIEWPORT_TITLE_H+cmd->text.pos.y);Vector2 size=MeasureTextEx(*(Font*)cmd->text.font,cmd->text.str,OG.defaultFontSize,2);cJSON_AddNumberToObject(row,"width",size.x);cJSON_AddNumberToObject(row,"height",size.y);}}
  output=cJSON_PrintUnformatted(array);cJSON_Delete(array);return output?output:"[]";
 }
+
+EMSCRIPTEN_KEEPALIVE const char *pm_native_inspector_text(void){return native_text(inspector);}
+EMSCRIPTEN_KEEPALIVE const char *pm_native_palette_text(void){return native_text(palette);}
+EMSCRIPTEN_KEEPALIVE const char *pm_native_left_aux_text(void){return native_text(left_aux);}
 
 /* Called only by a genuine browser pointerdown/wheel on the native canvas,
  * before GLFW receives its matching compatibility event. Never on hover. */

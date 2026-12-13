@@ -17,5 +17,5 @@ void AdigunPersistentInspectorUI(OG_Viewport *v,mu_Context *ctx){
 }
 int AdigunPersistentPaletteDragging(void){return currentState==DRAGGING_COMPONENT_STATE;}
 void AdigunPersistentPaletteCancel(void){
-    currentState=IDLE_STATE;targetComponentNode=NULL;selectedExtensible=NULL;WorkspaceCancelDrawingExtensible();
+    currentState=IDLE_STATE;targetComponentNode=NULL;selectedExtensible=NULL;if(WorkspaceIsDrawingExtensible())WorkspaceCancelDrawingExtensible();
 }
