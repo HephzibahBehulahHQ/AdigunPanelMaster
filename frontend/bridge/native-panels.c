@@ -3,21 +3,24 @@
 #include <emscripten/emscripten.h>
 #include <math.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include <string.h>
 #include "origami.h"
 #include "main.h"
 #include "surfaces.h"
 #include "cJSON.h"
 extern void AdigunPersistentPaletteUpdate(OG_Viewport*);
+extern int AdigunPersistentPaletteDragging(void);
 extern void AdigunPersistentPaletteOverlay(OG_Viewport*);
 extern void AdigunPersistentInspectorUI(OG_Viewport*,mu_Context*);
 extern const char *pm_uuid_for_surface(Surface*);
 static OG_Viewport *palette,*inspector;
-static int wanted[2]={1,0},enabled=1,chosen=0,last_width,last_height,locale;
+static int wanted[2]={1,0},enabled=1,chosen=0,locale;
 static Surface *last_surface;
 static SurfaceTree *last_tree;
 static char last_uuid[37];
-static unsigned int selection_changes,automatic_opens;
+static unsigned int selection_changes,automatic_opens,frames;
+static int last_shown[2];
 static const char *headers[4][2]={{"Components","Inspector / Properties"},{"Bauteile","Inspektor / Eigenschaften"},{"Awon eya","Olusayeewo / Animọ"},{"Parts","Inspector / Properties"}};
 static int initialized(void){
  if(palette&&inspector)return 1;if(!OG.defaultFont.texture.id||IsMouseButtonDown(MOUSE_LEFT_BUTTON))return 0;
@@ -40,20 +43,30 @@ static void layout(void){
   OG_Viewport *v=views[i];v->pos=(Vector2){i?w-pw-12:12,top};
   if((int)v->size.width!=pw||(int)-v->size.height!=ph)OG_ResizeViewport(v,pw,ph);
   if(!v->header||strcmp(v->header,headers[locale][i]))OG_SetHeader(v,(char*)headers[locale][i]);
-  v->hidden=!(enabled&&workspace_visible()&&wanted[i]&&(w>=760||chosen==i));
+  v->hidden=!(enabled&&workspace_visible()&&wanted[i]&&(w>=760||chosen==i));last_shown[i]=!v->hidden;
  }
- last_width=w;last_height=h;
+
 }
+static int contains(OG_Viewport *v,Vector2 p){return v&&!v->hidden&&CheckCollisionPointRec(p,(Rectangle){v->pos.x,v->pos.y,v->size.width,-v->size.height+OG_VIEWPORT_TITLE_H});}
+static void pointer_focus(void){
+ if(!enabled||!workspace_visible()||OG.modalViewport||IsMouseButtonDown(MOUSE_LEFT_BUTTON)||IsMouseButtonDown(MOUSE_RIGHT_BUTTON)||IsMouseButtonDown(MOUSE_MIDDLE_BUTTON))return;
+ OG_Viewport *main=OG_GetViewportByName("Workspace_Main"),*root=OG_GetViewportByName("Workspace"),*tail=OG.viewports.tail;
+ if(tail!=main&&tail!=root&&tail!=palette&&tail!=inspector)return;
+ Vector2 mouse=GetMousePosition();OG_Viewport *target=contains(inspector,mouse)?inspector:contains(palette,mouse)?palette:main;
+ if(target&&!target->hidden&&target!=tail)OG_SetViewportOnTop(target);
+}
+int pm_native_panel_fixed(OG_Viewport *v){return v==palette||v==inspector;}
 void pm_native_panels_tick(void){
- if(!initialized())return;
+ frames++;if(!initialized())return;
+ if(enabled&&workspace_visible()){if(last_shown[0]&&palette->hidden)wanted[0]=0;if(last_shown[1]&&inspector->hidden)wanted[1]=0;}
  Surface *part=activeTree?activeTree->surfaceSelection[0]:NULL;
  if(part&&part==&activeTree->baseSurface)part=NULL;
  const char *id=part?pm_uuid_for_surface(part):"";
- if(enabled&&workspace_visible()&&(part!=last_surface||activeTree!=last_tree||strcmp(last_uuid,id))){
+ if(enabled&&workspace_visible()&&!AdigunPersistentPaletteDragging()&&(part!=last_surface||activeTree!=last_tree||strcmp(last_uuid,id))){
   selection_changes++;last_surface=part;last_tree=activeTree;snprintf(last_uuid,sizeof(last_uuid),"%s",id);
   if(part){wanted[1]=1;chosen=1;automatic_opens++;inspector->needsRedraw=true;}
  }
- layout();
+ layout();pointer_focus();
 }
 EMSCRIPTEN_KEEPALIVE int pm_native_panel_show(int kind){
  if(kind<0||kind>1||!initialized())return 0;enabled=1;int index=kind==0?1:0;wanted[index]=1;chosen=index;layout();
@@ -70,13 +83,21 @@ static void view_json(cJSON *root,const char *name,OG_Viewport *v){
  cJSON *j=cJSON_AddObjectToObject(root,name);if(!v)return;
  cJSON_AddBoolToObject(j,"visible",!v->hidden);cJSON_AddNumberToObject(j,"x",v->pos.x);cJSON_AddNumberToObject(j,"y",v->pos.y);cJSON_AddNumberToObject(j,"width",v->size.width);cJSON_AddNumberToObject(j,"height",-v->size.height+OG_VIEWPORT_TITLE_H);
  cJSON_AddStringToObject(j,"viewport",v->title);cJSON_AddStringToObject(j,"header",v->header?v->header:"");
- cJSON_AddNumberToObject(j,"ui_focus",v->ctx.focus);cJSON_AddNumberToObject(j,"number_edit",v->ctx.number_edit);
+ cJSON_AddNumberToObject(j,"ui_focus",v->ctx.focus);cJSON_AddNumberToObject(j,"number_edit",v->ctx.number_edit);cJSON_AddStringToObject(j,"number_edit_buffer",v->ctx.number_edit_buf);
 }
 EMSCRIPTEN_KEEPALIVE const char *pm_native_panels_state(void){
  static char *output;free(output);output=NULL;cJSON *j=cJSON_CreateObject();
- cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
- cJSON_AddStringToObject(j,"selected_uuid",last_uuid);cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
+ cJSON_AddNumberToObject(j,"frames",frames);cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
+ cJSON_AddStringToObject(j,"selected_uuid",last_uuid);Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;cJSON_AddStringToObject(j,"selected_name",selected?selected->name:"");cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
  cJSON_AddBoolToObject(j,"palette_wanted",wanted[0]);cJSON_AddBoolToObject(j,"inspector_wanted",wanted[1]);
  view_json(j,"palette",palette);view_json(j,"inspector",inspector);
  output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"{}";
+}
+
+/* Read-only original Microui paint commands let acceptance tests locate real
+ * controls without guessed offsets or calling a model-changing test helper. */
+EMSCRIPTEN_KEEPALIVE const char *pm_native_inspector_text(void){
+ static char *output;free(output);output=NULL;cJSON *array=cJSON_CreateArray();
+ if(inspector){mu_Command *cmd=NULL;int count=0;while(mu_next_command(&inspector->ctx,&cmd)&&count<1024){if(cmd->type!=MU_COMMAND_TEXT)continue;count++;cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(array,row);cJSON_AddStringToObject(row,"text",cmd->text.str);cJSON_AddNumberToObject(row,"x",inspector->pos.x+cmd->text.pos.x);cJSON_AddNumberToObject(row,"y",inspector->pos.y+OG_VIEWPORT_TITLE_H+cmd->text.pos.y);Vector2 size=MeasureTextEx(*(Font*)cmd->text.font,cmd->text.str,OG.defaultFontSize,2);cJSON_AddNumberToObject(row,"width",size.x);cJSON_AddNumberToObject(row,"height",size.y);}}
+ output=cJSON_PrintUnformatted(array);cJSON_Delete(array);return output?output:"[]";
 }
