@@ -150,7 +150,11 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await designDownload.saveAs('.work/exported-electrical-design.json');assert.deepEqual(fs.readFileSync('.work/exported-electrical-design.json'),fs.readFileSync('.work/review-first.design.json'));
  await frame.locator('#graph-review').click();
  const[designReportChooser]=await Promise.all([page.waitForEvent('filechooser'),frame.locator('#review-import').click()]);await designReportChooser.setFiles('.work/review-first.design-report.json');
- await frame.locator('#review-panel[aria-busy="false"]').waitFor();assert.equal(await frame.locator('.review-select').count(),1);await frame.locator('#review-close').click();
+ await frame.locator('#review-panel[aria-busy="false"]').waitFor();assert.equal(await frame.locator('.review-select').count(),1);
+ const[staleReportChooser]=await Promise.all([page.waitForEvent('filechooser'),frame.locator('#review-import').click()]);await staleReportChooser.setFiles('.work/review-first.json');
+ await frame.locator('#review-panel[aria-busy="false"]').waitFor();await frame.locator('#review-status').filter({hasText:'does not match the active electrical design'}).waitFor();
+ assert.deepEqual(Buffer.from(await frame.locator('body').evaluate(()=>Array.from(AdigunBindingInspection.exportBytes()))),fs.readFileSync('.work/review-first.design-report.json'),'Incompatible report replacement preserves matching prior report');
+ await frame.locator('#review-close').click();
 
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
