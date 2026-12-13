@@ -22,7 +22,7 @@
       "passed": true
     }
   ],
-  "passed": true,
+  "passed": false,
   "native_runtime_initialized": true,
   "visible_project_start": {
     "passed": true,
@@ -99,7 +99,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "ced46535-06d1-4a2a-a92c-7940a45c43f4"
+    "restored_uuid": "7a7e292a-c621-4ca2-aef8-65bdd05b6c31"
   },
   "native_instance_identity": {
     "passed": true,
@@ -107,7 +107,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "ced46535-06d1-4a2a-a92c-7940a45c43f4",
+        "uuid": "7a7e292a-c621-4ca2-aef8-65bdd05b6c31",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -154,37 +154,5 @@
     "python_browser_receipts_and_csv_equal": true,
     "source_replay": true,
     "authored_and_native_data_preserved": true
-  },
-  "source_catalogue": {
-    "source_count": 766,
-    "passed": true,
-    "native_dimensions_and_uuid_archive_preserved": true,
-    "scope": "Dimensioned front envelopes; no electrical model or manufacturer CAD claim"
-  },
-  "visible_engineering_workflow": {
-    "passed": true,
-    "computed_fail_correct_pass_undo": true,
-    "source_linked_exports": true,
-    "native_preservation": true
-  },
-  "native_layout": {
-    "passed": true,
-    "two_point_drawing_and_cancel": true,
-    "real_anchors_and_hierarchy": true,
-    "physical_dimensions_and_uuid_save_reopen": true
-  },
-  "synchronized_connection_view": {
-    "passed": true,
-    "approved_changes_and_undo": true,
-    "svg_and_terminal_inventory": true,
-    "inspection_preserves_data": true
-  },
-  "topology_authoring": {
-    "passed": true,
-    "blank_to_connected": true,
-    "explicit_removal_undo": true,
-    "compiled_connections_verified": true,
-    "zip_roundtrip": true,
-    "native_geometry_and_bytes_preserved": true
   }
 }
