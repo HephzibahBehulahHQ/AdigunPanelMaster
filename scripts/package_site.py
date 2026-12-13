@@ -25,7 +25,15 @@ if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
 for name in ['index.html','app.css','app.js','attribution.html']:
     shutil.copy2(source/name,site/name)
-shutil.copytree(source/'native',site/'native')
+# Keep every compiled engine/data/index set under one immutable source path.
+# Old cached HTML/engine files cannot be mixed with a newer WASM payload.
+native=site/'native'
+native.mkdir()
+if len(build['source_commit'])!=40 or any(c not in '0123456789abcdef' for c in build['source_commit']):
+    raise SystemExit('Invalid native source identity')
+shutil.copytree(source/'native',native/build['source_commit'])
+entry={**build,'entrypoint':build['source_commit']+'/index.html'}
+(native/'build.json').write_text(json.dumps(entry,indent=2)+'\n')
 shutil.copytree(ROOT/'assets',site/'assets')
 shutil.copytree(ROOT/'public',site/'public')
 notices=site/'notices'
