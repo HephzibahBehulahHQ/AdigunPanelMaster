@@ -2,6 +2,16 @@ name: Validate independent PanelMaster foundations
 on:
   push:
     branches: [feat/panelmaster-foundation]
+    paths:
+      - 'schemas/**'
+      - 'engines/**'
+      - 'backend/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'vendor/**'
+      - 'pyproject.toml'
+      - 'docs/NATIVE_SDK_LOCK.json'
+      - '.github/workflows/validate.yml'
   pull_request:
 permissions:
   contents: read
@@ -23,6 +33,8 @@ jobs:
           result=$?
           test "$result" -eq 1
   upstream-native-build:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,3 +56,20 @@ jobs:
             .work/native-menu.png
             .work/native-startup.log
           retention-days: 3
+      - name: Save synthetic upstream baseline evidence on the work branch
+        if: success() && github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          observed=$(git ls-remote origin refs/heads/feat/panelmaster-foundation | cut -f1)
+          if [ "$observed" != "$SOURCE_SHA" ]; then
+            echo 'Work branch advanced; preserving evidence as artifact without a stale branch write.'
+            exit 0
+          fi
+          mkdir -p docs/evidence/upstream-native
+          cp .work/native-baseline.png .work/native-menu.png .work/native-smoke.json docs/evidence/upstream-native/
+          python -c 'import json,os,pathlib; p=pathlib.Path("docs/evidence/upstream-native/source.json"); p.write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"upstream_revision":"4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1","scope":"Unbranded upstream startup/File-menu smoke; not final product GUI/workflow acceptance"},indent=2)+"\n")'
+          git add docs/evidence/upstream-native
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual upstream native startup capture evidence'
+          git push origin HEAD:feat/panelmaster-foundation
