@@ -1,0 +1,16 @@
+{
+  "kind": "upstream-native-startup-smoke",
+  "workflow_acceptance": false,
+  "native-baseline.png": {
+    "width": 890,
+    "height": 650,
+    "sha256": "24b57928621ad5b8ad4f55d22d295b700dd0fcb05e68ac22a6ca1a8f22984c6a"
+  },
+  "native-menu.png": {
+    "width": 890,
+    "height": 650,
+    "sha256": "5e046970f3fac76dfbcd1f9f0f48a0345960e6474e3ebdba109c803907b37f87"
+  },
+  "visible_window": true,
+  "process_alive_after_capture": true
+}
