@@ -108,6 +108,7 @@ static void centre_json(cJSON *root){
 EMSCRIPTEN_KEEPALIVE void pm_native_palette_cancel(void){AdigunPersistentPaletteCancel();}
 EMSCRIPTEN_KEEPALIVE const char *pm_native_panels_state(void){
  static char *output;free(output);output=NULL;cJSON *j=cJSON_CreateObject();
+ OG_Viewport *legacy=OG_GetViewportByName("Workspace_SidePanel"),*legacy_tabs=OG_GetViewportByName("Workspace_SidePanel_Tabs");cJSON_AddBoolToObject(j,"legacy_sidebar_visible",legacy&&!legacy->hidden);cJSON_AddBoolToObject(j,"legacy_sidebar_tabs_visible",legacy_tabs&&!legacy_tabs->hidden);
  cJSON_AddNumberToObject(j,"frames",frames);cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
  Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;cJSON_AddStringToObject(j,"selected_uuid",selected?pm_uuid_for_surface(selected):"");cJSON_AddStringToObject(j,"selected_name",selected?selected->name:"");cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
  cJSON_AddBoolToObject(j,"palette_dragging",AdigunPersistentPaletteDragging());cJSON_AddBoolToObject(j,"palette_wanted",wanted[0]);cJSON_AddBoolToObject(j,"inspector_wanted",wanted[1]);
