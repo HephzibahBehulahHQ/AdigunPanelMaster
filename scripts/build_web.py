@@ -19,6 +19,9 @@ subprocess.run([sys.executable, 'build.py', 'statics'], cwd=VENDOR, check=True)
 # Explicit derivative adapter: retain the original sources untouched, suppress
 # the upstream startup mark, and set our own window title through build macros.
 main = (VENDOR / 'src/main.c').read_text()
+fps_anchor='    OG_Init(PROJECT_TITLE, 60);'
+if main.count(fps_anchor)!=1:raise SystemExit('Upstream browser frame pacing anchor changed')
+main=main.replace(fps_anchor,'    OG_Init(PROJECT_TITLE, 0); /* Browser RAF owns pacing. */')
 old = 'OG.RenderBackground = &RenderBackground;'
 if main.count(old) != 1:
     raise SystemExit('Upstream background adapter anchor changed')
@@ -116,6 +119,9 @@ code=code.replace(close_anchor,'    return false; /* Browser RAF owns lifecycle;
 fixed_anchor='if (OG_MouseInViewport(v, true, false, false)){'
 if code.count(fixed_anchor)!=1:raise SystemExit('Upstream native fixed-panel movement anchor changed')
 code=code.replace(fixed_anchor,'if (!pm_native_panel_fixed(v) && OG_MouseInViewport(v, true, false, false)){',1)
+exit_anchor='    // VIEWPORT EXIT\n    if (IsKeyPressed(KEY_ESCAPE)){'
+if code.count(exit_anchor)!=1:raise SystemExit('Upstream native fixed workspace exit anchor changed')
+code=code.replace(exit_anchor,'    // VIEWPORT EXIT\n    if (IsKeyPressed(KEY_ESCAPE) && strcmp(v->title, \"Workspace\") && strcmp(v->title, \"Workspace_Main\") && !pm_native_panel_fixed(v)){',1)
 code='#include \"origami.h\"\nextern int pm_native_panel_fixed(OG_Viewport*);\n'+code
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
