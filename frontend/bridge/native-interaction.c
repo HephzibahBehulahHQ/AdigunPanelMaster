@@ -9,6 +9,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_native_ui_snapshot(void) {
     static char *output;free(output);output=NULL;
     cJSON *root=cJSON_CreateObject();cJSON_AddStringToObject(root,"kind","adigun-native-ui-observation");
     cJSON_AddStringToObject(root,"active_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
+    cJSON_AddBoolToObject(root,"viewport_just_switched",OG.viewportJustSwitched);
     const char *names[]={"ContextMenu","InputDialog","Workspace_SidePanel","Workspace_TreeView"};
     cJSON *views=cJSON_AddArrayToObject(root,"viewports");
     for(unsigned i=0;i<sizeof(names)/sizeof(names[0]);i++){
@@ -34,4 +35,13 @@ EMSCRIPTEN_KEEPALIVE const char *pm_native_ui_snapshot(void) {
 extern char *AdigunSerializeLayoutContext(void);
 EMSCRIPTEN_KEEPALIVE const char *pm_native_layout_context(void) {
     static char *output;free(output);output=AdigunSerializeLayoutContext();return output;
+}
+
+/* The wide host's layout header has no controls. Keep it from consuming the
+   first drawing press while preserving genuine floating/modal native focus. */
+void pm_native_interaction_tick(void) {
+    OG_Viewport *root=OG_GetViewportByName("Workspace"),*main=OG_GetViewportByName("Workspace_Main");
+    if(!root||!main||main->hidden||OG.modalViewport||OG.viewports.tail!=root)return;
+    if(IsMouseButtonDown(MOUSE_BUTTON_LEFT)||IsMouseButtonDown(MOUSE_BUTTON_RIGHT)||IsMouseButtonDown(MOUSE_BUTTON_MIDDLE))return;
+    OG_SetViewportOnTop(main);
 }
