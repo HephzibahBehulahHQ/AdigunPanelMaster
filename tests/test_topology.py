@@ -93,3 +93,52 @@ class TopologyTests(unittest.TestCase):
             editor.approve(preview.proposal_sha256)
         with self.assertRaises(ValueError):
             editor.undo(design_digest(design))
+
+    def test_javascript_matches_python_for_forward_references_and_explicit_unbinding(self):
+        import json
+        import subprocess
+        initial=new_design('Browser authored graph')
+        component=lambda identity: {'operation':'add_component','component':{'id':identity,'kind':'terminal','terminals':['A'],'citation':CITE}}
+        build=transaction([
+            {'operation':'add_tag','tag':{'id':'input','address':'X01','wire_id':'W1','expected_contact':'NC','citation':CITE}},
+            {'operation':'add_wire','wire':{'id':'W1','source':{'component':'T1','terminal':'A'},'destination':{'component':'T2','terminal':'A'},'role':'control','contact':'NC','gauge_mm2':1.5,'citation':CITE}},
+            component('T1'),component('T2')])
+        data=make_electrical_design(reference_graph()).model_dump(mode='json')
+        data['bindings']['bindings']=[{'component_id':'P1','instance_uuid':'12345678-1234-4234-8234-123456789abc','catalog_id':'Explicit-fixture','citation':CITE}]
+        assigned=ElectricalDesign.model_validate(data)
+        removal=transaction([{'operation':'remove_component','component_id':'P1'},{'operation':'unbind_component','component_id':'P1'}])
+        for design, edit in [(initial,build),(assigned,removal)]:
+            editor=TopologyEditor(design)
+            preview=editor.preview(edit,design_digest(design))
+            approved=editor.approve(preview.proposal_sha256)
+            undone=editor.undo(design_digest(approved))
+            run=subprocess.run(['node','tests/topology_editor.cjs'],input=json.dumps({'design':design.model_dump(mode='json'),'edit':edit.model_dump(mode='json')}),text=True,capture_output=True,check=True)
+            result=json.loads(run.stdout)
+            self.assertEqual(ElectricalDesign.model_validate(result['created']),new_design('Created from scratch'))
+            self.assertEqual(result['preview'],preview.model_dump(mode='json'))
+            self.assertEqual(ElectricalDesign.model_validate(result['approved']),approved)
+            self.assertEqual(ElectricalDesign.model_validate(result['undone']),undone)
+
+    def test_cli_blank_creation_and_reviewed_topology_roundtrip(self):
+        import json
+        import subprocess
+        import sys
+        import tempfile
+        from pathlib import Path
+        blank=subprocess.run([sys.executable,'-m','backend','--format','new-design','--project-name','CLI own circuit'],capture_output=True,text=True,check=True)
+        design=ElectricalDesign.model_validate_json(blank.stdout)
+        self.assertEqual(design,new_design('CLI own circuit'))
+        edit=transaction([{'operation':'add_component','component':{'id':'T1','kind':'terminal','terminals':['1'],'citation':CITE}}])
+        with tempfile.TemporaryDirectory() as directory:
+            source,change=Path(directory)/'design.json',Path(directory)/'change.json'
+            source.write_text(design.model_dump_json());change.write_text(edit.model_dump_json())
+            before=source.read_bytes()
+            cmd=[sys.executable,'-m','backend','--format','topology-edit','--design',str(source),'--edit',str(change)]
+            preview=json.loads(subprocess.run(cmd,capture_output=True,text=True,check=True).stdout)
+            self.assertEqual(preview['format'],'adigun-topology-edit-preview-v1')
+            result=subprocess.run(cmd+['--approve',preview['proposal_sha256']],capture_output=True,text=True,check=True)
+            approved=ElectricalDesign.model_validate_json(result.stdout)
+            self.assertEqual(approved.graph.components[0].id,'T1')
+            self.assertEqual(source.read_bytes(),before)
+            changed=edit.model_dump(mode='json');changed['citation']['locator']='Changed source after review';change.write_text(json.dumps(changed))
+            self.assertEqual(subprocess.run(cmd+['--approve',preview['proposal_sha256']],capture_output=True,text=True).returncode,2)

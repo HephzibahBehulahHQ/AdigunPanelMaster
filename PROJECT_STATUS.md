@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — atomic topology authoring
 
-Branch feat/atomic-topology-authoring adds typed, source-cited batches for component/wire/PLC-tag creation and explicit removal/unbinding. Whole-design preview/approval/cancel/undo preserves native data and rejects dangling dependencies rather than silently cascading. Local 40-test suite passes, including blank-project creation, real connected graph compilation, explicit dependent removal, assignment restoration and stale/replayed approval rejection. Browser integration, Studio forms and remote CI are pending. It is not merged or deployed; the verified public source below is unchanged.
+Branch feat/atomic-topology-authoring adds typed, source-cited batches for component/wire/PLC-tag creation and explicit removal/unbinding. Whole-design preview/approval/cancel/undo preserves native data and rejects dangling dependencies rather than silently cascading. Local 42-test suite passes, including blank-project creation, real connected graph compilation, explicit dependent removal, assignment restoration and stale/replayed approval rejection. Matching browser transactions share the existing entity validators; exact Python/JavaScript proposal/approval/undo equality passes, including forward references and explicit unbinding. CLI blank creation and reviewed transactions emit importable designs without rewriting inputs. Studio forms and final remote CI are pending. It is not merged or deployed; the verified public source below is unchanged.
 
 ## Done — cited Studio contact editing
 

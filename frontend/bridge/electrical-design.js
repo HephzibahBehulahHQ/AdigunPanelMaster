@@ -19,30 +19,34 @@ function choice(value,choices){if(!choices.includes(value))throw Error('Unsuppor
 function citation(value){keys(value,['document','clause','locator']);return {document:text(value.document),clause:text(value.clause),locator:text(value.locator)};}
 function unique(values){if(new Set(values).size!==values.length)throw Error('Duplicate electrical identity');}
 function ref(value){keys(value,['component','terminal']);return {component:text(value.component),terminal:text(value.terminal)};}
+function componentModel(c){
+ keys(c,['id','kind','terminals','citation'],['rated_current_a']);
+ const id=text(c.id);if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id))throw Error('Invalid component identity');
+ const terminals=list(c.terminals,8192).map(text);if(!terminals.length||terminals.some(t=>!t.trim()))throw Error('Missing component terminal');unique(terminals);
+ return {id,kind:choice(c.kind,KINDS),terminals,citation:citation(c.citation),rated_current_a:c.rated_current_a==null?null:positive(c.rated_current_a)};
+}
+function wireModel(w){
+ keys(w,['id','source','destination','role','gauge_mm2','citation'],['contact']);
+ return {id:text(w.id),source:ref(w.source),destination:ref(w.destination),role:choice(w.role,['power','control']),contact:w.contact==null?null:choice(w.contact,['NO','NC']),gauge_mm2:positive(w.gauge_mm2),citation:citation(w.citation)};
+}
+function tagModel(t){
+ keys(t,['id','address','wire_id','expected_contact','citation']);
+ return {id:text(t.id),address:text(t.address),wire_id:text(t.wire_id),expected_contact:choice(t.expected_contact,['NO','NC']),citation:citation(t.citation)};
+}
 function graphModel(value){
  keys(value,['revision','project','components','wires','plc_tags'],['schema_version']);
  if(value.schema_version!=='1.1')throw Error('Electrical designs require shared graph schema 1.1');
  if(!Number.isSafeInteger(value.revision)||value.revision<1)throw Error('Invalid graph revision');
- const components=list(value.components,4096).map(c=>{
-  keys(c,['id','kind','terminals','citation'],['rated_current_a']);
-  const id=text(c.id);if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id))throw Error('Invalid component identity');
-  const terminals=list(c.terminals,8192).map(text);if(!terminals.length||terminals.some(t=>!t.trim()))throw Error('Missing component terminal');unique(terminals);
-  return {id,kind:choice(c.kind,KINDS),terminals,citation:citation(c.citation),rated_current_a:c.rated_current_a==null?null:positive(c.rated_current_a)};
- });
+ const components=list(value.components,4096).map(componentModel);
  unique(components.map(c=>c.id));const byId=new Map(components.map(c=>[c.id,c]));
- const wires=list(value.wires,8192).map(w=>{
-  keys(w,['id','source','destination','role','gauge_mm2','citation'],['contact']);
-  const source=ref(w.source),destination=ref(w.destination);
-  for(const endpoint of [source,destination])if(!byId.get(endpoint.component)?.terminals.includes(endpoint.terminal))throw Error('Wire endpoint is not a declared terminal');
-  if(source.component===destination.component&&source.terminal===destination.terminal)throw Error('Self-terminal wire');
-  return {id:text(w.id),source,destination,role:choice(w.role,['power','control']),contact:w.contact==null?null:choice(w.contact,['NO','NC']),gauge_mm2:positive(w.gauge_mm2),citation:citation(w.citation)};
- });
+ const wires=list(value.wires,8192).map(wireModel);
+ for(const wire of wires){
+  for(const endpoint of [wire.source,wire.destination])if(!byId.get(endpoint.component)?.terminals.includes(endpoint.terminal))throw Error('Wire endpoint is not a declared terminal');
+  if(wire.source.component===wire.destination.component&&wire.source.terminal===wire.destination.terminal)throw Error('Self-terminal wire');
+ }
  unique(wires.map(w=>w.id));const byWire=new Map(wires.map(w=>[w.id,w]));
- const plc_tags=list(value.plc_tags,8192).map(t=>{
-  keys(t,['id','address','wire_id','expected_contact','citation']);
-  const wire_id=text(t.wire_id),wire=byWire.get(wire_id);if(!wire||wire.role!=='control'||wire.contact===null)throw Error('PLC tag requires a control contact wire');
-  return {id:text(t.id),address:text(t.address),wire_id,expected_contact:choice(t.expected_contact,['NO','NC']),citation:citation(t.citation)};
- });
+ const plc_tags=list(value.plc_tags,8192).map(tagModel);
+ for(const tag of plc_tags){const wire=byWire.get(tag.wire_id);if(!wire||wire.role!=='control'||wire.contact===null)throw Error('PLC tag requires a control contact wire');}
  unique(plc_tags.map(t=>t.id));unique(plc_tags.map(t=>t.address));
  return {schema_version:'1.1',revision:value.revision,project:text(value.project),components,wires,plc_tags};
 }
@@ -84,6 +88,6 @@ function reportMatches(report,design){
  const unbound=design.graph.components.filter(c=>!assignments.has(c.id)).map(c=>c.id).sort();
  return canonical([...report.unbound_components].sort())===canonical(unbound);
 }
-const api={graphModel,canonicalGraph,fingerprint,parseDesign,reportMatches};
+const api={graphModel,canonicalGraph,fingerprint,parseDesign,reportMatches,componentModel,wireModel,tagModel,citation};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunElectricalDesign=api;
 })(globalThis);
