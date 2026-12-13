@@ -42,6 +42,10 @@ PR #15 merged at 2285dbf6d077cc08784f46e7f1121644b216d168. Version 2 bindings id
 
 Twenty-two Python tests pass. Candidate source 303365adf90c5245610dd13e8277c51d15186336 passed run 49060071312. Actual native before/move/rename/reopen captures resolved the same explicit synthetic QF1 tag; a deleted QF2 UUID failed instead of matching the remaining identical catalog part. The CLI succeeded against captured renamed geometry and rejected missing registry input. This is read-only resolver work, not Studio electrical editing or graph persistence in project ZIPs. See docs/PERSISTENT_GRAPH_BINDINGS.md. All five jobs in merged-source run 49060321830 passed, including actual public Studio lifecycle captures, persistent UUID resolver/CLI checks and hash readback of all 26 public files. Current live evidence, including persistent-binding-report.json, is retained in docs/evidence/live-browser.
 
+## Studio binding inspection work
+
+Work branch: feat/studio-binding-inspector. A closed-by-default floating report inspector imports bounded version 2 binding reports, matches exact live native UUID/catalog identity, exposes current physical data/source citations and selects the actual component. New inspection labels follow en/de/yo/pcm and parent themes. Local report-contract/UUID matching tests and twenty-two Python tests pass. Actual import/selection, responsive panel bounds, locales/themes and native editing preservation are in validation. This is read-only inspection; project graph persistence and electrical editing remain pending. Not merged or deployed yet.
+
 ## Next
 
 Connect persistent UUID graph bindings to Studio inspection and project graph-sidecar persistence, then implement genuine synchronized engineering views. Full electrical/P&ID sheets, 3D/routing, vendor-backed sizing, PLC/HMI/process execution, ingestion, recordings, full help/search/localization, independently configured accounts/server-issued 240000 ms trials/BOT, privacy/security and final platform/release acceptance remain pending. Default canvas stays open and large; engineering review views must be genuine collapsible/floating panels.
