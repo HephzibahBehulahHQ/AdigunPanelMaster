@@ -1,0 +1,16 @@
+# Industrial geometry source review
+
+This focused follow-up preserves the stable detailed-model bank and does not add candidates to runtime merely because their names appear in a catalogue. The owner requires the actual transformer shown around 39 s, industrial DIN power supplies/contactors/meters and the full video workflows. PCB buck converters and 6 mm PCB buttons are not substitutes for those devices.
+
+## Observed sources and gaps
+
+- **PanelMaster original library:** https://panelmaster.app/ explicitly states that official pre-built packages and the component library are available for $20, while its codebase is open source. The pinned public source at SuckDuck/PanelMaster_public 4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1 contains only six native part definitions and two cabinet templates. A larger video catalogue cannot be inferred from that subset. No purchase, contact or download of paid material was performed; per-library redistribution terms have not been established.
+- **FreeCAD library:** pinned abe9eaf5243196137c68b25dda740b30dae6a423 has an empty `Electrical Parts/Transformers/Descripcion.txt` placeholder, not a transformer model. Its old switching-PSU candidate has no independently established per-model licence/author/dimension evidence yet. Two prior models remain quarantined as documented in DETAILED_SOURCE_LICENSE_REVIEW.md.
+- **Mean Well HDR-60-5 third-party repository:** haydenburrows30/UCCNC_AXBB_Ultimate_Bee_pub at f8b90cba8bf1a0fed846c69d9c1a73f705e3a08e includes `CNC/control_box/CAD/136294068-11-hdr-60-5/hdr-60-5.txt`, which explicitly identifies TraceParts delivery metadata. No repository LICENSE was found. A third party's vendor CAD copy is not treated as a redistribution grant or an independently authored model.
+- **JW-Control/jwplc-sim:** pinned aaa8b12689b316507c479fec3e180fa8338122be has a detailed generic transformer SVG (`app/renderer/assets/devices/transformer.svg`, blob e1ed086a1030000cae00e30054cf6244b2eec999) and industrial power-supply generator (`docs/simbolos/herramientas/gen_fuentes_v2.py`, blob aaa6c667412357212b38c5d36f7d40a6cb49bfe0). The repository is GPL-3.0. The transformer drawing's viewBox is 200×260 pixels, with no established mechanical depth or manufacturer dimensional source in the asset. The supply generator explicitly uses front photographs and a 4 px/mm illustrative scale, and embeds manufacturer logo imagery. These are not admitted as sourced mechanical CAD or verified pin geometry; no artwork/code was copied into the runtime bank.
+
+## Admission conditions
+
+A candidate needs an explicit per-model/generator licence or independently authored geometry from dimensioned facts; exact source revision/hash and attribution; real physical dimensions/axes; actual BRep/topology/bounds validation; deterministic front/mesh conversion with source-bound IDs; and the local native placement/rotation/UUID/save-reopen tests. Unknown depth, mounting locations, cutouts, terminal positions and ratings must remain unknown. Preserve limitations rather than inventing details to create a visual match.
+
+No new industrial model has passed those gates at this source-review checkpoint. The two permitted stable models remain separate from this research. Continuing priority is an industrial transformer first, then genuine DIN supplies/contactors/meters.
