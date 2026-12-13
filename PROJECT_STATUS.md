@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — approved contact-edit engine
+
+Branch feat/approved-contact-edits adds a bounded in-memory typed contact-polarity editor with source fingerprints, non-mutating previews, explicit approval tokens, cancellation, stale/replay rejection and undo with monotonic graph revisions. Local 32-test suite passes, including a real drainage NO failure, approved NC correction/pass and undo/failure, plus changed compiled output and source preservation. Studio integration and persistent history are pending; this is not an account, AI or authenticated approval service. It is not merged or deployed. The verified public source below is unchanged.
+
 ## Done — verified public development preview
 
 Verified application source: a97e88d6f016dfcb1f5a889d745b5ec2bab35e32. Publication: 47b90eac5cdd64fa8c0a9064ff84d82b9bfff687. All five jobs in run 49069999729 passed, including actual public browser tasks and normal-TLS SHA-256 readback of all 30 files. Retained public evidence is in docs/evidence/live-browser.
