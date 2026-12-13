@@ -92,11 +92,24 @@ if code.count(old_draw)!=1:raise SystemExit('Upstream viewport draw adapter anch
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
 sources[sources.index(str(original))]=str(derived)
+# Lifecycle hooks assign new IDs on real native creation/duplication and retire
+# deleted objects before allocator addresses can be reused. Vendor stays exact.
+original=VENDOR/'src/surfaces.c'
+code=original.read_text()
+create_anchor='    newSurface->tree->lastInsertedSurface = newSurface;\n    return newSurface;'
+delete_anchor='    free(s->id);\n    free(s->name);\n    free(s);'
+if code.count(create_anchor)!=1 or code.count(delete_anchor)!=1:
+    raise SystemExit('Upstream native identity lifecycle anchors changed')
+code=code.replace(create_anchor,create_anchor.replace('    return newSurface;', '    pm_identity_created(newSurface);\n    return newSurface;'))
+code=code.replace(delete_anchor,'    pm_identity_deleted(s);\n'+delete_anchor)
+code='#include "surfaces.h"\nextern void pm_identity_created(Surface*);\nextern void pm_identity_deleted(Surface*);\n'+code
+derived=ROOT/'.work/web_surfaces.c';derived.write_text(code)
+sources[sources.index(str(original))]=str(derived)
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
 command += ['-DOG_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_TITLE_C=(Color){11,25,42,255}','-DOG_CMD_BAR_C=(Color){11,25,42,255}','-DOG_TEXT_C=(Color){225,239,247,255}','-DOG_HIGHLIGHT_C=(Color){34,211,238,255}']
-command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
+command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
 command += ['-sUSE_GLFW=3', '-sASYNCIFY', '-sALLOW_MEMORY_GROWTH=1', '-sFORCE_FILESYSTEM=1', '-sEXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap"]', '-sEXIT_RUNTIME=0']
 for folder in ['data', 'components', 'titleBlocks']:
     command += ['--preload-file', f'{VENDOR/folder}@/panelmaster/{folder}']
