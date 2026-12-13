@@ -85,6 +85,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
 
  }
  await page.setViewportSize({width:1280,height:800});
+ await frame.locator('body').evaluate(async()=>{for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}throw Error('Desktop native resize did not settle');});
  await nativeAction(frame,'example');
  const cameraBeforePanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
  await frame.locator('#properties').click();
@@ -111,6 +112,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const part=moved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');
  assert.ok(part);assert.ok(Math.abs(part.width_mm-35.4)<0.0001);assert.ok(Math.abs(part.height_mm-86.3)<0.0001);
  assert.equal(part.x_mm,25);assert.equal(part.y_mm,40);assert.equal(part.rotation_deg,90);
+ await frame.locator('#properties').click();await page.screenshot({path:'.work/browser-native-properties-selected.png'});await frame.locator('#close-panels').click();
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');

@@ -34,6 +34,7 @@ void pm_wide_view_tick(void) {
         layout->containers[0]=full;layout->containersQ=1;layout->linesQ=4;
         main->container=&layout->containers[0];
         root->noTitleBar=true;root->noBorder=true;root->hideCmd=true;root->resizable=false;
+        main->renderAlways=true;
         main->UI=NULL;main->hideCmd=true;main->noBorder=true;
         inspectorSettings.enableGrid=1;inspectorSettings.gridSpacing=20;
         OG_OpenViewportByName("Workspace");
@@ -43,7 +44,9 @@ void pm_wide_view_tick(void) {
     root->pos=(Vector2){0,0};
     if(w>0 && h>0 && ((int)root->layout->size.x!=w || (int)root->layout->size.y!=h)) {
         root->layout->size=(Vector2){w,h};
-        OG_ResizeViewport(root,w,h);
+        /* A layout viewport owns geometry but only paints its header. Keep
+           its texture one pixel high so it cannot cover its child canvas. */
+        OG_ResizeViewport(root,w,1);
     }
     OG_Viewport *panel=OG_GetViewportByName("Workspace_SidePanel");
     if(panel && !panel->hidden && (OG.viewports.tail==main || OG.viewports.tail==root))OG_SetViewportOnTop(panel);
@@ -77,9 +80,17 @@ EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
     int ph=h-top-bottom;if(ph>400)ph=400;if(ph<60)ph=60;
     OG_ResizeViewport(v,pw,ph);
     Vector2 mouse=GetMousePosition();
+    if(kind==0 && activeTree && activeTree->surfaceSelection[0] && activeTree->surfaceSelection[0]!=&activeTree->baseSurface){
+        Surface *part=activeTree->surfaceSelection[0];OG_Viewport *main=OG_GetViewportByName("Workspace_Main");
+        Vector2 center=GetWorldToScreen2D(part->globalPos,main->camera);
+        float radius=(hypotf(part->size.x,part->size.y)*0.5f+hypotf(part->origin.x,part->origin.y))*main->camera.zoom;
+        mouse.x=center.x+radius;
+        if(mouse.x+12+pw>w-72)mouse.x=center.x-radius-pw-24;
+        mouse.y=center.y-ph*0.5f-12;
+    }
     v->pos=(Vector2){fmaxf(72,fminf(w-pw-72,mouse.x+12)),fmaxf(top,fminf(h-ph-bottom,mouse.y+12))};
-    OG_OpenViewportByName((char*)name);
-    return 1;
+    if(v->hidden)OG_ToggleViewport(v);else OG_SetViewportOnTop(v);
+    return !v->hidden;
 }
 EMSCRIPTEN_KEEPALIVE void pm_close_panels(void) {
     OG_CloseViewportByName("Workspace_SidePanel");OG_CloseViewportByName("Workspace_TreeView");
