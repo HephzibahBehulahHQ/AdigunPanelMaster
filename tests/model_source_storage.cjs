@@ -39,5 +39,6 @@ async function sha(bytes){return Buffer.from(await crypto.subtle.digest('SHA-256
  const missing=new Map(project);missing.delete(api.FILE);assert.throws(()=>zip.validate(missing),/source archive is missing/);
  const damaged=new Map(reopened),edited=copy(value);edited.models[0].notice+=' changed';damaged.set(api.FILE,encoder.encode(JSON.stringify(edited)));await assert.rejects(()=>zip.verify(damaged));
  assert.throws(()=>api.parse(new Uint8Array(api.MAX_JSON+1)));
+ assert.throws(()=>api.canonical({value:'\ud800'}),/Unicode/);assert.throws(()=>api.canonical({'\udfff':1}),/Unicode/);assert.equal(api.canonical({value:'😀'}),JSON.stringify({value:'😀'}));
  console.log('PASS strict model-source archives: identity/source-byte/hash bindings, deduplication, malformed inputs and quotas');
 })().catch(error=>{console.error(error);process.exitCode=1;});

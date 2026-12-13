@@ -3,12 +3,13 @@
 const FILE='adigun-model-sources.json',MAX_JSON=2*1024*1024,MAX_ARCHIVES=1024*1024;
 const encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true}),SHA=/^[a-f0-9]{64}$/,ID=/^APM_DETAIL_[a-f0-9]{40}$/;
 function keys(v,expected){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys(v).sort().join('|')!==expected.slice().sort().join('|'))throw Error('Invalid model-source fields');}
+function unicode(text){for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);if(c>=0xd800&&c<=0xdbff){const next=text.charCodeAt(++i);if(!(next>=0xdc00&&next<=0xdfff))throw Error('Invalid source identity Unicode');}else if(c>=0xdc00&&c<=0xdfff)throw Error('Invalid source identity Unicode');}return text;}
 function canonical(v,depth=0,budget={nodes:0}){
  if(++budget.nodes>20000||depth>32)throw Error('Model-source identity exceeds parse budget');
  if(typeof v==='number'&&!Number.isFinite(v))throw Error('Nonfinite source identity');
- if(typeof v==='string'&&v.length>65536)throw Error('Oversized source identity text');
+ if(typeof v==='string'){if(v.length>65536)throw Error('Oversized source identity text');unicode(v);}
  if(Array.isArray(v))return '['+v.map(x=>canonical(x,depth+1,budget)).join(',')+']';
- if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k],depth+1,budget)).join(',')+'}';
+ if(v&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(unicode(k))+':'+canonical(v[k],depth+1,budget)).join(',')+'}';
  if(v===null||['string','number','boolean'].includes(typeof v))return JSON.stringify(v);
  throw Error('Unsupported source identity value');
 }
