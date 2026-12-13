@@ -56,14 +56,14 @@ EMSCRIPTEN_KEEPALIVE int pm_document_resize_editor(void){
  if(shown_editor<0)return 0;OG_Viewport *v=OG_GetViewportByName(shown_editor?"TitleBlockEditor":"DocumentEditor");if(!v||!v->layout)return 0;
  int w=GetScreenWidth()-28,h=GetScreenHeight()-178;if(w<100)w=100;if(h<16)h=16;v->pos=(Vector2){14,130};v->layout->size=(Vector2){w,h};v->noTitleBar=true;v->noBorder=true;v->hideCmd=true;v->resizable=false;OG_ResizeViewport(v,w,1);return 1;
 }
-EMSCRIPTEN_KEEPALIVE int pm_document_show_editor(int kind){if(kind<0||kind>1||(kind==0&&mainDocument.pagesQ<1)||(kind==1&&!activeTitleBlock))return 0;pm_document_close_editor();shown_editor=kind;pm_document_resize_editor();OG_OpenViewportByName(kind?"TitleBlockEditor":"DocumentEditor");return 1;}
+EMSCRIPTEN_KEEPALIVE int pm_document_show_editor(int kind){if(kind<0||kind>1||(kind==0&&mainDocument.pagesQ<1)||(kind==1&&!activeTitleBlock))return 0;pm_document_close_editor();shown_editor=kind;pm_document_resize_editor();OG_OpenViewportByName(kind?"TitleBlockEditor":"DocumentEditor");OG_OpenViewportByName(kind?"TitleBlockEditor_Canvas":"DocumentEditor_Canvas");return 1;}
 EMSCRIPTEN_KEEPALIVE int pm_document_add_dimensions(int tree_index){
  if(tree_index<0||tree_index>=treeListQ)return 0;SurfaceTree *t=treeList[tree_index];if(t->annotationsQ>9998)return 0;
  Anchor *top=GetAnchorByName(t,"TopMost"),*bottom=GetAnchorByName(t,"BottomMost"),*left=GetAnchorByName(t,"LeftMost"),*right=GetAnchorByName(t,"RightMost");if(!top||!bottom||!left||!right||top->type!=bottom->type||left->type!=right->type)return 0;
  Annotation *height=AddAnnotation(t,top,bottom),*width=AddAnnotation(t,left,right);if(!height||!width)return 0;height->offset=GetAnchorAbsValue(left)-25;width->offset=GetAnchorAbsValue(top)-25;return 1;
 }
 EMSCRIPTEN_KEEPALIVE int pm_document_editor_ready(void){
- if(shown_editor<0)return 0;OG_Viewport *root=OG_GetViewportByName(shown_editor?"TitleBlockEditor":"DocumentEditor"),*canvas=OG_GetViewportByName(shown_editor?"TitleBlockEditor_Canvas":"DocumentEditor_Canvas");return root&&canvas&&!root->hidden&&!canvas->hidden&&canvas->size.width>0&&canvas->size.height<0;
+ if(shown_editor<0)return 0;OG_Viewport *root=OG_GetViewportByName(shown_editor?"TitleBlockEditor":"DocumentEditor"),*canvas=OG_GetViewportByName(shown_editor?"TitleBlockEditor_Canvas":"DocumentEditor_Canvas");return root&&canvas&&!root->hidden&&!canvas->hidden&&OG.viewports.tail==canvas&&canvas->size.width>0&&canvas->size.height<0;
 }
 EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_bounds(void){
  static char out[160];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");if(!v)return "null";snprintf(out,sizeof(out),"{\"x\":%.9g,\"y\":%.9g,\"width\":%.9g,\"height\":%.9g}",v->pos.x,v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H),v->size.width,-v->size.height);return out;
