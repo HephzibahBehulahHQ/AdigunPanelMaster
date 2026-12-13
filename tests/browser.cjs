@@ -69,14 +69,20 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await page.keyboard.press('Escape');assert.equal(await frame.locator('#project-actions').isVisible(),false);
 
  // Default HB view is an actual full-size native camera, not a cropped sidebar editor.
- for(const size of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
+ for(const size of [{width:2048,height:1098},{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
   await page.setViewportSize(size);
-  await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  await frame.locator('body').evaluate(async()=>{
+   for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}
+   throw Error('Native viewport resize did not settle: '+Module.ccall('pm_view_json','string',[],[])+' / '+JSON.stringify(document.getElementById('canvas').getBoundingClientRect()));
+  });
   const canvas=await frame.locator('canvas').boundingBox();
   const view=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
-  assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,'Native camera fills the entire canvas');
+  assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,`Native camera fills the entire canvas: ${JSON.stringify(view)} / ${JSON.stringify(canvas)}`);
   const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
   for(let i=0;i<hud.length;i++)for(let j=i+1;j<hud.length;j++){const a=hud[i],b=hud[j];assert.ok(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=1||Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<=1,`Floating native HUD controls cannot overlap: ${a.id}, ${b.id}`);}
+  if(size.width>=1920){const parentArea=await page.locator('.studio-toolbar,.studio-status>span,.studio-status>a').evaluateAll(items=>items.reduce((sum,e)=>{const r=e.getBoundingClientRect();return sum+r.width*r.height;},0));const area=hud.reduce((sum,r)=>sum+r.w*r.h,0)+parentArea;assert.ok(area/(canvas.width*canvas.height)<=.10,'At least 90% of the wide default canvas remains unobstructed');}
+  await page.screenshot({path:`.work/browser-native-empty-${size.width}x${size.height}.png`});
+
  }
  await page.setViewportSize({width:1280,height:800});
  await nativeAction(frame,'example');

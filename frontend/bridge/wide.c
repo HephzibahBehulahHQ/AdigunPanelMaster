@@ -29,6 +29,10 @@ void pm_wide_view_tick(void) {
                 OG_ResizeViewport(v,280,360);
             }
         }
+        /* Remove inactive split lines as input targets, not merely their paint. */
+        OG_LayoutContainer full=*main->container;
+        layout->containers[0]=full;layout->containersQ=1;layout->linesQ=4;
+        main->container=&layout->containers[0];
         root->noTitleBar=true;root->noBorder=true;root->hideCmd=true;root->resizable=false;
         main->UI=NULL;main->hideCmd=true;main->noBorder=true;
         inspectorSettings.enableGrid=1;inspectorSettings.gridSpacing=20;
