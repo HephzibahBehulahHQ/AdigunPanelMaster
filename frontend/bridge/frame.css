@@ -5,6 +5,10 @@ body{display:block;position:relative;background:#070e1f}canvas{position:absolute
 @media(max-height:420px){body.panel-open nav,body.panel-open .native-dock,body.panel-open .native-pill{display:none}}
 @media(max-height:420px){.native-rail.left{display:none}.native-rail.right{top:76px}.native-rail.right #extensibles{display:none}nav #action-status{max-width:calc(50vw - 86px)}}
 
+html[data-theme=light] nav,html[data-theme=light] .native-rail,html[data-theme=light] .native-dock,html[data-theme=light] .native-pill,html[data-theme=light] #project-actions,html[data-theme=light] nav #action-status{background:#e9f1f6f5;color:#0B1220;border-color:#8195a5}html[data-theme=light] button{background:#e9f1f6;color:#0B1220;border-color:#8195a5}html[data-theme=light] nav span,html[data-theme=light] .native-dock span{color:#40576a}html[data-theme=light] #project-actions button:hover{background:#d7f6fc}
+/* In a short viewport keep the real component dock out of the fitted model's
+   centre. This moves only HTML tools, never the native camera or canvas. */
+@media(max-height:300px) and (min-width:500px){.native-dock{top:76px;right:8px;bottom:auto;left:auto;transform:none}.native-dock span{display:none}.native-rail.right{top:76px;right:124px}.native-pill{display:none}}
 .graph-review{--review-bg:#0b192a;--review-fg:#e1eff7;--review-border:#2b465c;--review-card:#101e30;position:absolute;z-index:25;top:168px;right:72px;bottom:128px;width:min(400px,calc(100% - 144px));display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;border:1px solid var(--review-border);border-radius:10px;background:var(--review-bg);color:var(--review-fg);box-shadow:0 6px 24px #0006;font:12px system-ui}
 .graph-review[data-theme=light]{--review-bg:#f3f8fb;--review-fg:#102234;--review-border:#7894a8;--review-card:#fff}
 .graph-review header{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid var(--review-border);flex-shrink:0}
@@ -22,3 +26,5 @@ body{display:block;position:relative;background:#070e1f}canvas{position:absolute
 #review-pager{display:flex;align-items:center;gap:4px;justify-content:space-between;margin-top:8px}#review-pager button{min-width:44px}#review-page{font-size:11px}
 @media(max-width:700px){.graph-review{top:78px;bottom:48px;left:10px;right:10px;width:auto}body.review-open nav,body.review-open .native-dock,body.review-open .native-rail,body.review-open .native-pill{display:none}}
 @media(max-height:420px){.graph-review{top:78px;bottom:48px;left:10px;right:10px;width:auto}body.review-open nav,body.review-open .native-dock,body.review-open .native-rail,body.review-open .native-pill,body.menu-open .native-dock,body.menu-open .native-rail,body.menu-open .native-pill{display:none}}
+
+@media(max-width:499px) and (max-height:420px){.native-rail.right{top:134px}}

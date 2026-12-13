@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## Scoped common-interface follow-up (WIP)
+
+Branch codex/panel-approved-controls-dec13 preserves the owner-approved floating interface and all incominga97e88d authored electrical archive/canonical/native changes. Native C, camera, model, geometry, identities, graph and project transport remain unchanged. Four-language native command and persistent-UUID search calls real existing native actions; same-origin host preferences translate Project tools, palette, telemetry and statuses. Short landscape moves only the floating HTML dock and close button away from the actual fitted component. Prior474-based historical evidence comprises40 actual Chrome/WebKit paint/hit/model/UUID/locale cases,40 landing/lesson cases,22 Python tests, native ZIP checks and a21-action78.680-second actual native film. The boundeda97e88d integration preserves its newly supplied saved-binding/report/native package code; The preceding674 exactCI49069298511 and independent review passed with real combined native/ZIP/paint proof. Fresh781 canonical-module/dependency tests and new combined exactCI/review/live proof remain pending. The media retains its accurate original c1/4a source provenance and will only be recaptured if the shown actual workflow changes. Required successful Pages page_build notifier and canonical capability metadata/root packaging remain included. Accounts/server trial/BOT remain unavailable and disabled, with no provider activation or full acceptance claim.
+
 ## Done — verified public development preview
 
 Verified application source: a97e88d6f016dfcb1f5a889d745b5ec2bab35e32. Publication: 47b90eac5cdd64fa8c0a9064ff84d82b9bfff687. All five jobs in run 49069999729 passed, including actual public browser tasks and normal-TLS SHA-256 readback of all 30 files. Retained public evidence is in docs/evidence/live-browser.
