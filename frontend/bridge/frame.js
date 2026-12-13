@@ -14,7 +14,7 @@ shell.addEventListener('pointerenter',()=>clearTimeout(timer));shell.addEventLis
 shell.addEventListener('focusout',()=>setTimeout(()=>{if(!shell.contains(document.activeElement))close();},0));
 document.addEventListener('pointerdown',e=>{if(!shell.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true);});
 panel.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();const list=[...panel.children],i=list.indexOf(document.activeElement),n=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;list[n].focus();}});
-function status(message){$('action-status').textContent=message;}
+function status(message){$('action-status').textContent=message;$('action-status').title=message;}
 function call(name,type='number',types=[],args=[]){if(!Module.cadReady)throw Error('Native CAD is not ready');return Module.ccall(name,type,types,args);}
 function download(bytes,type,name){const url=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function action(id,fn){$(id).addEventListener('click',()=>{close(true);try{fn();}catch(e){status(e.message);}});}
@@ -42,5 +42,24 @@ $('open-file').addEventListener('change',async()=>{
   status('Native assembly reopened · editable geometry in mm');
  }catch(e){status(e.message);}finally{$('open-file').value='';}
 });
+action('fit',()=>{call('pm_fit_view');status('Native project fitted to the available canvas');});
+action('fit-menu',()=>$('fit').click());
+action('properties',()=>call('pm_show_panel','number',['number'],[0]));
+action('components',()=>call('pm_show_panel','number',['number'],[1]));
+action('trees',()=>call('pm_show_panel','number',['number'],[3]));
+action('hierarchy',()=>call('pm_show_panel','number',['number'],[5]));
+action('extensibles',()=>call('pm_show_panel','number',['number'],[2]));
+action('close-panels',()=>call('pm_close_panels',null));
+action('close-menu',()=>$('close-panels').click());
+action('trees-menu',()=>$('trees').click());
+action('hierarchy-menu',()=>$('hierarchy').click());
+action('extensibles-menu',()=>$('extensibles').click());
+action('grid-menu',()=>call('pm_toggle_grid',null));
+action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first'));
+action('quick-breaker',()=>$('add-breaker').click());
+action('quick-library',()=>$('components').click());
+$('canvas').addEventListener('dblclick',()=>{if(Module.cadReady)call('pm_show_panel','number',['number'],[0]);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Module.cadReady)call('pm_close_panels',null);if(e.target===$('canvas')&&e.key.toLowerCase()==='f'){if(call('pm_fit_key'))e.preventDefault();}});
+setInterval(()=>{if(!Module.cadReady)return;try{const view=JSON.parse(call('pm_view_json','string'));if(!Number.isFinite(view.zoom))return;$('view-pill').textContent=`X ${view.x_mm.toFixed(1)}  Y ${view.y_mm.toFixed(1)} mm · ${(100*view.zoom).toFixed(0)}% · ${view.grid_mm} mm grid`;document.body.classList.toggle('panel-open',view.panels_open);}catch(e){status(e.message);}},200);
 window.addEventListener('beforeunload',event=>{if(Module.cadReady&&Module._pm_has_work()){event.preventDefault();event.returnValue='';}});
 })();

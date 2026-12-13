@@ -12,3 +12,7 @@ __pycache__/
 /vendor/panelmaster/origami/statics/
 /vendor/panelmaster/dist/
 /frontend/native/*
+/studio/node_modules/
+/studio/.next/
+/studio/out/
+/frontend/workbench/

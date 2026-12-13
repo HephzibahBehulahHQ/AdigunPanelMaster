@@ -56,7 +56,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
- const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:500,y:250}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  async function nativeAction(target,id){
   const before=await target.locator('canvas').boundingBox();
   await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
@@ -68,7 +68,33 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.equal(await frame.locator('#example').evaluate(e=>e===document.activeElement),true);
  await page.keyboard.press('Escape');assert.equal(await frame.locator('#project-actions').isVisible(),false);
 
+ // Default HB view is an actual full-size native camera, not a cropped sidebar editor.
+ for(const size of [{width:2048,height:1098},{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
+  await page.setViewportSize(size);
+  await frame.locator('body').evaluate(async()=>{
+   for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}
+   throw Error('Native viewport resize did not settle: '+Module.ccall('pm_view_json','string',[],[])+' / '+JSON.stringify(document.getElementById('canvas').getBoundingClientRect()));
+  });
+  const canvas=await frame.locator('canvas').boundingBox();
+  const view=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
+  assert.ok(Math.abs(view.width_px-canvas.width)<2&&Math.abs(view.height_px-canvas.height)<2,`Native camera fills the entire canvas: ${JSON.stringify(view)} / ${JSON.stringify(canvas)}`);
+  const hud=await frame.locator('body').evaluate(()=>[...document.querySelectorAll('nav,.native-rail,.native-dock,#view-pill,#action-status')].map(e=>{const r=e.getBoundingClientRect();return {id:e.id||e.className,x:r.x,y:r.y,w:r.width,h:r.height};}).filter(r=>r.w>0&&r.h>0));
+  for(let i=0;i<hud.length;i++)for(let j=i+1;j<hud.length;j++){const a=hud[i],b=hud[j];assert.ok(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)<=1||Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)<=1,`Floating native HUD controls cannot overlap: ${a.id}, ${b.id}`);}
+  if(size.width>=1920){const parentArea=await page.locator('.studio-toolbar,.studio-status>span,.studio-status>a').evaluateAll(items=>items.reduce((sum,e)=>{const r=e.getBoundingClientRect();return sum+r.width*r.height;},0));const area=hud.reduce((sum,r)=>sum+r.w*r.h,0)+parentArea;assert.ok(area/(canvas.width*canvas.height)<=.10,'At least 90% of the wide default canvas remains unobstructed');}
+  await page.screenshot({path:`.work/browser-native-empty-${size.width}x${size.height}.png`});
+
+ }
+ await page.setViewportSize({width:1280,height:800});
+ await frame.locator('body').evaluate(async()=>{for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}throw Error('Desktop native resize did not settle');});
  await nativeAction(frame,'example');
+ const cameraBeforePanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
+ await frame.locator('#properties').click();
+ const cameraWithPanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
+ assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(cameraWithPanel.panels_open,true);
+ await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ await page.screenshot({path:'.work/browser-native-properties.png'});
+ await frame.locator('#close-panels').click();
+
  const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.equal(native.units,'mm');assert.equal(native.library_loaded,true,'Real native component library loaded');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
  const [download]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'snapshot')]);
@@ -87,6 +113,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const part=moved.trees.flatMap(t=>t.surfaces).find(s=>s.id==='Breaker2P');
  assert.ok(part);assert.ok(Math.abs(part.width_mm-35.4)<0.0001);assert.ok(Math.abs(part.height_mm-86.3)<0.0001);
  assert.equal(part.x_mm,25);assert.equal(part.y_mm,40);assert.equal(part.rotation_deg,90);
+ await frame.locator('#properties').click();await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'.work/browser-native-properties-selected.png'});await frame.locator('#close-panels').click();
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');
