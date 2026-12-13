@@ -72,6 +72,9 @@ for filename in ['workspace.c','treeview.c']:
     original=VENDOR/'src'/filename
     code=original.read_text()
     if filename=='workspace.c':
+        update_anchor='static void Update(OG_Viewport *v){'
+        if code.count(update_anchor)!=1:raise SystemExit('Upstream native workspace input observer anchor changed')
+        code='#include "origami.h"\nextern void pm_native_workspace_input_tick(OG_Viewport*,int);\n'+code.replace(update_anchor,update_anchor+'\n    pm_native_workspace_input_tick(v,currentState);')
         start=code.index('    // Draw camera zoom and offset')
         end=code.index('    if (currentState == OFFSET_TOOL_MODE_STATE)',start)
         code=code[:start]+code[end:]
