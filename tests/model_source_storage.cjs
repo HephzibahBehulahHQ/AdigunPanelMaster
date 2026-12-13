@@ -29,7 +29,7 @@ async function sha(bytes){return Buffer.from(await crypto.subtle.digest('SHA-256
  const two=copy(value),material2={source,converter:{fixture:2}},id2='APM_DETAIL_'+(await sha(encoder.encode(api.canonical(material2)))).slice(0,40),native2=encoder.encode(JSON.stringify({id:id2,adigun_detailed_source:source}));
  two.models.push({...copy(model),catalog_id:id2,identity_material:material2,native_sha256:await sha(native2)});
  const both=new Map([...files,[id2+'.mwc',native2]]);assert.equal((await api.verify(await api.encode(two,both),both)).bundles.length,1,'Shared source archive is deduplicated');
- await api.restoreBytes(null,new Map());assert.equal(await api.exportBytes(files),null,'Native-only restore clears stale source data');
+ await api.restoreBytes(null,new Map());assert.equal(await api.exportBytes(new Map()),null,'Native-only restore clears stale source data');await assert.rejects(()=>api.exportBytes(files),/not been registered/);
  const zip=require('../frontend/bridge/package.js'),project=new Map([...files,
   ['panel.mwt',encoder.encode(JSON.stringify({version:0,surfaces:[{name:'Plate',width:500,height:600}]}))],
   ['project.mwa',encoder.encode(JSON.stringify({version:1,template:'panel.mwt',title_blocks:[],main_document:{pages:[]},surface_trees:[{name:'Plate',surfaces:[{name:'Fixture',id,parent:-1,opts:0}],anchors_constraints:[]}]}))],

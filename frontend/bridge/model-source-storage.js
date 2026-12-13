@@ -54,13 +54,35 @@ async function verify(input,nativeFiles){
  return value;
 }
 async function encode(value,nativeFiles){const bytes=encoder.encode(JSON.stringify(value));await verify(bytes,nativeFiles);return bytes;}
-let current=null;
-async function restoreBytes(input,nativeFiles){const next=input===null?null:await verify(input,nativeFiles);current=next===null?null:JSON.parse(JSON.stringify(next));}
+let current=null,profiles=new Map(),updates=Promise.resolve();
+function update(operation){const result=updates.then(operation);updates=result.catch(()=>{});return result;}
+function requiredProfiles(nativeFiles){
+ if(!(nativeFiles instanceof Map))throw Error('Native source bytes are required');
+ const result=new Map();for(const[name,data]of nativeFiles)if(name.endsWith('.mwc')){const v=JSON.parse(decoder.decode(data));if(v.adigun_detailed_source?.corresponding_source_bundle?.requires_project_export_companion===true)result.set(name,new Uint8Array(data));}return result;
+}
+function restoreBytes(input,nativeFiles){return update(async()=>{
+ const next=input===null?null:await verify(input,nativeFiles),nextProfiles=input===null?new Map():requiredProfiles(nativeFiles);
+ current=next===null?null:JSON.parse(JSON.stringify(next));profiles=nextProfiles;
+});}
+function registerBytes(input,nativeFiles){return update(async()=>{
+ // Admission/placement callers supply exact checked profile bytes. No opaque
+ // source archive is unpacked/executed and no native object is created here.
+ const incoming=await verify(input,nativeFiles),nextProfiles=new Map(profiles),incomingProfiles=requiredProfiles(nativeFiles);
+ const models=new Map((current?.models||[]).map(m=>[m.catalog_id,m])),bundles=new Map((current?.bundles||[]).map(b=>[b.sha256,b]));
+ for(const model of incoming.models){const old=models.get(model.catalog_id);if(old&&canonical(old)!==canonical(model))throw Error('Conflicting registered model source');models.set(model.catalog_id,model);}
+ for(const bundle of incoming.bundles){const old=bundles.get(bundle.sha256);if(old&&canonical(old)!==canonical(bundle))throw Error('Conflicting registered source archive');bundles.set(bundle.sha256,bundle);}
+ for(const[name,bytes]of incomingProfiles)nextProfiles.set(name,bytes);
+ const next={format:'adigun-native-model-sources-v1',version:1,models:[...models.values()],bundles:[...bundles.values()]};
+ // Validate the COMPLETE merged set and quotas before changing prior state.
+ const checked=await encode(next,nextProfiles);current=JSON.parse(decoder.decode(checked));profiles=nextProfiles;return true;
+});}
 async function exportBytes(nativeFiles){
- if(current===null)return null;
- const required=new Set();for(const[name,data]of nativeFiles)if(name.endsWith('.mwc')){const v=JSON.parse(decoder.decode(data));if(v.adigun_detailed_source?.corresponding_source_bundle?.requires_project_export_companion===true)required.add(v.id);}
- const models=current.models.filter(m=>required.has(m.catalog_id));if(!models.length)return null;
+ await updates;
+ const required=new Set();for(const[name,data]of requiredProfiles(nativeFiles)){const v=JSON.parse(decoder.decode(data));required.add(v.id);}
+ if(!required.size)return null;
+ if(current===null)throw Error('Required saved model sources have not been registered');
+ const models=current.models.filter(m=>required.has(m.catalog_id));if(!models.length)throw Error('Required saved model sources have not been registered');
  const used=new Set(models.map(m=>m.bundle_sha256)),value={...current,models,bundles:current.bundles.filter(b=>used.has(b.sha256))};return encode(value,nativeFiles);
 }
-const api={FILE,MAX_JSON,MAX_ARCHIVES,parse,verify,encode,canonical,restoreBytes,exportBytes};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
+const api={FILE,MAX_JSON,MAX_ARCHIVES,parse,verify,encode,canonical,restoreBytes,registerBytes,exportBytes};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
 })(globalThis);
