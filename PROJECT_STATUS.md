@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — full-design ZIP transport
 
-Branch feat/electrical-design-archive builds on PR #23 without changing its review candidate. Local archive tests preserve full authored electrical-design JSON and original native bytes, enforce its shared fingerprint, require native identity metadata and reject reports that disagree with the logical graph or explicit UUID mapping. Studio import/export commands and save/reopen state integration are implemented locally; real-browser roundtrip evidence is pending. PR #23 merged at 781aff5ee1d3d5be2ba636d93ad3a5fafce86848 after all three candidate foundation jobs and CodeQL passed. Its main release validation is pending. This branch is WIP, not merged or deployed.
+Branch feat/electrical-design-archive builds on PR #23 without changing its review candidate. Local archive tests preserve full authored electrical-design JSON and original native bytes, enforce its shared fingerprint, require native identity metadata and reject reports that disagree with the logical graph or explicit UUID mapping. Studio import/export commands and save/reopen state integration are implemented locally; real-browser roundtrip tests now cover exact design export, rejected-import preservation, clearing incompatible reports, combined save/reopen and native-only stale-data clearing. CI evidence is pending. PR #23 merged at 781aff5ee1d3d5be2ba636d93ad3a5fafce86848 after all three candidate foundation jobs and CodeQL passed. Its main release validation is pending. This branch is WIP, not merged or deployed.
 
 ## In progress — canonical electrical design format
 

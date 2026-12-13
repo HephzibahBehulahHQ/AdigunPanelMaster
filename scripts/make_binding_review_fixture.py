@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from engines.bindings import graph_digest, resolve_persistent_bindings
+from schemas.electrical import make_electrical_design
 from schemas.graph import Citation, Component, DesignGraph
 from schemas.native import NativeSnapshot, NativeInstanceRegistry, PersistentBindingSet, PersistentNativeBinding
 
@@ -22,3 +23,9 @@ mapping = PersistentBindingSet(graph_sha256=graph_digest(graph), bindings=(Persi
     component_id='QF1', instance_uuid=instance.uuid, catalog_id=instance.catalog_id, citation=citation),))
 report = resolve_persistent_bindings(graph, snapshot, registry, mapping)
 args.output.write_text(json.dumps(report, indent=2) + '\n')
+
+# Store the same explicit assignment as authored data, then compile its new digest.
+design = make_electrical_design(graph, mapping)
+args.output.with_suffix('.design.json').write_text(design.model_dump_json(indent=2))
+args.output.with_suffix('.design-report.json').write_text(json.dumps(
+    resolve_persistent_bindings(design.graph, snapshot, registry, design.bindings), indent=2)+'\n')

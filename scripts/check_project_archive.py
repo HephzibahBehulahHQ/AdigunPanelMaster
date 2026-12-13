@@ -35,12 +35,18 @@ with zipfile.ZipFile(path) as archive:
     assert len({row['uuid'] for row in metadata['instances']})==len(metadata['instances'])
     assert all(uuid.UUID(row['uuid']).version==4 for row in metadata['instances'])
     report_bytes=archive.read('adigun-binding-report.json')
-    assert report_bytes==(root/'.work/review-first.json').read_bytes()
+    assert report_bytes==(root/'.work/review-first.design-report.json').read_bytes()
+    from schemas.electrical import ElectricalDesign
+    design_bytes=archive.read('adigun-electrical-design.json')
+    assert design_bytes==(root/'.work/review-first.design.json').read_bytes()
+    design=ElectricalDesign.model_validate_json(design_bytes)
     report=json.loads(report_bytes)
+    assert report['graph_sha256']==design.bindings.graph_sha256
     assert report['format']=='adigun-native-binding-report-v2' and report['units']=='mm'
     assert report['bindings'][0]['instance_uuid'] in {row['uuid'] for row in metadata['instances']}
     with zipfile.ZipFile(root/'.work/native-only-roundtrip.zip') as native_only:
         assert 'adigun-binding-report.json' not in native_only.namelist()
+        assert 'adigun-electrical-design.json' not in native_only.namelist()
         for name in ['project.mwa','Breaker2P.mwc','MetalCabinet_500x600.mwt']:
             assert native_only.read(name)==archive.read(name)
 print('PASS: Python ZIP/JSON reader independently verifies original native source files and saved transform')
