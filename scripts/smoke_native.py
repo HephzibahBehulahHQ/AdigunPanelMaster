@@ -27,6 +27,10 @@ with (out / "native-startup.log").open("w") as log:
         if window is None:
             raise RuntimeError("Native app window did not appear")
         time.sleep(1)
+        # Upstream starts at 500x500, centered. Move before enlarging so the
+        # capture fits the virtual screen instead of being clipped at its edge.
+        subprocess.run(["xdotool", "windowmove", "--sync", window, "0", "0"], check=True)
+        subprocess.run(["xdotool", "windowsize", "--sync", window, "1280", "800"], check=True)
         subprocess.run(["xdotool", "windowfocus", "--sync", window], check=True)
         time.sleep(0.5)
         for name, click in [("native-baseline.png", False), ("native-menu.png", True)]:
