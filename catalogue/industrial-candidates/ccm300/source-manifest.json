@@ -1,0 +1,53 @@
+{
+  "format": "adigun-industrial-candidate-source-v1",
+  "candidate": "Carroll & Meynell CCM300/230 community mechanical body",
+  "source_repository": "https://github.com/nophead/NopSCADlib",
+  "source_commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "source_license": "GPL-3.0-or-later",
+  "source_copyright": "Chris Palmer, 2018",
+  "files": [
+    {
+      "upstream_path": "vitamins/transformers.scad",
+      "local_file": "upstream/vitamins__transformers.scad",
+      "git_blob_sha1": "5f837172f01b5e631166335f9c9f3b8415d21d42",
+      "sha256": "3da0f598fa19a313b4a63534c735add4653e31cf9323da30b547a475b2dce8b5"
+    },
+    {
+      "upstream_path": "vitamins/transformer.scad",
+      "local_file": "upstream/vitamins__transformer.scad",
+      "git_blob_sha1": "a2c4287e0d1ae8e2c242f9867c0ad8a2d691e477",
+      "sha256": "85c3ec0edb31bfa414a0186638237e0fb295e1ec6b8a41914b68d7a8389213b2"
+    },
+    {
+      "upstream_path": "vitamins/screws.scad",
+      "local_file": "upstream/vitamins__screws.scad",
+      "git_blob_sha1": "b5c68f814705ec3eaa41b804c8ed6399c12dd91b",
+      "sha256": "0783374a9ee82de4ea7cc58c7afe4215d66dc5446348d3d394b8c3de5cc78f45"
+    },
+    {
+      "upstream_path": "vitamins/screw.scad",
+      "local_file": "upstream/vitamins__screw.scad",
+      "git_blob_sha1": "c8d241164a0dffa908d20571483536c6b5dc7860",
+      "sha256": "b2c955c8a6e582aad5fbc5ba7efecc05c61d3a49701bf0d22d849e74ffc18539"
+    },
+    {
+      "upstream_path": "utils/core/rounded_rectangle.scad",
+      "local_file": "upstream/utils__core__rounded_rectangle.scad",
+      "git_blob_sha1": "bec9670b64054373014bb10d863d113ab8c161b9",
+      "sha256": "8ae55127afcf123bb18190eb794bb0a306e75bb3e943c5b7560fb0d409783516"
+    },
+    {
+      "upstream_path": "COPYING",
+      "local_file": "upstream/COPYING",
+      "git_blob_sha1": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ],
+  "runtime_admitted": false,
+  "original_dimension_source": "Community author model parameters in vitamins/transformers.scad; primary manufacturer mechanical drawing not yet established.",
+  "limits": [
+    "Source models foot, lamination core and rounded bobbin, not actual terminals.",
+    "Source overall nominal height is 120mm; physical model core height is106mm. Terminal14mm region is keep-out only.",
+    "No invented terminal shapes, pin locations, electrical ratings or hardware certification."
+  ]
+}
