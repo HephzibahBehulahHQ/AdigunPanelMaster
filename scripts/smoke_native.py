@@ -59,6 +59,7 @@ with (out / "native-startup.log").open("w") as log:
             capture_output=True, text=True, check=True,
         ).stdout
         (out / "native-menu-ocr.txt").write_text(text)
+        print("Observed native menu OCR:", repr(text), flush=True)
         normalized = " ".join(text.lower().split())
         if "new panel" not in normalized or "open panel" not in normalized:
             raise RuntimeError("File menu entries were not observed in the actual capture")
