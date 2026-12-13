@@ -1,0 +1,42 @@
+name: Validate named industrial geometry candidates
+on:
+  push:
+    branches: ['feat/industrial-detailed-models', main]
+    paths:
+      - 'catalogue/industrial-candidates/**'
+      - 'tests/test_industrial_transformer.py'
+      - 'tests/industrial_transformer_identity.cjs'
+      - 'scripts/compile_detailed_models.py'
+      - '.github/workflows/industrial-models.yml'
+  pull_request:
+    paths:
+      - 'catalogue/industrial-candidates/**'
+      - 'tests/test_industrial_transformer.py'
+      - 'tests/industrial_transformer_identity.cjs'
+      - '.github/workflows/industrial-models.yml'
+permissions:
+  contents: read
+concurrency:
+  group: industrial-model-candidates-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  industrial-source-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r catalogue/detailed-models/converter-requirements.txt
+      - run: python -m unittest discover -s tests -p test_industrial_transformer.py -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/industrial_transformer_identity.cjs
+      - run: python catalogue/industrial-candidates/ccm300/generate_ccm300.py --output .work/industrial-candidate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: industrial-transformer-candidate
+          path: .work/industrial-candidate/
+          retention-days: 7
