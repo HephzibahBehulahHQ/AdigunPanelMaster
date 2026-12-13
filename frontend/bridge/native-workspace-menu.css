@@ -6,3 +6,19 @@
 /* Keep the existing New/Open chooser clear of the expanded quick row. */
 body.start-empty #start-card{top:168px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:340px;max-width:calc(100% - 24px)}
 @media(max-height:420px){body.panel-open #native-icon-row{display:flex}body.layout-drawing #native-icon-row{display:none}}
+
+/* Owner layout: the start dock belongs at the bottom, catalogue at left. */
+body.start-empty #start-card{top:auto;bottom:54px}
+#starter-panel[data-mode=components]{left:14px;right:auto;width:min(360px,calc(100% - 28px));bottom:128px}
+#catalogue-panel{left:14px;right:auto;width:min(360px,calc(100% - 28px));margin:0;bottom:128px}
+#catalogue-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalogue-rows article{padding:8px}
+#catalogue-rows svg{height:72px}
+#catalogue-panel .catalogue-tools input,#catalogue-panel .catalogue-tools select{min-width:0;flex-basis:100%}
+.native-dock #quick-library{width:auto;min-width:110px;padding-inline:12px;white-space:nowrap}
+@media(max-width:700px),(max-height:420px){
+ #starter-panel[data-mode=components],#catalogue-panel{left:10px;right:10px;width:auto;top:78px;bottom:48px}
+ #catalogue-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.native-quick-toolbar{box-sizing:border-box;max-width:calc(100% - 28px)}
+@media(max-width:700px){.native-quick-toolbar{max-width:calc(100% - 16px)}}
