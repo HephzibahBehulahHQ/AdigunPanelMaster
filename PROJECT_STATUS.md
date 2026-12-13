@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status; requirements: docs/ACCEPTANCE.md and docs/INTERFACE_TARGET.md. Full goal active and incomplete. Spice remains paused after its separate merged/published PR #12 handoff. This repository has no sibling-product runtime or service dependency.
 
+## Scoped common-interface follow-up (WIP)
+
+Work branch codex/panel-approved-controls-dec13 is pinned to fresh approved-floating main5042eb931f913ee77b6e03d9cfb3c3e5847e0eea. The obsolete299-based stacked-window experiments are not part of this source. Existing wide.c/native camera, persistent identities/ZIP companions, graph/document code and original callbacks are preserved. First source checkpoint adds four-language command and persistent-instance search, selecting real placed objects by UUID through the existing native API and opening original properties; no catalog-first rematching or parallel model. Syntax checks only at this checkpoint; actual new-base mobile/render/transport tests and genuine media remain pending. No account/trial/BOT/provider activation or full acceptance claim.
+
 ## Done
 
 Floating Studio PR #7 merged at c6fcd4dbcf687ced7a57ffac0b58ce32f9c4a765, replacing the owner-rejected stacked product bars/raw gray native window. The actual native CAD camera fills the available viewport beneath the official company header and above its footer. Product controls, project tools, side rails, compact telemetry and a real native component dock float over the canvas. Contextual native properties/library/tree panels retain original callbacks and do not resize the canvas. Rendering order preserves canvas input and floating-panel visibility; fit shortcuts respect property-field focus. Physical millimetre geometry is unchanged.
