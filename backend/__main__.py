@@ -8,6 +8,7 @@ from schemas.graph import DesignGraph
 from schemas.electrical import ElectricalDesign, make_electrical_design
 from engines.editing import ContactEdit, ContactEditor, design_digest
 from engines.topology import TopologyEditor, TopologyTransaction, new_design
+from engines.assignment import AssignmentEditor, AssignmentEdit
 from schemas.native import NativeSnapshot, NativeBindingSet, NativeInstanceRegistry, PersistentBindingSet
 from engines.bindings import resolve_bindings, resolve_persistent_bindings
 from engines.drainage import reference_graph, simulate
@@ -17,27 +18,27 @@ from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 def main():
     parser = argparse.ArgumentParser(description="AdigunPanel Master deterministic reference runner")
     parser.add_argument("--contact", choices=("NC", "NO"), default="NC")
-    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report", "electrical-design", "contact-edit", "new-design", "topology-edit"), default="json")
+    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report", "electrical-design", "contact-edit", "new-design", "topology-edit", "assignment-edit"), default="json")
     parser.add_argument("--graph", type=Path, help="Validated design JSON for --format documents or binding-report")
     parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
-    parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for --format binding-report")
+    parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for binding-report or assignment-edit")
     parser.add_argument("--binding-file", type=Path, help="Explicit binding JSON: source-bound version 1 or persistent UUID version 2")
-    parser.add_argument("--instance-registry", type=Path, help="Actual pm_instance_ids JSON, required for version 2 binding reports")
-    parser.add_argument("--design", type=Path, help="Authored electrical-design JSON for --format contact-edit")
-    parser.add_argument("--edit", type=Path, help="Explicit typed contact edit JSON for --format contact-edit")
+    parser.add_argument("--instance-registry", type=Path, help="Actual pm_instance_ids JSON for version 2 binding reports or assignment-edit")
+    parser.add_argument("--design", type=Path, help="Authored electrical-design JSON for an edit format")
+    parser.add_argument("--edit", type=Path, help="Explicit typed edit JSON for an edit format")
     parser.add_argument("--approve", help="Exact reviewed proposal SHA-256; outputs approved design instead of preview")
     parser.add_argument("--project-name", help="Explicit project name for --format new-design")
     args = parser.parse_args()
     if args.project_name is not None and args.format != "new-design":
         parser.error("--project-name requires --format new-design")
-    if (args.design or args.edit or args.approve is not None) and args.format not in ("contact-edit", "topology-edit"):
-        parser.error("--design, --edit and --approve require --format contact-edit or topology-edit")
+    if (args.design or args.edit or args.approve is not None) and args.format not in ("contact-edit", "topology-edit", "assignment-edit"):
+        parser.error("--design, --edit and --approve require an edit format")
     if args.graph and args.format not in ("documents", "binding-report", "electrical-design"):
         parser.error("--graph requires --format documents, binding-report or electrical-design")
     if args.output_dir and args.format != "documents":
         parser.error("--output-dir requires --format documents")
-    if (args.native_snapshot or args.instance_registry) and args.format != "binding-report":
-        parser.error("--native-snapshot, --binding-file and --instance-registry require --format binding-report")
+    if (args.native_snapshot or args.instance_registry) and args.format not in ("binding-report", "assignment-edit"):
+        parser.error("--native-snapshot and --instance-registry require binding-report or assignment-edit")
     if args.binding_file and args.format not in ("binding-report", "electrical-design"):
         parser.error("--binding-file requires binding-report or electrical-design")
     if args.format == "new-design":
@@ -46,6 +47,22 @@ def main():
         try:
             print(new_design(args.project_name).model_dump_json(indent=2))
         except ValueError as error:
+            parser.error(str(error))
+        return
+    if args.format == "assignment-edit":
+        if not (args.design and args.edit and args.native_snapshot and args.instance_registry):
+            parser.error("assignment-edit requires --design, --edit, --native-snapshot and --instance-registry")
+        try:
+            editor = AssignmentEditor(ElectricalDesign.model_validate_json(args.design.read_bytes()))
+            snapshot = NativeSnapshot.model_validate_json(args.native_snapshot.read_bytes())
+            registry = NativeInstanceRegistry.model_validate_json(args.instance_registry.read_bytes())
+            proposal = editor.preview(AssignmentEdit.model_validate_json(args.edit.read_bytes()),
+                design_digest(editor.design), snapshot, registry)
+            if args.approve is not None:
+                print(editor.approve(args.approve, snapshot, registry).model_dump_json(indent=2))
+            else:
+                print(json.dumps({"format": "adigun-assignment-edit-preview-v1", **proposal.model_dump(mode="json")}, indent=2))
+        except (ValueError, OSError) as error:
             parser.error(str(error))
         return
     if args.format in ("contact-edit", "topology-edit"):

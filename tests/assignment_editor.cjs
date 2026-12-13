@@ -1,0 +1,26 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {AssignmentEditor,contextDigest}=require('../frontend/bridge/assignment-editor.js');
+const {designDigest}=require('../frontend/bridge/contact-editor.js');
+(async()=>{
+ const input=JSON.parse(fs.readFileSync(0,'utf8')),clone=v=>JSON.parse(JSON.stringify(v));
+ const {design,edit,snapshot,registry}=input,original=JSON.stringify(input),editor=await AssignmentEditor.create(design);
+ const preview=await editor.preview(edit,await designDigest(editor.design),snapshot,registry);
+ assert.deepEqual(editor.design,design);assert.equal(editor.canUndo,false);
+ const changed=clone(snapshot);changed.trees[0].surfaces[0].x_mm+=1;
+ await assert.rejects(editor.approve(preview.proposal_sha256,changed,registry));assert.deepEqual(editor.design,design);
+ await assert.rejects(editor.approve('0'.repeat(64),snapshot,registry));
+ const reversed=clone(registry);reversed.instances.reverse();assert.equal(await contextDigest(snapshot,reversed),await contextDigest(snapshot,registry));
+ const approved=await editor.approve(preview.proposal_sha256,snapshot,reversed);
+ await assert.rejects(editor.approve(preview.proposal_sha256,snapshot,registry));
+ const duplicate={...edit,component_id:'QF2'};
+ await assert.rejects(editor.preview(duplicate,await designDigest(editor.design),snapshot,registry));
+ const restored=await editor.undo(await designDigest(editor.design),snapshot,registry);
+ assert.equal(editor.canUndo,false);assert.equal(JSON.stringify(input),original);
+ const cancelled=await editor.preview(edit,await designDigest(editor.design),snapshot,registry);await editor.cancel();await assert.rejects(editor.approve(cancelled.proposal_sha256,snapshot,registry));
+ const bad=clone(registry);bad.instances[0].surface_name='missing';await assert.rejects(editor.preview(edit,await designDigest(editor.design),snapshot,bad));
+ const leaked=editor.design;leaked.graph.project='Mutation attempt';assert.notEqual(editor.design.graph.project,leaked.graph.project);
+ for(const limit of [0,101,true,1.5])await assert.rejects(AssignmentEditor.create(design,limit));
+ const queue=await AssignmentEditor.create(design);const queued=await Promise.all([queue.preview(edit,await designDigest(design),snapshot,registry),queue.cancel()]);await assert.rejects(queue.approve(queued[0].proposal_sha256,snapshot,registry));
+ console.log(JSON.stringify({context:await contextDigest(snapshot,registry),preview,approved,restored}));
+})().catch(error=>{console.error(error);process.exit(1);});

@@ -31,10 +31,12 @@ globalThis.AdigunElectricalProject={
   if(design||token!==sequence)throw Error('Electrical project changed');
   sequence++;apply(next,new TextEncoder().encode(JSON.stringify(next,null,2)));clearIncompatibleReport();return next;
  },
- commitEdited:async(next,expected)=>{
+ commitEdited:async(next,expected,guard=null)=>{
   const token=sequence,current=design;if(!current)throw Error('No active electrical design');
   const checked=await AdigunElectricalDesign.parseDesign(JSON.stringify(next));
   if(await AdigunContactEditing.designDigest(current)!==expected||token!==sequence)throw Error('Electrical project changed');
+  if(guard&&!(await guard()))throw Error('Native context changed');
+  if(token!==sequence)throw Error('Electrical project changed');
   sequence++;apply(checked,new TextEncoder().encode(JSON.stringify(checked,null,2)));clearIncompatibleReport();
  },
  acceptsReport,
