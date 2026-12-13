@@ -1,6 +1,6 @@
 # Editable populated cabinet lesson
 
-Choose **New project → Populated cabinet example** in an empty Studio. This creates a real native MetalCabinet_500x600 template with its existing mounting plate, door front/back and flange views. It refuses to replace an open panel. A partially failed creation is retained and reported as partial rather than silently discarded or presented as complete.
+Choose **Project → Examples → Populated cabinet example** in an empty Studio. New project contains only empty metal/plastic cabinet templates; it does not load sample parts. This creates a real native MetalCabinet_500x600 template with its existing mounting plate, door front/back and flange views. It refuses to replace an open panel. A partially failed creation is retained and reported as partial rather than silently discarded or presented as complete.
 
 The mounting plate contains three actual DIN rails with endpoint anchors, four native wire ducts, five detailed public breakers and twelve detailed public relays. The door-front view contains one detailed public controller and three selector devices. All six part definitions and the cabinet template come from the already pinned Apache-2.0 public native source; their geometry/source bytes remain unchanged. This arrangement demonstrates editing, not new component-library breadth, electrical compatibility, standards compliance, thermal clearance or hardware suitability.
 
