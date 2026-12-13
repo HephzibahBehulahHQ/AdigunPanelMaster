@@ -1,5 +1,5 @@
 {
-  "scope": "Landing and Studio shell; CAD startup only when explicitly required",
+  "scope": "Core browser checks plus explicitly required real native suites; not complete-product acceptance",
   "viewports": [
     {
       "width": 1280,
@@ -22,7 +22,73 @@
       "passed": true
     }
   ],
-  "passed": true,
+  "passed": false,
+  "core_passed": true,
+  "run_id": "34b586bd-1ed5-4425-989d-5da812595cd0",
+  "acceptance_label": "source",
+  "base_url": "http://127.0.0.1:8765/frontend/",
+  "native_expected": true,
+  "required_native_suites": [
+    "engineering",
+    "editing",
+    "catalogue"
+  ],
+  "source_commit": "6d01b1496e90536be5c2a7bf254b10e856727a21",
+  "required_core_phases": [
+    "shell_native",
+    "bindings_archives",
+    "design_verification"
+  ],
+  "core_phases": [
+    {
+      "name": "shell_native",
+      "entered": true,
+      "completed": true,
+      "passed": true,
+      "run_id": "34b586bd-1ed5-4425-989d-5da812595cd0",
+      "source_commit": "6d01b1496e90536be5c2a7bf254b10e856727a21",
+      "acceptance_label": "source",
+      "base_url": "http://127.0.0.1:8765/frontend/",
+      "budget_seconds": 300,
+      "started_ms": 1797184900155,
+      "entered_at": "2026-12-13T18:01:40.155Z",
+      "elapsed_ms": 93869,
+      "completed_at": "2026-12-13T18:03:14.024Z"
+    },
+    {
+      "name": "bindings_archives",
+      "entered": true,
+      "completed": true,
+      "passed": true,
+      "run_id": "34b586bd-1ed5-4425-989d-5da812595cd0",
+      "source_commit": "6d01b1496e90536be5c2a7bf254b10e856727a21",
+      "acceptance_label": "source",
+      "base_url": "http://127.0.0.1:8765/frontend/",
+      "budget_seconds": 300,
+      "started_ms": 1797184994025,
+      "entered_at": "2026-12-13T18:03:14.025Z",
+      "elapsed_ms": 103871,
+      "completed_at": "2026-12-13T18:04:57.896Z"
+    },
+    {
+      "name": "design_verification",
+      "entered": true,
+      "completed": true,
+      "passed": true,
+      "run_id": "34b586bd-1ed5-4425-989d-5da812595cd0",
+      "source_commit": "6d01b1496e90536be5c2a7bf254b10e856727a21",
+      "acceptance_label": "source",
+      "base_url": "http://127.0.0.1:8765/frontend/",
+      "budget_seconds": 300,
+      "started_ms": 1797185097899,
+      "entered_at": "2026-12-13T18:04:57.899Z",
+      "elapsed_ms": 166280,
+      "completed_at": "2026-12-13T18:07:44.179Z"
+    }
+  ],
+  "core_budget_seconds": 900,
+  "core_phase_budget_seconds": 300,
+  "started_at": "2026-12-13T18:01:40.257Z",
   "native_runtime_initialized": true,
   "visible_project_start": {
     "passed": true,
@@ -99,7 +165,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "ced46535-06d1-4a2a-a92c-7940a45c43f4"
+    "restored_uuid": "c99d4081-f9af-44fe-a650-ddfd45bc8340"
   },
   "native_instance_identity": {
     "passed": true,
@@ -107,7 +173,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "ced46535-06d1-4a2a-a92c-7940a45c43f4",
+        "uuid": "c99d4081-f9af-44fe-a650-ddfd45bc8340",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -155,36 +221,23 @@
     "source_replay": true,
     "authored_and_native_data_preserved": true
   },
-  "source_catalogue": {
-    "source_count": 766,
-    "passed": true,
-    "native_dimensions_and_uuid_archive_preserved": true,
-    "scope": "Dimensioned front envelopes; no electrical model or manufacturer CAD claim"
-  },
-  "visible_engineering_workflow": {
-    "passed": true,
-    "computed_fail_correct_pass_undo": true,
-    "source_linked_exports": true,
-    "native_preservation": true
-  },
-  "native_layout": {
-    "passed": true,
-    "two_point_drawing_and_cancel": true,
-    "real_anchors_and_hierarchy": true,
-    "physical_dimensions_and_uuid_save_reopen": true
-  },
-  "synchronized_connection_view": {
-    "passed": true,
-    "approved_changes_and_undo": true,
-    "svg_and_terminal_inventory": true,
-    "inspection_preserves_data": true
-  },
-  "topology_authoring": {
-    "passed": true,
-    "blank_to_connected": true,
-    "explicit_removal_undo": true,
-    "compiled_connections_verified": true,
-    "zip_roundtrip": true,
-    "native_geometry_and_bytes_preserved": true
+  "finished_at": "2026-12-13T18:07:44.180Z",
+  "elapsed_ms": 364025,
+  "native_workflow_suites": {
+    "engineering": {
+      "suite": "engineering",
+      "passed": false,
+      "status": "failed_or_stale"
+    },
+    "editing": {
+      "suite": "editing",
+      "passed": false,
+      "status": "pending"
+    },
+    "catalogue": {
+      "suite": "catalogue",
+      "passed": false,
+      "status": "pending"
+    }
   }
 }
