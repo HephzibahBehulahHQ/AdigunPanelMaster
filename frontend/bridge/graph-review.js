@@ -13,12 +13,12 @@ function citation(value){exact(value,['document','clause','locator']);Object.val
 function surface(value){exact(value,['id','name','x_mm','y_mm','width_mm','height_mm','rotation_deg']);text(value.id,256);text(value.name);for(const field of ['x_mm','y_mm','rotation_deg'])number(value[field]);number(value.width_mm,true);number(value.height_mm,true);}
 function validateReport(value){
  exact(value,['format','graph_sha256','snapshot_sha256','units','bindings','unbound_components','unbound_instance_uuids','surfaces_without_instance_ids','scope']);
- requireValue(value.format==='adigun-native-binding-report-v2'&&value.units==='mm'&&HASH.test(value.graph_sha256)&&HASH.test(value.snapshot_sha256));text(value.scope);
+ requireValue(value.format==='adigun-native-binding-report-v2'&&value.units==='mm'&&typeof value.graph_sha256==='string'&&typeof value.snapshot_sha256==='string'&&HASH.test(value.graph_sha256)&&HASH.test(value.snapshot_sha256));text(value.scope);
  requireValue(Array.isArray(value.bindings)&&value.bindings.length<=4096);
  const ids=new Set(),uuids=new Set();
  for(const row of value.bindings){
   exact(row,['component_id','instance_uuid','kind','tree_index','surface','mapping_citation','electrical_citation']);
-  text(row.component_id,256);requireValue(/^[A-Za-z][A-Za-z0-9_-]*$/.test(row.component_id)&&UUID.test(row.instance_uuid)&&kinds.includes(row.kind));
+  text(row.component_id,256);requireValue(/^[A-Za-z][A-Za-z0-9_-]*$/.test(row.component_id)&&typeof row.instance_uuid==='string'&&UUID.test(row.instance_uuid)&&kinds.includes(row.kind));
   index(row.tree_index);surface(row.surface);citation(row.mapping_citation);citation(row.electrical_citation);
   requireValue(!ids.has(row.component_id)&&!uuids.has(row.instance_uuid));ids.add(row.component_id);uuids.add(row.instance_uuid);
  }
@@ -42,7 +42,7 @@ function resolveRows(report,snapshot,registry){
   for(const part of tree.surfaces){surface(part);const key=JSON.stringify([tree.tree_index,part.name]);requireValue(!surfaces.has(key));surfaces.set(key,part);}
  }
  for(const entry of registry.instances){
-  requireValue(entry&&UUID.test(entry.uuid));index(entry.tree_index);text(entry.surface_name);text(entry.catalog_id,256);
+  requireValue(entry&&typeof entry.uuid==='string'&&UUID.test(entry.uuid));index(entry.tree_index);text(entry.surface_name);text(entry.catalog_id,256);
   const key=JSON.stringify([entry.tree_index,entry.surface_name]),part=surfaces.get(key);
   requireValue(!instances.has(entry.uuid)&&!selectors.has(key)&&part&&part.id===entry.catalog_id);
   instances.set(entry.uuid,{...entry,surface:part});selectors.add(key);
