@@ -1,0 +1,17 @@
+# Grouped genuine editor strip
+
+New files only: frontend/bridge/editor-toolstrip.js and .css. Branch feat/editor-toolstrip from root UI2ecd6a4. Shared index/build/layout remain root-owned.
+
+Load CSS after the existing native frame/menu styles. Load JS after native-workspace-menu.js (stable actual #native-icon-row host), native-edit-tools.js and the annotation provider when present. It waits for the real host/API; no stand-alone C shim, fake feature provider or source model is created. Copy both files through the existing builder/publisher manifest.
+
+The strip takes the ACTUAL nodes from AdigunNativeWorkspaceMenus.getQuickTools once and moves them into Drawing/History/Clipboard/Style/Arrange/Zoom/Tools/Help groups. IDs, native listeners and real disabled states remain. #properties/#components/#fit/#graph-review/#close-panels stay ordinary visible toolbar nodes; no extra Help dropdown hides native workflows. Native source/sample/workflow buttons stay visible too. Root should not subsequently flatten these grouped children; first-row primary-shell layout stays independent.
+
+Every target is44px border-box, SVG-only with a named localized title/aria-label; group names are accessible, not long visible labels. All existing tools plus the full edit/drawing set exceed an arbitrary42 count, so horizontal overflow stays exclusively in #native-icon-row; no document/canvas resize or new fixed toolbar is introduced. Root retains its existing row top78px and panel clearance. Tool names are en/de/yo/pcm. Light/dark styles preserve root shell tokens.
+
+Drawing IDs are native-draw-rectangle/ellipse/diamond/line/arrow/text/freehand, each with data-drawing-action. One generic button per data-editor-action undo/redo/copy/cut/paste/delete/duplicate/rotateLeft/rotateRight uses annotation handles(action) first, then native only in appropriate context. Existing remove/rotate nodes are reused with capture dispatch so their old native-only listener cannot delete/rotate an unrelated part while annotations own context. Native global clipboard/history are never claimed; context-disabled controls have honest tooltips. The native fit node is retained and routed through the new native provider when integrated.
+
+Style uses an actual shell-anchored transient RGB editor: native run('tint',{rgb:'#rrggbb'}) versus annotation run('tint',{rgb:[r,g,b]}). No alpha/material-paint/unsupported font controls are invented. Shape/selection/history use actual provider state. Lock toggles native anchor lock versus annotation object lock; reparent chooses an enabled native pair/base action and is disabled in annotation context. Zoom/pan remain native2D provider actions; root owns active3D viewport dispatch. Auxiliary native View/Tools controls preserve their original behavior.
+
+Colour dropdown is fixed-positioned only to escape row clipping, but remains inside its trigger shell; it overlays without reflow and closes on toggle/outside/Escape/selection/mouse-leave grace. It reads actual current stroke/nativeRGB and applies only an explicit user change. Group/node icons are restored after existing locale code rewrites button text, without replacing button identity/listeners.
+
+Proof at first checkpoint: JS syntax and65-entry parity across all4locale tables pass. DOM binding/layout tests are next and will be explicitly fixture-only; they do not establish compiled native C/annotation/pixel/ZIP functionality. Root's actual native_edit_tools/drawing gesture gates remain required before final functional/release claims.
