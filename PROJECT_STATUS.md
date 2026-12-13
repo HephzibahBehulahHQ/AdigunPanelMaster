@@ -2,9 +2,17 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
-## In progress — visible project start and component access
+## Done — visible native project start and components
 
-Owner reported being unable to find components or start a project. Branch fix/visible-project-start prioritizes a visible empty-canvas New project/Open ZIP entry, a labelled Components dock command and a floating chooser for the actual two public native templates and four freely placeable public components. Native DIN/duct tools retain their anchor workflow. Original vendor geometry/source files are unchanged. Local 45-test suite and JavaScript syntax checks pass. Actual-browser tasks now cover visible start, native template creation, all four catalog placements/movement/deletion, replacement protection and chooser bounds without canvas resize at five sizes. Final native/browser CI and deployment are pending; this is not yet a live fix. See docs/STARTING_A_NATIVE_PROJECT.md. The separate assignment engine/CLI remains recoverable in open PR #34 and is not included in this branch. Current public release below is unchanged.
+PR #35 merged at d832251d0613b2a85ebec397ae501aed9eb2c7e6. Candidate 832fab27a65143f0dd085db78ed4a8708b88eca9 passed native/core/source-and-packaged browser run 49083726751 and CodeQL; desktop/phone empty-canvas and chooser captures were visually inspected. All five merged-source release jobs passed in run 49084056924, including actual public creation/placement/editing/save-reopen tasks and normal-TLS SHA-256 readback of all 37 files. Public evidence is retained in docs/evidence/live-browser.
+
+The empty canvas now has a compact floating New project/Open saved ZIP/Components dock. New project also appears in Project and offers the two actual public cabinet templates. Components names four real directly placeable public parts: breaker, relay, green selector and controller. The original C loader creates their native geometry, selects them and preserves physical dimensions; no electrical compatibility, ratings or terminal location is inferred. DIN rails/ducts still use the native anchor workflow. Existing panel work cannot be silently replaced. See docs/STARTING_A_NATIVE_PROJECT.md.
+
+Actual browser tests create the metal-template mounting panel through the visible UI, place/move/delete all four components and verify IDs/positive native dimensions. An attempted replacement preserves the existing panel. The chooser fits five sizes without resizing the canvas; at least 90% of the wide default canvas remains unobstructed. A first candidate's extra start card failed the coverage guard; the passing version replaces the empty dock with compact entry controls. The larger component banks remain unadopted. This does not establish a complete circuit designer or full product acceptance.
+
+## Paused — explicit native assignment foundation
+
+The independent Python/CLI assignment engine remains recoverable in open PR #34 (source 3bfb8046443d2370123e7655ce1bd1ad1efe2a4d, 54 local tests). It was paused to address the owner's inability to start/find components. It is not merged into this release, not exposed in Studio, and must be reconciled with current main and revalidated before merge.
 
 ## Done — synchronized logical connection inspection
 
@@ -28,9 +36,9 @@ The form offers required source fields, non-mutating preview/cancel, explicit pr
 
 ## Done — verified public development preview
 
-Verified application source: 9e5272a02194e1a3568af3fe70e313240dee3473. Publication: 8c088e3b9b271aa8c85a69e05c3249aa557e8fc1. All five jobs in run 49081293612 passed, including actual public browser tasks and normal-TLS SHA-256 readback of all 36 files. Retained public evidence is in docs/evidence/live-browser.
+Verified application source: d832251d0613b2a85ebec397ae501aed9eb2c7e6. Publication: 6e89271ebf628fdea937043a1df672f0cc4e428a. All five jobs in run 49084056924 passed, including actual public browser tasks and normal-TLS SHA-256 readback of all 37 files. Retained public evidence is in docs/evidence/live-browser.
 
-Landing: https://adigunpanelmaster.hephzibahbehulah.com/?v=9e5272a0 . Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=9e5272a0#studio . Documentation commits may follow without changing the published application source. Existing main/root Pages publishing, CNAME adigunpanelmaster.hephzibahbehulah.com and coming-soon availability are preserved. Account, server trial and BOT services remain unconfigured and disabled.
+Landing: https://adigunpanelmaster.hephzibahbehulah.com/?v=d832251d . Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=d832251d#studio . Documentation commits may follow without changing the published application source. Existing main/root Pages publishing, CNAME adigunpanelmaster.hephzibahbehulah.com and coming-soon availability are preserved. Account, server trial and BOT services remain unconfigured and disabled.
 
 PR #24 merged at a97e88d6f016dfcb1f5a889d745b5ec2bab35e32. Its import/export/save/reopen commands are verified on the public release above. Both candidate runs 49069683372 and 49069687542 passed core, actual native and browser jobs for source 1f405263eff7298526656bf17356b880eb448565. CodeQL passed before merge. Candidate captures and reports are in docs/evidence/browser.
 
@@ -58,7 +66,7 @@ Forty-five Python tests pass, including independent Node canonicalization vector
 
 Actual browser tasks cover 2048×1098, 1280×800, 390×844, 667×375 and 320×640, real native resize readiness, floating HUD bounds/non-overlap and wide unobstructed area. Shell/lesson tasks exercise four languages/themes, numerical response, dropdown closure/fit, footer hit targets and no asynchronous canvas shift. Native tasks use original ZIP download/upload, full geometry/anchor equality, real UUID lifecycle and rejected invalid ID restoration. Inspection tasks use actual native selection/move/rename of an intended duplicate, missing references, invalid imports, markup safety, responsive bounds and Escape focus return. Native display precision reflects the actual single-precision model; source values remain unchanged.
 
-PR #24 candidate evidence additionally verifies exact electrical-design export, malformed replacement preservation, incompatible report clearing/rejection, combined save/fresh-tab reopen, original native geometry/UUID equality and native-only stale-data clearing. An independent Python ZIP/JSON reader validates the full design, original native source bytes and all package hashes. The retained candidate restored-project capture was visually inspected before merge; the final public capture was also inspected. The merged-source public tasks repeat the full authored-design/native-only and approved-contact workflow; all 36 files pass normal-TLS readback. These checks establish the tested development scope, not full product or owner visual acceptance.
+PR #24 candidate evidence additionally verifies exact electrical-design export, malformed replacement preservation, incompatible report clearing/rejection, combined save/fresh-tab reopen, original native geometry/UUID equality and native-only stale-data clearing. An independent Python ZIP/JSON reader validates the full design, original native source bytes and all package hashes. The retained candidate restored-project capture was visually inspected before merge; the final public capture was also inspected. The merged-source public tasks repeat the full authored-design/native-only and approved-contact workflow; all 37 files pass normal-TLS readback. These checks establish the tested development scope, not full product or owner visual acceptance.
 
 ## Pending and next
 

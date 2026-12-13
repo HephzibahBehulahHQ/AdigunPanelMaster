@@ -24,6 +24,47 @@
   ],
   "passed": true,
   "native_runtime_initialized": true,
+  "visible_project_start": {
+    "passed": true,
+    "actual_placements": [
+      {
+        "id": "Breaker2P",
+        "name": "Breaker2P",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 0
+      },
+      {
+        "id": "Relay",
+        "name": "Relay",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 30,
+        "height_mm": 72,
+        "rotation_deg": 0
+      },
+      {
+        "id": "GreenSelectorWCollar_22mm",
+        "name": "GreenSelectorWCollar_22mm",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 28.5,
+        "height_mm": 43.8656005859375,
+        "rotation_deg": 0
+      },
+      {
+        "id": "Controller_96x96mm",
+        "name": "Controller_96x96mm",
+        "x_mm": 0,
+        "y_mm": 0,
+        "width_mm": 96,
+        "height_mm": 96.00000762939453,
+        "rotation_deg": 0
+      }
+    ]
+  },
   "native_example_geometry": [
     {
       "width_mm": 450,
@@ -58,7 +99,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "ae03b856-6fdc-4259-9a7e-b8a5f7d76679"
+    "restored_uuid": "f248d4b0-e4c7-4376-91f0-9b62dfb27fbe"
   },
   "native_instance_identity": {
     "passed": true,
@@ -66,7 +107,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "ae03b856-6fdc-4259-9a7e-b8a5f7d76679",
+        "uuid": "f248d4b0-e4c7-4376-91f0-9b62dfb27fbe",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
