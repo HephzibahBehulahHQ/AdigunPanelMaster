@@ -6,7 +6,11 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 PR #50 source8e460ab36d8bf51f9357e1bf3d91761f8b104b38 passed all five release jobs49119601935; independent normal-TLS readback verified all60files. New project starts empty; Examples is separate.
 
-The owner prioritized visible File/View/Help and complete native panel entry points. Scoped fix/native-workspace-menus adds compact shell-anchored View/Help menus, File labelling, original native Inspector/Properties, Components, Extensibles, Tree List, Anchor List and Surface Tree commands, plus a direct anchor rail button and four-language workspace guide. All six commands use the original pm_show_panel API; geometry/data and existing controls remain intact. Drawings/3D entries are visibly unavailable until their actual modules are integrated. Syntax passes; actual-engine interaction/responsive proof and PR/release checks remain pending. This is not a full-video completion claim.
+The owner specifies named File/Edit/View/Project/Components/Tools/Help in the upper product row, a separate icon-only editing row, left component library and live selected-component Inspector on the right. Scoped fix/native-workspace-menus now implements the two-row menu/tool layout and native panel entry points without changing original native geometry/UUIDs/callbacks. Actual compiled8e/f6 source overlays passed16locale/viewport cases plus8light/dark cases; published-candidate proof remains pending. Left persistent native palette/right auto-Inspector are separately being implemented using original native callbacks; not yet released. The toolbar is being expanded with real editing/format/arrangement/zoom actions.
+
+The WAGO records are dimensioned envelopes, not detailed device models. They have been removed from the primary Components picker in this candidate and relabelled size-reference data. Original records, saved model files and archive compatibility are retained; they are not counted as detailed working components.
+
+Browser adapter changes remove all three pinned SDK WindowShouldClose calls from the derived web origami source: the web function always returnsfalse but yields12ms through Asyncify, which can discard pointer transitions before the next native update. Vendor source stays unchanged; exact guarded adapter and compiled native pointer checks are required. No current check/release has been cancelled by this increment.
 
 ## Active integration and division of labour
 
