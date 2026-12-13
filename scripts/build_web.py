@@ -36,9 +36,9 @@ loop = main[loop_start:loop_end]
 if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderFrame()) break;') != 1:
     raise SystemExit('Upstream frame adapter anchors changed')
 body = loop[loop.index('{')+1:loop.rindex('}')]
-body = body.replace('if (OG_UpdateFrame()) break;', 'pm_wide_view_tick(); if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+body = body.replace('if (OG_UpdateFrame()) break;', 'pm_wide_view_tick(); pm_native_panels_tick(); if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
-main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
+main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nextern void pm_native_panels_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
@@ -66,6 +66,10 @@ for filename, expected in [('loader.c', 2), ('sidepanel.c', 3)]:
     code=code.replace(resource_prefix, '"/panelmaster/data/%s",')
     if filename=='sidepanel.c':
         code+='\nvoid AdigunSidePanelTab(int tab){if(tab>=0 && tab<3)activeTab=tab;}\n'
+        for anchor in ['static void ComponentsUpdate(OG_Viewport *v){','static void ComponentsRenderOverlay(OG_Viewport *v){','void Inspector(OG_Viewport *v, mu_Context *ctx){','static void Update(OG_Viewport *v){']:
+            if code.count(anchor)!=1:raise SystemExit('Upstream persistent panel callback anchor changed: '+anchor)
+        code=code.replace('static void Update(OG_Viewport *v){','static void Update(OG_Viewport *v){\n    if(v->hidden)return;',1)
+        code+='\n'+(ROOT/'frontend/bridge/native-panels-sidepanel.inc').read_text()
     derived.write_text(code)
     sources[sources.index(str(original))] = str(derived)
 for filename in ['workspace.c','treeview.c']:
@@ -95,7 +99,7 @@ new_draw="""    // Draw canvas, floating editors, then modal/context UI. Input o
     for(int layer=0;layer<3;layer++){
         for(OG_Viewport *v=OG.viewports.head;v!=NULL;v=v->next){
             if(v->hidden)continue;
-            int floating=strcmp(v->title, "Workspace_SidePanel")==0 || strcmp(v->title, "Workspace_TreeView")==0;
+            int floating=strcmp(v->title, "Workspace_SidePanel")==0 || strcmp(v->title, "Workspace_TreeView")==0||strcmp(v->title,"Adigun_NativePalette")==0||strcmp(v->title,"Adigun_NativeInspector")==0;
             int modal=v->isModal || (v->container && v->container->layout->viewport->isModal) || strcmp(v->title,"ContextMenu")==0;
             int group=modal?2:(floating?1:0);
             if(group==layer)DrawViewport(v);
@@ -109,6 +113,10 @@ close_anchor='    return WindowShouldClose();'
 if code.count(close_anchor)!=3:
     raise SystemExit('Upstream browser close-loop adapter anchor changed')
 code=code.replace(close_anchor,'    return false; /* Browser RAF owns lifecycle; no nested Asyncify wait. */')
+fixed_anchor='if (OG_MouseInViewport(v, true, false, false)){'
+if code.count(fixed_anchor)!=1:raise SystemExit('Upstream native fixed-panel movement anchor changed')
+code=code.replace(fixed_anchor,'if (!pm_native_panel_fixed(v) && OG_MouseInViewport(v, true, false, false)){',1)
+code='#include \"origami.h\"\nextern int pm_native_panel_fixed(OG_Viewport*);\n'+code
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
 sources[sources.index(str(original))]=str(derived)
@@ -129,7 +137,7 @@ command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
 command += ['-DOG_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_TITLE_C=(Color){11,25,42,255}','-DOG_CMD_BAR_C=(Color){11,25,42,255}','-DOG_TEXT_C=(Color){225,239,247,255}','-DOG_HIGHLIGHT_C=(Color){34,211,238,255}']
-command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'), str(ROOT/'frontend/bridge/populated-cabinet.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
+command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/native-panels.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'), str(ROOT/'frontend/bridge/populated-cabinet.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
 command += ['-sUSE_GLFW=3', '-sASYNCIFY', '-sALLOW_MEMORY_GROWTH=1', '-sFORCE_FILESYSTEM=1', '-sEXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap"]', '-sEXIT_RUNTIME=0']
 for folder in ['data', 'components', 'titleBlocks']:
     command += ['--preload-file', f'{VENDOR/folder}@/panelmaster/{folder}']
@@ -141,7 +149,7 @@ command += ['--preload-file', f'{catalogue_assets}@/panelmaster/components/catal
 command += ['-o', str(OUT/'engine.js')]
 subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
-for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('native-workspace-menu.js','native-workspace-menu.js'),('native-workspace-menu.css','native-workspace-menu.css'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('panel-coordinator.js','panel-coordinator.js'),('cabinet-views.js','cabinet-views.js')]:
+for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('native-panels.js','native-panels.js'),('native-workspace-menu.js','native-workspace-menu.js'),('native-workspace-menu.css','native-workspace-menu.css'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('panel-coordinator.js','panel-coordinator.js'),('cabinet-views.js','cabinet-views.js')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())

@@ -9,6 +9,7 @@
 extern void Solver(void);
 extern void AdigunSidePanelTab(int tab);
 extern void AdigunTreePanelTab(int tab);
+extern int pm_native_panel_show(int);
 static int configured;
 
 void pm_wide_view_tick(void) {
@@ -66,6 +67,7 @@ void pm_draw_grid(OG_Viewport *v) {
 
 EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
     if(kind<0 || kind>5)return 0;
+    if(kind<2)return pm_native_panel_show(kind);
     const char *name=kind<3?"Workspace_SidePanel":"Workspace_TreeView";
     OG_Viewport *v=OG_GetViewportByName((char *)name);
     if(!v)return 0;
@@ -127,7 +129,8 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"grid_mm",inspectorSettings.gridSpacing);
     Vector2 p=OG_GetMouseViewportPosition(v);cJSON_AddNumberToObject(j,"x_mm",p.x);cJSON_AddNumberToObject(j,"y_mm",p.y);
     OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
-    cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden));
+    OG_Viewport *palette=OG_GetViewportByName("Adigun_NativePalette"),*inspector=OG_GetViewportByName("Adigun_NativeInspector");
+    cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden)||(palette && !palette->hidden)||(inspector && !inspector->hidden));
     out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
 }
 
