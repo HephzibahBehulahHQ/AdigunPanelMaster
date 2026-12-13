@@ -116,6 +116,9 @@ jobs:
       - run: node tests/documents.cjs
         env:
           PANELMASTER_BROWSER: bundled
+      - run: node tests/native_editing_smoke.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
       - run: node tests/browser.cjs
         env:
           PANELMASTER_BROWSER: bundled
@@ -186,6 +189,8 @@ jobs:
             .work/native-reopened-snapshot.json
             .work/source-catalogue-ui-report.json
             .work/source-catalogue-ui.zip
+            .work/*-template_change-*.json
+            .work/*-native_pointer_editing-*.json
             .work/template-change-report.json
             .work/template-change.zip
             .work/native-pointer-failure.json
