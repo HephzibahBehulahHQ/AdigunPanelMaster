@@ -87,7 +87,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
   if(size.width>=1920){const parentArea=await page.locator('.studio-toolbar,.studio-status>span,.studio-status>a').evaluateAll(items=>items.reduce((sum,e)=>{const r=e.getBoundingClientRect();return sum+r.width*r.height;},0));const area=hud.reduce((sum,r)=>sum+r.w*r.h,0)+parentArea;assert.ok(area/(canvas.width*canvas.height)<=.18,'The requested separate menu/tool rows leave at least 82% free of HTML chrome');const primary=await frame.locator('#studio-native-primary').boundingBox(),quick=await frame.locator('body>nav:not(#studio-native-primary)').boundingBox();assert(primary&&quick&&primary.y+primary.height<=quick.y+1,'Named menus and icon tools occupy separate non-overlapping rows');}
   await page.screenshot({path:`.work/browser-native-empty-${size.width}x${size.height}.png`});
 
-  await frame.locator('#start-new').click();
+  await frame.locator('#native-quick-new').click();
   const chooser=await frame.locator('#starter-panel').boundingBox(),canvasBounds=await frame.locator('canvas').boundingBox();
   assert.ok(chooser.x>=canvasBounds.x&&chooser.y>=canvasBounds.y&&chooser.x+chooser.width<=canvasBounds.x+canvasBounds.width+1&&chooser.y+chooser.height<=canvasBounds.y+canvasBounds.height+1,'Project chooser fits native canvas');
   assert.deepEqual(canvasBounds,canvas,'Opening New project never resizes native canvas');
@@ -98,7 +98,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  }
  await page.setViewportSize({width:1280,height:800});
  await frame.locator('body').evaluate(async()=>{for(let i=0;i<120;i++){const c=document.getElementById('canvas').getBoundingClientRect(),v=JSON.parse(Module.ccall('pm_view_json','string',[],[]));if(Math.abs(v.width_px-c.width)<2&&Math.abs(v.height_px-c.height)<2)return;await new Promise(resolve=>requestAnimationFrame(resolve));}throw Error('Desktop native resize did not settle');});
- await frame.locator('#start-new').click();
+ await frame.locator('#native-quick-new').click();
  await frame.locator('#starter-metal').click();
  await frame.locator('#start-card').waitFor({state:'hidden'});
  stage('source part lifecycle');
