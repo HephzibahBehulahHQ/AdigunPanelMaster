@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — synchronized connection inspection
+
+Branch feat/synchronized-connection-view adds a bounded graph-derived connection/terminal projection and safe SVG export. Local 44-test suite passes, including exact compiler-compatible endpoint/terminal coverage, pagination, Unicode ordering, source preservation and markup/empty-graph cases. Studio synchronization/layout and real-browser evidence are pending. It is not merged or deployed; the verified public source below is unchanged. This is logical inspection, not IEC symbols or physical routing.
+
 ## Done — Studio logical topology authoring
 
 PR #29 merged atomic Python/browser topology engines and CLI at 527363e5cbf4901ebf2e200552c1d6c46a9a183e; all five core release jobs passed in run 49076257181. PR #30 merged the Studio forms at e6c0b0dd7ed66a17e94cbf8b13ab84e3d0b035bf; all five release jobs passed in run 49077339960. Candidate source 60eed8ed3c8703f62cb5990d0db38abb1c65aca9 passed actual native/core/source-and-packaged-browser run 49076141165. Final PR run 49076840368 and CodeQL passed before merge. Desktop/portrait/short captures were inspected; final public evidence is retained in docs/evidence/live-browser.
