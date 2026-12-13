@@ -38,6 +38,13 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
  await page.screenshot({path:`.work/browser-lesson-${viewport.width}x${viewport.height}.png`});
  await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
+ // Build metadata becomes ready before the actual C runtime initializes. Wait
+ // for that runtime and its first paints before testing 180ms mouse-leave UI;
+ // synchronous WASM startup must not be mistaken for a stuck dropdown.
+ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
+  const boot=page.frameLocator('#cad');await boot.locator('#status').waitFor({state:'hidden',timeout:90000});
+  await boot.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ }
  const rect=await page.locator('.workspace').boundingBox();assert.ok(rect.height>30,'Workspace has usable height');
  for(const id of ['account','trial','bot']){
    await page.locator(`#${id}`).click();assert.equal(await page.locator(`#${id}-menu`).isVisible(),true);
