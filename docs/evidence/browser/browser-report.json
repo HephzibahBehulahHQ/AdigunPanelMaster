@@ -45,5 +45,19 @@
       "height_mm": 90,
       "surfaces": 1
     }
-  ]
+  ],
+  "native_project_roundtrip": {
+    "passed": true,
+    "files": [
+      "MetalCabinet_500x600.mwt",
+      "Breaker2P.mwc",
+      "project.mwa"
+    ],
+    "part": {
+      "id": "Breaker2P",
+      "x_mm": 25,
+      "y_mm": 40,
+      "rotation_deg": 90
+    }
+  }
 }
