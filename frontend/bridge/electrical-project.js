@@ -25,6 +25,12 @@ try{new MutationObserver(preferences).observe(parent.document.documentElement,{a
 globalThis.AdigunElectricalProject={
  exportBytes:()=>bytes?bytes.slice():null,
  getDesign:()=>design?JSON.parse(JSON.stringify(design)):null,
+ createNew:async(project)=>{
+  const token=sequence;if(design)throw Error('Existing electrical design retained');
+  const next=await AdigunTopologyEditing.createDesign(project);
+  if(design||token!==sequence)throw Error('Electrical project changed');
+  sequence++;apply(next,new TextEncoder().encode(JSON.stringify(next,null,2)));clearIncompatibleReport();return next;
+ },
  commitEdited:async(next,expected)=>{
   const token=sequence,current=design;if(!current)throw Error('No active electrical design');
   const checked=await AdigunElectricalDesign.parseDesign(JSON.stringify(next));

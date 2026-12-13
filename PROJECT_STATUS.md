@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — Studio topology forms
+
+Branch feat/studio-topology-authoring adds closed-by-default floating controls for explicit blank creation, component/terminal declarations, real wire endpoints/PLC tags and explicit removal/unbinding with cited preview/approval/undo. Existing electrical data cannot be silently replaced by blank creation; native geometry is preserved. Local syntax checks and the 42-test suite pass. Real-browser interaction/ZIP evidence and final CI are pending; this is WIP, not merged or deployed. Generic graphical sheets, native assignment authoring and persistent/global history remain pending.
+
 ## In progress — atomic topology authoring
 
 Branch feat/atomic-topology-authoring adds typed, source-cited batches for component/wire/PLC-tag creation and explicit removal/unbinding. Whole-design preview/approval/cancel/undo preserves native data and rejects dangling dependencies rather than silently cascading. Local 42-test suite passes, including blank-project creation, real connected graph compilation, explicit dependent removal, assignment restoration and stale/replayed approval rejection. Matching browser transactions share the existing entity validators; exact Python/JavaScript proposal/approval/undo equality passes, including forward references and explicit unbinding. CLI blank creation and reviewed transactions emit importable designs without rewriting inputs. Studio forms and final remote CI are pending. It is not merged or deployed; the verified public source below is unchanged.
