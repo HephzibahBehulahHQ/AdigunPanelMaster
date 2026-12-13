@@ -1,0 +1,109 @@
+{
+  "format": "adigun-persistent-binding-evidence-v1",
+  "passed": true,
+  "states": {
+    "before": {
+      "component_id": "QF1",
+      "instance_uuid": "7ae1cc8c-00ca-4174-b147-00003850724a",
+      "kind": "breaker",
+      "tree_index": 0,
+      "surface": {
+        "id": "Breaker2P",
+        "name": "Breaker2P",
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 0.0
+      },
+      "mapping_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      },
+      "electrical_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      }
+    },
+    "moved": {
+      "component_id": "QF1",
+      "instance_uuid": "7ae1cc8c-00ca-4174-b147-00003850724a",
+      "kind": "breaker",
+      "tree_index": 0,
+      "surface": {
+        "id": "Breaker2P",
+        "name": "Breaker2P",
+        "x_mm": 25.0,
+        "y_mm": 40.0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 90.0
+      },
+      "mapping_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      },
+      "electrical_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      }
+    },
+    "renamed": {
+      "component_id": "QF1",
+      "instance_uuid": "7ae1cc8c-00ca-4174-b147-00003850724a",
+      "kind": "breaker",
+      "tree_index": 0,
+      "surface": {
+        "id": "Breaker2P",
+        "name": "identity-check",
+        "x_mm": 25.0,
+        "y_mm": 40.0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 90.0
+      },
+      "mapping_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      },
+      "electrical_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      }
+    },
+    "reopened": {
+      "component_id": "QF1",
+      "instance_uuid": "7ae1cc8c-00ca-4174-b147-00003850724a",
+      "kind": "breaker",
+      "tree_index": 0,
+      "surface": {
+        "id": "Breaker2P",
+        "name": "Breaker2P",
+        "x_mm": 25.0,
+        "y_mm": 40.0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 90.0
+      },
+      "mapping_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      },
+      "electrical_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit UUID mapping QF1",
+        "locator": "Actual native identity lifecycle captures; geometry only, no vendor pin/rating claim"
+      }
+    }
+  },
+  "deleted_reference_rejected": true,
+  "cli_verified": true,
+  "scope": "Actual native lifecycle with explicit synthetic electrical tags; no complete-product acceptance"
+}
