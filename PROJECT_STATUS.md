@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — atomic topology authoring
+
+Branch feat/atomic-topology-authoring adds typed, source-cited batches for component/wire/PLC-tag creation and explicit removal/unbinding. Whole-design preview/approval/cancel/undo preserves native data and rejects dangling dependencies rather than silently cascading. Local 40-test suite passes, including blank-project creation, real connected graph compilation, explicit dependent removal, assignment restoration and stale/replayed approval rejection. Browser integration, Studio forms and remote CI are pending. It is not merged or deployed; the verified public source below is unchanged.
+
 ## Done — cited Studio contact editing
 
 PR #26 merged the typed Python contact engine/CLI at 95a9732eec5444ad372bc0f2a17862ae298c2bda. All five release jobs passed in run 49071244009. PR #27 merged the matching browser engine and floating form at ea727f87bcaf618bf361c247a6b4706f759c1e0e; all five merged-source jobs passed in run 49072820312, including actual public browser tasks and normal-TLS readback of all 32 published files. Both final candidate runs 49072456874 and 49072460538 passed core, actual native and browser jobs for source 9311252255cd83810a06d559819455a0dfbd4b99; CodeQL passed before merge. Candidate captures were visually inspected on desktop, portrait and short landscape. The public source below includes this form; final public captures/reports are retained in docs/evidence/live-browser.
