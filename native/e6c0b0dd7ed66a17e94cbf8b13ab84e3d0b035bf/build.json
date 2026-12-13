@@ -1,0 +1,23 @@
+{
+  "kind": "panelmaster-webassembly",
+  "source_commit": "e6c0b0dd7ed66a17e94cbf8b13ab84e3d0b035bf",
+  "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
+  "scope": "Development browser build; not complete service/release acceptance",
+  "files": {
+    "project-package.js": "d4ae1a09eadab48225fb9d80f19a04b7695c47d4cb7456d2f1bdbee6f4629e5d",
+    "frame.js": "2d2fdb109010d405723b14d717d60f62561cc0ad0b2c17d47d87b105ee8f8458",
+    "graph-review.js": "7dbc217043be12f1e291c1a3640b1c39685c077e421367cc51189fef15a0e149",
+    "frame.css": "2b1e5ed499e301363087343ea145603385b26c2ac7881ff8d6bd070d6323b7bc",
+    "engine.js": "06ef51f081754fb2100d0f5b6c06c5df07679bc828fe95358bb75107d6d56730",
+    "contact-editor.js": "30af645fef2ef90605fe127eb871911b8fc099aa4301e585b7aee416296dbe2c",
+    "review-panel.js": "3c05ebfa958d9c61474850329d920c964d85f97d7d344d28aca619e63c9b7a90",
+    "engine.data": "c6b7175eb0d92e3cac3234d3c60422f4fa15128b8d992780e05e2581ba3aceee",
+    "topology-panel.js": "71f3f1bb92e9e4469dca4e638bb2d19776931ec765d937e2b2e3c3ea95a1f6c1",
+    "electrical-project.js": "774374191dc71b720183f0f64e217c29bb798f57456580fefa1126e6ec21780e",
+    "index.html": "4dda490b4df347d035bfc355b9967fd622187167ae9a6f63b9d9910ee2d25dbb",
+    "contact-panel.js": "245f02e8c17dd91ccf5e30a51c0837032d8554adc3870568717e4c1353a58c27",
+    "engine.wasm": "2fea7f630e4f2676d462448a1668a459472680922d0b26430c2ae0af6374452c",
+    "electrical-design.js": "d2cef5896d200a6bf1804bfc243dd01e8bcb7a7f52a0178dc502853e637053e1",
+    "topology-editor.js": "9c8962295b258490c1249f3c91d837e0aefde9fa2c8254ab1222dc338a28bc21"
+  }
+}
