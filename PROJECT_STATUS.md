@@ -28,7 +28,7 @@ Compiler PR #9 merged at 2af6ed0a7e1eecb34006bd02f14201868aa5d753. It produces c
 
 ## Current native identity work
 
-Work branch: feat/native-graph-bindings. Added a strict read-only native snapshot contract and explicit electrical-to-native mappings sealed to both canonical graph and snapshot hashes. Selectors distinguish catalog IDs from unique per-tree instance names. Changes, missing references and duplicate assignments fail rather than silently rematching. This is a source-bound review mapping, not persistent native UUID support or automatic synchronized editing. Local tests and actual browser-snapshot/save/reopen integration are in validation; not merged or deployed.
+Work branch: feat/native-graph-bindings. Added a strict read-only native snapshot contract and explicit electrical-to-native mappings sealed to both canonical graph and snapshot hashes. Selectors distinguish catalog IDs from unique per-tree instance names. Changes, missing references and duplicate assignments fail rather than silently rematching. This is a source-bound review mapping, not persistent native UUID support or automatic synchronized editing. Seventeen local Python tests pass. Actual browser-snapshot/save/reopen integration is in CI validation; not merged or deployed. See docs/NATIVE_BINDINGS.md.
 
 ## Next
 

@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description="AdigunPanel Master deterministic reference runner")
     parser.add_argument("--contact", choices=("NC", "NO"), default="NC")
     parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report"), default="json")
-    parser.add_argument("--graph", type=Path, help="Validated design JSON; supported with --format documents")
+    parser.add_argument("--graph", type=Path, help="Validated design JSON for --format documents or binding-report")
     parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
     parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for --format binding-report")
     parser.add_argument("--binding-file", type=Path, help="Explicit source-bound NativeBindingSet JSON")
