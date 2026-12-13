@@ -128,9 +128,9 @@ EMSCRIPTEN_KEEPALIVE const char *pm_save_project(void) {
     static unsigned sequence = 0;
     static char directory[128];
     char path[160];
-    /* Panel-only packages first: attached documents/images require separate
-       source-file lifecycle tests before enabling their browser packaging. */
-    if (treeListQ == 0 || titleBlocksQ > 0 || mainDocument.pagesQ > 0 || stickers) return NULL;
+    /* Pages/title blocks are validated and saved natively. Image/sticker
+       packaging remains disabled until its binary lifecycle is verified. */
+    if (treeListQ == 0 || stickers) return NULL;
     snprintf(directory, sizeof(directory), "/panelmaster/export_%u", ++sequence);
     if (MakeDirectory(directory) != 0) return NULL;
     snprintf(path, sizeof(path), "%s/project.mwa", directory);
