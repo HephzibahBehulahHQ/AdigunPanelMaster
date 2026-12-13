@@ -79,10 +79,7 @@ def compile_documents(graph: DesignGraph) -> dict[str, bytes]:
     """Compile an immutable validated graph; all output names are fixed or generated."""
     if len(graph.components) > 4096 or len(graph.wires) > 8192 or sum(len(c.terminals) for c in graph.components) > 32768:
         raise ValueError("Document compilation exceeds the bounded graph budget")
-    canonical = graph.model_dump(mode="json")
-    for key in ("components", "wires", "plc_tags"):
-        canonical[key].sort(key=lambda value: value["id"])
-    encoded = (json.dumps(canonical, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    encoded = graph.canonical_bytes()
     digest = hashlib.sha256(encoded).hexdigest()
     links = {}
     for wire in graph.wires:
