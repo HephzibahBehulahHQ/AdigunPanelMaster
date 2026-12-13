@@ -3,6 +3,7 @@
 (function(root){
 'use strict';
 const LIMIT=16*1024*1024,MAX_FILES=1024,encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+const MAX_ZIP_BYTES=LIMIT+MAX_FILES*(76+2*100)+22;
 const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',DESIGN_FILE='adigun-electrical-design.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
@@ -19,7 +20,7 @@ function pack(files){
 }
 function unpack(input){
  const bytes=input instanceof Uint8Array?input:new Uint8Array(input);
- if(bytes.length<22||bytes.length>LIMIT+32768)throw Error('Invalid package size');
+ if(bytes.length<22||bytes.length>MAX_ZIP_BYTES)throw Error('Invalid package size');
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),u16=o=>v.getUint16(o,true),u32=o=>v.getUint32(o,true),end=bytes.length-22;
  if(u32(end)!==0x06054b50||u16(end+4)||u16(end+6)||u16(end+20))throw Error('Unsupported ZIP container');
  const count=u16(end+10),directory=u32(end+16),size=u32(end+12);
@@ -126,5 +127,5 @@ async function sealIdentities(files,registry){
  output.set(ID_FILE,encoder.encode(JSON.stringify({version:1,kind:'adigun-native-identities',native_files_sha256:hashes,instances:registry.instances})));
  await verify(output);return output;
 }
-const api={pack,unpack,validate,verify,sealIdentities,crc32,ID_FILE,REPORT_FILE,DESIGN_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
+const api={pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,ID_FILE,REPORT_FILE,DESIGN_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
 })(globalThis);

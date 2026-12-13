@@ -175,6 +175,7 @@ jobs:
           name: panelmaster-browser-candidate
           include-hidden-files: true
           path: |
+            frontend/native/
             .work/site/
             .work/browser-*.png
             .work/browser-report.json

@@ -39,13 +39,20 @@ action('open-project',()=>{if(call('pm_has_work'))throw Error('Current drawing r
 $('open-file').addEventListener('change',async()=>{
  const file=$('open-file').files[0];if(!file)return;
  try{
-  if(file.size>16*1024*1024+32768)throw Error('Native package exceeds 16 MiB');
+  if(file.size>AdigunNativePackage.MAX_ZIP_BYTES)throw Error('Native package exceeds 16 MiB');
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
   for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
-  if(validated.identities&&!call('pm_restore_instance_ids','number',['string'],[JSON.stringify(validated.identities)]))throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
+  if(validated.identities){
+   const path='/panelmaster/.adigun-identities-restore.json',raw=new TextEncoder().encode(JSON.stringify(validated.identities));
+   if(raw.length>2*1024*1024)throw Error('Instance identity metadata exceeds 2 MiB');
+   let restored=false;
+   try{Module.FS.writeFile(path,raw);restored=!!call('pm_restore_instance_ids_from_file');}
+   finally{if(Module.FS.analyzePath(path).exists)Module.FS.unlink(path);}
+   if(!restored)throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
+  }
   await AdigunElectricalProject.restoreBytes(validated.files.get(AdigunNativePackage.DESIGN_FILE)||null);
   AdigunBindingInspection.restoreBytes(validated.files.get(AdigunNativePackage.REPORT_FILE)||null);
   status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':'')+(validated.design?' · electrical design restored':''));
