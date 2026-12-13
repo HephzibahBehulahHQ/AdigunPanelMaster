@@ -6,6 +6,7 @@
 #include "main.h"
 #include "workspace.h"
 #include "cJSON.h"
+extern void Solver(void);
 extern void AdigunSidePanelTab(int tab);
 extern void AdigunTreePanelTab(int tab);
 static int configured;
@@ -67,12 +68,12 @@ EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
     const char *headers[]={"Properties","Components","DIN rails and ducts","Project trees","Anchors","Component hierarchy"};
     OG_SetHeader(v,(char*)headers[kind]);
     int w=GetScreenWidth(),h=GetScreenHeight();
-    int pw=w<420?w-112:280; if(pw<140)pw=140;
-    int top=h<420?70:168,bottom=h<420?16:88;
+    int pw=w<420?w-144:280; if(pw<140)pw=140;
+    int top=h<420?70:168,bottom=h<420?64:128;
     int ph=h-top-bottom;if(ph>400)ph=400;if(ph<60)ph=60;
     OG_ResizeViewport(v,pw,ph);
     Vector2 mouse=GetMousePosition();
-    v->pos=(Vector2){fmaxf(56,fminf(w-pw-56,mouse.x+12)),fmaxf(top,fminf(h-ph-bottom,mouse.y+12))};
+    v->pos=(Vector2){fmaxf(72,fminf(w-pw-72,mouse.x+12)),fmaxf(top,fminf(h-ph-bottom,mouse.y+12))};
     OG_OpenViewportByName((char*)name);
     return 1;
 }
@@ -83,7 +84,7 @@ EMSCRIPTEN_KEEPALIVE void pm_toggle_grid(void){inspectorSettings.enableGrid=!ins
 EMSCRIPTEN_KEEPALIVE int pm_rotate_selected(void){
     if(!activeTree || !activeTree->surfaceSelection[0])return 0;
     Surface *part=activeTree->surfaceSelection[0];if(part==&activeTree->baseSurface)return 0;
-    SetSurfaceGlobalRotation(part,part->globalRotation+90);return 1;
+    SetSurfaceGlobalRotation(part,part->globalRotation+90);Solver();return 1;
 }
 EMSCRIPTEN_KEEPALIVE int pm_fit_view(void){
     OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v || !activeTree)return 0;

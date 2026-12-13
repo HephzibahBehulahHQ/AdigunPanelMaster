@@ -56,7 +56,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
- const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
+ const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:500,y:250}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  async function nativeAction(target,id){
   const before=await target.locator('canvas').boundingBox();
   await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
@@ -80,6 +80,13 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  }
  await page.setViewportSize({width:1280,height:800});
  await nativeAction(frame,'example');
+ const cameraBeforePanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
+ await frame.locator('#properties').click();
+ const cameraWithPanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
+ assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(cameraWithPanel.panels_open,true);
+ await page.screenshot({path:'.work/browser-native-properties.png'});
+ await frame.locator('#close-panels').click();
+
  const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.equal(native.units,'mm');assert.equal(native.library_loaded,true,'Real native component library loaded');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
  const [download]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'snapshot')]);
