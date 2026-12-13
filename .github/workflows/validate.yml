@@ -120,6 +120,7 @@ jobs:
         env:
           PANELMASTER_BROWSER: bundled
       - run: node tests/document_smoke.cjs
+      - run: node tests/document_smoke.cjs webkit
         env:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: "1"
