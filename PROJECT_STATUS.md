@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — explicit native assignment engine
+
+Branch feat/explicit-native-assignment adds a Python-only source-cited assignment editor. It previews explicit graph-component/native-UUID bindings or removals, requires exact approval against both the full electrical design and current geometry/identity context, and supports bounded undo. Same-catalog copies never substitute for missing UUIDs. Native movement/rename/replacement between preview and approval rejects the stale proposal; undo cannot restore missing parts. Local 52-test suite passes, including assignment atomicity, conflict/stale/token/history guards and unchanged geometry/electrical source. This engine is not exposed in Studio or CLI yet, is not merged/live, and supplies no rating, terminal-placement or compatibility inference. The public release below is unchanged.
+
 ## Done — synchronized logical connection inspection
 
 PR #32 merged at 9e5272a02194e1a3568af3fe70e313240dee3473. Candidate source 92951fb8a90b91ff5629b30d5886df3a80186088 passed core, actual native and source/packaged browser run 49080737579; subsequent head changes contain only captured evidence. CodeQL passed before merge. The evidence-only PR workflow requested approval; it was not represented as a passing run. All five merged-source release jobs passed in run 49081293612, including actual public browser tasks and normal-TLS SHA-256 readback of all 36 published files. Desktop and phone captures were visually inspected.
