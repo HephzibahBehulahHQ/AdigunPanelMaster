@@ -21,7 +21,7 @@ function size(){const svg=$('connections-graphic').querySelector('svg');if(!svg)
 function details(){const wire=model?.wires.find(w=>w.id===selected);$('connections-details').textContent=wire?JSON.stringify({wire,plc_tags:model.graph.plc_tags.filter(tag=>tag.wire_id===wire.id),source_component:model.graph.components.find(c=>c.id===wire.source.component),destination_component:model.graph.components.find(c=>c.id===wire.destination.component)},null,2):t().unselected;}
 function selectWire(id){if(!model?.wires.some(w=>w.id===id))return;selected=id;for(const row of $('connections-graphic').querySelectorAll('[data-wire-id]')){row.setAttribute('aria-pressed',String(row.getAttribute('data-wire-id')===id));row.classList.toggle('connection-selected',row.getAttribute('data-wire-id')===id);}details();}
 function render(){
- const graphic=$('connections-graphic'),active=document.activeElement,focusedId=graphic.contains(active)?active.closest('[data-wire-id]')?.getAttribute('data-wire-id'):null;graphic.replaceChildren();error=false;
+ const graphic=$('connections-graphic'),active=document.activeElement,focusedId=document.hasFocus()&&graphic.contains(active)?active.closest('[data-wire-id]')?.getAttribute('data-wire-id'):null;graphic.replaceChildren();error=false;
  $('connections-mode').setAttribute('aria-pressed',String(mode==='connections'));$('connections-terminals').setAttribute('aria-pressed',String(mode==='terminals'));
  const pages=model?(mode==='connections'?model.pages:Math.max(1,Math.ceil(model.terminals.length/24))):1;page=Math.min(page,pages-1);
  $('connections-previous').disabled=!model||page===0;$('connections-next').disabled=!model||page>=pages-1;$('connections-page').textContent=`${t().page} ${page+1} / ${pages}`;
