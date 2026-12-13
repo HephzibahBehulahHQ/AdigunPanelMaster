@@ -131,6 +131,13 @@ if section.count('mainDocument.selectedPage->frame.')!=8:raise SystemExit('Upstr
 code=code[:a]+section.replace('mainDocument.selectedPage->frame.','p->frame.')+code[b:]
 derived=ROOT/'.work/web_documentation.c';derived.write_text(code)
 sources[sources.index(str(original))]=str(derived)
+# Retain measured native input/callback evidence when interaction acceptance fails.
+original=VENDOR/'src/documenteditor.c';code=original.read_text()
+input_anchor='static void CanvasUpdate(OG_Viewport *v){'
+if code.count(input_anchor)!=1:raise SystemExit('Upstream document input trace anchor changed')
+code='extern void pm_document_input_tick(int,int,int);\n'+code.replace(input_anchor,input_anchor+'\n    pm_document_input_tick(IsMouseButtonPressed(MOUSE_LEFT_BUTTON),OG_IsMouseButtonPressed(v,MOUSE_LEFT_BUTTON),currentState);')
+derived=ROOT/'.work/web_documenteditor.c';derived.write_text(code)
+sources[sources.index(str(original))]=str(derived)
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
