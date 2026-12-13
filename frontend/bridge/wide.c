@@ -67,7 +67,7 @@ void pm_draw_grid(OG_Viewport *v) {
 
 EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
     if(kind<0 || kind>5)return 0;
-    if(kind<2)return pm_native_panel_show(kind);
+    return pm_native_panel_show(kind);
     const char *name=kind<3?"Workspace_SidePanel":"Workspace_TreeView";
     OG_Viewport *v=OG_GetViewportByName((char *)name);
     if(!v)return 0;
