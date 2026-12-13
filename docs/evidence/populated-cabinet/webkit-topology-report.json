@@ -1,0 +1,22 @@
+{
+  "source": "519387efc2811f39f8d651fea43e2a66d50e5a1d",
+  "engine": "webkit",
+  "scope": "Real topology edits, synchronized SVG/terminals, four languages/themes, native geometry and archive reopen",
+  "passed": true,
+  "scopedVerification": {
+    "pythonReceiptsAndCsvEqual": true,
+    "sourceReplay": true,
+    "sourcePreserved": true
+  },
+  "sourceCatalogue": {
+    "sourceCount": 766,
+    "nativeBoundsAndArchivePreserved": true
+  },
+  "visibleEngineeringWorkflow": {
+    "computedFailCorrectPassUndo": true,
+    "sourceExports": true,
+    "nativePreserved": true
+  },
+  "errors": [],
+  "messages": []
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Original detailed public parts, real native anchors/rail hierarchy and door placement, mm geometry and UUID ZIP/fresh reopen. Instructional layout; no electrical, thermal, hardware-fit or full-video parity approval.",
+  "passed": true,
+  "initial_instances": 28,
+  "instances": 29,
+  "duplicated_parts": 1,
+  "rail_group_follows_anchor_edit": true,
+  "arranged_children_fit_rail": true,
+  "rails": 3,
+  "ducts": 4,
+  "door_parts": 4
+}

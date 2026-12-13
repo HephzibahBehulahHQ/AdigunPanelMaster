@@ -1,0 +1,10 @@
+{
+  "source_commit": "519387efc2811f39f8d651fea43e2a66d50e5a1d",
+  "workflow_run": 49111712926,
+  "artifact_id": 16676175315,
+  "phase": "Passing candidate; not a merged/deployed release or full-video acceptance",
+  "native_archive_sha256": "0788d42b9676c0970478e04679b09f847a572f060b8781c1a959882f3c0352f5",
+  "native_archive_bytes": 519213,
+  "scope": "Original detailed public parts, real native anchors/rail hierarchy and door placement, mm geometry and UUID ZIP/fresh reopen. Instructional layout; no electrical, thermal, hardware-fit or full-video parity approval.",
+  "passed": true
+}
