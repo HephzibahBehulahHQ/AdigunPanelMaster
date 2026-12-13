@@ -41,7 +41,8 @@ static cJSON *preflight(cJSON *target){
   if(!row){
    int work=t->surfacesQ!=1||t->anchorsQ!=4||t->annotations||strcmp(t->baseSurface.name,t->baseSurface.id)||t->baseSurface.skin.label.text[0];
    for(Anchor *a=t->anchors;a;a=a->next)if(!(a->opts&ANCHOR_OPT_FIXED_BY_ENGINE)||a->constraint!=ANCHOR_CONSTRAINT_NONE||a->refA||a->refB||a->refSurface)work=1;
-   if(work)problem(issues,"removed_view_contains_work",t->baseSurface.id);continue;
+   if(work)problem(issues,"removed_view_contains_work",t->baseSurface.id);
+   continue;
   }
   double w=cJSON_GetObjectItem(row,"width")->valuedouble,h=cJSON_GetObjectItem(row,"height")->valuedouble;
   if(!(w>0&&h>0&&isfinite(w)&&isfinite(h)))problem(issues,"invalid_dimensions",t->baseSurface.id);
