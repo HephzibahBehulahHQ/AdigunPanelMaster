@@ -50,10 +50,15 @@
     "passed": true,
     "prior_inspection_cleared": true
   },
+  "project_electrical_design_roundtrip": {
+    "passed": true,
+    "authored_bytes_preserved": true,
+    "native_only_clears_prior_design": true
+  },
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "5acff1f2-b8f0-4158-b662-c62346fc9812"
+    "restored_uuid": "01caf469-ca7d-4b97-8a7d-e2e2cd0ed2c6"
   },
   "native_instance_identity": {
     "passed": true,
@@ -61,7 +66,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "5acff1f2-b8f0-4158-b662-c62346fc9812",
+        "uuid": "01caf469-ca7d-4b97-8a7d-e2e2cd0ed2c6",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -74,6 +79,7 @@
       "MetalCabinet_500x600.mwt",
       "Breaker2P.mwc",
       "project.mwa",
+      "adigun-electrical-design.json",
       "adigun-binding-report.json",
       "adigun-identities.json"
     ],
