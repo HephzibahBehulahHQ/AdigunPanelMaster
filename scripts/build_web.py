@@ -27,6 +27,17 @@ resource_line = 'sprintf(componentsLibrariePath, "%s%s/data/component_library.mw
 if main.count(resource_line) != 1:
     raise SystemExit('Upstream component-library adapter anchor changed')
 main = main.replace(resource_line, 'snprintf(componentsLibrariePath, sizeof(componentsLibrariePath), "/panelmaster/data/component_library.mwl");')
+# Desktop owns its blocking loop. In a browser the original frame body must
+# yield to the event loop; Emscripten invokes it once per animation frame.
+loop_start = main.index('    while (true) {')
+loop_end = main.index('    OG_Free();', loop_start)
+loop = main[loop_start:loop_end]
+if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderFrame()) break;') != 1:
+    raise SystemExit('Upstream frame adapter anchors changed')
+body = loop[loop.index('{')+1:loop.rindex('}')]
+body = body.replace('if (OG_UpdateFrame()) break;', 'if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
+main = main.replace('int main(int argc, char **argv){', 'static void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
