@@ -12,6 +12,8 @@ The owner rejected generic/placeholder components and requested our library use 
 
 Current root candidate branch feat/native-document-model-integration combines cabinet, strict document/PDF storage, clear-rights detailed source models and native inventory. Local72Python tests plus native ZIP/document/inventory Node contracts pass. Original agent branches/local commits and all proof are preserved. Native document viewport/hover-focus recovery and combined compiled Studio/3D acceptance remain gated. CLI API token expired; connected GitHub reads and normal git transport remain usable, so no user credential request is needed.
 
+The next local integration adds strict corresponding-source transport for future GPL model admission: exact native/identity/notice/source hashes, deduplicated bounded opaque archives, project ZIP guards and native-only stale-data clearing. Local schema and sealed ZIP tests pass, including the real preserved CCM300 source candidate transport. No GPL candidate is runtime-admitted; compiled browser/save/reopen and inspector downloads remain pending. See docs/MODEL_SOURCE_ARCHIVE.md.
+
 ## Active integration and division of labour
 
 The owner reaffirmed the complete VIDEO_REFERENCE_REVIEW.md and OWNER_BUILD_PROMPT.md scope and explicitly requested division of labour. No reduction to terminal outlines or a similar-looking interface is authorized. Root coordinates integration/release on feat/video-workflow-integration. The first coordinator candidate failed the existing wide paired-connection inspector test; its source is retained and a compatibility correction is under validation, without weakening that assertion; separate recoverable worktrees/branches isolate the following unfinished increments.

@@ -1,8 +1,10 @@
 # Model-source transport foundation
 
 `frontend/bridge/model-source-storage.js` implements a strict optional source
-companion contract. It is not yet connected to project ZIP loading/saving or
-runtime placement, and does not admit the industrial research models.
+companion contract. Project ZIP save/reopen now calls it, excludes it from native
+filesystem input and clears stale metadata on native-only restore. Local archive
+tests pass; compiled browser acceptance remains pending. It does not admit the
+industrial research models or provide placement/source downloads yet.
 
 The companion binds each source-derived native definition's exact bytes,
 RFC 8785-compatible JSON identity material, catalogue identity, GPL notice and
@@ -21,8 +23,9 @@ identity material, NOTICE and source ZIP passed: candidate
 141979 companion bytes. These sizes establish transport only, not compiled
 native placement, project reopening or device authenticity.
 
-Next integration must retain existing ZIP CRC/path/16 MiB/1024-entry limits,
-exclude this companion from the native filesystem, preserve source bytes across
-fresh reopening and reject missing obligations before producing a saved ZIP.
-Native-only projects must clear previous source metadata. The model inspector
-must expose actual source/licence downloads before GPL candidates are enabled.
+The connected archive guards retain existing ZIP CRC/path/16 MiB/1024-entry
+limits and reject missing obligations before a saved ZIP is produced. Transport
+tests seal, package, unpack and verify original native and companion bytes;
+failed replacements retain prior metadata. Actual compiled fresh-tab reopening
+and model inspector source/licence downloads remain required before GPL
+candidates can be enabled.

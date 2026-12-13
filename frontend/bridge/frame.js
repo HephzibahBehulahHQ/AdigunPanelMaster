@@ -31,6 +31,7 @@ action('save-project',async()=>{
  const report=AdigunBindingInspection.exportBytes();if(report)files.set(AdigunNativePackage.REPORT_FILE,report);
  // Use the same guards before export and import, so an unsupported project is
  // never presented as a successfully restorable package.
+ const modelSources=await AdigunModelSources.exportBytes(files);if(modelSources)files.set(AdigunModelSources.FILE,modelSources);
  const registry=JSON.parse(call('pm_instance_ids','string'));
  const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
  download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':'')+(design?' + electrical design':''));
@@ -43,7 +44,7 @@ $('open-file').addEventListener('change',async()=>{
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunModelSources.FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities){
    const path='/panelmaster/.adigun-identities-restore.json',raw=new TextEncoder().encode(JSON.stringify(validated.identities));
@@ -53,6 +54,7 @@ $('open-file').addEventListener('change',async()=>{
    finally{if(Module.FS.analyzePath(path).exists)Module.FS.unlink(path);}
    if(!restored)throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
   }
+  await AdigunModelSources.restoreBytes(validated.files.get(AdigunModelSources.FILE)||null,validated.files);
   await AdigunElectricalProject.restoreBytes(validated.files.get(AdigunNativePackage.DESIGN_FILE)||null);
   AdigunBindingInspection.restoreBytes(validated.files.get(AdigunNativePackage.REPORT_FILE)||null);
   status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':'')+(validated.design?' · electrical design restored':''));

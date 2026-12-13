@@ -52,5 +52,13 @@ async function verify(input,nativeFiles){
  return value;
 }
 async function encode(value,nativeFiles){const bytes=encoder.encode(JSON.stringify(value));await verify(bytes,nativeFiles);return bytes;}
-const api={FILE,MAX_JSON,MAX_ARCHIVES,parse,verify,encode,canonical};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
+let current=null;
+async function restoreBytes(input,nativeFiles){const next=input===null?null:await verify(input,nativeFiles);current=next===null?null:JSON.parse(JSON.stringify(next));}
+async function exportBytes(nativeFiles){
+ if(current===null)return null;
+ const required=new Set();for(const[name,data]of nativeFiles)if(name.endsWith('.mwc')){const v=JSON.parse(decoder.decode(data));if(v.adigun_detailed_source?.corresponding_source_bundle?.requires_project_export_companion===true)required.add(v.id);}
+ const models=current.models.filter(m=>required.has(m.catalog_id));if(!models.length)return null;
+ const used=new Set(models.map(m=>m.bundle_sha256)),value={...current,models,bundles:current.bundles.filter(b=>used.has(b.sha256))};return encode(value,nativeFiles);
+}
+const api={FILE,MAX_JSON,MAX_ARCHIVES,parse,verify,encode,canonical,restoreBytes,exportBytes};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
 })(globalThis);
