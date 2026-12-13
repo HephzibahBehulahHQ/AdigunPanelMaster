@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — owner-requested MultiEditor workspace arrangement
+
+Scoped fix/organise-studio-tools builds on the visual-preview increment: bottom empty-project dock, left native/source component chooser, right native inspector retained, duplicate New/Open/sample shortcuts removed, and actual native copy/delete/5 mm horizontal movement added to the top toolbar. This follows the inspected independent MultiEditor layout without importing its runtime. Focused Chromium overlay tests place all four real native parts, check left positioning, duplicate/delete with instance counts and verify exact ±5 mm movement. Visual review caught a coordinate-display overlap; catalogue bottom bounds now reserve that HUD space. Full responsive and exact-source release gates remain pending. Not merged or live.
+
 ## In progress — exact native visual component previews
 
 Scoped fix/visual-native-component-chooser adds detailed linework previews and native millimetre dimensions to the existing four directly placeable component choices. Every preview is generated from the same original Apache-2.0 .mwc geometry used by pm_place_catalog, with source hashes and exact line counts; no placeholder artwork, manufacturer claims or solver changes. Existing placement and save formats remain unchanged. Two geometry/provenance/packaging checks and JavaScript syntax pass locally. Actual browser checks and release gates are pending; nothing from this increment is yet merged or live. Broader categories, right-side inspector and synchronised 3D remain unfinished.
