@@ -107,6 +107,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/document_package.cjs
+      - run: node tests/model_source_storage.cjs
       - run: node tests/native_inventory.cjs
       - run: node tests/native_package.cjs
       - run: node tests/graph_review.cjs
