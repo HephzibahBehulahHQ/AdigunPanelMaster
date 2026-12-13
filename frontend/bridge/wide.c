@@ -103,7 +103,19 @@ EMSCRIPTEN_KEEPALIVE int pm_fit_view(void){
     OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v || !activeTree)return 0;
     float w=activeTree->baseSurface.size.x,h=activeTree->baseSurface.size.y;
     if(w<=0 || h<=0)return 0;
-    float zx=(v->size.width-120)/w,zy=(-v->size.height-264)/h;
+    float width=v->size.width,height=-v->size.height;
+    if(width>=700 && height>=420) {
+        /* Fit within the actual desktop HUD clearance, without resizing the
+           canvas or changing native millimetres. Keep the lower dock clear. */
+        float left=72,right=width-72,top=168,bottom=height-128;
+        float zoom=fminf((right-left)/w,(bottom-top)/h);
+        if(zoom<0.02f)zoom=0.02f;if(zoom>6)zoom=6;
+        v->camera.zoom=zoom;
+        v->camera.target=(Vector2){(v->camera.offset.x-(left+right)*0.5f)/zoom,
+                                 (v->camera.offset.y-(top+bottom)*0.5f)/zoom};
+        return 1;
+    }
+    float zx=(width-120)/w,zy=(height-264)/h;
     float zoom=fminf(zx,zy);if(zoom<0.2f)zoom=0.2f;if(zoom>6)zoom=6;
     v->camera.zoom=zoom;v->camera.target=(Vector2){0,-44/zoom};return 1;
 }
