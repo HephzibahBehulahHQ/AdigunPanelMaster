@@ -1,0 +1,18 @@
+{
+  "source": "fab914ff67660f8f7db8e32c43d2c9db6ea7d55a",
+  "engine": "webkit",
+  "scope": "Real topology edits, synchronized SVG/terminals, four languages/themes, native geometry and archive reopen",
+  "passed": true,
+  "scopedVerification": {
+    "pythonReceiptsAndCsvEqual": true,
+    "sourceReplay": true,
+    "sourcePreserved": true
+  },
+  "visibleEngineeringWorkflow": {
+    "computedFailCorrectPassUndo": true,
+    "sourceExports": true,
+    "nativePreserved": true
+  },
+  "errors": [],
+  "messages": []
+}
