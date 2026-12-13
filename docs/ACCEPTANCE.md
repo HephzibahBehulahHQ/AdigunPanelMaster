@@ -4,6 +4,7 @@ Owner: combine PanelMaster and the broader Outerport-style system in one indepen
 
 | Area | Required result and evidence |
 | --- | --- |
+| Owner video workflows | Complete the observed catalogue, rail/duct/anchor/hierarchy, populated cabinet/door, drawing/title-block and combined artifact/Verify/Run tasks in VIDEO_REFERENCE_REVIEW.md without replacing the existing HB canvas or requiring manual JSON. |
 | Native CAD | Actual PanelMaster surfaces/anchors/constraints/hierarchy and native files preserved; real place/move/rotate/align/duplicate/reparent/save/reopen/export tasks and source regression checks. Physical dimensions never replaced with CSS pixels. |
 | Graph | Typed/versioned canonical components, terminals, wires, PLC tags/bindings, mounting and process relations, source citations, stable IDs, validated atomic edits/undo and synchronized outputs. |
 | Engineering | Explicit deterministic load/protection/wire/thermal rules and model limits; rated device data with rights/provenance; numerical boundary tests. No unsupported compliance claim. |

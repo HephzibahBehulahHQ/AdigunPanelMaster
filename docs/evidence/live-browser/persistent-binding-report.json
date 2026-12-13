@@ -4,7 +4,7 @@
   "states": {
     "before": {
       "component_id": "QF1",
-      "instance_uuid": "42cc9479-fe6f-432f-b058-faa8515aa457",
+      "instance_uuid": "313e6403-63d1-423f-91c1-1f8adab1eb80",
       "kind": "breaker",
       "tree_index": 0,
       "surface": {
@@ -29,7 +29,7 @@
     },
     "moved": {
       "component_id": "QF1",
-      "instance_uuid": "42cc9479-fe6f-432f-b058-faa8515aa457",
+      "instance_uuid": "313e6403-63d1-423f-91c1-1f8adab1eb80",
       "kind": "breaker",
       "tree_index": 0,
       "surface": {
@@ -54,7 +54,7 @@
     },
     "renamed": {
       "component_id": "QF1",
-      "instance_uuid": "42cc9479-fe6f-432f-b058-faa8515aa457",
+      "instance_uuid": "313e6403-63d1-423f-91c1-1f8adab1eb80",
       "kind": "breaker",
       "tree_index": 0,
       "surface": {
@@ -79,7 +79,7 @@
     },
     "reopened": {
       "component_id": "QF1",
-      "instance_uuid": "42cc9479-fe6f-432f-b058-faa8515aa457",
+      "instance_uuid": "313e6403-63d1-423f-91c1-1f8adab1eb80",
       "kind": "breaker",
       "tree_index": 0,
       "surface": {
