@@ -86,7 +86,11 @@ EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
         if(mouse.x+12+pw>w-72)mouse.x=center.x-radius-pw-24;
         mouse.y=center.y-ph*0.5f-12;
     }
-    v->pos=(Vector2){fmaxf(72,fminf(w-pw-72,mouse.x+12)),fmaxf(top,fminf(h-ph-bottom,mouse.y+12))};
+    /* Match the owner-approved workspace: properties remain at the right,
+       component/extensible palettes at the left. Never alter native geometry. */
+    if(kind==0) v->pos=(Vector2){fmaxf(14,w-pw-14),top};
+    else if(kind==1||kind==2) v->pos=(Vector2){14,top};
+    else v->pos=(Vector2){fmaxf(72,fminf(w-pw-72,mouse.x+12)),fmaxf(top,fminf(h-ph-bottom,mouse.y+12))};
     if(v->hidden)OG_ToggleViewport(v);else OG_SetViewportOnTop(v);
     return !v->hidden;
 }
