@@ -82,6 +82,8 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual upstream native startup capture evidence'
           git push origin HEAD:feat/panelmaster-foundation
   browser-cad:
+    permissions:
+      contents: write
     timeout-minutes: 15
     runs-on: ubuntu-24.04
     steps:
@@ -103,12 +105,40 @@ jobs:
         env:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
+      - run: python scripts/package_site.py
+      - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/site > /tmp/panelmaster-package-http.log 2>&1 &
+      - run: node tests/browser.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_EXPECT_NATIVE: '1'
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - name: Preserve browser test evidence
+        if: always() && github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          test -f .work/browser-report.json || exit 0
+          git fetch origin feat/panelmaster-foundation
+          observed=$(git rev-parse FETCH_HEAD)
+          changed=$(git diff --name-only "$SOURCE_SHA" "$observed" -- . ':!docs/evidence/upstream-native')
+          if [ -n "$changed" ]; then
+            echo 'Source advanced; retain artifact without changing the branch.'
+            exit 0
+          fi
+          git merge --ff-only FETCH_HEAD
+          mkdir -p docs/evidence/browser
+          cp .work/browser-*.png .work/browser-report.json docs/evidence/browser/
+          python -c 'import json,os,pathlib; pathlib.Path("docs/evidence/browser/source.json").write_text(json.dumps({"source_commit":os.environ["SOURCE_SHA"],"passed":json.loads(pathlib.Path(".work/browser-report.json").read_text()).get("passed",False),"scope":"Browser test evidence; inspect passed flag, not complete-product acceptance"},indent=2)+"\n")'
+          git add docs/evidence/browser
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record actual browser candidate test evidence'
+          git push origin HEAD:feat/panelmaster-foundation
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: panelmaster-browser-candidate
           path: |
-            frontend/
+            .work/site/
             .work/browser-*.png
             .work/browser-report.json
           retention-days: 7

@@ -3,16 +3,17 @@ const { chromium }=require('playwright');
 const watchdog=setTimeout(()=>{console.error('Browser acceptance exceeded 180 seconds');process.exit(1);},180000);
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.PANELMASTER_BROWSER==='bundled'?undefined:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
 const context=await browser.newContext();
 const page=await context.newPage();page.setDefaultTimeout(15000);
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
-const report={scope:'Landing and Studio shell; CAD startup only when explicitly required',viewports:[]};
+const report={scope:'Landing and Studio shell; CAD startup only when explicitly required',viewports:[],passed:false};
 try{
 for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
  console.log('Checking interface viewport',viewport);
- await page.setViewportSize(viewport);await page.goto('http://127.0.0.1:8765/frontend/');
+ await page.setViewportSize(viewport);await page.goto(base);
  await page.locator('#brands a').last().waitFor();
  assert.equal(await page.locator('#brands a').count(),5);
  assert.equal(await page.locator('#current').textContent(),'6.368 A');
@@ -42,7 +43,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
 }
 if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
- await page.setViewportSize({width:1280,height:800});await page.goto('http://127.0.0.1:8765/frontend/#studio');
+ await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
  const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
  await frame.locator('#example').click();
  const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
@@ -53,5 +54,5 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await page.screenshot({path:'.work/browser-native.png'});
 }
 assert.deepEqual(errors,[]);report.passed=true;
-}finally{fs.mkdirSync('.work',{recursive:true});fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
+}finally{fs.mkdirSync('.work',{recursive:true});if(!report.passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
 })().catch(e=>{console.error(e);process.exit(1);});

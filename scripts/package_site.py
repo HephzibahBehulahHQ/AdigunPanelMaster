@@ -1,0 +1,44 @@
+"""Package the local browser candidate at the production root /#studio route.
+
+Does not publish, alter CNAME, enable service flags or claim acceptance.
+"""
+from pathlib import Path
+import hashlib
+import json
+import shutil
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[1]
+source=ROOT/'frontend'
+manifest=source/'native/build.json'
+if not manifest.exists():
+    raise SystemExit('Compile and verify the actual browser CAD before packaging')
+build=json.loads(manifest.read_text())
+if build.get('kind')!='panelmaster-webassembly':
+    raise SystemExit('Unexpected native build manifest')
+for name,digest in build['files'].items():
+    path=source/'native'/name
+    if path.parent!=source/'native' or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+        raise SystemExit('Native build integrity mismatch')
+site=ROOT/'.work/site'
+if site.exists():shutil.rmtree(site)
+site.mkdir(parents=True)
+for name in ['index.html','app.css','app.js']:
+    shutil.copy2(source/name,site/name)
+shutil.copytree(source/'native',site/'native')
+shutil.copytree(ROOT/'assets',site/'assets')
+shutil.copytree(ROOT/'public',site/'public')
+shutil.copy2(ROOT/'CNAME',site/'CNAME')
+(site/'.nojekyll').write_text('')
+# Fingerprint actual bytes so a refreshed HTML document selects matching assets.
+html=(site/'index.html').read_text()
+for name in ['app.css','app.js']:
+    digest=hashlib.sha256((site/name).read_bytes()).hexdigest()[:12]
+    target=Path(name).stem+'.'+digest+Path(name).suffix
+    (site/name).rename(site/target)
+    html=html.replace('./'+name,'./'+target)
+(site/'index.html').write_text(html)
+revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
+(site/'release.json').write_text(json.dumps(receipt,indent=2)+'\n')
+print('Packaged root landing and /#studio candidate:',site)
