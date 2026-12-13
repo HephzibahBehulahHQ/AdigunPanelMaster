@@ -14,7 +14,7 @@ int pm_edit_context_action(int action,double value,const char *text) {
         char name[129];snprintf(name,sizeof(name),"%s",text);RenameSurface(name);return strcmp(s->name,text)==0;
     }
     if(action==2||action==3){
-        if(!isfinite(value)||value<0||value>1000||!s->children||fmodf(fabsf(s->globalRotation),90)>0.001)return 0;
+        if(!isfinite(value)||value<0||value>1000||!s->children||!isfinite(s->globalRotation)||!isfinite(s->globalPos.x)||!isfinite(s->globalPos.y)||fmodf(fabsf(s->globalRotation),90)>0.001)return 0;
         int count=0;double extent=0;
         for(Surface *c=s->children;c;c=c->next){if(++count>256||c->children||IsSurfaceAnchored(c)||(c->opts&(SURFACE_OPT_FIXED_X|SURFACE_OPT_FIXED_Y))||!isfinite(c->size.x)||!isfinite(c->size.y)||c->size.x<=0||c->size.y<=0)return 0;extent+=fmax(c->size.x,c->size.y)+value;}
         if(!isfinite(extent)||extent>100000)return 0;
