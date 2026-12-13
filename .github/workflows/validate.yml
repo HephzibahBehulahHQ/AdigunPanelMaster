@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install .
+      - run: python -m pip install . pypdf==6.5.0
       - run: python -m unittest discover -s tests -v
       - run: python scripts/check_native_model.py
       - run: python -m backend --contact NC > /tmp/reference-passing.json
@@ -98,7 +98,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install .
+      - run: python -m pip install . pypdf==6.5.0
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '4.0.10'
@@ -106,6 +106,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tests/document_package.cjs
       - run: node tests/native_package.cjs
       - run: node tests/graph_review.cjs
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
@@ -185,6 +186,9 @@ jobs:
             .work/native-identity-lifecycle.json
             .work/native-snapshot.json
             .work/native-reopened-snapshot.json
+            .work/native-document-report.json
+            .work/native-document-*.pdf
+            .work/native-document-*.zip
             .work/source-catalogue-ui-report.json
             .work/source-catalogue-ui.zip
             .work/source-catalogue-native-report.json
@@ -232,7 +236,7 @@ jobs:
       - run: python scripts/verify_live_release.py
         env:
           SOURCE_SHA: ${{ github.sha }}
-      - run: python -m pip install .
+      - run: python -m pip install . pypdf==6.5.0
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.cjs

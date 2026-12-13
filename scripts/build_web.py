@@ -118,11 +118,22 @@ code=code.replace(delete_anchor,'    pm_identity_deleted(s);\n'+delete_anchor)
 code='#include "surfaces.h"\nextern void pm_identity_created(Surface*);\nextern void pm_identity_deleted(Surface*);\n'+code
 derived=ROOT/'.work/web_surfaces.c';derived.write_text(code)
 sources[sources.index(str(original))]=str(derived)
+# Initialize PDF metadata and use each page's margins in the original renderer.
+original=VENDOR/'src/documentation.c'
+code=original.read_text()
+if code.count('    struct pdf_info info;')!=1:raise SystemExit('Upstream PDF metadata anchor changed')
+code=code.replace('    struct pdf_info info;', '    struct pdf_info info = {0};')
+a=code.index('bool ExportDoc2PDF(');b=code.index('bool ExportSurface2SVG(',a)
+section=code[a:b]
+if section.count('mainDocument.selectedPage->frame.')!=8:raise SystemExit('Upstream PDF page margin anchors changed')
+code=code[:a]+section.replace('mainDocument.selectedPage->frame.','p->frame.')+code[b:]
+derived=ROOT/'.work/web_documentation.c';derived.write_text(code)
+sources[sources.index(str(original))]=str(derived)
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
 command += ['-DOG_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_TITLE_C=(Color){11,25,42,255}','-DOG_CMD_BAR_C=(Color){11,25,42,255}','-DOG_TEXT_C=(Color){225,239,247,255}','-DOG_HIGHLIGHT_C=(Color){34,211,238,255}']
-command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
+command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'),str(ROOT/'frontend/bridge/document.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
 command += ['-sUSE_GLFW=3', '-sASYNCIFY', '-sALLOW_MEMORY_GROWTH=1', '-sFORCE_FILESYSTEM=1', '-sEXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap"]', '-sEXIT_RUNTIME=0']
 for folder in ['data', 'components', 'titleBlocks']:
     command += ['--preload-file', f'{VENDOR/folder}@/panelmaster/{folder}']
@@ -134,7 +145,7 @@ command += ['--preload-file', f'{catalogue_assets}@/panelmaster/components/catal
 command += ['-o', str(OUT/'engine.js')]
 subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
-for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css')]:
+for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('document-package.js','document-package.js'),('document-panel.js','document-panel.js'),('document-panel.css','document-panel.css')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())
