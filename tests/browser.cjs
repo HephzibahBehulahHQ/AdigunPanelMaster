@@ -51,7 +51,17 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  console.log('Checking actual native browser runtime and example');
  await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');
  const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});await frame.locator('canvas').click({position:{x:25,y:10}});await page.waitForTimeout(500);await page.screenshot({path:'.work/browser-native.png'});report.native_runtime_initialized=true;
- async function nativeAction(target,id){await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();await target.locator('#'+id).click();}
+ async function nativeAction(target,id){
+  const before=await target.locator('canvas').boundingBox();
+  await target.locator('#project-menu').click();await target.locator('#project-actions').waitFor();
+  assert.deepEqual(await target.locator('canvas').boundingBox(),before,'Native project menu must not shift the canvas');
+  await target.locator('#'+id).click();
+ }
+ await frame.locator('#project-menu').focus();await page.keyboard.press('ArrowDown');
+ await frame.locator('#project-actions').waitFor();
+ assert.equal(await frame.locator('#example').evaluate(e=>e===document.activeElement),true);
+ await page.keyboard.press('Escape');assert.equal(await frame.locator('#project-actions').isVisible(),false);
+
  await nativeAction(frame,'example');
  const native=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.equal(native.units,'mm');assert.equal(native.library_loaded,true,'Real native component library loaded');assert.ok(native.trees.length>0);assert.ok(native.trees.some(t=>t.width_mm===450&&t.height_mm===550),'Real template mounting panel dimensions');
