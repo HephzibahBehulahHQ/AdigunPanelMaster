@@ -14,3 +14,6 @@ html[data-theme=light] #editor-toolstrip .editor-tool-group{border-color:#92a8b8
 #native-icon-row::-webkit-scrollbar{height:0}
 
 .editor-color-panel[hidden]{display:none!important}
+
+/* New/Open/Components live in the requested icon row; retain the old card only as a pre-toolbar fallback. */
+body.editor-toolstrip-ready #start-card{display:none}

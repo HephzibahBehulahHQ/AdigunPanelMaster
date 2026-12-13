@@ -42,8 +42,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  // for that runtime and its first paints before testing 180ms mouse-leave UI;
  // synchronous WASM startup must not be mistaken for a stuck dropdown.
  if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
-  const boot=page.frameLocator('#cad');await boot.locator('#status').waitFor({state:'hidden',timeout:90000});
-  await boot.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  await require('./native_ready.cjs')(page.frameLocator('#cad'));
  }
  const rect=await page.locator('.workspace').boundingBox();assert.ok(rect.height>30,'Workspace has usable height');
  for(const id of ['account','trial','bot']){
