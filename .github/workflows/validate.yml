@@ -181,6 +181,7 @@ jobs:
             .work/site/
             .work/browser-*.png
             .work/browser-report.json
+            .work/browser-progress.json
             .work/native-roundtrip.zip
             .work/native-binding-report.json
             .work/persistent-binding-report.json
@@ -287,6 +288,7 @@ jobs:
           path: |
             .work/browser-*.png
             .work/browser-report.json
+            .work/browser-progress.json
             .work/live-readback-report.json
             .work/native-roundtrip.zip
             .work/native-binding-report.json
