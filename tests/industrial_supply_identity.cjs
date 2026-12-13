@@ -9,5 +9,7 @@ for(const pt of n.skin.points){assert.ok(Number.isFinite(pt.x)&&Number.isFinite(
 for(const line of n.skin.LOD[0].lines)for(const i of [line.A,line.B])assert.ok(Number.isInteger(i)&&i>=0&&i<n.skin.points.length);
 for(const vertex of m.vertices){assert.equal(vertex.length,3);for(const x of vertex)assert.ok(Number.isFinite(x));}
 for(const triangle of m.triangles)for(const i of triangle)assert.ok(Number.isInteger(i)&&i>=0&&i<m.vertices.length);
+for(let axis=0;axis<3;axis++){let low=Infinity,high=-Infinity;for(const vertex of m.vertices){low=Math.min(low,vertex[axis]);high=Math.max(high,vertex[axis]);}assert.ok(Math.abs(low-m.bounds_mm.min[axis])<=.1&&Math.abs(high-m.bounds_mm.max[axis])<=.1);}
+
 assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,p.corresponding_source_file))).digest('hex'),p.corresponding_source_sha256);
 console.log('PASS native finite mm geometry/indices, actual triangle bounds, exact source archive');
