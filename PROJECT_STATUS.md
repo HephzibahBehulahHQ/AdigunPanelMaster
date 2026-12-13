@@ -2,9 +2,11 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
-## In progress — separate fresh projects from examples
+## In progress — visible native workspace menus
 
-The owner requested a fresh-project workflow distinct from sample content. Scoped fix/separate-examples is based on published main 8ed3ca5 (app source f6b3be6), keeping discovery/document/3D work separate. New project offers only empty metal/plastic templates; Project → Examples explicitly opens the populated sample chooser. The original C example/constructor remains intact, the old blank-template shortcut is labelled explicitly, four interface locales and the contextual coordinator are retained. Updated actual browser acceptance checks no sample option in New project, a new metal panel with zero placed identities, and the original full populated workflow via Examples. JavaScript syntax passes; source-overlay native proof and exact-source CI are pending. This change makes no 3D or simulation claim.
+PR #50 source8e460ab36d8bf51f9357e1bf3d91761f8b104b38 passed all five release jobs49119601935; independent normal-TLS readback verified all60files. New project starts empty; Examples is separate.
+
+The owner prioritized visible File/View/Help and complete native panel entry points. Scoped fix/native-workspace-menus adds compact shell-anchored View/Help menus, File labelling, original native Inspector/Properties, Components, Extensibles, Tree List, Anchor List and Surface Tree commands, plus a direct anchor rail button and four-language workspace guide. All six commands use the original pm_show_panel API; geometry/data and existing controls remain intact. Drawings/3D entries are visibly unavailable until their actual modules are integrated. Syntax passes; actual-engine interaction/responsive proof and PR/release checks remain pending. This is not a full-video completion claim.
 
 ## Active integration and division of labour
 
