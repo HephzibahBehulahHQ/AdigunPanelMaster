@@ -28,6 +28,8 @@ module.exports=async function({page,frame,geometry,ids}){
   await page.locator('#language').click();await page.locator(`#languages [data-value="${locale}"]`).click();
   await page.waitForFunction(value=>document.querySelector('#cad').contentDocument.querySelector('#review-panel').lang===value,locale);
   assert.equal(await frame.locator('#review-refresh').textContent(),terms[locale]);
+  const designTerms={en:'Import electrical design JSON',de:'Elektroentwurf als JSON importieren',yo:'Mú àpẹrẹ iná JSON wọlé',pcm:'Import electrical design JSON'};
+  assert.equal(await frame.locator('#import-design').textContent(),designTerms[locale]);
   assert.ok(!(await frame.locator('#review-panel').textContent()).includes('undefined'));
  }
  for(const theme of ['light','dark']){await page.locator('#theme').click();await page.locator(`#themes [data-value="${theme}"]`).click();await page.waitForFunction(value=>document.querySelector('#cad').contentDocument.querySelector('#review-panel').dataset.theme===value,theme);const color=await frame.locator('#review-panel').evaluate(e=>getComputedStyle(e).backgroundColor);assert.equal(color,theme==='light'?'rgb(243, 248, 251)':'rgb(11, 25, 42)');}
