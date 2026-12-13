@@ -66,7 +66,8 @@ class ElectricalDesignTests(unittest.TestCase):
     def test_canonical_javascript_interoperability(self):
         data = reference_graph().model_dump(mode='json')
         data.update(schema_version='1.1', project='Yorùbá 😀 Straße')
-        for number in (1e-7, 1e-6, 1e20, 1e21, 333333333.33333329, 0.00000123456789):
+        data['wires'] += [dict(data['wires'][0], id=identity) for identity in ('\ue000', '😀')]
+        for number in (5e-324, 1e-7, 1e-6, 1e20, 1e21, 333333333.33333329, 0.00000123456789):
             data['components'][0]['rated_current_a'] = number
             graph = DesignGraph.model_validate(data)
             result = subprocess.run(['node', 'tests/canonical_graph.cjs'], input=graph.model_dump_json(), text=True, capture_output=True, check=True)
