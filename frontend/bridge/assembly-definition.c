@@ -42,9 +42,45 @@ EMSCRIPTEN_KEEPALIVE const char *pm_assembly_base_definition(int tree_index) {
 /* The root-generated web frame skips interactive OG_UpdateFrame while a
  * genuine 3D view owns input. Explicit native edits and Solver remain live. */
 static int assembly_mode;
-EMSCRIPTEN_KEEPALIVE int pm_assembly_set_mode(int enabled){assembly_mode=enabled?1:0;return assembly_mode;}
+static Vector2 assembly_palette_point;
+static int assembly_palette_valid;
+static double assembly_palette_time;
+EMSCRIPTEN_KEEPALIVE int pm_assembly_set_mode(int enabled){assembly_mode=enabled?1:0;assembly_palette_valid=0;return assembly_mode;}
 int pm_assembly_mode_active(void){return assembly_mode;}
 EMSCRIPTEN_KEEPALIVE const char *pm_assembly_native_camera(void){
  static char *output;free(output);output=NULL;OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return "";
  cJSON *j=cJSON_CreateObject();cJSON_AddNumberToObject(j,"offset_x",v->camera.offset.x);cJSON_AddNumberToObject(j,"offset_y",v->camera.offset.y);cJSON_AddNumberToObject(j,"target_x",v->camera.target.x);cJSON_AddNumberToObject(j,"target_y",v->camera.target.y);cJSON_AddNumberToObject(j,"rotation",v->camera.rotation);cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"";
+}
+
+/* Explicit source-back-bounds visualization plane target from actual 3D rays.
+ * Only the two reviewed detailed source paths may use native palette drops.
+ * Unsupported sources and stale/outside/parallel ray gestures never fall back
+ * to the hidden 2D camera. No arbitrary file access or mounting compatibility. */
+EMSCRIPTEN_KEEPALIVE int pm_assembly_palette_target(double x,double y,int valid){
+ assembly_palette_valid=0;
+ if(!assembly_mode||!valid||!isfinite(x)||!isfinite(y)||fabs(x)>100000||fabs(y)>100000)return 0;
+ assembly_palette_point=(Vector2){x,y};assembly_palette_time=GetTime();assembly_palette_valid=1;return 1;
+}
+int pm_assembly_native_palette_point(const char *source_path,Vector2 *point){
+ if(!assembly_mode)return 0;
+ if(!point||!source_path||!assembly_palette_valid||GetTime()-assembly_palette_time>2)return -1;
+ const char *allowed[]={
+  "../components/detailed/APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d.mwc",
+  "../components/detailed/APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232.mwc"
+ };
+ int accepted=0;for(int i=0;i<2;i++)if(!strcmp(source_path,allowed[i]))accepted=1;
+ if(!accepted)return -1;
+ *point=assembly_palette_point;return 1;
+}
+
+extern int pm_place_detailed_part(int choice,const char *expected_id);
+extern void Solver(void);
+EMSCRIPTEN_KEEPALIVE int pm_assembly_drop_detailed(int choice,const char *expected_id,int expected_tree){
+ if(!assembly_mode||!assembly_palette_valid||GetTime()-assembly_palette_time>2||expected_tree<0||expected_tree>=treeListQ||activeTree!=treeList[expected_tree]||!expected_id)return 0;
+ const char *ids[]={"APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d","APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232"};
+ int accepted=0;for(int i=0;i<2;i++)if(!strcmp(expected_id,ids[i]))accepted=1;if(!accepted)return 0;
+ Vector2 point=assembly_palette_point;assembly_palette_valid=0;
+ if(!pm_place_detailed_part(choice,expected_id))return 0;
+ Surface *part=activeTree->lastInsertedSurface;
+ SetSurfaceGlobalPos(part,point);SetSurfaceGlobalRotation(part,0);SelectSurface(part,false,false);Solver();return 1;
 }
