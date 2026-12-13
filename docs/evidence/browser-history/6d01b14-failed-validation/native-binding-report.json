@@ -1,0 +1,40 @@
+{
+  "format": "adigun-native-binding-report-v1",
+  "graph_sha256": "1892922682fbac236460dade0b8971d7481b42330f38321df824eae511f699a9",
+  "snapshot_sha256": "e6fb998b57ebe952093f4be42ecaff71c604b39c63c58c8dca8f956995110341",
+  "units": "mm",
+  "bindings": [
+    {
+      "component_id": "QF1",
+      "kind": "breaker",
+      "tree_index": 0,
+      "surface": {
+        "id": "Breaker2P",
+        "name": "Breaker2P",
+        "x_mm": 25.0,
+        "y_mm": 40.0,
+        "width_mm": 35.4000015258789,
+        "height_mm": 86.3000030517578,
+        "rotation_deg": 90.0
+      },
+      "mapping_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit test mapping QF1",
+        "locator": "Actual original native placement/save/reopen task; geometry only, no rated device claim"
+      },
+      "electrical_citation": {
+        "document": "browser-native-project-fixture",
+        "clause": "Explicit test mapping QF1",
+        "locator": "Actual original native placement/save/reopen task; geometry only, no rated device claim"
+      }
+    }
+  ],
+  "unbound_components": [
+    "P1",
+    "P2",
+    "PLC1",
+    "THR1"
+  ],
+  "scope": "Source-bound review mapping; no inferred ratings, terminals, 3D depth or persistent native UUIDs",
+  "native_project_roundtrip_verified": true
+}

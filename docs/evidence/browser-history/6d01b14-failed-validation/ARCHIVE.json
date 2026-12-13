@@ -1,0 +1,228 @@
+{
+  "scope": "Failed candidate diagnostics, not release acceptance. Exact images preserved by merged ancestry; earlier coherent primary evidence retained.",
+  "source_commit": "6d01b1496e90536be5c2a7bf254b10e856727a21",
+  "run_id": 49143945704,
+  "evidence_commit": "4cad06db60870b3fc8f9f98435b5f9b7c0312466",
+  "files": {
+    "docs/evidence/browser/browser-assignment-1280x800.png": {
+      "git_blob": "21334c99503db4a4200ce115b101a1177d120c2e",
+      "sha256": "de0569f2c08dcaba4f0dbc62d67d5bf002e291025c14cc85dfe7f9148310ea1a",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-assignment-1280x800.png"
+    },
+    "docs/evidence/browser/browser-assignment-320x640.png": {
+      "git_blob": "db31933b523651ea8bb8b7b977f0e5103e50e82e",
+      "sha256": "802efd59e046585ca38f1f4f3664668bd9c06caaebc293f98038c2211a7f278c",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-assignment-320x640.png"
+    },
+    "docs/evidence/browser/browser-assignment-390x844.png": {
+      "git_blob": "ceaed67f7510633c2d93adb32c2687f1cc93d58d",
+      "sha256": "2b88eca95d6a71903e6f188a89b4bc9f6725863f4693c8095210a8eaf79b9206",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-assignment-390x844.png"
+    },
+    "docs/evidence/browser/browser-assignment-667x375.png": {
+      "git_blob": "f89cc7c58fe0282edef47cbd3d981e48a28ac8e4",
+      "sha256": "dea65108d03ad0fa2d770f2dd71d79ce6cc522ee72cde30e1f5bd84f2c004cc3",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-assignment-667x375.png"
+    },
+    "docs/evidence/browser/browser-connection-report.png": {
+      "git_blob": "824655d7b8283c4fea0194baa226e5e650eeaeb2",
+      "sha256": "1bf0252cd7243cf0865606d977408ee730ff5804b25c634ed49fd2bab89bcf87",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-connection-report.png"
+    },
+    "docs/evidence/browser/browser-contact-edit-1280x800.png": {
+      "git_blob": "1f3c8c02b707249548498b99e5d3528604d33cce",
+      "sha256": "81bcb0145b728c4139d30ee6cb29645e4baab8e4404fc67d061fbe6c065b35b6",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-contact-edit-1280x800.png"
+    },
+    "docs/evidence/browser/browser-contact-edit-320x640.png": {
+      "git_blob": "fbbe11af870dda7f77e2f76c4938ca166a235636",
+      "sha256": "011b4ebf2cc6f0230d7c6032dc1751d4db84ec6c6a6499be1d1a1dcfb6290055",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-contact-edit-320x640.png"
+    },
+    "docs/evidence/browser/browser-contact-edit-390x844.png": {
+      "git_blob": "8e7d855298343749d41a2364cace137492b265c7",
+      "sha256": "ae5e47f583cc4fcf62c4df245dcd22f17965613d8d76a8b07b8bcabc6392d762",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-contact-edit-390x844.png"
+    },
+    "docs/evidence/browser/browser-contact-edit-667x375.png": {
+      "git_blob": "36fd98e75fa054ea56e4ebca76ffac8fd94efd57",
+      "sha256": "5c7f1a791f5fa28bd59951b9f527807458762778eb7255c85cf1ce33c39bbad4",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-contact-edit-667x375.png"
+    },
+    "docs/evidence/browser/browser-graph-review-1280x800.png": {
+      "git_blob": "329a9a2a1646755bc74cd35f144858d367954a1b",
+      "sha256": "7684dba2603948bd7ff5f5d708255280b936b4ba18ceaa86cf096414b498ed32",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-graph-review-1280x800.png"
+    },
+    "docs/evidence/browser/browser-graph-review-320x640.png": {
+      "git_blob": "460afd3f37230b5d2cc5fc92c9203e4b82e014a9",
+      "sha256": "ae58b296bafb569b60ae6994d02d2746ee9b3bf25ead21b0b6a81e211ddaaac8",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-graph-review-320x640.png"
+    },
+    "docs/evidence/browser/browser-graph-review-390x844.png": {
+      "git_blob": "7e65fabf3a67e78a583fb59a74481666134751b6",
+      "sha256": "2ced4ab119134de2f8c389f4d375437aabb578d356dc5d202f209d6296b6ee42",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-graph-review-390x844.png"
+    },
+    "docs/evidence/browser/browser-graph-review-667x375.png": {
+      "git_blob": "523f9dbdc6cd0c0a3c802f3b102081ee561d062f",
+      "sha256": "dbdd2bf49edfc1c6fcceb2cd0bd55bd8344041e1d958551d04327192a24051aa",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-graph-review-667x375.png"
+    },
+    "docs/evidence/browser/browser-lesson-1280x800.png": {
+      "git_blob": "742174815a6bd26a061a65189232e611a46a1f4c",
+      "sha256": "982f6c0b5ed309505d01fd69ea6e53bc486141ebd46b1ac6ba2d4c3ed75b9a1e",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-lesson-1280x800.png"
+    },
+    "docs/evidence/browser/browser-lesson-320x640.png": {
+      "git_blob": "2cfd900da16e1967eb29a3aba86f54b8162f91a7",
+      "sha256": "a8b82cf8257c7c68b9f3db9bdf48b148e4e11e4d4c8a6ff6012f350d0d024a2b",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-lesson-320x640.png"
+    },
+    "docs/evidence/browser/browser-lesson-390x844.png": {
+      "git_blob": "5b7bcd700b3a8555124bced8faeed78457369212",
+      "sha256": "c7c183c87d12c3f22a433622321427ef9f522b7d6b9b5f8df300933a290fc052",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-lesson-390x844.png"
+    },
+    "docs/evidence/browser/browser-lesson-667x375.png": {
+      "git_blob": "76afb7778a030001daebac5baf4a11799302c007",
+      "sha256": "04af26b1f7f66d32b581d4771b2b453e3220e6bf248b9837120be9efd7814275",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-lesson-667x375.png"
+    },
+    "docs/evidence/browser/browser-native-empty-1280x800.png": {
+      "git_blob": "032e17e21f1fddece15d588af91f1feb9c60c235",
+      "sha256": "dfd54afa865dd581f065e9455a197e1bfaf21a27394b4f29444140f883eb0f0c",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-empty-1280x800.png"
+    },
+    "docs/evidence/browser/browser-native-empty-2048x1098.png": {
+      "git_blob": "89e8604420353ec21e35c6272a25ac45fbd6ad3c",
+      "sha256": "a5f518c73c9eed156b666e7c678a3e0718fa8b525ea99115c85cc8c7e856ad1f",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-empty-2048x1098.png"
+    },
+    "docs/evidence/browser/browser-native-empty-320x640.png": {
+      "git_blob": "bc420ef8d7595f1e2fcac6456e78c5c5f6c1f20b",
+      "sha256": "12951d96be49a16f675d3761b9268e4f9012f747c0cdbd3eee1dc40b493e6a9c",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-empty-320x640.png"
+    },
+    "docs/evidence/browser/browser-native-empty-390x844.png": {
+      "git_blob": "9291dec9013a314037242ffd385ec02c797e16af",
+      "sha256": "0ccef66e5bb29d4f37f9d49b4f5711efe91537354d0bd92a7119afbc229f20b7",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-empty-390x844.png"
+    },
+    "docs/evidence/browser/browser-native-empty-667x375.png": {
+      "git_blob": "3439e9a141ebc752afab39172c7ad2e8afcfc52f",
+      "sha256": "d54db9d3b39115fc2eed593d46cf102bc2789d4d1356c4919bd92d1dc8b1a6ac",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-empty-667x375.png"
+    },
+    "docs/evidence/browser/browser-native-properties-selected.png": {
+      "git_blob": "7f9b628aeb40894abb2ba9c6be1fb37b5f73a8b1",
+      "sha256": "df71fdab09349a56db17155294be90a8bc2bb416ae410fa3d995ab54146358c9",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-properties-selected.png"
+    },
+    "docs/evidence/browser/browser-native-properties.png": {
+      "git_blob": "8f542cebedb034b1e85a86918fbc960f8ae35a26",
+      "sha256": "d6b0ac83fe4daadb4e5ee4d8e578caaf846d8418bee7efb3f4eedd475871b9ca",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-properties.png"
+    },
+    "docs/evidence/browser/browser-native-reopened.png": {
+      "git_blob": "e65f931eccb23054474deed56710944b9adb4e89",
+      "sha256": "4501bfc636a3062a6d23a98732e6db5564dd3fc66e35c53babdf9f87858d5c84",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native-reopened.png"
+    },
+    "docs/evidence/browser/browser-native.png": {
+      "git_blob": "d581476f27847996df7827eb6c3adb766dd0eb7f",
+      "sha256": "6c8cbad97468e62ff8cc44dbd96812a0b1b3d82b489b46494bec1ff674b37fe7",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-native.png"
+    },
+    "docs/evidence/browser/browser-project-report-restored.png": {
+      "git_blob": "f69802ee84d0d467aff11aa75b719555d13ce2a6",
+      "sha256": "3f5dd96a7b939885b4f26baec04752522d89ae4ea89249ab66dc49fb5aefd997",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-project-report-restored.png"
+    },
+    "docs/evidence/browser/browser-properties-1280x800.png": {
+      "git_blob": "c8d44a1f00b35bda2d5d17581edcd5a5e96a9e14",
+      "sha256": "639d3512a8ffd0a8b3a63d2727ab224ddd3372870021dd2f53cb67712af7c59a",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-properties-1280x800.png"
+    },
+    "docs/evidence/browser/browser-properties-320x640.png": {
+      "git_blob": "1a873085feaaacf57dce8e5f110d7d83edb68a07",
+      "sha256": "44916b81fa7ac01ff4926b8900d9bddb033a4cece48392d30adc6346a0b90f29",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-properties-320x640.png"
+    },
+    "docs/evidence/browser/browser-properties-390x844.png": {
+      "git_blob": "0cfbe8b0ede12d879bcc0042b18477e169000d51",
+      "sha256": "e4657896017106d1a64cae3c0016b1168ca8d8a03b89f1caddfc93f1f9f64ea6",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-properties-390x844.png"
+    },
+    "docs/evidence/browser/browser-properties-667x375.png": {
+      "git_blob": "884d30fd599a5704f76248aebc3973e6d6bf4438",
+      "sha256": "9c49c2276fc8c11ad181b25caf880ba3a060c3523af1f17e179ed1af43a7f8f4",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-properties-667x375.png"
+    },
+    "docs/evidence/browser/browser-report.json": {
+      "git_blob": "7e3a34ec2da5479fa6b00c6c383d9a643833ab65",
+      "sha256": "433266b481b4adbfd55642503e658a53b0838e11c1f70911d4730c59a82c16bc",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-report.json"
+    },
+    "docs/evidence/browser/browser-start-1280x800.png": {
+      "git_blob": "8d1a0476ce871ab713f5356fceccaf7d69836885",
+      "sha256": "3c120d9b63c77a5ac7f0152da8b2f05efd1d547010ea0e49201fd9b5f861c201",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-start-1280x800.png"
+    },
+    "docs/evidence/browser/browser-start-2048x1098.png": {
+      "git_blob": "af03594bb0ade18ab1ca968355c0c13ca550a45f",
+      "sha256": "6b94af425292167af3e4def35a4fbbd3ecf7e1f7f64c85315fd1f0313ceeb2db",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-start-2048x1098.png"
+    },
+    "docs/evidence/browser/browser-start-320x640.png": {
+      "git_blob": "13035758a5823283ea1e4889974fec1c75925fd9",
+      "sha256": "727a0eb60b73b25b6196abcf7d7fe41a4498d4a962c6f43b6be24827922edf22",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-start-320x640.png"
+    },
+    "docs/evidence/browser/browser-start-390x844.png": {
+      "git_blob": "8198c6afe4e217c8cdcbaa2372c1e2716d7134ff",
+      "sha256": "7780a911ea7cbb163ce8115f0e50b380bcf0ae2d5dbb660082b6231d924e9075",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-start-390x844.png"
+    },
+    "docs/evidence/browser/browser-start-667x375.png": {
+      "git_blob": "b6991b7027166f87a5d34618be5fc9f8b45daa7b",
+      "sha256": "6afddf3dac4a47ef85f59b90d055222ff02789789f4ee18181d329b710a1d1ef",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-start-667x375.png"
+    },
+    "docs/evidence/browser/browser-studio-1280x800.png": {
+      "git_blob": "1ab04ecc5468fb7dca6457481b71450a1224541c",
+      "sha256": "fbfab130d1ced1da4aa2d6c8b4a28aa44f75b3ff3d48926deac915f50a294d64",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-studio-1280x800.png"
+    },
+    "docs/evidence/browser/browser-studio-320x640.png": {
+      "git_blob": "e0cabea0e596cb4f5485c77a9d8db875d3968cc9",
+      "sha256": "487b7f6d8f3b6cdf8994f4c045871685a4dd17bea8c159374206b4f70cdb9256",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-studio-320x640.png"
+    },
+    "docs/evidence/browser/browser-studio-390x844.png": {
+      "git_blob": "bd0fac19303e67e5c11e0244bc3f63087afe35dc",
+      "sha256": "3c6039adda34ca55b15e53644baed945b02a140fe20479a2ff60078dedc46516",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-studio-390x844.png"
+    },
+    "docs/evidence/browser/browser-studio-667x375.png": {
+      "git_blob": "2fa15723555a4c65881b88db3797ea4478b4368b",
+      "sha256": "5e34f838be905967681a596072c6d9eb6456baea254b504a64ad87a1ec6db49c",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/browser-studio-667x375.png"
+    },
+    "docs/evidence/browser/native-binding-report.json": {
+      "git_blob": "e3f3987b9603c45c6b63451562d567f1ba3e9d7c",
+      "sha256": "94bedf23b32b51142c46edcacd96c6c2c7c6a25435b241d7b766d28f71a921d7",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/native-binding-report.json"
+    },
+    "docs/evidence/browser/persistent-binding-report.json": {
+      "git_blob": "540a8a806d30a5f2720f7f1f37321c20b9fab715",
+      "sha256": "1a49ce2eae9f345faa5f6f88242dc69ff8f108e1dfc19fac716ad14d5274b03b",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/persistent-binding-report.json"
+    },
+    "docs/evidence/browser/source.json": {
+      "git_blob": "be9956fe4e4ebee7bbcaf66649a4171540c255ce",
+      "sha256": "ea0d3cfdb8955f413afc5e05845b7d4a2e306fddfeb4d6b797a97a6b5d241458",
+      "url": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster/blob/4cad06db60870b3fc8f9f98435b5f9b7c0312466/docs/evidence/browser/source.json"
+    }
+  }
+}

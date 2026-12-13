@@ -54,3 +54,7 @@ html[data-theme=light] nav,html[data-theme=light] .native-rail,html[data-theme=l
 
 /* Transient Project dropdown stays above contextual editing panels. */
 body.menu-open nav{z-index:40}
+
+/* The explicit sample shortcuts share the left component area; New/Examples retain their own chooser. */
+#starter-panel[data-mode=components]{left:12px;right:auto;width:270px;max-width:calc(100% - 24px)}
+@media(max-width:700px){#starter-panel[data-mode=components]{left:12px;right:auto;width:min(340px,calc(100% - 24px));max-width:calc(100% - 24px)}}
