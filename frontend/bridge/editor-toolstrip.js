@@ -21,7 +21,7 @@ function route(action,context=provider()){
  if(action==='guide')return n.ready&&typeof globalThis.AdigunNativeWorkspaceHelp?.open==='function'?{help:true}:null;
  if(action==='lockToggle'){if(a.active){const key=a.actions?.unlock?'unlock':'lock';return ann?.handles?.(key)?{owner:ann,action:key}:null;}const key=n.anchor_locked?'unlockAnchor':'lockAnchor';return n.ready&&n.actions?.[key]?{owner:native,action:key}:null;}
  if(action==='reparent'){if(a.active)return null;const key=n.actions?.reparentPair?'reparentPair':'reparentRoot';return n.ready&&n.actions?.[key]?{owner:native,action:key}:null;}
- if(ann?.handles?.(action))return{owner:ann,action};
+ if(a.active&&a.actions?.[action]===true&&ann?.handles?.(action))return{owner:ann,action};
  if(a.active&&editing.has(action))return null;
  return n.ready&&n.actions?.[action]===true&&typeof native?.run==='function'?{owner:native,action}:null;
 }
