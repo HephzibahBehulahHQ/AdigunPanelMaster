@@ -70,7 +70,7 @@ void pm_native_panels_tick(void){
  Surface *part=activeTree?activeTree->surfaceSelection[0]:NULL;
  if(part&&part==&activeTree->baseSurface)part=NULL;
  const char *id=part?pm_uuid_for_surface(part):"";
- if(enabled&&workspace_visible()&&!AdigunPersistentPaletteDragging()&&(part!=last_surface||activeTree!=last_tree||strcmp(last_uuid,id))){
+ if(enabled&&workspace_visible()&&!AdigunPersistentPaletteDragging()&&!IsMouseButtonDown(MOUSE_LEFT_BUTTON)&&!IsMouseButtonReleased(MOUSE_LEFT_BUTTON)&&(part!=last_surface||activeTree!=last_tree||strcmp(last_uuid,id))){
   selection_changes++;last_surface=part;last_tree=activeTree;snprintf(last_uuid,sizeof(last_uuid),"%s",id);
   if(part){wanted[1]=1;chosen=1;automatic_opens++;inspector->needsRedraw=true;}
  }
@@ -109,7 +109,7 @@ EMSCRIPTEN_KEEPALIVE void pm_native_palette_cancel(void){AdigunPersistentPalette
 EMSCRIPTEN_KEEPALIVE const char *pm_native_panels_state(void){
  static char *output;free(output);output=NULL;cJSON *j=cJSON_CreateObject();
  cJSON_AddNumberToObject(j,"frames",frames);cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
- cJSON_AddStringToObject(j,"selected_uuid",last_uuid);Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;cJSON_AddStringToObject(j,"selected_name",selected?selected->name:"");cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
+ Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;cJSON_AddStringToObject(j,"selected_uuid",selected?pm_uuid_for_surface(selected):"");cJSON_AddStringToObject(j,"selected_name",selected?selected->name:"");cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
  cJSON_AddBoolToObject(j,"palette_dragging",AdigunPersistentPaletteDragging());cJSON_AddBoolToObject(j,"palette_wanted",wanted[0]);cJSON_AddBoolToObject(j,"inspector_wanted",wanted[1]);
  cJSON_AddBoolToObject(j,"right_reserved",right_override&&enabled&&workspace_visible());cJSON_AddNumberToObject(j,"palette_mode",palette_mode);cJSON_AddNumberToObject(j,"aux_mode",aux_mode);cJSON_AddBoolToObject(j,"aux_wanted",aux_wanted);view_json(j,"left_aux",left_aux);centre_json(j);view_json(j,"palette",palette);view_json(j,"inspector",inspector);
  output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"{}";
