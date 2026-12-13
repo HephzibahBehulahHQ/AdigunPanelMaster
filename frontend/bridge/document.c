@@ -68,3 +68,6 @@ EMSCRIPTEN_KEEPALIVE int pm_document_editor_ready(void){
 EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_bounds(void){
  static char out[160];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");if(!v)return "null";snprintf(out,sizeof(out),"{\"x\":%.9g,\"y\":%.9g,\"width\":%.9g,\"height\":%.9g}",v->pos.x,v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H),v->size.width,-v->size.height);return out;
 }
+EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_point(double x,double y){
+ static char out[128];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");if(!v||!position(x,y))return "null";Vector2 p=GetWorldToScreen2D((Vector2){x,y},v->camera);p.x+=v->pos.x;p.y+=v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H);snprintf(out,sizeof(out),"{\"x\":%.9g,\"y\":%.9g}",p.x,p.y);return out;
+}
