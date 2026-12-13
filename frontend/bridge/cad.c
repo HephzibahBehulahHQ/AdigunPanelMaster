@@ -16,6 +16,25 @@ extern int pm_fit_view(void);
 
 EMSCRIPTEN_KEEPALIVE int pm_has_work(void) { return treeListQ > 0; }
 
+EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
+    const char *templates[]={"components/dist/MetalCabinet_500x600.mwt", "components/dist/PlasticCabinet_400x500.mwt"};
+    if (treeListQ != 0 || choice < 0 || choice > 1 || !ChangeDirectory("/panelmaster")) return 0;
+    if (!LoadPanelTemplate((char *)templates[choice], NULL)) return 0;
+    Solver(); OG_OpenViewportByName("Workspace"); pm_fit_view();
+    return treeListQ > 0;
+}
+
+EMSCRIPTEN_KEEPALIVE int pm_place_catalog(int choice) {
+    const char *parts[]={"Breaker2P.mwc","Relay.mwc","GreenSelectorWCollar_22mm.mwc","Controller_96x96mm.mwc"};
+    if (!activeTree || choice < 0 || choice > 3 || !ChangeDirectory("/panelmaster/components/dist")) return 0;
+    SelectSurface(&activeTree->baseSurface, false, false);
+    if (!LoadSurface((char *)parts[choice], NULL)) return 0;
+    Surface *part=activeTree->lastInsertedSurface;
+    if (!part || part==&activeTree->baseSurface) return 0;
+    SetSurfaceGlobalPos(part,(Vector2){0,0}); SelectSurface(part,false,false); Solver();
+    return 1;
+}
+
 EMSCRIPTEN_KEEPALIVE int pm_load_example(void) {
     /* Do not silently replace an existing user's drawing. */
     if (treeListQ != 0) return 0;
