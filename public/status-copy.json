@@ -4,33 +4,33 @@
   "locales": {
     "en": {
       "name": "AdigunPanelMaster",
-      "status": "Coming soon",
-      "summary": "A planned Elektroniker product. No application or native Studio is released.",
-      "access": "Accounts and Studio search are not available.",
+      "status": "Development preview",
+      "summary": "Actual native panel CAD, local project ZIPs and a free motor-sizing lesson.",
+      "access": "Native command and placed-component search work. Accounts, server trials and AI are unavailable.",
       "schedule": "No release date is announced.",
       "source": "Product status and source code"
     },
     "de": {
       "name": "AdigunPanelMaster",
-      "status": "Demnächst",
-      "summary": "Ein geplantes Produkt von Elektroniker. Es gibt noch keine veröffentlichte Anwendung und kein natives Studio.",
-      "access": "Konten und Studiosuche sind noch nicht verfügbar.",
+      "status": "Entwicklungsvorschau",
+      "summary": "Echtes natives Schaltschrank-CAD, lokale Projekt-ZIPs und eine kostenlose Dimensionierungsübung.",
+      "access": "Native Werkzeuge und platzierte Bauteile sind durchsuchbar. Konten, Server-Testzugänge und KI sind nicht verfügbar.",
       "schedule": "Ein Veröffentlichungstermin ist nicht angekündigt.",
       "source": "Produktstatus und Quellcode"
     },
     "yo": {
       "name": "AdigunPanelMaster",
-      "status": "Ó ń bọ̀",
-      "summary": "Ọjà Elektroniker tí a ń gbero. Kò sí ohun èlò tàbí Studio abinibi tí a ti tú síta.",
-      "access": "Àkọọ́lẹ̀ àti ìwádìí Studio kò tíì wà.",
+      "status": "Àwòkọ ìdàgbàsókè",
+      "summary": "CAD pánẹ́ẹ̀lì gidi, ZIP iṣẹ́ lórí ẹ̀rọ rẹ àti ẹ̀kọ́ ìṣirò mọ́tò ọ̀fẹ́.",
+      "access": "Ìwádìí irinṣẹ́ àti ẹ̀yà tí a gbé sílẹ̀ ń ṣiṣẹ́. Àkọọ́lẹ̀, ìdánwò olupin àti AI kò tíì sí.",
       "schedule": "A kò tíì kéde ọjọ́ ìtúsílẹ̀.",
       "source": "Ipò ọjà àti kóòdù orísun"
     },
     "pcm": {
       "name": "AdigunPanelMaster",
-      "status": "E dey come",
-      "summary": "Na Elektroniker product wey we dey plan. No app or native Studio don come out yet.",
-      "access": "Account and Studio search never dey available.",
+      "status": "Development preview",
+      "summary": "Real native panel CAD, local project ZIP and free motor-sizing lesson.",
+      "access": "You fit search native tools and parts wey you place. Account, server trial and AI never ready.",
       "schedule": "We never announce release date.",
       "source": "Product status and source code"
     }

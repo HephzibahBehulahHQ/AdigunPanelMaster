@@ -1,10 +1,26 @@
 {
   "version": 1,
   "name": "AdigunPanelMaster",
-  "description": "Planned Elektroniker product; no application or native Studio is released.",
+  "description": "Actual native panel CAD development preview with local project ZIPs and a free sizing lesson.",
   "division": "Elektroniker",
-  "status": "coming-soon",
-  "url": null,
+  "status": "development-preview",
+  "url": "https://adigunpanelmaster.hephzibahbehulah.com/",
   "repositoryUrl": "https://github.com/HephzibahBehulahHQ/AdigunPanelMaster",
-  "studioUrl": null
+  "studioUrl": "https://adigunpanelmaster.hephzibahbehulah.com/#studio",
+  "languages": [
+    "en",
+    "de",
+    "yo",
+    "pcm"
+  ],
+  "services": {
+    "accounts": false,
+    "trial": false,
+    "bot": false
+  },
+  "limitations": [
+    "Specialist C properties remain English.",
+    "No vendor rating, manufacturing or standards certification.",
+    "Server accounts, trials and AI are unavailable."
+  ]
 }
