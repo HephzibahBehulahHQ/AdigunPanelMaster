@@ -46,5 +46,5 @@ class Editor{
  redo(){if(!this.future.length)return false;this.past.push(this.document);this.document=this.future.pop();this.selected=[];return true;}
  import(value,trees){const checked=validate(value,trees);this.commit(v=>{v.annotations=checked.annotations;});this.selected=[];return this.snapshot();}
 }
-const api={empty,validate,bounds,rotate,shape,svg,fromSVG,Editor,MAX_BYTES,TYPES};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunDrawingAnnotationModel=api;
+const api={empty,validate,bounds,rotate,shape,svg,fromSVG,Editor,MAX_BYTES,MAX_POINTS,TYPES};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunDrawingAnnotationModel=api;
 })(globalThis);
