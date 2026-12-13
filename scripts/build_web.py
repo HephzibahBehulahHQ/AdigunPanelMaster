@@ -22,7 +22,7 @@ old = 'OG.RenderBackground = &RenderBackground;'
 if main.count(old) != 1:
     raise SystemExit('Upstream background adapter anchor changed')
 adapter = ROOT / '.work/panelmaster_web_main.c'
-main = main.replace(old, 'OG.RenderBackground = NULL;')
+main = main.replace(old, 'OG.RenderBackground = NULL;').replace('    MenuBar();','    /* Product-owned floating HUD replaces the desktop menu strip. */')
 resource_line = 'sprintf(componentsLibrariePath, "%s%s/data/component_library.mwl", GetApplicationDirectory(), ROOT);'
 if main.count(resource_line) != 1:
     raise SystemExit('Upstream component-library adapter anchor changed')
@@ -37,7 +37,7 @@ if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderF
 body = loop[loop.index('{')+1:loop.rindex('}')]
 body = body.replace('if (OG_UpdateFrame()) break;', 'if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
-main = main.replace('int main(int argc, char **argv){', 'static void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
+main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) { pm_wide_view_tick();' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
@@ -50,12 +50,31 @@ for filename, expected in [('loader.c', 2), ('sidepanel.c', 3)]:
     if code.count(resource_prefix) != expected:
         raise SystemExit('Upstream resource adapter anchor changed: '+filename)
     derived = ROOT/'.work'/('web_'+filename)
-    derived.write_text(code.replace(resource_prefix, '"/panelmaster/data/%s",'))
+    code=code.replace(resource_prefix, '"/panelmaster/data/%s",')
+    if filename=='sidepanel.c':
+        code+='\nvoid AdigunSidePanelTab(int tab){if(tab>=0 && tab<3)activeTab=tab;}\n'
+    derived.write_text(code)
     sources[sources.index(str(original))] = str(derived)
+for filename in ['workspace.c','treeview.c']:
+    original=VENDOR/'src'/filename
+    code=original.read_text()
+    if filename=='workspace.c':
+        start=code.index('    // Draw camera zoom and offset')
+        end=code.index('    if (currentState == OFFSET_TOOL_MODE_STATE)',start)
+        code=code[:start]+code[end:]
+        code=code.replace('#define DEFAULT_ZOOM 0.48f','#define DEFAULT_ZOOM 1.0f')
+        code=code.replace('    DrawViewportGrid(v, inspectorSettings.gridSpacing, GRID_C, !inspectorSettings.enableGrid);','    pm_draw_grid(v);')
+        code=code.replace('#define DEFAULT_ZOOM 1.0f','#define DEFAULT_ZOOM 1.0f\nextern void pm_draw_grid(OG_Viewport*);')
+    else:
+        code+='\nvoid AdigunTreePanelTab(int tab){if(tab>=0 && tab<3)activeTab=tab;}\n'
+    derived=ROOT/'.work'/('web_'+filename)
+    derived.write_text(code)
+    sources[sources.index(str(original))]=str(derived)
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
-command += sources + [str(ROOT/'frontend/bridge/cad.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
+command += ['-DOG_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_TITLE_C=(Color){11,25,42,255}','-DOG_CMD_BAR_C=(Color){11,25,42,255}','-DOG_TEXT_C=(Color){225,239,247,255}','-DOG_HIGHLIGHT_C=(Color){34,211,238,255}']
+command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
 command += ['-sUSE_GLFW=3', '-sASYNCIFY', '-sALLOW_MEMORY_GROWTH=1', '-sFORCE_FILESYSTEM=1', '-sEXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap"]', '-sEXIT_RUNTIME=0']
 for folder in ['data', 'components', 'titleBlocks']:
     command += ['--preload-file', f'{VENDOR/folder}@/panelmaster/{folder}']

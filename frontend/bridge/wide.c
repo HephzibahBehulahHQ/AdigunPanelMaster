@@ -1,0 +1,106 @@
+/* HB wide-canvas presentation of the original PanelMaster engine/model. */
+#include <emscripten/emscripten.h>
+#include <math.h>
+#include <stdlib.h>
+#include "origami.h"
+#include "main.h"
+#include "workspace.h"
+#include "cJSON.h"
+extern void AdigunSidePanelTab(int tab);
+extern void AdigunTreePanelTab(int tab);
+static int configured;
+
+void pm_wide_view_tick(void) {
+    OG_Viewport *root=OG_GetViewportByName("Workspace");
+    OG_Viewport *main=OG_GetViewportByName("Workspace_Main");
+    if (!root || !main || !root->layout) return;
+    if (!configured) {
+        OG_Layout *layout=root->layout;
+        for (int i=0;i<layout->containersQ;i++) {
+            OG_LayoutContainer *container=&layout->containers[i];
+            OG_Viewport *v=container->v;
+            if (!v) continue;
+            if (v==main) {
+                for(int side=0;side<4;side++)container->lines[side]=&layout->lines[side];
+            } else {
+                container->v=NULL;v->container=NULL;v->hidden=true;
+                v->noTitleBar=false;v->resizable=true;
+                OG_ResizeViewport(v,280,360);
+            }
+        }
+        root->noTitleBar=true;root->noBorder=true;root->hideCmd=true;root->resizable=false;
+        main->UI=NULL;main->hideCmd=true;main->noBorder=true;
+        inspectorSettings.enableGrid=1;inspectorSettings.gridSpacing=20;
+        OG_OpenViewportByName("Workspace");
+        configured=1;
+    }
+    int w=GetScreenWidth(),h=GetScreenHeight();
+    root->pos=(Vector2){0,0};
+    if(w>0 && h>0 && ((int)root->layout->size.x!=w || (int)root->layout->size.y!=h)) {
+        root->layout->size=(Vector2){w,h};
+        OG_ResizeViewport(root,w,h);
+    }
+    OG_Viewport *panel=OG_GetViewportByName("Workspace_SidePanel");
+    if(panel && !panel->hidden && (OG.viewports.tail==main || OG.viewports.tail==root))OG_SetViewportOnTop(panel);
+}
+
+/* The dot grid uses the same native camera/world coordinates as snapping. */
+void pm_draw_grid(OG_Viewport *v) {
+    if(!inspectorSettings.enableGrid || v->camera.zoom<=0) return;
+    float step=inspectorSettings.gridSpacing;
+    while(step*v->camera.zoom<16)step*=2;
+    while(step*v->camera.zoom>40 && step>1)step/=2;
+    float px=step*v->camera.zoom;
+    float x0=fmodf(v->camera.offset.x-v->camera.target.x*v->camera.zoom,px);
+    float y0=fmodf(v->camera.offset.y-v->camera.target.y*v->camera.zoom,px);
+    for(float x=x0;x<v->size.width;x+=px)
+        for(float y=y0;y<-v->size.height;y+=px)
+            if(x>=0 && y>=0)DrawCircleV((Vector2){x,y},0.8f,(Color){37,75,103,230});
+}
+
+EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
+    if(kind<0 || kind>5)return 0;
+    const char *name=kind<3?"Workspace_SidePanel":"Workspace_TreeView";
+    OG_Viewport *v=OG_GetViewportByName((char *)name);
+    if(!v)return 0;
+    if(kind<3)AdigunSidePanelTab(kind);else AdigunTreePanelTab(kind-3);
+    const char *headers[]={"Properties","Components","DIN rails and ducts","Project trees","Anchors","Component hierarchy"};
+    OG_SetHeader(v,(char*)headers[kind]);
+    int w=GetScreenWidth(),h=GetScreenHeight();
+    int pw=w<420?w-112:280; if(pw<140)pw=140;
+    int top=h<420?70:168,bottom=h<420?16:88;
+    int ph=h-top-bottom;if(ph>400)ph=400;if(ph<60)ph=60;
+    OG_ResizeViewport(v,pw,ph);
+    Vector2 mouse=GetMousePosition();
+    v->pos=(Vector2){fmaxf(56,fminf(w-pw-56,mouse.x+12)),fmaxf(top,fminf(h-ph-bottom,mouse.y+12))};
+    OG_OpenViewportByName((char*)name);
+    return 1;
+}
+EMSCRIPTEN_KEEPALIVE void pm_close_panels(void) {
+    OG_CloseViewportByName("Workspace_SidePanel");OG_CloseViewportByName("Workspace_TreeView");
+}
+EMSCRIPTEN_KEEPALIVE void pm_toggle_grid(void){inspectorSettings.enableGrid=!inspectorSettings.enableGrid;}
+EMSCRIPTEN_KEEPALIVE int pm_rotate_selected(void){
+    if(!activeTree || !activeTree->surfaceSelection[0])return 0;
+    Surface *part=activeTree->surfaceSelection[0];if(part==&activeTree->baseSurface)return 0;
+    SetSurfaceGlobalRotation(part,part->globalRotation+90);return 1;
+}
+EMSCRIPTEN_KEEPALIVE int pm_fit_view(void){
+    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v || !activeTree)return 0;
+    float w=activeTree->baseSurface.size.x,h=activeTree->baseSurface.size.y;
+    if(w<=0 || h<=0)return 0;
+    float zx=(v->size.width-120)/w,zy=(-v->size.height-264)/h;
+    float zoom=fminf(zx,zy);if(zoom<0.2f)zoom=0.2f;if(zoom>6)zoom=6;
+    v->camera.zoom=zoom;v->camera.target=(Vector2){0,-44/zoom};return 1;
+}
+EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
+    static char *out;free(out);out=NULL;
+    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return "{}";
+    cJSON *j=cJSON_CreateObject();
+    cJSON_AddNumberToObject(j,"width_px",v->size.width);cJSON_AddNumberToObject(j,"height_px",-v->size.height);
+    cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"grid_mm",inspectorSettings.gridSpacing);
+    Vector2 p=OG_GetMouseViewportPosition(v);cJSON_AddNumberToObject(j,"x_mm",p.x);cJSON_AddNumberToObject(j,"y_mm",p.y);
+    OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
+    cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden));
+    out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
+}
