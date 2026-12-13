@@ -44,9 +44,9 @@ loop = main[loop_start:loop_end]
 if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderFrame()) break;') != 1:
     raise SystemExit('Upstream frame adapter anchors changed')
 body = loop[loop.index('{')+1:loop.rindex('}')]
-body = body.replace('if (OG_UpdateFrame()) break;', 'pm_native_input_observe(0); pm_wide_view_tick(); if (OG_UpdateFrame()) return; pm_native_input_observe(1);').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+body = body.replace('if (OG_UpdateFrame()) break;', 'pm_native_input_observe(0); pm_wide_view_tick(); if (!pm_assembly_mode_active() && OG_UpdateFrame()) return; pm_native_input_observe(1);').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
-main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nextern void pm_native_input_observe(int);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
+main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nextern void pm_native_input_observe(int);\nextern int pm_assembly_mode_active(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
@@ -148,7 +148,7 @@ command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
 command += ['-DOG_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_TITLE_C=(Color){11,25,42,255}','-DOG_CMD_BAR_C=(Color){11,25,42,255}','-DOG_TEXT_C=(Color){225,239,247,255}','-DOG_HIGHLIGHT_C=(Color){34,211,238,255}']
-command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'), str(ROOT/'frontend/bridge/populated-cabinet.c'),str(ROOT/'frontend/bridge/document.c'),str(ROOT/'frontend/bridge/native-input-observer.c'),str(ROOT/'frontend/bridge/detailed-models.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
+command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'), str(ROOT/'frontend/bridge/populated-cabinet.c'),str(ROOT/'frontend/bridge/document.c'),str(ROOT/'frontend/bridge/native-input-observer.c'),str(ROOT/'frontend/bridge/detailed-models.c'),str(ROOT/'frontend/bridge/assembly-definition.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
 command += ['-sUSE_GLFW=3', '-sASYNCIFY', '-sALLOW_MEMORY_GROWTH=1', '-sFORCE_FILESYSTEM=1', '-sEXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap"]', '-sEXIT_RUNTIME=0']
 for folder in ['data', 'components', 'titleBlocks']:
     command += ['--preload-file', f'{VENDOR/folder}@/panelmaster/{folder}']
@@ -162,6 +162,9 @@ command += ['-o', str(OUT/'engine.js')]
 subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
 for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('panel-coordinator.js','panel-coordinator.js'),('cabinet-views.js','cabinet-views.js'),('document-package.js','document-package.js'),('model-source-storage.js','model-source-storage.js'),('document-panel.js','document-panel.js'),('document-panel.css','document-panel.css'),('detailed-models.js','detailed-models.js'),('detailed-models-renderer.js','detailed-models-renderer.js'),('detailed-models.css','detailed-models.css'),('native-inventory.js','native-inventory.js'),('native-inventory-panel.js','native-inventory-panel.js'),('native-inventory.css','native-inventory.css')]:
+    (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
+
+for source_name, target_name in [('live-assembly.js', 'live-assembly.js'), ('assembly-storage.js', 'assembly-storage.js'), ('authored-plate.js', 'authored-plate.js'), ('plate-storage.js', 'plate-storage.js'), ('live-assembly-renderer.js', 'live-assembly-renderer.js'), ('live-assembly-panel.js', 'live-assembly-panel.js'), ('live-assembly-entry.js', 'live-assembly-entry.js'), ('live-assembly.css', 'live-assembly.css'), ('vendor/earcut/earcut.js', 'earcut.js'), ('vendor/earcut/LICENSE', 'earcut-LICENSE.txt'), ('vendor/earcut/PROVENANCE.json', 'earcut-PROVENANCE.json')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())
