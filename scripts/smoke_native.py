@@ -56,7 +56,7 @@ with (out / "native-startup.log").open("w") as log:
         # A live window alone cannot establish that the menu actually opened.
         # Enlarge only the actual menu region for readable OCR at native font size.
         menu_ocr = out / "native-menu-ocr.png"
-        subprocess.run(["convert", str(out / "native-menu.png"), "-crop", "248x80+25+12", "+repage", "-resize", "400%", "-bordercolor", "#484848", "-border", "20", str(menu_ocr)], check=True)
+        subprocess.run(["convert", str(out / "native-menu.png"), "-crop", "280x100+10+0", "+repage", "-resize", "400%", "-bordercolor", "#484848", "-border", "20", str(menu_ocr)], check=True)
         text = subprocess.run(
             ["tesseract", str(menu_ocr), "stdout", "--psm", "6"],
             capture_output=True, text=True, check=True,

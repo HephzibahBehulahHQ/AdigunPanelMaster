@@ -22,7 +22,12 @@ old = 'OG.RenderBackground = &RenderBackground;'
 if main.count(old) != 1:
     raise SystemExit('Upstream background adapter anchor changed')
 adapter = ROOT / '.work/panelmaster_web_main.c'
-adapter.write_text(main.replace(old, 'OG.RenderBackground = NULL;'))
+main = main.replace(old, 'OG.RenderBackground = NULL;')
+resource_line = 'sprintf(componentsLibrariePath, "%s%s/data/component_library.mwl", GetApplicationDirectory(), ROOT);'
+if main.count(resource_line) != 1:
+    raise SystemExit('Upstream component-library adapter anchor changed')
+main = main.replace(resource_line, 'snprintf(componentsLibrariePath, sizeof(componentsLibrariePath), "/panelmaster/data/component_library.mwl");')
+adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 sources = [str(p) for d in source_dirs for p in sorted((VENDOR / d).glob('*.c')) if p != VENDOR / 'src/main.c']
