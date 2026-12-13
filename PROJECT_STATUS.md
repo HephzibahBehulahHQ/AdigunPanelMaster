@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — separate fresh projects from examples
+
+The owner requested a fresh-project workflow distinct from sample content. Scoped fix/separate-examples is based on published main 8ed3ca5 (app source f6b3be6), keeping discovery/document/3D work separate. New project offers only empty metal/plastic templates; Project → Examples explicitly opens the populated sample chooser. The original C example/constructor remains intact, the old blank-template shortcut is labelled explicitly, four interface locales and the contextual coordinator are retained. Updated actual browser acceptance checks no sample option in New project, a new metal panel with zero placed identities, and the original full populated workflow via Examples. JavaScript syntax passes; source-overlay native proof and exact-source CI are pending. This change makes no 3D or simulation claim.
+
 ## Active integration and division of labour
 
 The owner reaffirmed the complete VIDEO_REFERENCE_REVIEW.md and OWNER_BUILD_PROMPT.md scope and explicitly requested division of labour. No reduction to terminal outlines or a similar-looking interface is authorized. Root coordinates integration/release on feat/video-workflow-integration. The first coordinator candidate failed the existing wide paired-connection inspector test; its source is retained and a compatibility correction is under validation, without weakening that assertion; separate recoverable worktrees/branches isolate the following unfinished increments.
