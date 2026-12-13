@@ -195,3 +195,18 @@ class AssignmentTests(unittest.TestCase):
             self.preview(exhausted)
         self.assertEqual(exhausted.design, before)
         self.assertFalse(exhausted.can_undo)
+
+    def test_browser_engine_matches_exact_context_preview_approval_and_undo(self):
+        editor = AssignmentEditor(self.design)
+        preview = self.preview(editor)
+        approved = editor.approve(preview.proposal_sha256, self.snapshot, self.registry)
+        restored = editor.undo(design_digest(approved), self.snapshot, self.registry)
+        result = subprocess.run(['node','tests/assignment_editor.cjs'], input=json.dumps({
+            'design':self.design.model_dump(mode='json'), 'edit':self.edit.model_dump(mode='json'),
+            'snapshot':self.snapshot.model_dump(mode='json'), 'registry':self.registry.model_dump(mode='json')}),
+            capture_output=True, text=True, check=True)
+        browser = json.loads(result.stdout)
+        self.assertEqual(browser['context'], context_digest(self.snapshot, self.registry))
+        self.assertEqual(browser['preview'], preview.model_dump(mode='json'))
+        self.assertEqual(ElectricalDesign.model_validate(browser['approved']), approved)
+        self.assertEqual(ElectricalDesign.model_validate(browser['restored']), restored)

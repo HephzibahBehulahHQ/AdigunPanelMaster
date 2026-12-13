@@ -12,7 +12,7 @@ Actual browser tests create the metal-template mounting panel through the visibl
 
 ## In progress — explicit native assignment integration
 
-PR #34 is resumed against current main, retaining the verified visible New project/Components release and its public evidence. The Python/CLI assignment engine has 54 previously passing local tests. Browser interoperability and a real floating Studio assignment control are next; this is not merged/live. Assignment previews must pin the whole authored design and exact current native geometry/identity context, with explicit citation/approval/undo and no catalog fallback or compatibility inference. Final merged-source validation remains required.
+PR #34 is resumed against current main, retaining the verified visible New project/Components release and its public evidence. The Python/CLI and browser assignment engines now pass 55 local tests, including exact cross-language context/proposal/approval/undo equality. The browser engine validates bounded actual geometry/identity inputs, uses private cloned state and serializes asynchronous edits. A real floating Studio assignment control is next; this is not merged/live. Assignment previews must pin the whole authored design and exact current native geometry/identity context, with explicit citation/approval/undo and no catalog fallback or compatibility inference. Final merged-source validation remains required.
 
 ## Done — synchronized logical connection inspection
 
