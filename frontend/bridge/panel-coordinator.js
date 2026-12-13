@@ -3,7 +3,7 @@
 'use strict';
 const names=new Set(['AdigunStarter','AdigunLayoutTools','AdigunConnectionsView','AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel','AdigunEngineeringWorkflow','AdigunSourceCatalogue','AdigunCabinetViews','AdigunDocuments','AdigunNativeInventoryPanel','AdigunDetailedModels']);
 const commands=new Map([
- ['new-project','AdigunStarter'],['start-new','AdigunStarter'],['components','AdigunStarter'],['quick-library','AdigunStarter'],['start-components','AdigunStarter'],
+ ['new-project','AdigunStarter'],['examples-menu','AdigunStarter'],['start-new','AdigunStarter'],['components','AdigunStarter'],['quick-library','AdigunStarter'],['start-components','AdigunStarter'],
  ['layout-menu','AdigunLayoutTools'],['connections-menu','AdigunConnectionsView'],['review-menu','AdigunBindingInspection'],['graph-review','AdigunBindingInspection'],['edit-contact-menu','AdigunContactPanel'],['topology-menu','AdigunTopologyPanel'],['assignment-menu','AdigunAssignmentPanel'],
  ['workflow-menu','AdigunEngineeringWorkflow'],['workflow-quick','AdigunEngineeringWorkflow'],['catalogue-menu','AdigunSourceCatalogue'],['starter-source-catalogue','AdigunSourceCatalogue']
 ]);
