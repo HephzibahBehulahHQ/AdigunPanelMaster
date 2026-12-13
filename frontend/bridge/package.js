@@ -4,12 +4,13 @@
 'use strict';
 const LIMIT=16*1024*1024,MAX_FILES=1024,encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 const MAX_ZIP_BYTES=LIMIT+MAX_FILES*(76+2*100)+22;
+const ANNOTATION_FILE='adigun-drawing-annotations.json';
 const ASSEMBLY_FILE='adigun-assembly-settings.json',PLATE_FILE='adigun-authored-plates.json';
 const MODEL_FILE='adigun-model-sources.json';
 const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',DESIGN_FILE='adigun-electrical-design.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-function filename(name){if(name===ASSEMBLY_FILE||name===PLATE_FILE||name===MODEL_FILE||name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc|mwi)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
+function filename(name){if(name===ANNOTATION_FILE||name===ASSEMBLY_FILE||name===PLATE_FILE||name===MODEL_FILE||name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc|mwi)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
 function pack(files){
  if(!(files instanceof Map)||files.size<2||files.size>MAX_FILES)throw Error('Invalid native package file count');
  const entries=[];let total=0,localSize=0,centralSize=0;
@@ -50,6 +51,7 @@ function validate(files){
   filename(name);
   if(name===ASSEMBLY_FILE||name===PLATE_FILE){if(data.length>2*1024*1024)throw Error('Assembly/plate companion exceeds 2 MiB');objects.set(name,JSON.parse(decoder.decode(data)));continue;}
   if(name===MODEL_FILE){const sources=typeof module!=='undefined'&&module.exports?require('./model-source-storage.js'):root.AdigunModelSources;objects.set(name,sources.parse(data));continue;}
+  if(name===ANNOTATION_FILE){if(data.length>2*1024*1024)throw Error('Drawing annotations exceed 2 MiB');objects.set(name,JSON.parse(decoder.decode(data)));continue;}
   if(name===DESIGN_FILE){
    if(data.length>2*1024*1024)throw Error('Electrical design exceeds 2 MiB');
    const value=JSON.parse(decoder.decode(data));objects.set(name,value);continue;
@@ -107,7 +109,10 @@ function validate(files){
  const plates=typeof module!=='undefined'&&module.exports?require('./plate-storage.js'):root.AdigunPlateStorage;
  if(files.has(PLATE_FILE)&&!identities)throw Error('Authored plates require sealed native identities');
  const plateSettings=files.has(PLATE_FILE)?plates.parse(files.get(PLATE_FILE),assembly):null;
- return {assembly:name,files,identities,report,design,modelSources,assemblySettings,plateSettings};
+ const model=typeof module!=='undefined'&&module.exports?require('./drawing-annotation-model.js'):root.AdigunDrawingAnnotationModel;
+ const annotations=files.has(ANNOTATION_FILE)?model.validate(objects.get(ANNOTATION_FILE),assembly.surface_trees):null;
+ if(annotations&&!identities)throw Error('Drawing annotations require sealed native identities');
+ return {assembly:name,files,identities,report,design,modelSources,assemblySettings,plateSettings,annotations};
 }
 function exactKeys(value,keys){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!==keys.sort().join('|'))throw Error('Invalid instance identity fields');}
 function validateIdentities(metadata,assembly,files){
@@ -146,5 +151,5 @@ async function sealIdentities(files,registry){
  output.set(ID_FILE,encoder.encode(JSON.stringify({version:1,kind:'adigun-native-identities',native_files_sha256:hashes,instances:registry.instances})));
  await verify(output);return output;
 }
-const api={pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,ASSEMBLY_FILE,PLATE_FILE,MODEL_FILE,ID_FILE,REPORT_FILE,DESIGN_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
+const api={pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,ANNOTATION_FILE,ASSEMBLY_FILE,PLATE_FILE,MODEL_FILE,ID_FILE,REPORT_FILE,DESIGN_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
 })(globalThis);

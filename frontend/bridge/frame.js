@@ -32,6 +32,7 @@ action('save-project',async()=>{
  // Use the same guards before export and import, so an unsupported project is
  // never presented as a successfully restorable package.
  const modelSources=await AdigunModelSources.exportBytes(files);if(modelSources)files.set(AdigunModelSources.FILE,modelSources);
+ const annotations=AdigunDrawingAnnotations.snapshot();if(annotations.annotations.length)files.set(AdigunNativePackage.ANNOTATION_FILE,new TextEncoder().encode(JSON.stringify(annotations)));
  const registry=JSON.parse(call('pm_instance_ids','string'));
  const authoredPlates=AdigunPlateStorage.exportBytes();if(authoredPlates)files.set(AdigunPlateStorage.FILE,authoredPlates);
  const assemblySettings=AdigunAssemblyStorage.exportBytes(registry);if(assemblySettings)files.set(AdigunAssemblyStorage.FILE,assemblySettings);
@@ -46,7 +47,7 @@ $('open-file').addEventListener('change',async()=>{
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunModelSources.FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ANNOTATION_FILE&&name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunModelSources.FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities){
    const path='/panelmaster/.adigun-identities-restore.json',raw=new TextEncoder().encode(JSON.stringify(validated.identities));
@@ -59,12 +60,13 @@ $('open-file').addEventListener('change',async()=>{
   AdigunPlateStorage.restoreBytes(validated.files.get(AdigunPlateStorage.FILE)||null);
   AdigunAssemblyStorage.restoreBytes(validated.files.get(AdigunAssemblyStorage.FILE)||null,validated.identities);
   await AdigunModelSources.restoreBytes(validated.files.get(AdigunModelSources.FILE)||null,validated.files);
+  AdigunDrawingAnnotations.restore(validated.annotations);
   await AdigunElectricalProject.restoreBytes(validated.files.get(AdigunNativePackage.DESIGN_FILE)||null);
   AdigunBindingInspection.restoreBytes(validated.files.get(AdigunNativePackage.REPORT_FILE)||null);
   status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':'')+(validated.design?' · electrical design restored':''));
  }catch(e){status(e.message);}finally{$('open-file').value='';}
 });
-action('fit',()=>{call('pm_fit_view');status('Native project fitted to the available canvas');});
+action('fit',()=>{const view=globalThis.AdigunLiveAssemblyView?.getInstance();if(view?.controller.active){view.controller.renderer.fitAssembly();return;}call('pm_fit_view');status('Native project fitted to the available canvas');});
 action('fit-menu',()=>$('fit').click());
 action('properties',()=>call('pm_show_panel','number',['number'],[0]));
 action('components',()=>call('pm_show_panel','number',['number'],[1]));
@@ -76,7 +78,7 @@ action('close-menu',()=>$('close-panels').click());
 action('trees-menu',()=>$('trees').click());
 action('hierarchy-menu',()=>$('hierarchy').click());
 action('extensibles-menu',()=>$('extensibles').click());
-action('grid-menu',()=>call('pm_toggle_grid',null));
+action('grid-menu',()=>{globalThis.AdigunLiveAssemblyView?.close();call('pm_toggle_grid',null);});
 action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first'));
 action('quick-breaker',()=>$('add-breaker').click());
 action('quick-library',()=>$('components').click());

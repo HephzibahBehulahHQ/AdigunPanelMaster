@@ -1,7 +1,7 @@
 /* Coordinate contextual editors; preserve the existing wide paired inspector. */
 (function(){
 'use strict';
-const names=new Set(['AdigunLiveAssemblyView','AdigunStarter','AdigunLayoutTools','AdigunConnectionsView','AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel','AdigunEngineeringWorkflow','AdigunSourceCatalogue','AdigunCabinetViews','AdigunDocuments','AdigunNativeInventoryPanel','AdigunDetailedModels']);
+const names=new Set(['AdigunNativeWorkspaceHelp','AdigunLiveAssemblyView','AdigunStarter','AdigunLayoutTools','AdigunConnectionsView','AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel','AdigunEngineeringWorkflow','AdigunSourceCatalogue','AdigunCabinetViews','AdigunDocuments','AdigunNativeInventoryPanel','AdigunDetailedModels']);
 const commands=new Map([
  ['new-project','AdigunStarter'],['examples-menu','AdigunStarter'],['start-new','AdigunStarter'],['components','AdigunStarter'],['quick-library','AdigunStarter'],['start-components','AdigunStarter'],
  ['layout-menu','AdigunLayoutTools'],['connections-menu','AdigunConnectionsView'],['review-menu','AdigunBindingInspection'],['graph-review','AdigunBindingInspection'],['edit-contact-menu','AdigunContactPanel'],['topology-menu','AdigunTopologyPanel'],['assignment-menu','AdigunAssignmentPanel'],
@@ -31,7 +31,7 @@ document.addEventListener('click',event=>{
  const button=event.target instanceof Element?event.target.closest('button'):null;
  if(!button||button.disabled)return;
  if(commands.has(button.id))activate(commands.get(button.id));
- else if(nativeCommands.has(button.id))activate();
+ else if(nativeCommands.has(button.id)&&!(button.id==='properties'&&globalThis.AdigunLiveAssemblyView?.getInstance()?.controller.active))activate();
 },true);
 globalThis.AdigunPanelCoordinator={activate,getActive:()=>active};
 })();
