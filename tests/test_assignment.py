@@ -1,4 +1,9 @@
 import unittest
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 from engines.assignment import AssignmentEdit, AssignmentEditor, context_digest
 from engines.editing import design_digest
 from engines.bindings import resolve_persistent_bindings
@@ -143,3 +148,50 @@ class AssignmentTests(unittest.TestCase):
         restored = editor.undo(design_digest(cleared), self.snapshot, self.registry)
         self.assertEqual(restored.bindings.bindings, assigned.bindings.bindings)
         self.assertFalse(editor.can_undo)
+
+    def test_cli_review_token_pins_all_inputs_and_never_rewrites_them(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            inputs = {'design':self.design, 'edit':self.edit, 'native-snapshot':self.snapshot, 'instance-registry':self.registry}
+            command = [sys.executable, '-m', 'backend', '--format', 'assignment-edit']
+            before = {}
+            for name, value in inputs.items():
+                path = root / (name+'.json')
+                path.write_text(value.model_dump_json())
+                before[path] = path.read_bytes()
+                command += ['--'+name, str(path)]
+            result = subprocess.run(command, capture_output=True, text=True, check=True)
+            preview = json.loads(result.stdout)
+            self.assertEqual(preview['format'], 'adigun-assignment-edit-preview-v1')
+            approved = subprocess.run(command+['--approve',preview['proposal_sha256']], capture_output=True, text=True, check=True)
+            design = ElectricalDesign.model_validate_json(approved.stdout)
+            self.assertEqual(str(design.bindings.bindings[0].instance_uuid), str(self.edit.instance_uuid))
+            self.assertEqual(before, {path:path.read_bytes() for path in before})
+            geometry = self.snapshot.model_dump(mode='json')
+            geometry['trees'][0]['surfaces'][0]['x_mm'] += 1
+            (root/'native-snapshot.json').write_text(json.dumps(geometry))
+            result = subprocess.run(command+['--approve',preview['proposal_sha256']], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, '')
+            self.assertEqual((root/'design.json').read_bytes(), before[root/'design.json'])
+            result = subprocess.run([sys.executable,'-m','backend','--format','assignment-edit'], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+
+    def test_source_replacement_and_revision_exhaustion_preserve_state(self):
+        from schemas.graph import Citation, DesignGraph
+        editor = AssignmentEditor(self.design)
+        first = self.preview(editor)
+        second = self.preview(editor, self.edit.model_copy(update={'citation':Citation(
+            document='Explicit engineer review', clause='ASSIGN-2', locator='Selected native UUID')}))
+        self.assertNotEqual(first.proposal_sha256, second.proposal_sha256)
+        with self.assertRaises(ValueError):
+            editor.approve(first.proposal_sha256, self.snapshot, self.registry)
+        editor.approve(second.proposal_sha256, self.snapshot, self.registry)
+        data = self.design.graph.model_dump(mode='json')
+        data['revision'] = 9007199254740991
+        exhausted = AssignmentEditor(make_electrical_design(DesignGraph.model_validate(data)))
+        before = exhausted.design
+        with self.assertRaises(ValueError):
+            self.preview(exhausted)
+        self.assertEqual(exhausted.design, before)
+        self.assertFalse(exhausted.can_undo)
