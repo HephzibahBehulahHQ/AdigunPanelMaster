@@ -1,5 +1,5 @@
 {
-  "source_commit": "f88ef76a61a5164f9c5a0dc61a2c64bdca5cf889",
-  "passed": true,
+  "source_commit": "3873270216cc67873460ac557a31d52f6b641078",
+  "passed": false,
   "scope": "Browser test evidence; inspect passed flag, not complete-product acceptance"
 }
