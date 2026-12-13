@@ -11,7 +11,7 @@ async function compile(graph){
  const terminals=[];for(const component of [...value.components].sort((a,b)=>compare(a.id,b.id)))for(const terminal of [...component.terminals].sort(compare)){const wire_ids=(links.get(JSON.stringify([component.id,terminal]))||[]).sort(compare);terminals.push({component:component.id,terminal,status:wire_ids.length?'connected':'open',wire_ids,citation:component.citation});}
  return {graph:value,graph_sha256:await electrical.fingerprint(value),wires:[...value.wires].sort((a,b)=>compare(a.id,b.id)),terminals,pages:Math.max(1,Math.ceil(value.wires.length/PAGE_SIZE))};
 }
-function xml(value){const text=String(value);for(const char of text){const n=char.codePointAt(0);if(!(char==='\t'||char==='\n'||char==='\r'||n>=0x20&&n<=0xd7ff||n>=0xe000&&n<=0xfffd||n>=0x10000&&n<=0x10ffff))throw Error('Text unsupported by XML 1.0');}return text.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));}
+function xml(value){const text=String(value);for(const char of text){const n=char.codePointAt(0);if(!(char==='\t'||char==='\n'||char==='\r'||n>=0x20&&n<=0xd7ff||n>=0xe000&&n<=0xfffd||n>=0x10000&&n<=0x10ffff))throw Error('Text unsupported by XML 1.0');}return text.replace(/[&<>"'\t\n\r]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;','\t':'&#9;','\n':'&#10;','\r':'&#13;'}[char]));}
 function label(value,limit){const chars=Array.from(String(value));return xml(chars.length>limit?chars.slice(0,limit-1).join('')+'…':value);}
 function svg(model,page=0,labels={}){
  if(!Number.isInteger(page)||page<0||page>=model.pages)throw Error('Invalid connection page');

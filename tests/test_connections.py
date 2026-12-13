@@ -51,3 +51,19 @@ class ConnectionViewTests(unittest.TestCase):
         view=json.loads(result.stdout)
         self.assertTrue(all(row['status']=='open' for row in view['terminals']))
         self.assertEqual(ET.fromstring(view['pages'][0]).findall(f'{{{SVG}}}g'),[])
+
+    def test_xml_attribute_whitespace_preserves_exact_wire_and_terminal_identities(self):
+        data=make_electrical_design(reference_graph()).graph.model_dump(mode='json')
+        source='96\ncontact';destination='X04\tinput\rslot';wire_id='W\tX04\nreference'
+        for component in data['components']:
+            if component['id']=='THR1':component['terminals']=['95',source]
+            if component['id']=='PLC1':component['terminals']=[destination,'COM']
+        data['wires'][0]['source']['terminal']=source
+        data['wires'][0]['destination']['terminal']=destination
+        data['wires'][0]['id']=wire_id
+        data['plc_tags'][0]['wire_id']=wire_id
+        graph=DesignGraph.model_validate(data)
+        result=subprocess.run(['node','tests/connections.cjs'],input=graph.model_dump_json(),text=True,capture_output=True,check=True)
+        root=ET.fromstring(json.loads(result.stdout)['pages'][0]);row=root.find(f'{{{SVG}}}g')
+        self.assertEqual(row.attrib['data-wire-id'],wire_id)
+        self.assertEqual([node.attrib['data-terminal'] for node in row.findall(f'{{{SVG}}}text') if 'data-terminal' in node.attrib],[source,destination])
