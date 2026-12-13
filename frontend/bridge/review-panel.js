@@ -66,7 +66,7 @@ trigger.addEventListener('click',()=>panel.hidden?open():close());$('review-clos
 $('review-import').addEventListener('click',()=>$('review-file').click());
 $('review-file').addEventListener('change',async()=>{const file=$('review-file').files[0];if(!file)return;
  const sequence=++loadSequence;panel.setAttribute('aria-busy','true');
- try{if(file.size>2*1024*1024)throw Error('Large report');const bytes=new Uint8Array(await file.arrayBuffer());const next=AdigunGraphReview.parseReport(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(sequence!==loadSequence)return;report=next;reportBytes=bytes;reportName=file.name;panel.dataset.reportFile=file.name;page=0;error='';rebuild();}
+ try{if(file.size>2*1024*1024)throw Error('Large report');const bytes=new Uint8Array(await file.arrayBuffer());const next=AdigunGraphReview.parseReport(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(sequence!==loadSequence)return;if(globalThis.AdigunElectricalProject&&!AdigunElectricalProject.acceptsReport(next))throw Error('Report does not belong to active electrical design');report=next;reportBytes=bytes;reportName=file.name;panel.dataset.reportFile=file.name;page=0;error='';rebuild();}
  catch{if(sequence===loadSequence){error='invalid';status();}}finally{if(sequence===loadSequence){$('review-file').value='';panel.setAttribute('aria-busy','false');}}
 });
 $('review-refresh').addEventListener('click',()=>{error='';refresh();});

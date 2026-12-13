@@ -27,12 +27,13 @@ action('instance-ids',()=>download(call('pm_instance_ids','string'),'application
 action('save-project',async()=>{
  const directory=call('pm_save_project','string');if(!directory)throw Error('Panel-only ZIP requires an open panel without attached drawings, title blocks or images');
  const files=new Map();for(const name of Module.FS.readdir(directory)){if(name==='.'||name==='..')continue;files.set(name,Module.FS.readFile(directory+'/'+name));}
+ const design=AdigunElectricalProject.exportBytes();if(design)files.set(AdigunNativePackage.DESIGN_FILE,design);
  const report=AdigunBindingInspection.exportBytes();if(report)files.set(AdigunNativePackage.REPORT_FILE,report);
  // Use the same guards before export and import, so an unsupported project is
  // never presented as a successfully restorable package.
  const registry=JSON.parse(call('pm_instance_ids','string'));
  const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
- download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':''));
+ download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':'')+(design?' + electrical design':''));
 });
 action('open-project',()=>{if(call('pm_has_work'))throw Error('Current drawing retained. Open the saved ZIP in a fresh Studio tab.');$('open-file').click();});
 $('open-file').addEventListener('change',async()=>{
@@ -42,11 +43,12 @@ $('open-file').addEventListener('change',async()=>{
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities&&!call('pm_restore_instance_ids','number',['string'],[JSON.stringify(validated.identities)]))throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
+  await AdigunElectricalProject.restoreBytes(validated.files.get(AdigunNativePackage.DESIGN_FILE)||null);
   AdigunBindingInspection.restoreBytes(validated.files.get(AdigunNativePackage.REPORT_FILE)||null);
-  status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':''));
+  status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':'')+(validated.design?' · electrical design restored':''));
  }catch(e){status(e.message);}finally{$('open-file').value='';}
 });
 action('fit',()=>{call('pm_fit_view');status('Native project fitted to the available canvas');});
@@ -65,9 +67,10 @@ action('grid-menu',()=>call('pm_toggle_grid',null));
 action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first'));
 action('quick-breaker',()=>$('add-breaker').click());
 action('quick-library',()=>$('components').click());
+for(const id of ['import-design','export-design'])$(id).addEventListener('click',()=>close(true));
 action('review-menu',()=>$('graph-review').click());
 $('canvas').addEventListener('dblclick',()=>{if(Module.cadReady)call('pm_show_panel','number',['number'],[0]);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Module.cadReady)call('pm_close_panels',null);if(e.target===$('canvas')&&e.key.toLowerCase()==='f'){if(call('pm_fit_key'))e.preventDefault();}});
 setInterval(()=>{if(!Module.cadReady)return;try{const view=JSON.parse(call('pm_view_json','string'));if(!Number.isFinite(view.zoom))return;$('view-pill').textContent=`X ${view.x_mm.toFixed(1)}  Y ${view.y_mm.toFixed(1)} mm · ${(100*view.zoom).toFixed(0)}% · ${view.grid_mm} mm grid`;document.body.classList.toggle('panel-open',view.panels_open);}catch(e){status(e.message);}},200);
-window.addEventListener('beforeunload',event=>{if(Module.cadReady&&Module._pm_has_work()){event.preventDefault();event.returnValue='';}});
+window.addEventListener('beforeunload',event=>{if((Module.cadReady&&Module._pm_has_work())||globalThis.AdigunElectricalProject?.exportBytes()){event.preventDefault();event.returnValue='';}});
 })();
