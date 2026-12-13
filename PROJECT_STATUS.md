@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.
 
+## In progress — exact native visual component previews
+
+Scoped fix/visual-native-component-chooser adds detailed linework previews and native millimetre dimensions to the existing four directly placeable component choices. Every preview is generated from the same original Apache-2.0 .mwc geometry used by pm_place_catalog, with source hashes and exact line counts; no placeholder artwork, manufacturer claims or solver changes. Existing placement and save formats remain unchanged. Two geometry/provenance/packaging checks and JavaScript syntax pass locally. Actual browser checks and release gates are pending; nothing from this increment is yet merged or live. Broader categories, right-side inspector and synchronised 3D remain unfinished.
+
 ## In progress — separate fresh projects from examples
 
 Owner-directed small releases: Unit1 is named File/Edit/View/Project/Components/Tools/Help menus and separate placement of existing quick controls. It changes no CAD C, solver, identities, models or project formats. Full work remains preserved on fix/native-workspace-menus at3873270 and the existing integration/checkpoint branches. Inspector/palette changes, expanded native editing, annotations and 3D are separate later units; none are claimed deployed here. Unit1 requires existing source/packaged/live workflows plus actual menu layout checks before release.
