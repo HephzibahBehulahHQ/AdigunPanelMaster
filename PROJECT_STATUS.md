@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This repository has no sibling-product runtime, service, provider or build dependency.
 
+## In progress — canonical electrical design format
+
+Branch feat/canonical-electrical-projects adds a versioned electrical-design document containing the complete graph and explicit persistent UUID assignments. Graph 1.1 uses RFC 8785 canonical bytes shared with ECMAScript; legacy 1.0 fingerprints remain unchanged. The CLI explicitly migrates an input graph and optional matching UUID mapping. Local 27-test suite passes, including independent Node canonicalization vectors, altered-contact fingerprint rejection, migration/source preservation and CLI roundtrip. Remote CI is pending. This branch is not merged or deployed; native ZIP integration and Studio electrical editing are still pending. No canvas or live service changes are claimed.
+
 ## Done — current live development preview
 
 Live application source: 855187398df4af488b82be73fa0dcc72f11f7dc5. Publication commit: bb9ec67dd2d152306d2dcb622fc2431b332f3de2. PR #20 adds saved-project report storage. Studio inspector PR #17 introduced the UI at 978d625b1f9e56ce2310249b256c2028ddfdb38f; PR #18 moved its live-test Python dependency installation ahead of the browser fixture task. Existing legacy main/root Pages and CNAME adigunpanelmaster.hephzibahbehulah.com are preserved. No account, trial, BOT or sibling-product service was activated. Availability remains coming-soon because the complete combined product is unfinished.

@@ -5,6 +5,7 @@ from io import StringIO
 from pathlib import Path
 from engines.documents import compile_documents
 from schemas.graph import DesignGraph
+from schemas.electrical import make_electrical_design
 from schemas.native import NativeSnapshot, NativeBindingSet, NativeInstanceRegistry, PersistentBindingSet
 from engines.bindings import resolve_bindings, resolve_persistent_bindings
 from engines.drainage import reference_graph, simulate
@@ -14,19 +15,28 @@ from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 def main():
     parser = argparse.ArgumentParser(description="AdigunPanel Master deterministic reference runner")
     parser.add_argument("--contact", choices=("NC", "NO"), default="NC")
-    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report"), default="json")
+    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report", "electrical-design"), default="json")
     parser.add_argument("--graph", type=Path, help="Validated design JSON for --format documents or binding-report")
     parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
     parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for --format binding-report")
     parser.add_argument("--binding-file", type=Path, help="Explicit binding JSON: source-bound version 1 or persistent UUID version 2")
     parser.add_argument("--instance-registry", type=Path, help="Actual pm_instance_ids JSON, required for version 2 binding reports")
     args = parser.parse_args()
-    if args.graph and args.format not in ("documents", "binding-report"):
-        parser.error("--graph requires --format documents or binding-report")
+    if args.graph and args.format not in ("documents", "binding-report", "electrical-design"):
+        parser.error("--graph requires --format documents, binding-report or electrical-design")
     if args.output_dir and args.format != "documents":
         parser.error("--output-dir requires --format documents")
-    if (args.native_snapshot or args.binding_file or args.instance_registry) and args.format != "binding-report":
+    if (args.native_snapshot or args.instance_registry) and args.format != "binding-report":
         parser.error("--native-snapshot, --binding-file and --instance-registry require --format binding-report")
+    if args.binding_file and args.format not in ("binding-report", "electrical-design"):
+        parser.error("--binding-file requires binding-report or electrical-design")
+    if args.format == "electrical-design":
+        if not args.graph:
+            parser.error("--format electrical-design requires an explicit --graph")
+        graph = DesignGraph.model_validate_json(args.graph.read_bytes())
+        bindings = PersistentBindingSet.model_validate_json(args.binding_file.read_bytes()) if args.binding_file else None
+        print(make_electrical_design(graph, bindings).model_dump_json(indent=2))
+        return
     if args.format == "binding-report":
         if not (args.graph and args.native_snapshot and args.binding_file):
             parser.error("--format binding-report requires --graph, --native-snapshot and --binding-file")
