@@ -54,7 +54,7 @@ static int shown_editor=-1;
 EMSCRIPTEN_KEEPALIVE int pm_document_close_editor(void){OG_CloseViewportByName("DocumentEditor");OG_CloseViewportByName("TitleBlockEditor");shown_editor=-1;return 1;}
 EMSCRIPTEN_KEEPALIVE int pm_document_resize_editor(void){
  if(shown_editor<0)return 0;OG_Viewport *v=OG_GetViewportByName(shown_editor?"TitleBlockEditor":"DocumentEditor");if(!v||!v->layout)return 0;
- int w=GetScreenWidth()-28,h=GetScreenHeight()-126;if(w<100)w=100;if(h<50)h=50;v->pos=(Vector2){14,78};v->layout->size=(Vector2){w,h};v->noTitleBar=true;v->noBorder=true;v->hideCmd=true;v->resizable=false;OG_ResizeViewport(v,w,1);return 1;
+ int w=GetScreenWidth()-28,h=GetScreenHeight()-178;if(w<100)w=100;if(h<16)h=16;v->pos=(Vector2){14,130};v->layout->size=(Vector2){w,h};v->noTitleBar=true;v->noBorder=true;v->hideCmd=true;v->resizable=false;OG_ResizeViewport(v,w,1);return 1;
 }
 EMSCRIPTEN_KEEPALIVE int pm_document_show_editor(int kind){if(kind<0||kind>1||(kind==0&&mainDocument.pagesQ<1)||(kind==1&&!activeTitleBlock))return 0;pm_document_close_editor();shown_editor=kind;pm_document_resize_editor();OG_OpenViewportByName(kind?"TitleBlockEditor":"DocumentEditor");return 1;}
 EMSCRIPTEN_KEEPALIVE int pm_document_add_dimensions(int tree_index){
