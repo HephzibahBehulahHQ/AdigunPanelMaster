@@ -34,6 +34,7 @@ function parse(input){
   keys(m,['catalog_id','native_sha256','identity_material','license','notice','notice_sha256','bundle_sha256']);
   if(!ID.test(m.catalog_id)||models.has(m.catalog_id)||!SHA.test(m.native_sha256)||!SHA.test(m.notice_sha256)||m.license!=='GPL-3.0-or-later'||typeof m.notice!=='string'||!m.notice.trim()||m.notice.length>65536||!bundles.has(m.bundle_sha256))throw Error('Invalid model source binding');
   canonical(m.identity_material);const source=m.identity_material?.source,b=source?.corresponding_source_bundle;
+  keys(b,['copying_file','file','license','requires_project_export_companion','sha256']);
   if(source?.license!==m.license||!b||b.license!==m.license||b.requires_project_export_companion!==true||b.sha256!==m.bundle_sha256||b.file!==bundles.get(m.bundle_sha256).filename||b.copying_file!=='COPYING')throw Error('Source obligation disagrees with model identity');
   models.add(m.catalog_id);used.add(m.bundle_sha256);
  }
@@ -42,7 +43,7 @@ function parse(input){
 async function verify(input,nativeFiles){
  const value=parse(input);if(!(nativeFiles instanceof Map))throw Error('Native source bytes are required');
  const required=new Map();
- for(const[name,bytes]of nativeFiles){if(!name.endsWith('.mwc'))continue;const v=JSON.parse(decoder.decode(bytes));if(v.adigun_detailed_source?.corresponding_source_bundle?.requires_project_export_companion===true)required.set(v.id,{bytes,source:v.adigun_detailed_source});}
+ for(const[name,bytes]of nativeFiles){if(!name.endsWith('.mwc'))continue;const v=JSON.parse(decoder.decode(bytes));if(v.adigun_detailed_source?.corresponding_source_bundle?.requires_project_export_companion===true){if(!ID.test(v.id)||name!==v.id+'.mwc'||required.has(v.id))throw Error('Ambiguous saved model source identity');required.set(v.id,{bytes,source:v.adigun_detailed_source});}}
  if(required.size!==value.models.length)throw Error('Source companion must cover every required saved model');
  for(const b of value.bundles)if(await hash(decodeBase64(b.base64))!==b.sha256)throw Error('Source archive checksum mismatch');
  for(const m of value.models){

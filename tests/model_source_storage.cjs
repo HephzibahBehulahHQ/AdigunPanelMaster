@@ -18,11 +18,13 @@ async function sha(bytes){return Buffer.from(await crypto.subtle.digest('SHA-256
  await bad(v=>v.models[0].native_sha256='a'.repeat(64));await bad(v=>v.models[0].notice+=' altered');
  await bad(v=>v.models[0].identity_material.source.license='CC-BY-3.0');
  await bad(v=>v.models[0].identity_material.converter.fixture=false);
+ await bad(v=>v.models[0].identity_material.source.corresponding_source_bundle.extra=true);
  await bad(v=>v.bundles[0].filename='../source.zip');await bad(v=>v.bundles[0].byte_length++);
  await bad(v=>v.bundles[0].base64='!'+v.bundles[0].base64.slice(1));
  await bad(v=>{const data=Buffer.from(v.bundles[0].base64,'base64');data[12]=1;v.bundles[0].base64=data.toString('base64');});
  await bad(v=>v.bundles=[]);await bad(v=>v.bundles.push(copy(v.bundles[0])));
  await assert.rejects(()=>api.verify(bytes,new Map()));
+ await assert.rejects(()=>api.verify(bytes,new Map([...files,['duplicate.mwc',native]])),/Ambiguous/);
  const changed=new Map([[id+'.mwc',encoder.encode(JSON.stringify({id,adigun_detailed_source:{...source,modification:'changed'}}))]]);await assert.rejects(()=>api.verify(bytes,changed));
  const two=copy(value),material2={source,converter:{fixture:2}},id2='APM_DETAIL_'+(await sha(encoder.encode(api.canonical(material2)))).slice(0,40),native2=encoder.encode(JSON.stringify({id:id2,adigun_detailed_source:source}));
  two.models.push({...copy(model),catalog_id:id2,identity_material:material2,native_sha256:await sha(native2)});
