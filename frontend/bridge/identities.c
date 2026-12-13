@@ -93,3 +93,15 @@ EMSCRIPTEN_KEEPALIVE int pm_restore_instance_ids(const char *json) {
 invalid:
     while(pending){InstanceID *entry=pending;pending=entry->next;free(entry);}cJSON_Delete(root);return 0;
 }
+
+/* Large identity companions exceed Emscripten's temporary ccall string stack.
+   Read the validated product-owned scratch file into bounded heap storage.
+   The original geometry loader never reads this companion. */
+EMSCRIPTEN_KEEPALIVE int pm_restore_instance_ids_from_file(void) {
+    const char *path="/panelmaster/.adigun-identities-restore.json";
+    int length=GetFileLength(path);
+    if(length<1||length>2*1024*1024)return 0;
+    char *text=LoadFileText(path);if(!text)return 0;
+    int result=pm_restore_instance_ids(text);
+    UnloadFileText(text);return result;
+}

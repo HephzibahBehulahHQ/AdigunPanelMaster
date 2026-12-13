@@ -8,6 +8,8 @@ assert.throws(()=>pack(new Map([['../bad.mwa',new Uint8Array()],['panel.mwt',new
 assert.throws(()=>unpack(zip.slice(0,-1)));
 assert.throws(()=>pack(new Map([['big.mwa',new Uint8Array(16*1024*1024+1)],['panel.mwt',new Uint8Array()]])));
 console.log('PASS: native ZIP CRC, exact bytes, independent-reader fixture, corruption/path/budget rejection');
+const wide=new Map(Array.from({length:1024},(_,i)=>['part'+i+'.mwc',new Uint8Array([123,125])]));assert.deepEqual(unpack(pack(wide)),wide);wide.set('extra.mwc',new Uint8Array());assert.throws(()=>pack(wide));console.log('PASS: 1024-entry native source transport and excess-count rejection retain byte/CRC/path guards');
+const boundary=new Map(Array.from({length:1024},(_,i)=>['boundary'+i+'.mwc',new Uint8Array(i===0?16*1024*1024:0)]));const fullZip=pack(boundary);assert(fullZip.length>16*1024*1024+32768);assert.equal(unpack(fullZip).get('boundary0.mwc').length,16*1024*1024);boundary.set('boundary1.mwc',new Uint8Array(1));assert.throws(()=>pack(boundary));console.log('PASS: full 16 MiB payload plus bounded 1024-file headers roundtrips without raising the payload budget');
 
 const api=require('../frontend/bridge/package.js');
 function fixture(assembly){return new Map([['project.mwa',new TextEncoder().encode(JSON.stringify(assembly))],['panel.mwt',new TextEncoder().encode(JSON.stringify({version:0,surfaces:[{name:'Panel',width:450,height:550}]}))]]);}
