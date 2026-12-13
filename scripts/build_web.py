@@ -42,6 +42,18 @@ adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 sources = [str(p) for d in source_dirs for p in sorted((VENDOR / d).glob('*.c')) if p != VENDOR / 'src/main.c']
+# raylib applies custom factors when BeginBlendMode enters RL_BLEND_CUSTOM.
+# Configure them first: the initial equation is otherwise zero (invalid WebGL).
+# Keep the pinned upstream file exact and adapt only the browser build copy.
+original = VENDOR/'src/utils.c'
+code = original.read_text()
+blend_anchor = '    BeginBlendMode(BLEND_CUSTOM);\n    rlSetBlendFactors(RL_ONE, RL_ZERO, RL_FUNC_ADD);'
+if code.count(blend_anchor) != 1:
+    raise SystemExit('Upstream polygon blend adapter anchor changed')
+derived = ROOT/'.work/web_utils.c'
+derived.write_text(code.replace(blend_anchor,
+    '    rlSetBlendFactors(RL_ONE, RL_ZERO, RL_FUNC_ADD);\n    BeginBlendMode(BLEND_CUSTOM);'))
+sources[sources.index(str(original))] = str(derived)
 # Browser resource paths are virtual filesystem paths, not executable paths.
 for filename, expected in [('loader.c', 2), ('sidepanel.c', 3)]:
     original = VENDOR/'src'/filename
@@ -120,7 +132,7 @@ for name in ['DinRiel.mwc','WireDuct_25mm.mwc']:
 command += ['-o', str(OUT/'engine.js')]
 subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
-for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js')]:
+for source_name, target_name in [('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
 
 source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()

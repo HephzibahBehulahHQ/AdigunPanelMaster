@@ -252,6 +252,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./component_properties_panel.cjs')({page,frame,geometry:moved});
  report.component_properties={passed:true,declared_source_review:true,dangling_terminal_and_bound_kind_rejected:true,undo_and_native_zip_roundtrip:true};
  report.approved_contact_edit={passed:true,preview_non_mutating:true,native_geometry_unchanged:true,python_fail_pass_undo_verified:true};
+ await require('./browser_verification.cjs')({frame});
+ report.scoped_drainage_verification={passed:true,python_browser_receipts_and_csv_equal:true,source_replay:true,authored_and_native_data_preserved:true};
  await require('./topology_panel.cjs')({context,base,errors});
  await require('./native_layout_tools.cjs')({context,base});
  report.native_layout={passed:true,two_point_drawing_and_cancel:true,real_anchors_and_hierarchy:true,physical_dimensions_and_uuid_save_reopen:true};
