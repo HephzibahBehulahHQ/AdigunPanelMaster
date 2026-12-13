@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — populated native cabinet workflow
 
-Scoped branch feat/populated-native-cabinet adds a native C starter arrangement using the original detailed public parts, three real anchored rail rows, four ducts and a populated original door-front template. Native view switching preserves the four existing mounting/door/flange trees. This is locally implemented WIP; visible chooser integration, native browser execution and ZIP/fresh reopen acceptance remain pending. Instructional placement is not electrical/thermal/hardware suitability or full-video parity. No root integration, merge or deployment is claimed.
+Scoped branch feat/populated-native-cabinet adds a native C starter arrangement using the original detailed public parts, three real anchored rail rows, four ducts and a populated original door-front template. Native view switching preserves the four existing mounting/door/flange trees. The locally implemented four-language chooser and contextual Cabinet views panel expose mounting/door-front/door-back/flange surfaces, plus bounded native source-part duplication and within-rail arrangement. Actual browser tasks cover rail-group movement through anchor tools, duplicate identities, gap fit rejection and exact original source bytes/UUIDs/hierarchy across native ZIP/fresh reopen. JavaScript and C syntax pass; compiled native browser execution remains pending, so this is WIP. Instructional placement is not electrical/thermal/hardware suitability or full-video parity. No root integration, merge or deployment is claimed.
 
 ## In progress — source-backed visual component catalogue
 
