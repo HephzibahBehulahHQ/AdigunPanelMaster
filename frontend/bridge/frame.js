@@ -1,0 +1,46 @@
+/* Native engine host. Files are local browser downloads/uploads; no account or cloud calls. */
+var Module={
+ canvas:document.getElementById('canvas'),printErr:console.error,
+ onRuntimeInitialized:function(){Module.cadReady=true;document.getElementById('status').hidden=true;document.getElementById('project-menu').disabled=false;},
+ onAbort:function(){const e=document.getElementById('status');e.hidden=false;e.textContent='Native CAD failed. Reload after keeping any downloaded project.';}
+};
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),button=$('project-menu'),panel=$('project-actions'),shell=button.parentElement;let timer;
+function close(focus=false){clearTimeout(timer);panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus();}
+button.addEventListener('click',()=>{const was=!panel.hidden;close();if(!was){panel.hidden=false;button.setAttribute('aria-expanded','true');}});
+button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if(panel.hidden)button.click();panel.firstElementChild.focus();}});
+shell.addEventListener('pointerenter',()=>clearTimeout(timer));shell.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')timer=setTimeout(()=>{if(!shell.matches(':hover'))close();},180);});
+shell.addEventListener('focusout',()=>setTimeout(()=>{if(!shell.contains(document.activeElement))close();},0));
+document.addEventListener('pointerdown',e=>{if(!shell.contains(e.target))close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')close(true);});
+panel.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();const list=[...panel.children],i=list.indexOf(document.activeElement),n=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;list[n].focus();}});
+function status(message){$('action-status').textContent=message;}
+function call(name,type='number',types=[],args=[]){if(!Module.cadReady)throw Error('Native CAD is not ready');return Module.ccall(name,type,types,args);}
+function download(bytes,type,name){const url=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function action(id,fn){$(id).addEventListener('click',()=>{close(true);try{fn();}catch(e){status(e.message);}});}
+action('example',()=>status(call('pm_load_example')?'Native cabinet loaded · mm':'Example not loaded: drawing may already be open'));
+action('add-breaker',()=>status(call('pm_add_breaker')?'Native sample breaker placed · physical geometry only, no vendor rating':'Open a native panel before placing the sample breaker'));
+action('snapshot',()=>download(call('pm_snapshot','string'),'application/json','adigunpanelmaster-geometry.json'));
+action('save-project',()=>{
+ const directory=call('pm_save_project','string');if(!directory)throw Error('Panel-only ZIP requires an open panel without attached drawings, title blocks or images');
+ const files=new Map();for(const name of Module.FS.readdir(directory)){if(name==='.'||name==='..')continue;files.set(name,Module.FS.readFile(directory+'/'+name));}
+ // Use the same guards before export and import, so an unsupported project is
+ // never presented as a successfully restorable package.
+ AdigunNativePackage.validate(files);const bytes=AdigunNativePackage.pack(files);
+ download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files');
+});
+action('open-project',()=>{if(call('pm_has_work'))throw Error('Current drawing retained. Open the saved ZIP in a fresh Studio tab.');$('open-file').click();});
+$('open-file').addEventListener('change',async()=>{
+ const file=$('open-file').files[0];if(!file)return;
+ try{
+  if(file.size>16*1024*1024+32768)throw Error('Native package exceeds 16 MiB');
+  if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
+  const validated=AdigunNativePackage.validate(AdigunNativePackage.unpack(await file.arrayBuffer()));
+  try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
+  for(const[name,bytes]of validated.files)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
+  status('Native assembly reopened · editable geometry in mm');
+ }catch(e){status(e.message);}finally{$('open-file').value='';}
+});
+window.addEventListener('beforeunload',event=>{if(Module.cadReady&&Module._pm_has_work()){event.preventDefault();event.returnValue='';}});
+})();

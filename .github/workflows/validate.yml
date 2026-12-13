@@ -115,6 +115,7 @@ jobs:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - run: python scripts/check_project_archive.py
       - name: Preserve browser test evidence
         if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]'
         env:
@@ -146,6 +147,7 @@ jobs:
             .work/site/
             .work/browser-*.png
             .work/browser-report.json
+            .work/native-roundtrip.zip
           retention-days: 7
 
   publish-development-preview:
