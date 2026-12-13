@@ -41,7 +41,7 @@ def convert(part, manifest, raw, deflection_mm=0.1):
               'skin': {'points': [{'x': round(x-cx, 7), 'y': round(y-cy, 7)} for x, y in flat],
                        'LOD': [{'zoom': 0, 'lines': [{'A': index[a], 'B': index[b]} for a, b in segments]}]},
               'adigun_detailed_source': metadata}
-    vertices, triangles = shape.tessellate(deflection_mm, angularTolerance=0.1)
+    vertices, triangles = shape.tessellate(deflection_mm, angularTolerance=0.2)
     verts = [[round(p.x+translation[0], 7), round(p.y+translation[1], 7), round(p.z+translation[2], 7)] for p in vertices]
     tris = [list(t) for t in triangles]
     # The original converter already rounds mesh coordinates to 1e-7 mm.
@@ -56,13 +56,13 @@ def convert(part, manifest, raw, deflection_mm=0.1):
     verts=unique
     if any(len(set(t))!=3 for t in tris):raise ValueError('Coordinate welding collapsed a triangle')
     if not verts or not tris or len(verts)>100000 or len(tris)>200000:
-        raise ValueError('Unexpected mesh size')
+        raise ValueError('Unexpected mesh size: '+str(len(verts))+' vertices / '+str(len(tris))+' triangles')
     if any(not 0 <= i < len(verts) for triangle in tris for i in triangle):
         raise ValueError('Invalid mesh index')
     mesh = {'format': 'adigun-source-triangle-mesh-v1', 'units': 'mm', 'native_catalog_id': identity,
             'source_id': part['id'], 'coordinates': metadata['native_frame'],
             'bounds_mm': {'min': [bb.xmin+translation[0], bb.ymin+translation[1], 0], 'max': [bb.xmax+translation[0], bb.ymax+translation[1], bb.zlen]},
-            'linear_deflection_mm': deflection_mm, 'angular_deflection_rad': 0.1,
+            'linear_deflection_mm': deflection_mm, 'angular_deflection_rad': 0.2,
             'vertices': verts, 'triangles': tris, 'provenance': metadata}
     return identity, encoded(native), encoded(mesh)
 

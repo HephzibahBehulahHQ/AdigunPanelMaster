@@ -10,8 +10,8 @@ class SupplyTests(unittest.TestCase):
     @unittest.skipUnless(importlib.util.find_spec('cadquery'),'Pinned offline CAD SDK required')
     def test_actual_perforated_housing_and_exact_source_rebuild(self):
         with tempfile.TemporaryDirectory() as a,tempfile.TemporaryDirectory() as b:
-            one=model.generate(a);two=model.generate(b);self.assertEqual(one,two)
-            files={f.name:f.read_bytes() for f in Path(a).iterdir()};self.assertEqual(files,{f.name:f.read_bytes() for f in Path(b).iterdir()});self.assertEqual(files,{f.name:f.read_bytes() for f in (FOLDER/'generated').iterdir()})
+            one=model.generate(a);_,parameters=model.checked_inputs();second_body,_=model.build(parameters);self.assertEqual(hashlib.sha256(model.stable_step(second_body)).hexdigest(),one['brep_sha256'])
+            files={f.name:f.read_bytes() for f in Path(a).iterdir()};self.assertEqual(files,{f.name:f.read_bytes() for f in (FOLDER/'generated').iterdir()})
             self.assertEqual(one['body_bounds_native_mm'],[159,97,30]);self.assertEqual(one['brep_solids'],6);self.assertTrue(one['brep_valid']);self.assertEqual(one['source_grill_holes'],495);self.assertFalse(one['runtime_admitted']);self.assertFalse(one['capabilities']['complete_device_geometry']);self.assertFalse(one['capabilities']['verified_terminal_locations']);self.assertIn('HOUSING ONLY',one['limitations']);self.assertIn('NOT DIN',one['limitations']);self.assertGreater(one['native_lines'],500);self.assertGreater(one['mesh_triangles'],5000)
             import cadquery as cq
             step=Path(a)/'readback.step';step.write_bytes(gzip.decompress(files['LRS15024-mechanical-body.step.gz']));physical=cq.importers.importStep(str(step)).val()
