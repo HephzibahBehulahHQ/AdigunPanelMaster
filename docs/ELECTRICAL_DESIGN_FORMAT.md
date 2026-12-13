@@ -10,6 +10,6 @@ The document has `version: 1`, `kind: adigun-electrical-design`, `graph` and `bi
 
 The strict model rejects unknown fields, missing graph components referenced by mappings, duplicate component/UUID assignments and graphs exceeding 4096 components or 8192 wires/tags. UUID existence in a real native assembly is separately checked by the existing persistent resolver; document validation alone never certifies a native match or hardware compatibility.
 
-Tests compare Python output against independent ECMAScript serialization for Unicode and IEEE-754 formatting boundaries, check source preservation, tampering and CLI import/export. Full browser validation, native ZIP storage, editing/undo and synchronized engineering views remain pending.
+Tests compare Python output against independent ECMAScript serialization for Unicode and IEEE-754 formatting boundaries, check source preservation, tampering and CLI import/export. The standalone frontend contract validates complete documents and rejects bad references, fingerprints, unsafe revisions, Unicode and unknown fields. Its Node tests roundtrip into the Python model. Actual browser UI integration, native ZIP storage, editing/undo and synchronized engineering views remain pending.
 
 The pinned Python dependency `rfc8785==0.1.4` is Trail of Bits' Apache-2.0 implementation, https://github.com/trailofbits/rfc8785.py . Its distribution retains its license; no dependency code is vendored. The small independent JavaScript test oracle uses ECMAScript JSON.stringify and UTF-16 key sorting.

@@ -75,6 +75,12 @@ class ElectricalDesignTests(unittest.TestCase):
         reversed_data['components'].reverse()
         self.assertEqual(DesignGraph.model_validate(reversed_data).canonical_bytes(), graph.canonical_bytes())
 
+    def test_browser_design_validation_and_normalized_roundtrip(self):
+        design = make_electrical_design(reference_graph())
+        result = subprocess.run(['node', 'tests/electrical_design.cjs', design.graph.canonical_bytes().decode()],
+            input=design.model_dump_json(), text=True, capture_output=True, check=True)
+        self.assertEqual(ElectricalDesign.model_validate_json(result.stdout), design)
+
     def test_cli_migration_and_required_source(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'source.json'
