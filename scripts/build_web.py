@@ -125,6 +125,8 @@ code=original.read_text()
 if code.count('static cJSON *serializeTree(SurfaceTree *t)')!=1:
     raise SystemExit('Upstream native tree serializer anchor changed')
 code += r"""
+
+#include "stickers.h"
 extern const char *pm_instance_ids(void);
 extern const char *pm_uuid_for_surface(Surface *surface);
 char *AdigunSerializeLayoutContext(void) {
