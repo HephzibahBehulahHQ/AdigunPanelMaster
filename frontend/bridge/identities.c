@@ -30,6 +30,10 @@ static InstanceID *lookup(Surface *surface) {
     for(InstanceID *entry=identities;entry;entry=entry->next)if(entry->surface==surface)return entry;
     return NULL;
 }
+EMSCRIPTEN_KEEPALIVE const char *pm_selected_instance_id(void) {
+    if(!activeTree || !activeTree->surfaceSelection[0])return "";
+    InstanceID *entry=lookup(activeTree->surfaceSelection[0]);return entry?entry->uuid:"";
+}
 EMSCRIPTEN_KEEPALIVE int pm_select_instance(const char *uuid) {
     if(!uuid)return 0;
     for(InstanceID *entry=identities;entry;entry=entry->next)if(strcmp(entry->uuid,uuid)==0){

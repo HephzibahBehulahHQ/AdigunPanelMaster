@@ -137,11 +137,30 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.notEqual(secondID,replacementID,'Deleted native identities must never be reused for a replacement');
  assert.equal(lifecycle.deleted.instances.length,1);assert.deepEqual(lifecycle.final,beforeTransformIDs);
  assert.equal(lifecycle.acceptedInvalid,0);assert.deepEqual(lifecycle.final,lifecycle.beforeInvalid,'Rejected ID restore is atomic');
+ await require('./binding_inspector.cjs')({page,frame,geometry:moved,ids:beforeTransformIDs});
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');
  const files=archive.unpack(new Uint8Array(fs.readFileSync('.work/native-roundtrip.zip')));
  archive.validate(files);
+ assert.ok(files.has(archive.REPORT_FILE),'Imported report is included in the saved project');
+ assert.deepEqual(Buffer.from(files.get(archive.REPORT_FILE)),fs.readFileSync('.work/review-first.json'),'Saved report retains exact authored bytes');
+ const nativeOnly=await archive.sealIdentities(new Map([...files].filter(([name])=>name!==archive.REPORT_FILE)),beforeTransformIDs);
+ fs.writeFileSync('.work/native-only-roundtrip.zip',archive.pack(nativeOnly));
+ const nativeOnlyPage=await context.newPage();nativeOnlyPage.setDefaultTimeout(15000);
+ nativeOnlyPage.on('pageerror',e=>errors.push(e.message));nativeOnlyPage.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ await nativeOnlyPage.goto(base+'#studio');
+ const nativeOnlyFrame=nativeOnlyPage.frameLocator('#cad');await nativeOnlyFrame.locator('#status').waitFor({state:'hidden',timeout:90000});
+ await nativeOnlyFrame.locator('#graph-review').click();
+ const[reportChooser]=await Promise.all([nativeOnlyPage.waitForEvent('filechooser'),nativeOnlyFrame.locator('#review-import').click()]);
+ await reportChooser.setFiles('.work/review-first.json');await nativeOnlyFrame.locator('#review-panel[aria-busy="false"]').waitFor();
+ assert.equal(await nativeOnlyFrame.locator('.review-select').count(),1);
+ await nativeOnlyFrame.locator('#review-close').click();
+ const[nativeOnlyChooser]=await Promise.all([nativeOnlyPage.waitForEvent('filechooser'),nativeAction(nativeOnlyFrame,'open-project')]);
+ await nativeOnlyChooser.setFiles('.work/native-only-roundtrip.zip');await nativeOnlyFrame.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
+ assert.equal(await nativeOnlyFrame.locator('body').evaluate(()=>AdigunBindingInspection.exportBytes()===null),true,'A native-only project clears unrelated inspection data');
+ assert.deepEqual(await nativeOnlyFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),moved);
+ await nativeOnlyPage.close();report.native_only_project_roundtrip={passed:true,prior_inspection_cleared:true};
  const restoredPage=await context.newPage();restoredPage.setDefaultTimeout(15000);
  restoredPage.on('pageerror',e=>errors.push(e.message));
  restoredPage.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
@@ -155,6 +174,15 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.deepEqual(reopened,moved,'Original native files must restore all captured geometry and anchors');
  const restoredIDs=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[])));
  assert.deepEqual(restoredIDs,beforeTransformIDs,'Saved IDs survive original native project reopening');
+ assert.equal(await restoredFrame.locator('#review-panel').isVisible(),false,'Project reopening keeps the canvas unobstructed');
+ await restoredFrame.locator('#graph-review').click();
+ await restoredFrame.locator('.review-select').waitFor();await restoredFrame.locator('.review-select').click();
+ assert.equal(await restoredFrame.locator('body').evaluate(()=>Module.ccall('pm_selected_instance_id','string',[],[])),beforeTransformIDs.instances[0].uuid,'Restored report selects the original persisted native instance');
+ const restoredReport=await restoredFrame.locator('body').evaluate(()=>Array.from(AdigunBindingInspection.exportBytes()));
+ assert.deepEqual(Buffer.from(restoredReport),fs.readFileSync('.work/review-first.json'));
+ await restoredPage.screenshot({path:'.work/browser-project-report-restored.png'});
+ await restoredFrame.locator('#review-close').click();
+ report.project_binding_report_roundtrip={passed:true,authored_bytes_preserved:true,restored_uuid:beforeTransformIDs.instances[0].uuid};
  report.native_instance_identity={passed:true,stable_after_move_rename_and_reopen:true,deleted_id_not_reused:true,instances:restoredIDs.instances};
  fs.writeFileSync('.work/native-identity-lifecycle.json',JSON.stringify({
   before:{snapshot:beforeTransformGeometry,registry:beforeTransformIDs},moved:{snapshot:moved,registry:beforeTransformIDs},

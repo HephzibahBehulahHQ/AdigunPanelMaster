@@ -1,0 +1,17 @@
+{
+  "kind": "panelmaster-webassembly",
+  "source_commit": "855187398df4af488b82be73fa0dcc72f11f7dc5",
+  "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
+  "scope": "Development browser build; not complete service/release acceptance",
+  "files": {
+    "project-package.js": "300bd8905a0e78e38439d9888bccb1ecedbfa4d306c41935bef7947380aa228d",
+    "frame.js": "e1f92272f4e979bc34737b3b31b265b781ee4ae4ecdf2e859b6ad1ee98e66d28",
+    "graph-review.js": "7dbc217043be12f1e291c1a3640b1c39685c077e421367cc51189fef15a0e149",
+    "frame.css": "a82d1d4952929cf8374850fdd84e69526aee1e8d001c06d88a475eeaf1074ef3",
+    "engine.js": "06ef51f081754fb2100d0f5b6c06c5df07679bc828fe95358bb75107d6d56730",
+    "review-panel.js": "6e8ebf20e3d2d3deb0baf2ace80d72ca543d3c74931012b4ec032c58d66c4ce3",
+    "engine.data": "c6b7175eb0d92e3cac3234d3c60422f4fa15128b8d992780e05e2581ba3aceee",
+    "index.html": "6c52c06f90c94b4c13b51546c08cd7800d86711027fd0ab20ecec0d9d12644e9",
+    "engine.wasm": "2fea7f630e4f2676d462448a1668a459472680922d0b26430c2ae0af6374452c"
+  }
+}
