@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — native drawing/document branch
 
-Isolated feat/native-document-workflow maps existing native document/title-block APIs and implements initial strict .mwi/page/entity archive validation plus a native document bridge. Local ZIP/contract regression tests and C syntax checks pass; compiled runtime, UI and original native save/fresh reopen are still pending. Controls are not exposed by this checkpoint. Sticker/media packaging remains rejected. No release or full-video-parity claim. See docs/NATIVE_DOCUMENT_WORKFLOW_MAP.md.
+Isolated feat/native-document-workflow maps existing native document/title-block APIs and implements initial strict .mwi/page/entity archive validation plus a native document bridge. Local ZIP/contract regression tests and C syntax checks pass. Four-language drawing controls, bounded native page/title-block canvas entry, live surface views, native panel dimensions, text, editable title-block fields and real PDF export are implemented on this isolated branch. Browser acceptance includes PDF parsing/mm size/content response to a real native move, complete .mwa/.mwi fresh reopening and exact re-save comparisons; compiled execution is pending, so these changes are not release-ready. Sticker/media packaging remains rejected. No release or full-video-parity claim. See docs/NATIVE_DOCUMENT_WORKFLOW_MAP.md.
 
 ## In progress — source-backed visual component catalogue
 

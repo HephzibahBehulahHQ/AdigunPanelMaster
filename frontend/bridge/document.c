@@ -57,3 +57,8 @@ EMSCRIPTEN_KEEPALIVE int pm_document_resize_editor(void){
  int w=GetScreenWidth()-28,h=GetScreenHeight()-126;if(w<100)w=100;if(h<50)h=50;v->pos=(Vector2){14,78};v->layout->size=(Vector2){w,h};v->noTitleBar=true;v->noBorder=true;v->hideCmd=true;v->resizable=false;OG_ResizeViewport(v,w,1);return 1;
 }
 EMSCRIPTEN_KEEPALIVE int pm_document_show_editor(int kind){if(kind<0||kind>1||(kind==0&&mainDocument.pagesQ<1)||(kind==1&&!activeTitleBlock))return 0;pm_document_close_editor();shown_editor=kind;pm_document_resize_editor();OG_OpenViewportByName(kind?"TitleBlockEditor":"DocumentEditor");return 1;}
+EMSCRIPTEN_KEEPALIVE int pm_document_add_dimensions(int tree_index){
+ if(tree_index<0||tree_index>=treeListQ)return 0;SurfaceTree *t=treeList[tree_index];if(t->annotationsQ>9998)return 0;
+ Anchor *top=GetAnchorByName(t,"TopMost"),*bottom=GetAnchorByName(t,"BottomMost"),*left=GetAnchorByName(t,"LeftMost"),*right=GetAnchorByName(t,"RightMost");if(!top||!bottom||!left||!right||top->type!=bottom->type||left->type!=right->type)return 0;
+ Annotation *height=AddAnnotation(t,top,bottom),*width=AddAnnotation(t,left,right);if(!height||!width)return 0;height->offset=GetAnchorAbsValue(left)-25;width->offset=GetAnchorAbsValue(top)-25;return 1;
+}
