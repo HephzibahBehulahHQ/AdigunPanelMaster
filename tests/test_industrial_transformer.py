@@ -67,6 +67,9 @@ class IndustrialBodyTests(unittest.TestCase):
             import zipfile,io
             with zipfile.ZipFile(io.BytesIO(actual[bundle['file']])) as archive:
                 self.assertIn('catalogue/industrial-candidates/ccm300/generate_ccm300.py',archive.namelist())
+                self.assertIn('scripts/LICENSE.Apache-2.0.txt',archive.namelist())
+                self.assertIn(b'Apache License',archive.read('scripts/LICENSE.Apache-2.0.txt'))
+                self.assertTrue(archive.read('scripts/compile_detailed_models.py').startswith(b'# SPDX-License-Identifier: Apache-2.0'))
                 self.assertIn('catalogue/industrial-candidates/ccm300/upstream/COPYING',archive.namelist())
                 self.assertTrue(all(not p.startswith('/') and '..' not in p.split('/') for p in archive.namelist()))
                 # Corresponding source can rebuild independently of the working

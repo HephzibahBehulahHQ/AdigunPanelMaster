@@ -23,7 +23,8 @@ class SupplyTests(unittest.TestCase):
             for actual,wanted in zip(mesh['bounds_mm']['max'],[79.5,48.5,30]):self.assertAlmostEqual(actual,wanted,places=5)
             bundle=files[one['corresponding_source_file']];self.assertEqual(hashlib.sha256(bundle).hexdigest(),one['corresponding_source_sha256'])
             with tempfile.TemporaryDirectory() as fresh:
-                with zipfile.ZipFile(io.BytesIO(bundle)) as z:z.extractall(fresh)
+                with zipfile.ZipFile(io.BytesIO(bundle)) as z:
+                    self.assertIn('scripts/LICENSE.Apache-2.0.txt',z.namelist());self.assertIn(b'Apache License',z.read('scripts/LICENSE.Apache-2.0.txt'));self.assertTrue(z.read('scripts/compile_detailed_models.py').startswith(b'# SPDX-License-Identifier: Apache-2.0'));z.extractall(fresh)
                 entry=Path(fresh)/FOLDER.relative_to(ROOT)/'generate_lrs15024.py';out=Path(fresh)/'result'
                 subprocess.run([sys.executable,str(entry),'--output',str(out)],cwd=fresh,check=True,stdout=subprocess.DEVNULL)
                 self.assertEqual(files,{f.name:f.read_bytes() for f in out.iterdir()})

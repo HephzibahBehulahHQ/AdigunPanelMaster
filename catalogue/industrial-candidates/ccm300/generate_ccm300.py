@@ -90,7 +90,7 @@ def stable_step(shape):
 
 
 def source_archive(source):
-    source_paths=[Path(__file__),HERE/'parameters.json',HERE/'source-manifest.json',HERE/'NOTICE.md',ROOT/'scripts/compile_detailed_models.py',ROOT/'scripts/detailed_model_policy.py',ROOT/'catalogue/detailed-models/converter-requirements.txt']+[HERE/r['local_file'] for r in source['files']]
+    source_paths=[Path(__file__),HERE/'parameters.json',HERE/'source-manifest.json',HERE/'NOTICE.md',ROOT/'scripts/compile_detailed_models.py',ROOT/'scripts/LICENSE.Apache-2.0.txt',ROOT/'scripts/detailed_model_policy.py',ROOT/'catalogue/detailed-models/converter-requirements.txt']+[HERE/r['local_file'] for r in source['files']]
     archive=io.BytesIO()
     with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
         for path in sorted(source_paths):

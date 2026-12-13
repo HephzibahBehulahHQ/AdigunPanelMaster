@@ -8,7 +8,12 @@ on:
       - 'tests/industrial_transformer_identity.cjs'
       - 'tests/test_industrial_meter.py'
       - 'tests/industrial_meter_identity.cjs'
+      - 'tests/test_industrial_supply.py'
+      - 'tests/industrial_supply_identity.cjs'
       - 'scripts/compile_detailed_models.py'
+      - 'scripts/detailed_model_policy.py'
+      - 'scripts/LICENSE.Apache-2.0.txt'
+      - 'catalogue/detailed-models/converter-requirements.txt'
       - '.github/workflows/industrial-models.yml'
   pull_request:
     paths:
@@ -17,6 +22,8 @@ on:
       - 'tests/industrial_transformer_identity.cjs'
       - 'tests/test_industrial_meter.py'
       - 'tests/industrial_meter_identity.cjs'
+      - 'tests/test_industrial_supply.py'
+      - 'tests/industrial_supply_identity.cjs'
       - '.github/workflows/industrial-models.yml'
 permissions:
   contents: read
@@ -45,4 +52,24 @@ jobs:
         with:
           name: industrial-transformer-candidate
           path: .work/industrial-candidate/
+          retention-days: 7
+
+  supply-housing-source-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r catalogue/detailed-models/converter-requirements.txt
+      - run: python -m unittest discover -s tests -p test_industrial_supply.py -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/industrial_supply_identity.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: named-supply-housing-candidate
+          path: catalogue/industrial-candidates/lrs15024/generated/
           retention-days: 7

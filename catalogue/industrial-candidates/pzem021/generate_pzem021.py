@@ -72,7 +72,7 @@ def stable_step(shape):
     return stable.encode()
 
 def source_archive(m):
-    files=[Path(__file__),HERE/'parameters.json',HERE/'source-manifest.json',HERE/'NOTICE.md',HERE/'upstream/COPYING',ROOT/'scripts/compile_detailed_models.py',ROOT/'scripts/detailed_model_policy.py',ROOT/'catalogue/detailed-models/converter-requirements.txt']+[HERE/r['local_file'] for r in m['files']]
+    files=[Path(__file__),HERE/'parameters.json',HERE/'source-manifest.json',HERE/'NOTICE.md',HERE/'upstream/COPYING',ROOT/'scripts/compile_detailed_models.py',ROOT/'scripts/LICENSE.Apache-2.0.txt',ROOT/'scripts/detailed_model_policy.py',ROOT/'catalogue/detailed-models/converter-requirements.txt']+[HERE/r['local_file'] for r in m['files']]
     out=io.BytesIO()
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_STORED) as z:
         for f in sorted(set(files)):

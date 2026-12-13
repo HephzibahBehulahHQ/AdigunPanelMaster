@@ -24,7 +24,8 @@ class MeterTests(unittest.TestCase):
             bundle=files[one['corresponding_source_file']];self.assertEqual(hashlib.sha256(bundle).hexdigest(),one['corresponding_source_sha256'])
             # Rebuild from the exported corresponding source alone, not this tree.
             with tempfile.TemporaryDirectory() as fresh:
-                with zipfile.ZipFile(io.BytesIO(bundle)) as z:z.extractall(fresh)
+                with zipfile.ZipFile(io.BytesIO(bundle)) as z:
+                    self.assertIn('scripts/LICENSE.Apache-2.0.txt',z.namelist());self.assertIn(b'Apache License',z.read('scripts/LICENSE.Apache-2.0.txt'));self.assertTrue(z.read('scripts/compile_detailed_models.py').startswith(b'# SPDX-License-Identifier: Apache-2.0'));z.extractall(fresh)
                 entry=Path(fresh)/FOLDER.relative_to(ROOT)/'generate_pzem021.py';fresh_out=Path(fresh)/'result'
                 subprocess.run([sys.executable,str(entry),'--output',str(fresh_out)],cwd=fresh,check=True,stdout=subprocess.DEVNULL)
                 self.assertEqual(files,{f.name:f.read_bytes() for f in fresh_out.iterdir()})

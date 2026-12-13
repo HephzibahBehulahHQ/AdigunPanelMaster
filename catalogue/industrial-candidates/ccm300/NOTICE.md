@@ -9,3 +9,7 @@ Modification notice (HB Elektroniker, 2026): reproduce the source foot/core/bobb
 The source explicitly shows a terminal *keep-out* region as background geometry. It is not a solid terminal model. The actual generated mechanical body is 120×88×106mm in source coordinates; the source's nominal total height is120mm. The14mm terminal keep-out and nominal envelope remain separate facts, never silently rendered as invented terminals or described as a complete device model.
 
 This is a candidate outside the runtime bank. A primary manufacturer dimension drawing, native placement/UUID/save-reopen, broader integration and source/rights review remain separate gates. It is not a hardware validation or complete industrial library claim.
+
+## Independent support-code licence
+
+The original product-authored support scripts `scripts/compile_detailed_models.py` and `scripts/detailed_model_policy.py` are copyright HB Elektroniker 2026, Apache-2.0; their full licence is included alongside them at `scripts/LICENSE.Apache-2.0.txt` in the source ZIP. These GPL-3.0-compatible support-code licences do not change the GPL-3.0-or-later upstream model/data and modified model-generator notices, or relicense unrelated application code. No third-party source has been relicensed.

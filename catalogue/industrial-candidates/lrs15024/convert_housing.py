@@ -1,5 +1,6 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
-# Named GPL source-model package support, HB Elektroniker 2026.
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 HB Elektroniker
+# Original product support code: see LICENSE.Apache-2.0.txt.
 # Derived local copy of the repository source-model converter; no shared bank
 # policy or existing converter/mesh budget is weakened by this candidate.
 from pathlib import Path
