@@ -9,3 +9,19 @@ The complete fingerprint includes graph canonical bytes and explicit native UUID
 Only one proposal is active. Cancel invalidates it. Wrong tokens, stale source/expected wire values and replayed approvals are rejected without changing the design. Approved history is bounded to 32 entries by default (configurable 1–100). Undo requires the current source fingerprint, restores the prior authored content and increments revision instead of rolling it back; it also invalidates pending proposals. There is no redo or cross-tab/server serialization contract yet.
 
 Tests exercise the actual fixed-clock educational drainage engine: NO fails, previewed NC passes without changing the current project, approval changes the project and compiled manifest, then undo restores NO/failure and original source citations. Invalid approvals and bounded history are tested. This establishes only this bounded operation; broader graph authoring, UI preview/approval, persisted undo and real service integration remain pending.
+
+## CLI review path
+
+Prepare explicit `design.json` and a typed `edit.json` (operation `set_contact`, `wire_id`, `expected_contact`, `contact`, and citation with document/clause/locator).
+
+```
+python -m backend --format contact-edit --design design.json --edit edit.json > preview.json
+```
+
+Review the complete candidate and source citation in the preview. To produce the approved electrical-design JSON, supply that exact reviewed `proposal_sha256`:
+
+```
+python -m backend --format contact-edit --design design.json --edit edit.json --approve REVIEWED_SHA256 > approved-design.json
+```
+
+Changing either input after preview invalidates the approval. The command never writes the input files; approved output is compatible with the existing Studio electrical-design import. This stateless CLI does not persist undo history; the in-memory API tests exercise undo separately. No server-authorized account approval is claimed.

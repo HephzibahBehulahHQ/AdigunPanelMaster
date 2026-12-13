@@ -1,8 +1,13 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 from engines.editing import ContactEdit, ContactEditor, design_digest
 from engines.drainage import reference_graph, simulate
 from engines.documents import compile_documents
-from schemas.electrical import make_electrical_design
+from schemas.electrical import ElectricalDesign, make_electrical_design
 from schemas.graph import Citation
 
 
@@ -72,3 +77,69 @@ class ApprovedContactTests(unittest.TestCase):
         editor.undo(design_digest(editor.design))
         self.assertFalse(editor.can_undo)
         self.assertEqual(editor.design.graph.wires[0].contact, 'NC')
+
+    def test_cli_preview_review_token_and_approved_design_roundtrip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, edit = Path(directory)/'design.json', Path(directory)/'edit.json'
+            source.write_text(self.design.model_dump_json())
+            edit.write_text(self.edit.model_dump_json())
+            before = source.read_bytes()
+            command = [sys.executable, '-m', 'backend', '--format', 'contact-edit', '--design', str(source), '--edit', str(edit)]
+            result = subprocess.run(command, capture_output=True, text=True, check=True)
+            preview = json.loads(result.stdout)
+            self.assertEqual(preview['format'], 'adigun-contact-edit-preview-v1')
+            self.assertEqual(source.read_bytes(), before)
+            result = subprocess.run(command+['--approve', '0'*64], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            result = subprocess.run(command+['--approve', preview['proposal_sha256']], capture_output=True, text=True, check=True)
+            approved = ElectricalDesign.model_validate_json(result.stdout)
+            self.assertTrue(simulate(approved.graph)['passed'])
+            self.assertEqual(source.read_bytes(), before)
+            changed = self.edit.model_dump(mode='json')
+            changed['citation']['locator'] = 'Changed after preview'
+            edit.write_text(json.dumps(changed))
+            result = subprocess.run(command+['--approve', preview['proposal_sha256']], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+
+    def test_replaced_proposal_undo_invalidation_and_revision_exhaustion(self):
+        editor = ContactEditor(self.design)
+        first = editor.preview(self.edit, design_digest(editor.design))
+        updated_edit = self.edit.model_copy(update={'citation': Citation(document='New explicit review', clause='REQ-14', locator='Reviewed source')})
+        second = editor.preview(updated_edit, design_digest(editor.design))
+        self.assertNotEqual(first.proposal_sha256, second.proposal_sha256)
+        with self.assertRaises(ValueError):
+            editor.approve(first.proposal_sha256)
+        editor.approve(second.proposal_sha256)
+        pending = editor.preview(self.edit.model_copy(update={'expected_contact': 'NC', 'contact': 'NO'}), design_digest(editor.design))
+        editor.undo(design_digest(editor.design))
+        with self.assertRaises(ValueError):
+            editor.approve(pending.proposal_sha256)
+        data = reference_graph('NO').model_dump(mode='json')
+        data.update(schema_version='1.1', revision=9007199254740991)
+        from schemas.graph import DesignGraph
+        full = make_electrical_design(DesignGraph.model_validate(data))
+        exhausted = ContactEditor(full)
+        with self.assertRaises(ValueError):
+            exhausted.preview(self.edit, design_digest(full))
+        self.assertEqual(exhausted.design, full)
+        self.assertFalse(exhausted.can_undo)
+
+    def test_whole_design_fingerprint_pins_uuid_assignments_and_citations(self):
+        data = self.design.model_dump(mode='json')
+        binding = {'component_id': 'THR1', 'instance_uuid': '12345678-1234-4234-8234-123456789abc',
+                   'catalog_id': 'Explicit-test-fixture', 'citation': self.edit.citation.model_dump(mode='json')}
+        data['bindings']['bindings'] = [binding]
+        assigned = ElectricalDesign.model_validate(data)
+        changed = assigned.model_dump(mode='json')
+        changed['bindings']['bindings'][0]['citation']['locator'] = 'Changed assignment source'
+        reassigned = ElectricalDesign.model_validate(changed)
+        self.assertEqual(assigned.graph.canonical_bytes(), reassigned.graph.canonical_bytes())
+        self.assertNotEqual(design_digest(assigned), design_digest(reassigned))
+        editor = ContactEditor(reassigned)
+        with self.assertRaises(ValueError):
+            editor.preview(self.edit, design_digest(assigned))
+        candidate = editor.approve(editor.preview(self.edit, design_digest(reassigned)).proposal_sha256)
+        self.assertEqual(candidate.bindings.bindings, reassigned.bindings.bindings)
+        self.assertNotEqual(candidate.bindings.graph_sha256, reassigned.bindings.graph_sha256)
+        restored = editor.undo(design_digest(candidate))
+        self.assertEqual(restored.bindings.bindings, reassigned.bindings.bindings)

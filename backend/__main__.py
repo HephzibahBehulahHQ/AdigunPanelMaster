@@ -5,7 +5,8 @@ from io import StringIO
 from pathlib import Path
 from engines.documents import compile_documents
 from schemas.graph import DesignGraph
-from schemas.electrical import make_electrical_design
+from schemas.electrical import ElectricalDesign, make_electrical_design
+from engines.editing import ContactEdit, ContactEditor, design_digest
 from schemas.native import NativeSnapshot, NativeBindingSet, NativeInstanceRegistry, PersistentBindingSet
 from engines.bindings import resolve_bindings, resolve_persistent_bindings
 from engines.drainage import reference_graph, simulate
@@ -15,13 +16,18 @@ from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 def main():
     parser = argparse.ArgumentParser(description="AdigunPanel Master deterministic reference runner")
     parser.add_argument("--contact", choices=("NC", "NO"), default="NC")
-    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report", "electrical-design"), default="json")
+    parser.add_argument("--format", choices=("json", "bom", "documents", "binding-report", "electrical-design", "contact-edit"), default="json")
     parser.add_argument("--graph", type=Path, help="Validated design JSON for --format documents or binding-report")
     parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
     parser.add_argument("--native-snapshot", type=Path, help="Actual pm_snapshot v1 JSON for --format binding-report")
     parser.add_argument("--binding-file", type=Path, help="Explicit binding JSON: source-bound version 1 or persistent UUID version 2")
     parser.add_argument("--instance-registry", type=Path, help="Actual pm_instance_ids JSON, required for version 2 binding reports")
+    parser.add_argument("--design", type=Path, help="Authored electrical-design JSON for --format contact-edit")
+    parser.add_argument("--edit", type=Path, help="Explicit typed contact edit JSON for --format contact-edit")
+    parser.add_argument("--approve", help="Exact reviewed proposal SHA-256; outputs approved design instead of preview")
     args = parser.parse_args()
+    if (args.design or args.edit or args.approve is not None) and args.format != "contact-edit":
+        parser.error("--design, --edit and --approve require --format contact-edit")
     if args.graph and args.format not in ("documents", "binding-report", "electrical-design"):
         parser.error("--graph requires --format documents, binding-report or electrical-design")
     if args.output_dir and args.format != "documents":
@@ -30,6 +36,19 @@ def main():
         parser.error("--native-snapshot, --binding-file and --instance-registry require --format binding-report")
     if args.binding_file and args.format not in ("binding-report", "electrical-design"):
         parser.error("--binding-file requires binding-report or electrical-design")
+    if args.format == "contact-edit":
+        if not (args.design and args.edit):
+            parser.error("--format contact-edit requires --design and --edit")
+        try:
+            editor = ContactEditor(ElectricalDesign.model_validate_json(args.design.read_bytes()))
+            proposal = editor.preview(ContactEdit.model_validate_json(args.edit.read_bytes()), design_digest(editor.design))
+            if args.approve is not None:
+                print(editor.approve(args.approve).model_dump_json(indent=2))
+            else:
+                print(json.dumps({"format": "adigun-contact-edit-preview-v1", **proposal.model_dump(mode="json")}, indent=2))
+        except (ValueError, OSError) as error:
+            parser.error(str(error))
+        return
     if args.format == "electrical-design":
         if not args.graph:
             parser.error("--format electrical-design requires an explicit --graph")

@@ -4,7 +4,7 @@ Updated 13 December 2026. Sole current status. Full goal active and incomplete; 
 
 ## In progress — approved contact-edit engine
 
-Branch feat/approved-contact-edits adds a bounded in-memory typed contact-polarity editor with source fingerprints, non-mutating previews, explicit approval tokens, cancellation, stale/replay rejection and undo with monotonic graph revisions. Local 32-test suite passes, including a real drainage NO failure, approved NC correction/pass and undo/failure, plus changed compiled output and source preservation. Studio integration and persistent history are pending; this is not an account, AI or authenticated approval service. It is not merged or deployed. The verified public source below is unchanged.
+Branch feat/approved-contact-edits adds a bounded in-memory typed contact-polarity editor with source fingerprints, non-mutating previews, explicit approval tokens, cancellation, stale/replay rejection and undo with monotonic graph revisions. Local 35-test suite passes, including a real drainage NO failure, approved NC correction/pass and undo/failure, plus changed compiled output and source preservation. The CLI now outputs a complete review preview and accepts its exact token to emit an approved, importable design without changing input files. Changed input/assignment citations invalidate approvals. Studio editing controls and persistent history are pending; this is not an account, AI or authenticated approval service. It is not merged or deployed. The verified public source below is unchanged.
 
 ## Done — verified public development preview
 
