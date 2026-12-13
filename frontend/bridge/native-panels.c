@@ -69,7 +69,7 @@ EMSCRIPTEN_KEEPALIVE int pm_native_panel_show(int kind){
  OG_Viewport *v=index?inspector:palette;OG_SetViewportOnTop(v);return !v->hidden;
 }
 EMSCRIPTEN_KEEPALIVE void pm_native_panels_close(void){
- AdigunPersistentPaletteCancel();wanted[0]=wanted[1]=0;
+ AdigunPersistentPaletteCancel();if(enabled)wanted[0]=wanted[1]=0;
  if(palette)palette->hidden=true;if(inspector)inspector->hidden=true;
 }
 EMSCRIPTEN_KEEPALIVE int pm_native_panels_enable(int value){enabled=value?1:0;if(initialized())layout();return enabled;}
