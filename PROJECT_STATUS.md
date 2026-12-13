@@ -99,3 +99,8 @@ Next: deliver the observed end-to-end video workflows and visible shared-model v
 The adopted template is HephzibahBehulahHQ.github.io revision e98e2ade0489adde60a4f5c1030bc9ec091162a0 with local provenance. Apache-2.0 native source/notices and IBM Plex OFL are retained; SVG/DXF helper redistribution terms remain unresolved for complete-release review. Public help/media remain unimported. docs/COMPONENT_REUSE_AUDIT.md records reference candidates; those banks have not been adopted or represented as 20,000 working parts. Outerport remains a design reference, not a fork of proprietary internals.
 
 ESTIMATED FINISH TIME (whole task): unknown. ETA (Europe/Berlin): pending; no supported complete-product date.
+
+
+## Local common-controls reapplication, 13 December 2026
+
+Prepared locally from f35115f726acb3cd1ef1489a9f51279bb87cd396 with the reviewed 7fd93f4 common-controls/landing/media changes. Fresh contact, topology, synchronized connection, visible-start, UUID-assignment and component-property and native rail/duct layout features and their tests remain authoritative. Native engine/C source, canonical storage, archive and UUID contracts are preserved. Accounts, server trials and BOT remain disabled; no new service acceptance is claimed. This checkpoint is uncommitted and unpublished; local validation details are recorded separately before root review.

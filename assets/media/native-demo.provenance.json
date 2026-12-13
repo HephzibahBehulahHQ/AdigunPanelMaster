@@ -1,0 +1,334 @@
+{
+  "source": "c1c38df178b6bdc9398c07cc7dff707d45ae0468",
+  "nativeSource": "4a077ce424b1dbca58f470f729348773e6a96e45",
+  "capturedAt": "2026-12-13T03:37:33.891Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "kind": "Actual Chromium screen recording with cursor tracking real pointer events",
+  "silent": true,
+  "actions": [
+    {
+      "seconds": 3.088,
+      "label": "Open actual native Studio"
+    },
+    {
+      "seconds": 7.219,
+      "label": "Open native Project menu"
+    },
+    {
+      "seconds": 9.447,
+      "label": "Load original native cabinet"
+    },
+    {
+      "seconds": 12.292,
+      "label": "Open native Project menu"
+    },
+    {
+      "seconds": 15.084,
+      "label": "Place real native two-pole breaker"
+    },
+    {
+      "seconds": 17.71,
+      "label": "Open native Project menu"
+    },
+    {
+      "seconds": 21.786,
+      "label": "Rotate selected native component 90 degrees"
+    },
+    {
+      "seconds": 25.145,
+      "label": "Fit original native camera"
+    },
+    {
+      "seconds": 28.233,
+      "label": "Search actual placed native component"
+    },
+    {
+      "seconds": 34.021,
+      "label": "Select actual placed UUID and inspect original properties"
+    },
+    {
+      "seconds": 39.203,
+      "label": "Close original contextual properties"
+    },
+    {
+      "seconds": 41.94,
+      "label": "Return to full native canvas"
+    },
+    {
+      "seconds": 44.876,
+      "label": "Open native Project menu"
+    },
+    {
+      "seconds": 47.943,
+      "label": "Download original native project ZIP with persistent identities"
+    },
+    {
+      "seconds": 52.879,
+      "label": "Visit landing while retaining native work"
+    },
+    {
+      "seconds": 56.089,
+      "label": "Return to retained native work"
+    },
+    {
+      "seconds": 62.433,
+      "label": "Open native Project menu"
+    },
+    {
+      "seconds": 64.797,
+      "label": "Reopen downloaded original native ZIP in fresh Studio"
+    },
+    {
+      "seconds": 67.886,
+      "label": "Fit restored editable cabinet and component"
+    },
+    {
+      "seconds": 71.201,
+      "label": "Open native Project menu"
+    },
+    {
+      "seconds": 74.33,
+      "label": "Export actual restored geometry JSON"
+    }
+  ],
+  "geometry": {
+    "kind": "panelmaster-native-geometry",
+    "version": 1,
+    "units": "mm",
+    "library_loaded": true,
+    "trees": [
+      {
+        "tree_index": 0,
+        "width_mm": 450,
+        "height_mm": 550,
+        "surfaces": [
+          {
+            "id": "MountingPanel_0",
+            "name": "MountingPanel_0",
+            "x_mm": 0,
+            "y_mm": 0,
+            "width_mm": 450,
+            "height_mm": 550,
+            "rotation_deg": 0
+          },
+          {
+            "id": "Breaker2P",
+            "name": "Breaker2P",
+            "x_mm": 0,
+            "y_mm": 0,
+            "width_mm": 35.4000015258789,
+            "height_mm": 86.3000030517578,
+            "rotation_deg": 90
+          }
+        ],
+        "anchors": [
+          {
+            "name": "TopMost",
+            "value_mm": -275,
+            "locked": true
+          },
+          {
+            "name": "BottomMost",
+            "value_mm": 275,
+            "locked": true
+          },
+          {
+            "name": "LeftMost",
+            "value_mm": -225,
+            "locked": true
+          },
+          {
+            "name": "RightMost",
+            "value_mm": 225,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "tree_index": 1,
+        "width_mm": 500,
+        "height_mm": 600,
+        "surfaces": [
+          {
+            "id": "DoorFrontView_0",
+            "name": "DoorFrontView_0",
+            "x_mm": 0,
+            "y_mm": 0,
+            "width_mm": 500,
+            "height_mm": 600,
+            "rotation_deg": 0
+          }
+        ],
+        "anchors": [
+          {
+            "name": "TopMost",
+            "value_mm": -300,
+            "locked": true
+          },
+          {
+            "name": "BottomMost",
+            "value_mm": 300,
+            "locked": true
+          },
+          {
+            "name": "LeftMost",
+            "value_mm": -250,
+            "locked": true
+          },
+          {
+            "name": "RightMost",
+            "value_mm": 250,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "tree_index": 2,
+        "width_mm": 500,
+        "height_mm": 600,
+        "surfaces": [
+          {
+            "id": "DoorBackView_0",
+            "name": "DoorBackView_0",
+            "x_mm": 0,
+            "y_mm": 0,
+            "width_mm": 500,
+            "height_mm": 600,
+            "rotation_deg": 0
+          }
+        ],
+        "anchors": [
+          {
+            "name": "TopMost",
+            "value_mm": -300,
+            "locked": true
+          },
+          {
+            "name": "BottomMost",
+            "value_mm": 300,
+            "locked": true
+          },
+          {
+            "name": "LeftMost",
+            "value_mm": -250,
+            "locked": true
+          },
+          {
+            "name": "RightMost",
+            "value_mm": 250,
+            "locked": true
+          },
+          {
+            "name": "InnerTop",
+            "value_mm": -267.43499755859375,
+            "locked": true
+          },
+          {
+            "name": "InnerBottom",
+            "value_mm": 267.2959899902344,
+            "locked": true
+          },
+          {
+            "name": "InnerLeft",
+            "value_mm": -217.06500244140625,
+            "locked": true
+          },
+          {
+            "name": "InnerRight",
+            "value_mm": 217.5709991455078,
+            "locked": true
+          }
+        ]
+      },
+      {
+        "tree_index": 3,
+        "width_mm": 208,
+        "height_mm": 90,
+        "surfaces": [
+          {
+            "id": "Flange_0",
+            "name": "Flange_0",
+            "x_mm": 0,
+            "y_mm": 0,
+            "width_mm": 208,
+            "height_mm": 90,
+            "rotation_deg": 0
+          }
+        ],
+        "anchors": [
+          {
+            "name": "TopMost",
+            "value_mm": -45,
+            "locked": true
+          },
+          {
+            "name": "BottomMost",
+            "value_mm": 45,
+            "locked": true
+          },
+          {
+            "name": "LeftMost",
+            "value_mm": -104,
+            "locked": true
+          },
+          {
+            "name": "RightMost",
+            "value_mm": 104,
+            "locked": true
+          }
+        ]
+      }
+    ]
+  },
+  "identities": {
+    "version": 1,
+    "instances": [
+      {
+        "uuid": "c583837d-8a27-415f-a97a-63d6d912a8e7",
+        "tree_index": 0,
+        "surface_name": "Breaker2P",
+        "catalog_id": "Breaker2P"
+      }
+    ]
+  },
+  "navigationRetained": true,
+  "originalZipReopened": true,
+  "identityRoundtrip": true,
+  "pageErrors": [],
+  "limits": "Generic physical sample only; no vendor ratings, account, trial, AI, manufacturing certification or simulated electrical result.",
+  "durationSeconds": 78.68,
+  "codec": "H.264",
+  "fps": 25,
+  "audio": false,
+  "files": {
+    "native-demo-poster.png": {
+      "sha256": "8da72c4f262c0c231aa4bec945a7aff344b1cfa9a412cff9f00fbaed722901fc",
+      "bytes": 78826
+    },
+    "native-demo.yo.vtt": {
+      "sha256": "55d48e53cdbac35e2139e89812a6639d0a6dd66fb30ea7f6b3f167774201c724",
+      "bytes": 1074
+    },
+    "native-demo.en.vtt": {
+      "sha256": "e93d7e86ed282cbaf1885808bfd68f7070db11ffa06d1d46b2dfe76ff20af65c",
+      "bytes": 900
+    },
+    "native-demo.mp4": {
+      "sha256": "58c247bb62cb7f9251891ea7c2e334b21932f2c3bf5f1089bd2cf6a35a91714c",
+      "bytes": 2255226
+    },
+    "native-demo.pcm.vtt": {
+      "sha256": "466e44b64631f983affb0cf9e6b9cbe73145e5119308469874d791bea7bfa27a",
+      "bytes": 910
+    },
+    "native-demo.de.vtt": {
+      "sha256": "a8ce7118e4b26bcec37238a472cc37f7994895d17627fb9a224ee07b23cbc917",
+      "bytes": 996
+    }
+  },
+  "rights": "Product-owned recording of actual native generic sample actions; native software and bundled assets retain their existing Apache-2.0 and third-party notices. No vendor rating, safety certification, account or AI result.",
+  "limitations": "Specialist native properties remain English; captions available en/de/yo/pcm. Full product/licensing/account acceptance remains separate."
+}
