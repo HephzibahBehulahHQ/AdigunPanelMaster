@@ -192,6 +192,8 @@ jobs:
             .work/native-document-report.json
             .work/native-document-*.pdf
             .work/native-document-*.zip
+            .work/detailed-models-ui-report.json
+            .work/detailed-models-roundtrip.zip
             .work/source-catalogue-ui-report.json
             .work/source-catalogue-ui.zip
             .work/populated-cabinet-report.json

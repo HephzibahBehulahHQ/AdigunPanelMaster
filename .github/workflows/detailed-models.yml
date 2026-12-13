@@ -1,0 +1,71 @@
+name: Validate detailed source geometry conversion
+on:
+  push:
+    branches: ['feat/detailed-component-models', main]
+    paths:
+      - 'catalogue/detailed-models/**'
+      - 'scripts/compile_detailed_models.py'
+      - 'scripts/stage_detailed_models.py'
+      - 'scripts/detailed_model_policy.py'
+      - 'frontend/bridge/detailed-models*'
+      - 'tests/detailed_renderer.cjs'
+      - 'tests/detailed_identity.cjs'
+      - 'tests/test_detailed_models.py'
+      - '.github/workflows/detailed-models.yml'
+  pull_request:
+    paths:
+      - 'catalogue/detailed-models/**'
+      - 'scripts/compile_detailed_models.py'
+      - 'scripts/stage_detailed_models.py'
+      - 'scripts/detailed_model_policy.py'
+      - 'frontend/bridge/detailed-models*'
+      - 'tests/detailed_renderer.cjs'
+      - 'tests/detailed_identity.cjs'
+      - 'tests/test_detailed_models.py'
+      - '.github/workflows/detailed-models.yml'
+permissions:
+  contents: read
+concurrency:
+  group: detailed-source-geometry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r catalogue/detailed-models/converter-requirements.txt
+      - run: python -m unittest discover -s tests -p test_detailed_models.py -v
+      - run: python scripts/compile_detailed_models.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/detailed_identity.cjs
+      - run: npm install --prefix .work/renderer --no-save --no-package-lock playwright@1.58.2
+      - run: node .work/renderer/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Stage actual local source meshes for the isolated renderer
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          from scripts.stage_detailed_models import stage_detailed_models
+          import shutil
+          web=Path('.work/detailed-renderer')
+          stage_detailed_models(web, Path('.work/detailed-preload'))
+          shutil.copy2('frontend/bridge/detailed-models-renderer.js',web/'detailed-models-renderer.js')
+          (web/'index.html').write_text('<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"></head><body style="background:#0b192a"><canvas id="mesh" style="width:640px;height:400px"></canvas><script src="detailed-models-renderer.js"></script></body></html>')
+          PYTHON
+          python -m http.server 8768 --bind 127.0.0.1 --directory .work/detailed-renderer > /tmp/detailed-renderer-http.log 2>&1 &
+      - run: node tests/detailed_renderer.cjs
+        env:
+          NODE_PATH: .work/renderer/node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detailed-source-geometry
+          path: |
+            .work/detailed-models/
+            .work/detailed-renderer-proof.json
+            .work/detailed-renderer-proof.png
+          retention-days: 7

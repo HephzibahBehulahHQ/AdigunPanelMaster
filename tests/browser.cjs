@@ -262,6 +262,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./panel_coordination.cjs')({context,base,errors});
  await require('./source_catalogue_ui.cjs')({context,base,errors});
  await require('./native_documents.cjs')({context,base,errors});
+ await require('./detailed_models_ui.cjs')({context,base,errors});
  await require('./source_catalogue_native.cjs')({context,base,errors});
  report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};
  report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};
