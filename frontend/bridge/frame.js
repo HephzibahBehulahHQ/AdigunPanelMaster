@@ -17,16 +17,17 @@ panel.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','Home','End'].inc
 function status(message){$('action-status').textContent=message;$('action-status').title=message;}
 function call(name,type='number',types=[],args=[]){if(!Module.cadReady)throw Error('Native CAD is not ready');return Module.ccall(name,type,types,args);}
 function download(bytes,type,name){const url=URL.createObjectURL(new Blob([bytes],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function action(id,fn){$(id).addEventListener('click',()=>{close(true);try{fn();}catch(e){status(e.message);}});}
+function action(id,fn){$(id).addEventListener('click',async()=>{close(true);try{await fn();}catch(e){status(e.message);}});}
 action('example',()=>status(call('pm_load_example')?'Native cabinet loaded · mm':'Example not loaded: drawing may already be open'));
 action('add-breaker',()=>status(call('pm_add_breaker')?'Native sample breaker placed · physical geometry only, no vendor rating':'Open a native panel before placing the sample breaker'));
 action('snapshot',()=>download(call('pm_snapshot','string'),'application/json','adigunpanelmaster-geometry.json'));
-action('save-project',()=>{
+action('save-project',async()=>{
  const directory=call('pm_save_project','string');if(!directory)throw Error('Panel-only ZIP requires an open panel without attached drawings, title blocks or images');
  const files=new Map();for(const name of Module.FS.readdir(directory)){if(name==='.'||name==='..')continue;files.set(name,Module.FS.readFile(directory+'/'+name));}
  // Use the same guards before export and import, so an unsupported project is
  // never presented as a successfully restorable package.
- AdigunNativePackage.validate(files);const bytes=AdigunNativePackage.pack(files);
+ const registry=JSON.parse(call('pm_instance_ids','string'));
+ const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
  download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files');
 });
 action('open-project',()=>{if(call('pm_has_work'))throw Error('Current drawing retained. Open the saved ZIP in a fresh Studio tab.');$('open-file').click();});
@@ -35,10 +36,11 @@ $('open-file').addEventListener('change',async()=>{
  try{
   if(file.size>16*1024*1024+32768)throw Error('Native package exceeds 16 MiB');
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
-  const validated=AdigunNativePackage.validate(AdigunNativePackage.unpack(await file.arrayBuffer()));
+  const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ID_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
+  if(validated.identities&&!call('pm_restore_instance_ids','number',['string'],[JSON.stringify(validated.identities)]))throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
   status('Native assembly reopened · editable geometry in mm');
  }catch(e){status(e.message);}finally{$('open-file').value='';}
 });

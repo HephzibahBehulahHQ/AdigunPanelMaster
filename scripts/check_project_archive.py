@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import zipfile
+import hashlib
+import uuid
 
 path=Path(__file__).resolve().parents[1]/'.work/native-roundtrip.zip'
 with zipfile.ZipFile(path) as archive:
@@ -21,4 +23,15 @@ with zipfile.ZipFile(path) as archive:
         assert archive.read(name)==(root/'vendor/panelmaster/components/dist'/name).read_bytes()
     source=json.loads(archive.read('Breaker2P.mwc'))
     assert source['id']=='Breaker2P' and source['version']==0
+    metadata=json.loads(archive.read('adigun-identities.json'))
+    assert metadata['kind']=='adigun-native-identities' and metadata['version']==1
+    native_names=set(archive.namelist())-{'adigun-identities.json'}
+    assert set(metadata['native_files_sha256'])==native_names
+    for name in native_names:
+        assert hashlib.sha256(archive.read(name)).hexdigest()==metadata['native_files_sha256'][name]
+    expected={(index,s['name'],s['id']) for index,t in enumerate(assembly['surface_trees']) for s in t['surfaces']}
+    actual={(row['tree_index'],row['surface_name'],row['catalog_id']) for row in metadata['instances']}
+    assert actual==expected and len(actual)==len(metadata['instances'])
+    assert len({row['uuid'] for row in metadata['instances']})==len(metadata['instances'])
+    assert all(uuid.UUID(row['uuid']).version==4 for row in metadata['instances'])
 print('PASS: Python ZIP/JSON reader independently verifies original native source files and saved transform')

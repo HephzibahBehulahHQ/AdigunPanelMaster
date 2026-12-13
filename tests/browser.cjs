@@ -105,6 +105,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.deepEqual(retained,native,'Landing/Studio navigation must preserve mounted native work');
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
  await nativeAction(frame,'add-breaker');
+ const beforeTransformIDs=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[])));
  const moved=await frame.locator('body').evaluate(()=>{
   const ok=Module.ccall('pm_move_selected','number',['number','number','number'],[25,40,90]);
   if(!ok)throw Error('Native selected-component transform failed');
@@ -114,6 +115,27 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.ok(part);assert.ok(Math.abs(part.width_mm-35.4)<0.0001);assert.ok(Math.abs(part.height_mm-86.3)<0.0001);
  assert.equal(part.x_mm,25);assert.equal(part.y_mm,40);assert.equal(part.rotation_deg,90);
  await frame.locator('#properties').click();await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.screenshot({path:'.work/browser-native-properties-selected.png'});await frame.locator('#close-panels').click();
+ const lifecycle=await frame.locator('body').evaluate(()=>{
+  const ids=()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[]));
+  const first=ids().instances[0],call=(name,types=[],args=[])=>Module.ccall(name,'number',types,args);
+  if(!call('pm_rename_selected',['string'],['identity-check']))throw Error('Native rename failed');
+  const renamed=ids();if(!call('pm_rename_selected',['string'],[first.surface_name]))throw Error('Native name restore failed');
+  if(!call('pm_add_breaker'))throw Error('Second native placement failed');const second=ids();
+  if(!call('pm_delete_selected'))throw Error('Native deletion failed');const deleted=ids();
+  if(!call('pm_add_breaker'))throw Error('Replacement native placement failed');const replacement=ids();
+  if(!call('pm_delete_selected')||!call('pm_select_instance',['string'],[first.uuid]))throw Error('Native original instance selection failed');
+  const beforeInvalid=ids();const invalid={version:1,instances:[{...first,uuid:'invalid'}]};
+  const acceptedInvalid=call('pm_restore_instance_ids',['string'],[JSON.stringify(invalid)]);
+  return {first,renamed,second,deleted,replacement,beforeInvalid,acceptedInvalid,final:ids()};
+ });
+ assert.equal(lifecycle.first.uuid,beforeTransformIDs.instances[0].uuid,'Move and rotation retain the instance ID');
+ assert.equal(lifecycle.renamed.instances[0].uuid,lifecycle.first.uuid,'Rename retains identity');
+ assert.equal(lifecycle.renamed.instances[0].surface_name,'identity-check');
+ const secondID=lifecycle.second.instances.find(row=>row.uuid!==lifecycle.first.uuid).uuid;
+ const replacementID=lifecycle.replacement.instances.find(row=>row.uuid!==lifecycle.first.uuid).uuid;
+ assert.notEqual(secondID,replacementID,'Deleted native identities must never be reused for a replacement');
+ assert.equal(lifecycle.deleted.instances.length,1);assert.deepEqual(lifecycle.final,beforeTransformIDs);
+ assert.equal(lifecycle.acceptedInvalid,0);assert.deepEqual(lifecycle.final,lifecycle.beforeInvalid,'Rejected ID restore is atomic');
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');
@@ -130,6 +152,9 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await restoredFrame.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
  const reopened=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.deepEqual(reopened,moved,'Original native files must restore all captured geometry and anchors');
+ const restoredIDs=await restoredFrame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[])));
+ assert.deepEqual(restoredIDs,beforeTransformIDs,'Saved IDs survive original native project reopening');
+ report.native_instance_identity={passed:true,stable_after_move_rename_and_reopen:true,deleted_id_not_reused:true,instances:restoredIDs.instances};
  fs.writeFileSync('.work/native-snapshot.json',JSON.stringify(moved));
  fs.writeFileSync('.work/native-reopened-snapshot.json',JSON.stringify(reopened));
  await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});

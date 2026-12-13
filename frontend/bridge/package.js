@@ -3,9 +3,10 @@
 (function(root){
 'use strict';
 const LIMIT=16*1024*1024,MAX_FILES=64,encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
+const ID_FILE='adigun-identities.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-function filename(name){if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
+function filename(name){if(name===ID_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
 function pack(files){
  if(!(files instanceof Map)||files.size<2||files.size>MAX_FILES)throw Error('Invalid native package file count');
  const entries=[];let total=0,localSize=0,centralSize=0;
@@ -58,7 +59,39 @@ function validate(files){
    while(parent!==-1){if(!Number.isInteger(parent)||parent<0||parent>=tree.surfaces.length||seen.has(parent))throw Error('Cyclic or invalid native hierarchy');seen.add(parent);parent=tree.surfaces[parent].parent;}
   }
  }
- return {assembly:name,files};
+ const identities=objects.get(ID_FILE)||null;
+ if(identities)validateIdentities(identities,assembly,files);
+ return {assembly:name,files,identities};
 }
-const api={pack,unpack,validate,crc32};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
+function exactKeys(value,keys){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!==keys.sort().join('|'))throw Error('Invalid instance identity fields');}
+function validateIdentities(metadata,assembly,files){
+ if(files.get(ID_FILE).length>2*1024*1024)throw Error('Instance identity metadata exceeds 2 MiB');
+ exactKeys(metadata,['version','kind','instances','native_files_sha256']);
+ if(metadata.version!==1||metadata.kind!=='adigun-native-identities'||!Array.isArray(metadata.instances)||metadata.instances.length>10000)throw Error('Unsupported instance identity metadata');
+ const hashes=metadata.native_files_sha256,native=[...files.keys()].filter(name=>name!==ID_FILE);
+ if(!hashes||typeof hashes!=='object'||Array.isArray(hashes)||Object.keys(hashes).length!==native.length||native.some(name=>typeof hashes[name]!=='string'||!/^[0-9a-f]{64}$/.test(hashes[name])))throw Error('Identity metadata must hash every native file');
+ const parts=new Map();assembly.surface_trees.forEach((tree,index)=>tree.surfaces.forEach(surface=>{
+  if(typeof surface.name!=='string'||!surface.name.length||surface.name.includes('\0'))throw Error('Native instance name is missing or unsupported');
+  const key=JSON.stringify([index,surface.name]);if(parts.has(key))throw Error('Native instance names must be unique within a tree');parts.set(key,surface.id);
+ }));
+ const seen=new Set(),ids=new Set();
+ for(const row of metadata.instances){
+  exactKeys(row,['uuid','tree_index','surface_name','catalog_id']);
+  if(typeof row.uuid!=='string'||!UUID.test(row.uuid)||!Number.isInteger(row.tree_index)||row.tree_index<0||typeof row.surface_name!=='string'||typeof row.catalog_id!=='string')throw Error('Invalid native instance identity');
+  const key=JSON.stringify([row.tree_index,row.surface_name]);
+  if(ids.has(row.uuid)||seen.has(key)||!parts.has(key)||parts.get(key)!==row.catalog_id)throw Error('Duplicate or mismatched native instance identity');
+  ids.add(row.uuid);seen.add(key);
+ }
+ if(seen.size!==parts.size)throw Error('Identity metadata must cover every placed native instance');
+}
+async function digest(bytes){return [...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');}
+async function verify(files){const result=validate(files);if(result.identities)await Promise.all([...files].filter(([name])=>name!==ID_FILE).map(async([name,bytes])=>{if(await digest(bytes)!==result.identities.native_files_sha256[name])throw Error('Instance identity source hash mismatch');}));return result;}
+async function sealIdentities(files,registry){
+ if(!registry||registry.version!==1||!Array.isArray(registry.instances))throw Error('Native instance registry unavailable');
+ const output=new Map([...files].filter(([name])=>name!==ID_FILE));
+ const hashes=Object.fromEntries(await Promise.all([...output].map(async([name,bytes])=>[name,await digest(bytes)])));
+ output.set(ID_FILE,encoder.encode(JSON.stringify({version:1,kind:'adigun-native-identities',native_files_sha256:hashes,instances:registry.instances})));
+ await verify(output);return output;
+}
+const api={pack,unpack,validate,verify,sealIdentities,crc32,ID_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
 })(globalThis);
