@@ -141,6 +141,15 @@ jobs:
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - name: Verify the scoped menu unit against the actual packaged native editor
+        run: |
+          node tests/native_workspace_menus.cjs
+          node tests/studio_toolbar_layout.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+          PANELMASTER_LAYOUT_SMOKE: '1'
+          PANELMASTER_EXPECT_NATIVE: '1'
       - run: python scripts/check_project_archive.py
       - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
@@ -250,6 +259,15 @@ jobs:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
+      - name: Verify the scoped menu unit on the live native editor
+        run: |
+          node tests/native_workspace_menus.cjs
+          node tests/studio_toolbar_layout.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
+          PANELMASTER_LAYOUT_SMOKE: '1'
+          PANELMASTER_EXPECT_NATIVE: '1'
       - run: python scripts/check_project_archive.py
       - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py

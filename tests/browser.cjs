@@ -35,6 +35,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
  await page.screenshot({path:`.work/browser-lesson-${viewport.width}x${viewport.height}.png`});
  await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
+ if(process.env.PANELMASTER_EXPECT_NATIVE==='1')await require('./native_ready.cjs')(page.frameLocator('#cad'));
  const rect=await page.locator('.workspace').boundingBox();assert.ok(rect.height>30,'Workspace has usable height');
  for(const id of ['account','trial','bot']){
    await page.locator(`#${id}`).click();assert.equal(await page.locator(`#${id}-menu`).isVisible(),true);

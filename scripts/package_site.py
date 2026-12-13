@@ -25,6 +25,9 @@ if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
 for name in ['index.html','app.css','app.js','attribution.html']:
     shutil.copy2(source/name,site/name)
+(site/'bridge').mkdir()
+for name in ['studio-toolbar-layout.js','studio-toolbar-layout.css']:
+    shutil.copy2(source/'bridge'/name,site/'bridge'/name)
 # Keep every compiled engine/data/index set under one immutable source path.
 # Old cached HTML/engine files cannot be mixed with a newer WASM payload.
 native=site/'native'
@@ -52,7 +55,7 @@ shutil.copy2(ROOT/'CNAME',site/'CNAME')
 (site/'.nojekyll').write_text('')
 # Fingerprint actual bytes so a refreshed HTML document selects matching assets.
 html=(site/'index.html').read_text()
-for name in ['app.css','app.js']:
+for name in ['app.css','app.js','bridge/studio-toolbar-layout.css','bridge/studio-toolbar-layout.js']:
     digest=hashlib.sha256((site/name).read_bytes()).hexdigest()[:12]
     target=Path(name).stem+'.'+digest+Path(name).suffix
     (site/name).rename(site/target)
