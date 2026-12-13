@@ -8,6 +8,7 @@ import argparse
 import gzip
 import hashlib
 import importlib.metadata
+import io
 import json
 import math
 from pathlib import Path
@@ -15,11 +16,18 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / 'catalogue/detailed-models/manifest.json'
-VERSIONS = {'cadquery': '2.7.0', 'cadquery-ocp': '7.8.1.1.post1'}
+VERSIONS = {'cadquery': '2.7.0', 'cadquery-ocp': '7.8.1.1.post1', 'rfc8785':'0.1.4'}
 
 
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
+
+
+def compressed(raw):
+    stream = io.BytesIO()
+    with gzip.GzipFile(filename='', mode='wb', fileobj=stream, mtime=0) as writer:
+        writer.write(raw)
+    return stream.getvalue()
 
 
 def source_bytes(manifest_path, part):
@@ -97,7 +105,8 @@ def convert(part, manifest, raw, deflection_mm=0.1):
     metadata['native_frame'] = 'Native front centred in X/Y; mesh back bounding plane Z=0, not a verified mounting datum.'
     metadata['measured_source_bounds_mm'] = {'min': [bb.xmin, bb.ymin, bb.zmin], 'max': [bb.xmax, bb.ymax, bb.zmax]}
     metadata['projection_direction'] = [0, 0, 1]
-    identity = 'APM_DETAIL_' + hashlib.sha256(encoded({'source': metadata, 'deflection_mm': deflection_mm, 'converter': VERSIONS})).hexdigest()[:40]
+    import rfc8785
+    identity = 'APM_DETAIL_' + hashlib.sha256(rfc8785.dumps({'source': metadata, 'deflection_mm': deflection_mm, 'converter': VERSIONS})).hexdigest()[:40]
     index = {p: i for i, p in enumerate(flat)}
     native = {'version': 0, 'type': 0, 'id': identity, 'width': round(bb.xlen, 7), 'height': round(bb.ylen, 7),
               'skin': {'points': [{'x': round(x-cx, 7), 'y': round(y-cy, 7)} for x, y in flat],
@@ -133,13 +142,17 @@ def compile_models(output, manifest_path=MANIFEST, only=None):
         if only and part['id'] not in only:
             continue
         identity, native, mesh = convert(part, manifest, source_bytes(manifest_path, part))
-        native_name, mesh_name = identity + '.mwc', identity + '.mesh.json'
+        native_name, mesh_name = identity + '.mwc', identity + '.mesh.json.gz'
         (output/native_name).write_bytes(native)
-        (output/mesh_name).write_bytes(mesh)
+        packed_mesh = compressed(mesh)
+        (output/mesh_name).write_bytes(packed_mesh)
         n, m = json.loads(native), json.loads(mesh)
         results.append({'source_id': part['id'], 'category': part['category'], 'native_catalog_id': identity,
                         'native_file': native_name, 'native_sha256': hashlib.sha256(native).hexdigest(),
-                        'mesh_file': mesh_name, 'mesh_sha256': hashlib.sha256(mesh).hexdigest(),
+                        'mesh_file': identity+'.mesh.json', 'mesh_source_file': mesh_name, 'mesh_sha256': hashlib.sha256(mesh).hexdigest(),
+                        'mesh_source_sha256': hashlib.sha256(packed_mesh).hexdigest(),
+                        'source_depth_mm': part['reviewed_model_bounds_mm'][2], 'provenance': n['adigun_detailed_source'],
+                        'identity_material': {'source':n['adigun_detailed_source'],'deflection_mm':0.1,'converter':VERSIONS},
                         'native_width_mm': n['width'], 'native_height_mm': n['height'],
                         'native_points': len(n['skin']['points']), 'native_lines': len(n['skin']['LOD'][0]['lines']),
                         'mesh_vertices': len(m['vertices']), 'mesh_triangles': len(m['triangles']),
@@ -147,6 +160,8 @@ def compile_models(output, manifest_path=MANIFEST, only=None):
     report = {'format': 'adigun-detailed-conversion-report-v1', 'sdk': VERSIONS, 'units': 'mm',
               'scope': 'Actual detailed source BRep conversion, not native runtime placement or hardware/electrical verification.', 'parts': results}
     (output/'conversion-report.json').write_bytes(encoded(report))
+    (output/'detailed-models.json').write_bytes(encoded({'format':'adigun-detailed-catalogue-v1','units':'mm','parts':results}))
+    (output/'native-index.json').write_bytes(encoded({'format':'adigun-detailed-native-index-v1','parts':[{'id':p['native_catalog_id'],'file':p['native_file'],'label':p['source_id'],'width':p['native_width_mm'],'height':p['native_height_mm'],'source_sha256':p['provenance']['source_sha256']} for p in results]}))
     (output/'source-manifest.json').write_bytes(encoded(manifest))
     (output/'CC-BY-3.0.txt').write_bytes((manifest_path.parent/manifest['asset_license_file']).read_bytes())
     return report

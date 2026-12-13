@@ -40,12 +40,15 @@ class DetailedConversionTests(unittest.TestCase):
             a = compile_models(first)
             b = compile_models(second)
             self.assertEqual(a, b)
+            checked = MANIFEST.parent/'generated'
+            self.assertTrue(checked.is_dir(), 'Checked generated bank is required')
+            self.assertEqual({p.name:p.read_bytes() for p in Path(first).iterdir()}, {p.name:p.read_bytes() for p in checked.iterdir()})
             first, second = Path(first), Path(second)
             self.assertEqual({p.name:p.read_bytes() for p in first.iterdir()}, {p.name:p.read_bytes() for p in second.iterdir()})
             manifest = json.loads(MANIFEST.read_text())
             for record, source in zip(a['parts'], manifest['parts']):
                 native = json.loads((first/record['native_file']).read_text())
-                mesh = json.loads((first/record['mesh_file']).read_text())
+                mesh = json.loads(gzip.decompress((first/record['mesh_source_file']).read_bytes()))
                 self.assertGreater(record['native_points'], 20, 'Detailed assets must not collapse to four-point boxes')
                 self.assertGreater(record['native_lines'], 20)
                 self.assertGreater(record['mesh_triangles'], 100)
