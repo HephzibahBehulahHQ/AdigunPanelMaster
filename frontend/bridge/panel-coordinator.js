@@ -10,14 +10,14 @@ const commands=new Map([
 const nativeCommands=new Set(['properties','trees','hierarchy','extensibles','close-panels','close-menu']);
 const pairedEditors=new Set(['AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel']);
 let switching=false,active=null;
-function activate(name=null){
+function activate(name=null,options={}){
  if(name!==null&&(typeof name!=='string'||!/^Adigun[A-Za-z]+$/.test(name)))throw TypeError('Invalid contextual panel identity');
  if(switching)return;
  if(name)names.add(name);
  switching=true;
  try{
   if(name!=='AdigunLayoutTools')globalThis.AdigunLayoutTools?.cancel(false);
-  const preserve=new Set();
+  const preserve=new Set();if(options.keepComponentLibrary&&innerWidth>=1000&&innerHeight>=500&&document.getElementById('starter-panel')?.dataset.mode==='components')preserve.add('AdigunStarter');
   if(innerWidth>=1224&&innerHeight>=500){
    if(name==='AdigunConnectionsView')for(const editor of pairedEditors)preserve.add(editor);
    else if(pairedEditors.has(name))preserve.add('AdigunConnectionsView');
@@ -31,7 +31,7 @@ document.addEventListener('click',event=>{
  const button=event.target instanceof Element?event.target.closest('button'):null;
  if(!button||button.disabled)return;
  if(commands.has(button.id))activate(commands.get(button.id));
- else if(nativeCommands.has(button.id))activate();
+ else if(nativeCommands.has(button.id))activate(null,{keepComponentLibrary:button.id==='properties'});
 },true);
 globalThis.AdigunPanelCoordinator={activate,getActive:()=>active};
 })();
