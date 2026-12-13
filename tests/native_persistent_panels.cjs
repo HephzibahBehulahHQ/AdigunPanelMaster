@@ -33,6 +33,23 @@ module.exports=async({context,base,errors=[],artifactDirectory='.work'})=>{
  await page.setViewportSize({width:390,height:844});await frames(8);panels=await state();assert(panels.narrow);assert(panels.inspector.visible&&!panels.palette.visible,'Narrow viewport shows one side at a time');await call('pm_native_panel_show','number',['number'],[1]);await frames();panels=await state();assert(panels.palette.visible&&!panels.inspector.visible);assert(panels.palette.x>=0&&panels.palette.x+panels.palette.width<=390);await page.screenshot({path:artifactDirectory+'/native-persistent-panels-390.png'});
  await page.setViewportSize({width:1280,height:800});await frames(8);panels=await state();assert(panels.palette.visible&&panels.inspector.visible,'Both wanted native sides restore on a wide viewport');assert.deepEqual(await geometry(),edited,'Viewport changes preserve actual native edited geometry');
  await call('pm_native_panels_enable','number',['number'],[0]);await call('pm_close_panels',null);await frames();assert(!(await state()).palette.visible&&!(await state()).inspector.visible);await call('pm_native_panels_enable','number',['number'],[1]);await frames();panels=await state();assert(panels.palette.visible&&panels.inspector.visible,'Suspending another full editor preserves both wanted native sides even through legacy close calls');
+ // Fit genuine source bounds through the authoritative native projection,
+ // independently deriving rotated/source-origin corners in the browser test.
+ const beforeFit=await geometry();assert.equal(await call('pm_fit_view','number'),1);await frames();
+ const fitted=JSON.parse(await call('pm_view_json'));panels=await state();assert(fitted.fit_surfaces.length>0);
+ for(const source of fitted.fit_surfaces)for(const sx of [-1,1])for(const sy of [-1,1]){
+  const angle=source.rotation*Math.PI/180,x=sx*source.width/2-source.origin_x,y=sy*source.height/2-source.origin_y;
+  const projected=JSON.parse(await call('pm_layout_point','string',['number','number','number'],[source.x+x*Math.cos(angle)-y*Math.sin(angle),source.y+x*Math.sin(angle)+y*Math.cos(angle),0]));
+  assert(projected.x>=panels.centre.x-.05&&projected.x<=panels.centre.x+panels.centre.width+.05,'Fit must contain actual source-origin/rotated geometry between native side panels');
+  assert(projected.y>=panels.centre.y-.05&&projected.y<=panels.centre.y+panels.centre.height+.05,'Fit must contain actual native projected geometry below tools');
+ }
+ assert.deepEqual(await geometry(),beforeFit,'Fit may change only the native camera');assert.deepEqual(await ids(),identities);
+ for(const viewport of [{width:667,height:375},{width:1280,height:800}]){
+  await page.setViewportSize(viewport);await frames(8);panels=await state();
+  const chromeBottom=await f.locator('body').evaluate(()=>{const c=document.getElementById('canvas').getBoundingClientRect();return Math.max(...[...document.querySelectorAll('body > nav,#action-status')].map(e=>{const r=e.getBoundingClientRect();return r.width&&r.height?r.bottom-c.top:0;}));});
+  for(const side of [panels.palette,panels.inspector,panels.left_aux])if(side.visible)assert(side.y>=chromeBottom,'Actual native panels must start below visible menu/icon/status chrome');
+  assert(panels.centre.y>=chromeBottom,'Centre metadata must exclude actual top chrome');
+ }
  const download=page.waitForEvent('download');await action('save-project');const saved=await download;const zip=artifactDirectory+'/native-persistent-panels.zip';await saved.saveAs(zip);
  const fresh=await context.newPage();fresh.on('pageerror',e=>errors.push(e.message));await fresh.goto(base+'#studio');const nf=fresh.frameLocator('#cad');await require('./native_ready.cjs')(nf);await nf.locator('#project-menu').click();const chooser=fresh.waitForEvent('filechooser');await nf.locator('#open-project').click();await(await chooser).setFiles(zip);await nf.locator('body').evaluate(async()=>{for(let i=0;i<180;i++){if(Module.ccall('pm_has_work','number',[],[]))return;await new Promise(r=>requestAnimationFrame(r));}throw Error('Native saved project did not reopen');});
  assert.deepEqual(await nf.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[]))),edited,'Native ZIP fresh reopen must retain the actual Inspector field edit');assert.deepEqual(await nf.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))),identities);

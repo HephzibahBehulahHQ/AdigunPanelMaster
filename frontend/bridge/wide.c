@@ -139,6 +139,17 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     cJSON *j=cJSON_CreateObject();
     cJSON_AddNumberToObject(j,"width_px",v->size.width);cJSON_AddNumberToObject(j,"height_px",-v->size.height);
     cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"grid_mm",inspectorSettings.gridSpacing);
+    /* Read-only source facts for projected-fit verification; no fabricated
+       centred bounding rectangle or independent geometry model. */
+    cJSON *facts=cJSON_AddArrayToObject(j,"fit_surfaces");
+    if(activeTree)for(int i=0;i<activeTree->surfacesQ;i++){
+        Surface *s=activeTree->linearSurfaceTree[i];if(!s)continue;
+        cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(facts,row);
+        cJSON_AddNumberToObject(row,"x",s->globalPos.x);cJSON_AddNumberToObject(row,"y",s->globalPos.y);
+        cJSON_AddNumberToObject(row,"width",s->size.x);cJSON_AddNumberToObject(row,"height",s->size.y);
+        cJSON_AddNumberToObject(row,"origin_x",s->origin.x);cJSON_AddNumberToObject(row,"origin_y",s->origin.y);
+        cJSON_AddNumberToObject(row,"rotation",s->globalRotation);
+    }
     Vector2 p=OG_GetMouseViewportPosition(v);cJSON_AddNumberToObject(j,"x_mm",p.x);cJSON_AddNumberToObject(j,"y_mm",p.y);
     OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
     OG_Viewport *palette=OG_GetViewportByName("Adigun_NativePalette"),*inspector=OG_GetViewportByName("Adigun_NativeInspector");
