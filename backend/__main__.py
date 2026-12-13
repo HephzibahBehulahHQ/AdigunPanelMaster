@@ -2,6 +2,9 @@ import argparse
 import csv
 import json
 from io import StringIO
+from pathlib import Path
+from engines.documents import compile_documents
+from schemas.graph import DesignGraph
 from engines.drainage import reference_graph, simulate
 from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 
@@ -9,8 +12,22 @@ from engines.sizing import MotorLoad, select_breaker, overload_setpoint
 def main():
     parser = argparse.ArgumentParser(description="AdigunPanel Master deterministic reference runner")
     parser.add_argument("--contact", choices=("NC", "NO"), default="NC")
-    parser.add_argument("--format", choices=("json", "bom"), default="json")
+    parser.add_argument("--format", choices=("json", "bom", "documents"), default="json")
+    parser.add_argument("--graph", type=Path, help="Validated design JSON; supported with --format documents")
+    parser.add_argument("--output-dir", type=Path, help="New directory for --format documents; existing directories are never overwritten")
     args = parser.parse_args()
+    if (args.graph or args.output_dir) and args.format != "documents":
+        parser.error("--graph and --output-dir require --format documents")
+    if args.format == "documents":
+        if args.output_dir is None:
+            parser.error("--format documents requires --output-dir")
+        graph = DesignGraph.model_validate_json(args.graph.read_bytes()) if args.graph else reference_graph(args.contact)
+        files = compile_documents(graph)
+        args.output_dir.mkdir()  # Fail on existing targets; no project replacement.
+        for name, data in files.items():
+            (args.output_dir / name).write_bytes(data)
+        print(json.dumps({"output_dir": str(args.output_dir), "files": list(files)}))
+        return
     graph = reference_graph(args.contact)
     if args.format == "bom":
         out = StringIO()
