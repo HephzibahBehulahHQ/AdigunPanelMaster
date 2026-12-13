@@ -68,7 +68,7 @@ def ordered_link(cc,sources,lib_paths,links,ldflags,out_dir,out_name,extra_args=
     extra=[x for x in links if x not in ('-lraylib','-lX11','-lm','-lGL')]
     return original_link(cc,sources,lib_paths,['-lraylib','-lGL','-lX11','-lm','-lpthread','-ldl','-lrt']+extra,ldflags,out_dir,out_name,extra_args)
 m.link=ordered_link
-m.statics();m.linux({'ROOT':'\".\"'})
+m.statics();m.linux({'ROOT':'\"..\"'})
 """
 subprocess.run([sys.executable, "-c", code, str(SDK)], cwd=VENDOR, check=True)
 print("Built original upstream baseline:", VENDOR / "build/panelmaster")
