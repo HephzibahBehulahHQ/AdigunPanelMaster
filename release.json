@@ -1,0 +1,46 @@
+{
+  "source_commit": "6d535f67a4ae31630344325aad2b45367361b7f4",
+  "native_build": {
+    "kind": "panelmaster-webassembly",
+    "source_commit": "6d535f67a4ae31630344325aad2b45367361b7f4",
+    "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
+    "scope": "Development browser build; not complete service/release acceptance",
+    "files": {
+      "engine.js": "29706d02e920a895f1aba951b79ae0fe7b0c07dea1f793dd8d87fb2a1f952bca",
+      "engine.data": "c6b7175eb0d92e3cac3234d3c60422f4fa15128b8d992780e05e2581ba3aceee",
+      "index.html": "7a160c299946f09120fd503bbb58228ab8a0007ce0fab0ae72e27b9375d7eee9",
+      "engine.wasm": "11da32323c1ed3b52ff46dc27b3164e793a6a3bd7241ef927a87da7c45cfb3c9"
+    }
+  },
+  "availability": "development-preview",
+  "services": {
+    "accounts": false,
+    "trial": false,
+    "bot": false
+  },
+  "files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "CNAME": "8461f38565030394dd6ff622848e150ffd71ebe7712a6e45f516b1b40f43d0b4",
+    "app.543a62ca594a.js": "543a62ca594ab78efd6950eece41520acc62d5df2a7b918ca3a2e32891eeb89d",
+    "app.f076a4db847c.css": "f076a4db847cab54922fe2bc04f516e54047928ba65a9d9b6eac8647a7296c6a",
+    "assets/brand/brands.json": "c292f85d35094634218ead0bdc8ad6f0699a46faa1e9296c847a9abff9651e54",
+    "assets/brand/corporate.json": "e2c41116940e08c5c878666c3ae5f7a4b1267c95158db9f48e5ecd0d199f2c84",
+    "assets/brand/hephzibah-behulah-official.jpg": "409c401be5189b80593797cbaf00a3a42a91ab8c0645e3648ff91205b47d4c95",
+    "assets/brand/navigation.json": "48a0f2ad008bd405b3cf6194a8adb0a2190728d84e45b5782cc81477a4fd970c",
+    "attribution.html": "2cf43aecbce49f5b1c823893ac0ae37ac0cc80a82ced7c3ec5cfc186a9b1ee4d",
+    "index.html": "17d41bd1bf699b5ea2d1a8e2a303de902b17e351b463dc19951aa7dff8f9ccf4",
+    "native/6d535f67a4ae31630344325aad2b45367361b7f4/build.json": "08eda898c8d6274637652d2ecf1aab7cf56e037832566cfdfd8a45daba26282c",
+    "native/6d535f67a4ae31630344325aad2b45367361b7f4/engine.data": "c6b7175eb0d92e3cac3234d3c60422f4fa15128b8d992780e05e2581ba3aceee",
+    "native/6d535f67a4ae31630344325aad2b45367361b7f4/engine.js": "29706d02e920a895f1aba951b79ae0fe7b0c07dea1f793dd8d87fb2a1f952bca",
+    "native/6d535f67a4ae31630344325aad2b45367361b7f4/engine.wasm": "11da32323c1ed3b52ff46dc27b3164e793a6a3bd7241ef927a87da7c45cfb3c9",
+    "native/6d535f67a4ae31630344325aad2b45367361b7f4/index.html": "7a160c299946f09120fd503bbb58228ab8a0007ce0fab0ae72e27b9375d7eee9",
+    "native/build.json": "bf125790acf81605ac2fb065253f929f29cdfbe730707b8f961f8d264908fbbc",
+    "notices/IBM-Plex-OFL.txt": "b5895d3f4ea58b2fc80c3041a8c855d372836c34950d6ebc6e3c8897e7b2c8fb",
+    "notices/PanelMaster-Apache-2.0.txt": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "notices/cJSON.txt": "0bab90765c05095a91b726c418beb470f733e6e4ed9a39ed35a0f44cab5a9872",
+    "notices/raylib.txt": "882a5a819cf562aa3583aae3af3f2211dda15c63de9fc8cc4b399a2f9e78d799",
+    "notices/ttf2mesh.txt": "7b1a5b71b7174e43f1201e50b8dd46498463149c11812dbe08c02ae256cee5da",
+    "public/.well-known/hb-product.json": "db0b99c05c8f3995c4dad60da4aad814155a895d9a9334bed1454ba5bc784186",
+    "public/status-copy.json": "41c33b36936d3d47bbcd32064702222dac422b1caeb094757ae8426b9e271e4e"
+  }
+}
