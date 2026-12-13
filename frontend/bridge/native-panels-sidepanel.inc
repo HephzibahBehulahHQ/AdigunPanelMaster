@@ -19,3 +19,5 @@ int AdigunPersistentPaletteDragging(void){return currentState==DRAGGING_COMPONEN
 void AdigunPersistentPaletteCancel(void){
     currentState=IDLE_STATE;targetComponentNode=NULL;selectedExtensible=NULL;if(WorkspaceIsDrawingExtensible())WorkspaceCancelDrawingExtensible();
 }
+
+int AdigunPersistentExtensibleDrawing(void){return WorkspaceIsDrawingExtensible();}
