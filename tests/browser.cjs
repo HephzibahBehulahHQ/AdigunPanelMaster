@@ -249,6 +249,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./contact_panel.cjs')({page,frame,geometry:moved});
  await require('./assignment_panel.cjs')({page,frame,geometry:moved});
  report.native_assignment={passed:true,explicit_uuid_and_source:true,stale_native_context_rejected:true,undo_and_zip_roundtrip:true};
+ await require('./component_properties_panel.cjs')({page,frame,geometry:moved});
+ report.component_properties={passed:true,declared_source_review:true,dangling_terminal_and_bound_kind_rejected:true,undo_and_native_zip_roundtrip:true};
  report.approved_contact_edit={passed:true,preview_non_mutating:true,native_geometry_unchanged:true,python_fail_pass_undo_verified:true};
  await require('./topology_panel.cjs')({context,base,errors});
  report.synchronized_connection_view={passed:true,approved_changes_and_undo:true,svg_and_terminal_inventory:true,inspection_preserves_data:true};

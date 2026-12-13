@@ -15,6 +15,7 @@ function transactionModel(value){
   const adds={add_component:['component',electrical.componentModel],add_wire:['wire',electrical.wireModel],add_tag:['tag',electrical.tagModel]};
   const removes={remove_component:'component_id',remove_wire:'wire_id',remove_tag:'tag_id',unbind_component:'component_id'};
   if(Object.hasOwn(adds,op?.operation)){const[field,model]=adds[op.operation];keys(op,['operation',field]);return {operation:op.operation,[field]:model(op[field])};}
+  if(op?.operation==='update_component'){keys(op,['operation','expected','component']);return {operation:op.operation,expected:electrical.componentModel(op.expected),component:electrical.componentModel(op.component)};}
   if(Object.hasOwn(removes,op?.operation)){const field=removes[op.operation];keys(op,['operation',field]);return {operation:op.operation,[field]:identity(op[field])};}
   throw Error('Unsupported topology operation');
  });
@@ -22,13 +23,15 @@ function transactionModel(value){
 }
 async function createDesign(project){if(typeof project!=='string'||!project.trim())throw Error('Explicit project name required');const graph=electrical.graphModel({schema_version:'1.1',revision:1,project,components:[],wires:[],plc_tags:[]});return electrical.parseDesign(JSON.stringify({version:1,kind:'adigun-electrical-design',graph,bindings:{version:2,graph_sha256:await electrical.fingerprint(graph),bindings:[]}}));}
 async function applyTransaction(source,edit){
- const graph=clone(source.graph);let bindings=clone(source.bindings.bindings);
+ const graph=clone(source.graph),changedKinds=new Set();let bindings=clone(source.bindings.bindings);
  for(const op of edit.operations){
   const adds={add_component:['components','component'],add_wire:['wires','wire'],add_tag:['plc_tags','tag']};
   if(Object.hasOwn(adds,op.operation)){const[field,key]=adds[op.operation],value=op[key];if(graph[field].some(row=>row.id===value.id))throw Error('Added identity exists');graph[field].push(clone(value));}
+  else if(op.operation==='update_component'){if(op.component.id!==op.expected.id)throw Error('Component identity must remain unchanged');const index=graph.components.findIndex(c=>c.id===op.expected.id);if(index<0||canonical(graph.components[index])!==canonical(op.expected))throw Error('Expected component source changed');if(op.component.kind!==op.expected.kind)changedKinds.add(op.component.id);graph.components[index]=clone(op.component);}
   else if(op.operation==='unbind_component'){if(!bindings.some(row=>row.component_id===op.component_id))throw Error('Assignment does not exist');bindings=bindings.filter(row=>row.component_id!==op.component_id);}
   else{const[field,key]={remove_component:['components','component_id'],remove_wire:['wires','wire_id'],remove_tag:['plc_tags','tag_id']}[op.operation];if(!graph[field].some(row=>row.id===op[key]))throw Error('Removed identity does not exist');graph[field]=graph[field].filter(row=>row.id!==op[key]);}
  }
+ if(bindings.some(b=>changedKinds.has(b.component_id)))throw Error('Kind changes require explicit unbinding and review');
  if(await electrical.fingerprint(graph)===source.bindings.graph_sha256&&canonical(bindings)===canonical(source.bindings.bindings))throw Error('Transaction has no authored effect');
  graph.revision++;return electrical.parseDesign(JSON.stringify({...source,graph,bindings:{version:2,graph_sha256:await electrical.fingerprint(graph),bindings}}));
 }
