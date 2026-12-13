@@ -25,7 +25,7 @@ void pm_wide_view_tick(void) {
                 for(int side=0;side<4;side++)container->lines[side]=&layout->lines[side];
             } else {
                 container->v=NULL;v->container=NULL;v->hidden=true;
-                v->noTitleBar=false;v->resizable=true;
+                v->noTitleBar=false;v->resizable=true;v->renderAlways=true;
                 OG_ResizeViewport(v,280,360);
             }
         }
@@ -48,8 +48,6 @@ void pm_wide_view_tick(void) {
            its texture one pixel high so it cannot cover its child canvas. */
         OG_ResizeViewport(root,w,1);
     }
-    OG_Viewport *panel=OG_GetViewportByName("Workspace_SidePanel");
-    if(panel && !panel->hidden && (OG.viewports.tail==main || OG.viewports.tail==root))OG_SetViewportOnTop(panel);
 }
 
 /* The dot grid uses the same native camera/world coordinates as snapping. */
@@ -119,4 +117,13 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
     cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden));
     out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
+}
+
+/* Browser shortcuts obey native input focus; typing into a native property
+   field must never trigger a canvas command. */
+EMSCRIPTEN_KEEPALIVE int pm_fit_key(void){
+    OG_Viewport *main=OG_GetViewportByName("Workspace_Main");
+    OG_Viewport *root=OG_GetViewportByName("Workspace");
+    if(OG.modalViewport || (OG.viewports.tail!=main && OG.viewports.tail!=root))return 0;
+    return pm_fit_view();
 }

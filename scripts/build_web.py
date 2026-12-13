@@ -70,6 +70,28 @@ for filename in ['workspace.c','treeview.c']:
     derived=ROOT/'.work'/('web_'+filename)
     derived.write_text(code)
     sources[sources.index(str(original))]=str(derived)
+# Keep floating native panels above the canvas without stealing its input focus.
+original=VENDOR/'origami/src/origami.c'
+code=original.read_text()
+old_draw="""    // FOR EACH VIEWPORT
+    for (OG_Viewport *v = OG.viewports.head; v != NULL; v = v->next){
+        if (v->hidden) continue;
+        DrawViewport(v);
+    }"""
+new_draw="""    // Draw canvas, floating editors, then modal/context UI. Input ordering stays native.
+    for(int layer=0;layer<3;layer++){
+        for(OG_Viewport *v=OG.viewports.head;v!=NULL;v=v->next){
+            if(v->hidden)continue;
+            int floating=strcmp(v->title, "Workspace_SidePanel")==0 || strcmp(v->title, "Workspace_TreeView")==0;
+            int modal=v->isModal || (v->container && v->container->layout->viewport->isModal) || strcmp(v->title,"ContextMenu")==0;
+            int group=modal?2:(floating?1:0);
+            if(group==layer)DrawViewport(v);
+        }
+    }"""
+if code.count(old_draw)!=1:raise SystemExit('Upstream viewport draw adapter anchor changed')
+derived=ROOT/'.work/web_origami.c'
+derived.write_text(code.replace(old_draw,new_draw))
+sources[sources.index(str(original))]=str(derived)
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']

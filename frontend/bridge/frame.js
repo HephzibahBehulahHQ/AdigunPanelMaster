@@ -59,7 +59,7 @@ action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part
 action('quick-breaker',()=>$('add-breaker').click());
 action('quick-library',()=>$('components').click());
 $('canvas').addEventListener('dblclick',()=>{if(Module.cadReady)call('pm_show_panel','number',['number'],[0]);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Module.cadReady)call('pm_close_panels',null);if(e.target===$('canvas')&&e.key.toLowerCase()==='f'){e.preventDefault();$('fit').click();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Module.cadReady)call('pm_close_panels',null);if(e.target===$('canvas')&&e.key.toLowerCase()==='f'){if(call('pm_fit_key'))e.preventDefault();}});
 setInterval(()=>{if(!Module.cadReady)return;try{const view=JSON.parse(call('pm_view_json','string'));if(!Number.isFinite(view.zoom))return;$('view-pill').textContent=`X ${view.x_mm.toFixed(1)}  Y ${view.y_mm.toFixed(1)} mm · ${(100*view.zoom).toFixed(0)}% · ${view.grid_mm} mm grid`;document.body.classList.toggle('panel-open',view.panels_open);}catch(e){status(e.message);}},200);
 window.addEventListener('beforeunload',event=>{if(Module.cadReady&&Module._pm_has_work()){event.preventDefault();event.returnValue='';}});
 })();
