@@ -30,6 +30,9 @@ static InstanceID *lookup(Surface *surface) {
     for(InstanceID *entry=identities;entry;entry=entry->next)if(entry->surface==surface)return entry;
     return NULL;
 }
+const char *pm_uuid_for_surface(Surface *surface) {
+    InstanceID *entry=lookup(surface);return entry?entry->uuid:"";
+}
 EMSCRIPTEN_KEEPALIVE const char *pm_selected_instance_id(void) {
     if(!activeTree || !activeTree->surfaceSelection[0])return "";
     InstanceID *entry=lookup(activeTree->surfaceSelection[0]);return entry?entry->uuid:"";

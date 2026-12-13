@@ -253,6 +253,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  report.component_properties={passed:true,declared_source_review:true,dangling_terminal_and_bound_kind_rejected:true,undo_and_native_zip_roundtrip:true};
  report.approved_contact_edit={passed:true,preview_non_mutating:true,native_geometry_unchanged:true,python_fail_pass_undo_verified:true};
  await require('./topology_panel.cjs')({context,base,errors});
+ await require('./native_layout_tools.cjs')({context,base});
+ report.native_layout={passed:true,two_point_drawing_and_cancel:true,real_anchors_and_hierarchy:true,physical_dimensions_and_uuid_save_reopen:true};
  report.synchronized_connection_view={passed:true,approved_changes_and_undo:true,svg_and_terminal_inventory:true,inspection_preserves_data:true};
  report.topology_authoring={passed:true,blank_to_connected:true,explicit_removal_undo:true,compiled_connections_verified:true,zip_roundtrip:true,native_geometry_and_bytes_preserved:true};
 

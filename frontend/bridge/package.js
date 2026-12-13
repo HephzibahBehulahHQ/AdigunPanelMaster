@@ -54,7 +54,7 @@ function validate(files){
    const review=typeof module!=='undefined'&&module.exports?require('./graph-review.js'):root.AdigunGraphReview;
    const value=review.parseReport(decoder.decode(data));bound(value);objects.set(name,value);continue;
   }
-  const value=JSON.parse(decoder.decode(data));bound(value);if(!value||Array.isArray(value)||typeof value!=='object'||![0,1].includes(value.version))throw Error('Unsupported native file version');if(name.endsWith('.mwt')&&(!Array.isArray(value.surfaces)||value.surfaces.some(s=>!(s.width>0&&s.height>0))))throw Error('Invalid native panel dimensions');if(name.endsWith('.mwc')&&(!(value.height>0)||(value.type===0&&!(value.width>0))))throw Error('Invalid native component dimensions');objects.set(name,value);
+  const value=JSON.parse(decoder.decode(data));bound(value);if(!value||Array.isArray(value)||typeof value!=='object'||![0,1].includes(value.version))throw Error('Unsupported native file version');if(name.endsWith('.mwt')&&(!Array.isArray(value.surfaces)||value.surfaces.some(s=>!(s.width>0&&s.height>0))))throw Error('Invalid native panel dimensions');if(name.endsWith('.mwc')&&(![0,1].includes(value.type)||typeof value.width!=='number'||!(value.width>0)||(value.type===0&&(typeof value.height!=='number'||!(value.height>0)))))throw Error('Invalid native component dimensions');objects.set(name,value);
  }
  const assemblies=[...objects].filter(([name])=>name.endsWith('.mwa'));if(assemblies.length!==1)throw Error('Expected exactly one native assembly');
  const[name,assembly]=assemblies[0];filename(assembly.template);if(!assembly.template.endsWith('.mwt')||!objects.has(assembly.template))throw Error('Native panel template is missing');
@@ -64,9 +64,20 @@ function validate(files){
   if(!Array.isArray(tree.surfaces)||tree.surfaces.length>10000||!Array.isArray(tree.anchors_constraints))throw Error('Invalid native tree');
   // Projection/surface-coupled constraints need cross-tree cycle validation.
   if(tree.anchors_constraints.some(c=>!Number.isInteger(c.type)||c.type!==0))throw Error('Constrained-anchor archive import is not enabled yet');
+  const template=objects.get(assembly.template).surfaces.find(row=>row.name===tree.name);
+  const anchors=new Map([['TopMost',0],['BottomMost',0],['LeftMost',1],['RightMost',1]]);
+  for(const a of template?.anchors||[])if(a&&typeof a.name==='string'&&[0,1].includes(a.type))anchors.set(a.name,a.type);
+  if(tree.anchors!==undefined&&!Array.isArray(tree.anchors))throw Error('Invalid native anchors');
+  for(const a of tree.anchors||[]){if(!a||typeof a.name!=='string'||!a.name.length||a.name.includes('\0')||![0,1].includes(a.type)||typeof a.val!=='number'||!Number.isInteger(a.opts)||anchors.has(a.name))throw Error('Invalid or duplicate native anchor');anchors.set(a.name,a.type);}
   for(let i=0;i<tree.surfaces.length;i++){
    const s=tree.surfaces[i];if(typeof s.id!=='string')throw Error('Invalid native part identity');filename(s.id+'.mwc');
    if(!(s.opts&8)&&!objects.has(s.id+'.mwc'))throw Error('Native component source is missing');
+   if(s.type===1){
+    const source=objects.get(s.id+'.mwc');
+    if(!template||!source||source.type!==1||(s.opts&8)||!Array.isArray(s.anchors)||s.anchors.length!==3||s.anchors.some(a=>typeof a!=='string'||!anchors.has(a))||new Set(s.anchors).size!==3||anchors.get(s.anchors[0])===anchors.get(s.anchors[1])||anchors.get(s.anchors[1])!==anchors.get(s.anchors[2]))throw Error('Invalid native extensible anchors');
+    if(!s.pos||!s.size||typeof s.pos.x!=='number'||typeof s.pos.y!=='number'||typeof s.size.w!=='number'||typeof s.size.h!=='number'||!(s.size.w>0&&s.size.h>0)||typeof s.rotation!=='number'||![0,1,2].includes(s.anchor_align)||typeof s.left_cut!=='number'||typeof s.right_cut!=='number')throw Error('Invalid native extensible geometry');
+   }
+   if(s.parent!==-1&&(!Number.isInteger(s.parent)||s.parent<0||s.parent>=i))throw Error('Native parents must precede their children');
    const seen=new Set([i]);let parent=s.parent;
    while(parent!==-1){if(!Number.isInteger(parent)||parent<0||parent>=tree.surfaces.length||seen.has(parent))throw Error('Cyclic or invalid native hierarchy');seen.add(parent);parent=tree.surfaces[parent].parent;}
   }

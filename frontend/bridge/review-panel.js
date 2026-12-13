@@ -61,7 +61,7 @@ function refresh(){
  status();
 }
 function close(focus=true){panel.hidden=true;trigger.setAttribute('aria-expanded','false');document.body.classList.toggle('review-open',!!document.querySelector('.graph-review:not([hidden])'));if(focus)trigger.focus();}
-function open(){if(!Module.cadReady)return;globalThis.AdigunConnectionsView?.prepareForEditor();globalThis.AdigunAssignmentPanel?.close(false);native('pm_close_panels',null);panel.hidden=false;trigger.setAttribute('aria-expanded','true');document.body.classList.add('review-open');rebuild();$('review-title').focus();}
+function open(){if(!Module.cadReady)return;globalThis.AdigunConnectionsView?.prepareForEditor();globalThis.AdigunLayoutTools?.cancel(false);globalThis.AdigunLayoutTools?.close(false);globalThis.AdigunAssignmentPanel?.close(false);native('pm_close_panels',null);panel.hidden=false;trigger.setAttribute('aria-expanded','true');document.body.classList.add('review-open');rebuild();$('review-title').focus();}
 trigger.addEventListener('click',()=>panel.hidden?open():close());$('review-close').addEventListener('click',()=>close());
 $('review-import').addEventListener('click',()=>$('review-file').click());
 $('review-file').addEventListener('change',async()=>{const file=$('review-file').files[0];if(!file)return;

@@ -27,11 +27,14 @@ EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
 EMSCRIPTEN_KEEPALIVE int pm_place_catalog(int choice) {
     const char *parts[]={"Breaker2P.mwc","Relay.mwc","GreenSelectorWCollar_22mm.mwc","Controller_96x96mm.mwc"};
     if (!activeTree || choice < 0 || choice > 3 || !ChangeDirectory("/panelmaster/components/dist")) return 0;
-    SelectSurface(&activeTree->baseSurface, false, false);
+    Surface *parent=activeTree->surfaceSelection[0];
+    if(!parent||parent->type!=SURFACE_EXTENSIBLE||strcmp(parent->id,"DinRiel")!=0)parent=&activeTree->baseSurface;
+    SelectSurface(parent, false, false);
     if (!LoadSurface((char *)parts[choice], NULL)) return 0;
     Surface *part=activeTree->lastInsertedSurface;
     if (!part || part==&activeTree->baseSurface) return 0;
-    SetSurfaceGlobalPos(part,(Vector2){0,0}); SelectSurface(part,false,false); Solver();
+    if(parent==&activeTree->baseSurface)SetSurfaceGlobalPos(part,(Vector2){0,0});
+    SelectSurface(part,false,false); Solver();
     return 1;
 }
 
