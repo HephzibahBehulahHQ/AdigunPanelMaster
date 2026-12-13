@@ -1,0 +1,21 @@
+# Bounded native browser acceptance
+
+The full video workflows are additive. Required real native cases must not disappear because the original monolithic browser harness had a 300-second total deadline.
+
+Source af01932/run49128211873 measured the core path through browser verification at about 239 seconds: native viewport/chooser matrix, placements, Inspector, navigation, identity lifecycle, binding inspection, fresh native/graph archives, contact correction, assignment, source properties and replay verification. The watchdog expired during the next topology module. It had not reached the independent native layout, engineering, template, pointer, populated-cabinet, fit, coordinator or catalogue modules. The failure was the cumulative budget; the separate real Chromium/WebKit template and pointer/group-reparent smoke tasks passed.
+
+`tests/browser.cjs` retains every core assertion and its original 300-second watchdog. It captures and closes the completed native project before the independent modules. Their unchanged assertion-bearing modules are listed explicitly in `tests/native_suite_manifest.cjs` and run in fresh bounded browser processes:
+
+| Suite | Required modules | Deadline |
+| --- | --- | --- |
+| engineering | topology, native rail/duct layout, engineering workflow | 240 s |
+| editing | template review, genuine pointer/menu/group reparent, populated cabinet, fit, panel coordination | 300 s |
+| catalogue | source catalogue UI and real native catalogue placement | 180 s |
+
+All three runners execute for BOTH the source site and packaged site. No module is optional, inferred from available globals, retried or silently skipped. Individual locator/interaction assertions and timeouts remain inside the unchanged modules. The dedicated early Chromium/WebKit smoke and later WebKit/graphics/responsive controls also remain required.
+
+A core receipt has a new run ID and an explicit site label/base URL. Native suite receipts must match that exact core invocation and the complete ordered module list. `browser-report.json` remains `passed: false` until the core and all three current suites pass; stale source receipts cannot satisfy a packaged run or a later invocation. The aggregate retains the prior public engineering/catalogue report fields. Separate source and packaged core/suite/aggregate/progress receipts retain timing and precise failure phases. Metadata contract tests reject missing, failed, stale, wrong-site and incomplete-module receipts; they do not simulate CAD behavior.
+
+The sequential job ceiling is 60 minutes. Its declared maximum core+group budget is (300 + 240 + 300 + 180) × 2 = 2,040 seconds (34 minutes), plus actual web compilation, SDK/browser setup, early dual-engine native input checks, responsive/language/theme matrices, WebKit graphics acceptance and packaging/archive checks. This accommodates the required expanded work without removing assertion-bearing cases or letting individual groups run unbounded. Parallel runners reusing a compiled artifact may reduce wall time later; this change does not rewrite publication architecture.
+
+Runtime acceptance of the split harness is still required. Existing per-module dual-browser successes do not make an incomplete combined publication gate pass.

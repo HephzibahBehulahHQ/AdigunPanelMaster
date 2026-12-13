@@ -1,9 +1,11 @@
 /* Real browser interactions; no mocked account, CAD or simulation services. */
 const { chromium }=require('playwright');
-const watchdog=setTimeout(()=>{console.error('Browser acceptance exceeded 300 seconds');process.exit(1);},300000);
+const watchdog=setTimeout(()=>{const failure={kind:'panelmaster-browser-core-timeout',scope:'Core acceptance exceeded unchanged300s bound',run_id:runID,acceptance_label:acceptanceLabel,base_url:base,native_expected:process.env.PANELMASTER_EXPECT_NATIVE==='1',required_native_suites:Object.keys(manifest.groups),core_budget_seconds:300,core_passed:false,passed:false,stages:progress};fs.mkdirSync('.work',{recursive:true});for(const file of [`.work/browser-${acceptanceLabel}-timeout.json`,`.work/browser-${acceptanceLabel}-core-report.json`,'.work/browser-report.json'])fs.writeFileSync(file,JSON.stringify(failure,null,2));console.error('Browser core acceptance exceeded300 seconds; last stage:',progress.at(-1));process.exit(1);},300000);
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const progress=[];function stage(name){const row={name,time:new Date().toISOString()};progress.push(row);console.log('Acceptance stage',name);fs.mkdirSync('.work',{recursive:true});fs.writeFileSync('.work/browser-progress.json',JSON.stringify(progress,null,2));}
+const fs=require('node:fs'),manifest=require('./native_suite_manifest.cjs');
+const acceptanceLabel=process.env.PANELMASTER_ACCEPTANCE_LABEL||'source';if(!/^[a-z][a-z0-9-]{0,31}$/.test(acceptanceLabel))throw Error('Invalid acceptance label');
+const runID=require('node:crypto').randomUUID();
+const progress=[];function stage(name){const row={name,time:new Date().toISOString()};progress.push(row);console.log('Acceptance stage',name);fs.mkdirSync('.work',{recursive:true});fs.writeFileSync('.work/browser-progress.json',JSON.stringify(progress,null,2));fs.writeFileSync(`.work/browser-${acceptanceLabel}-progress.json`,JSON.stringify({run_id:runID,stages:progress},null,2));}
 const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.PANELMASTER_BROWSER==='bundled'?undefined:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader']});
@@ -17,7 +19,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  page.on('response',response=>{if(response.status()>=400)errors.push(`HTTP ${response.status()}: ${response.url()}`);});
 }
 
-const report={scope:'Landing and Studio shell; CAD startup only when explicitly required',viewports:[],passed:false};
+const report={scope:'Core landing/Studio/native lifecycle acceptance; independent native suites must also pass',viewports:[],passed:false,core_passed:false,run_id:runID,acceptance_label:acceptanceLabel,base_url:base,native_expected:process.env.PANELMASTER_EXPECT_NATIVE==='1',required_native_suites:Object.keys(manifest.groups),core_budget_seconds:300,started_at:new Date().toISOString()};
 try{
 for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
  console.log('Checking interface viewport',viewport);
@@ -272,33 +274,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  // Release its real renderer instead of leaving a background60fps CAD app alive.
  await page.screenshot({path:'.work/browser-native.png'});
  await page.close();
- stage('topology_panel');
- await require('./topology_panel.cjs')({context,base,errors});
- stage('native_layout_tools');
- await require('./native_layout_tools.cjs')({context,base});
- stage('engineering_workflow');
- await require('./engineering_workflow.cjs')({context,base,errors});
- stage('template_change');
- await require('./template_change.cjs')({context,base,errors});
- stage('native_pointer_editing');
- await require('./native_pointer_editing.cjs')({context,base,errors});
- stage('populated_cabinet');
- await require('./populated_cabinet.cjs')({context,base,errors});
- stage('native_fit_clearance');
- await require('./native_fit_clearance.cjs')({context,base,errors});
- stage('panel_coordination');
- await require('./panel_coordination.cjs')({context,base,errors});
- stage('source_catalogue_ui');
- await require('./source_catalogue_ui.cjs')({context,base,errors});
- stage('source_catalogue_native');
- await require('./source_catalogue_native.cjs')({context,base,errors});
- report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};
- report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};
- report.native_layout={passed:true,two_point_drawing_and_cancel:true,real_anchors_and_hierarchy:true,physical_dimensions_and_uuid_save_reopen:true};
- report.synchronized_connection_view={passed:true,approved_changes_and_undo:true,svg_and_terminal_inventory:true,inspection_preserves_data:true};
- report.topology_authoring={passed:true,blank_to_connected:true,explicit_removal_undo:true,compiled_connections_verified:true,zip_roundtrip:true,native_geometry_and_bytes_preserved:true};
 
 }
-assert.deepEqual(errors,[]);report.passed=true;
-}finally{fs.mkdirSync('.work',{recursive:true});if(!report.passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
+assert.deepEqual(errors,[]);report.core_passed=true;report.passed=!report.native_expected;report.finished_at=new Date().toISOString();
+}finally{report.finished_at=new Date().toISOString();report.elapsed_ms=Date.parse(report.finished_at)-Date.parse(report.started_at);fs.mkdirSync('.work',{recursive:true});if(!report.core_passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync(`.work/browser-${acceptanceLabel}-core-report.json`,JSON.stringify(report,null,2));fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
 })().catch(e=>{console.error(e);process.exit(1);});
