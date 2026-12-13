@@ -72,3 +72,4 @@ EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_bounds(void){
 EMSCRIPTEN_KEEPALIVE const char *pm_document_canvas_point(double x,double y){
  static char out[128];OG_Viewport *v=OG_GetViewportByName("DocumentEditor_Canvas");if(!v||!position(x,y))return "null";Vector2 p=GetWorldToScreen2D((Vector2){x,y},v->camera);p.x+=v->pos.x;p.y+=v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H);snprintf(out,sizeof(out),"{\"x\":%.9g,\"y\":%.9g}",p.x,p.y);return out;
 }
+EMSCRIPTEN_KEEPALIVE int pm_document_workspace_ready(void){OG_Viewport *root=OG_GetViewportByName("Workspace"),*canvas=OG_GetViewportByName("Workspace_Main");return root&&canvas&&!root->hidden&&!canvas->hidden;}
