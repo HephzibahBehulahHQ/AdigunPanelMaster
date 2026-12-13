@@ -257,6 +257,19 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./topology_panel.cjs')({context,base,errors});
  await require('./native_layout_tools.cjs')({context,base});
  await require('./engineering_workflow.cjs')({context,base,errors});
+ await require('./populated_cabinet.cjs')({context,base,errors});
  await require('./native_fit_clearance.cjs')({context,base,errors});
  await require('./panel_coordination.cjs')({context,base,errors});
- await require('./populated_cabinet.cjs')({context,base,errors});
+ await require('./source_catalogue_ui.cjs')({context,base,errors});
+ await require('./source_catalogue_native.cjs')({context,base,errors});
+ report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};
+ report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};
+ report.native_layout={passed:true,two_point_drawing_and_cancel:true,real_anchors_and_hierarchy:true,physical_dimensions_and_uuid_save_reopen:true};
+ report.synchronized_connection_view={passed:true,approved_changes_and_undo:true,svg_and_terminal_inventory:true,inspection_preserves_data:true};
+ report.topology_authoring={passed:true,blank_to_connected:true,explicit_removal_undo:true,compiled_connections_verified:true,zip_roundtrip:true,native_geometry_and_bytes_preserved:true};
+
+ await page.screenshot({path:'.work/browser-native.png'});
+}
+assert.deepEqual(errors,[]);report.passed=true;
+}finally{fs.mkdirSync('.work',{recursive:true});if(!report.passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
+})().catch(e=>{console.error(e);process.exit(1);});

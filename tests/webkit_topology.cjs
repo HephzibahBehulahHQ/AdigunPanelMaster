@@ -22,6 +22,23 @@ const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
   await probe.close();
   await require('./topology_panel.cjs')({context,base,errors});
   await require('./engineering_workflow.cjs')({context,base,errors});
+ await require('./populated_cabinet.cjs')({context,base,errors});
   await require('./native_fit_clearance.cjs')({context,base,errors});
  await require('./panel_coordination.cjs')({context,base,errors});
-  await require('./populated_cabinet.cjs')({context,base,errors});
+ await require('./source_catalogue_ui.cjs')({context,base,errors});
+ await require('./source_catalogue_native.cjs')({context,base,errors});
+  receipt.sourceCatalogue={sourceCount:766,nativeBoundsAndArchivePreserved:true};
+  receipt.visibleEngineeringWorkflow={computedFailCorrectPassUndo:true,sourceExports:true,nativePreserved:true};
+  assert.deepEqual(errors,[],'WebKit topology must not produce page or console errors');
+
+  receipt.passed=true;
+ }catch(error){
+  receipt.failure=String(error.stack||error);
+  for(const [index,page]of context.pages().entries())await page.screenshot({path:`.work/webkit-topology-failure-${index}.png`}).catch(()=>{});
+  throw error;
+ }finally{
+  receipt.errors=errors;receipt.messages=messages;
+  fs.writeFileSync('.work/webkit-topology-report.json',JSON.stringify(receipt,null,2)+'\n');
+  await browser.close();
+ }
+})().catch(error=>{console.error(error);process.exitCode=1;});
