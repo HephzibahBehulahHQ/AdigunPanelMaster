@@ -31,3 +31,16 @@ The owner's screenshot adds the specific target review arrangement: engineering 
 7. Complete the task from a new project through layout, review, verification and saved/exported deliverables using clear controls, keyboard/touch and the four languages. Retain actual workflow recordings and data evidence; a green build or matching screenshot alone is insufficient.
 
 Priority after the current property-edit checkpoint: visible end-to-end PanelMaster layout workflows and the Outerport-style verification/artifact workflow, rather than continuing isolated hidden forms. The existing actual CAD, typed graph, identity bindings, approval/undo and file storage are retained as foundations. Full catalogue, document/export and synchronised 3D/simulation/AI parity remain substantial unfinished work.
+
+## Second review of the 39-second clip
+
+Re-inspected the uploaded panellmasters vidoes.mp4 on13December2026 as40timestamped visual samples spanning0–39s; audio was not requested. This strengthens the interaction acceptance, not current implementation claims.
+
+- 0–7s: visible category/part previews, repeated relay placement and parent/child hierarchy updates.
+- 8–11s: native panel-template chooser and changed cabinet dimensions/layout while retaining the placed group.
+- 12–21s: Extensibles palette, Create Anchors option, endpoint preview, actual duct and DIN rail creation. Duct widths shown are25/40/50/60/80mm; native DIN is35mm.
+- 22–28s: multiple selection, right-click reparenting and movement of the relay group onto another rail, with matching hierarchy changes.
+- 29–35s: actual context actions and repeated contactor placement/alignment. Visible menus include Show/Hide, Delete, Rename, Reparent, Duplicate, Add Child, Align Children, Flat Surface, Shift Up, Fix/Free from Anchor and Create Boundary Anchors; the alignment submenu includes Ahead/Behind and recursive variants.
+- 36–39s: Supplies category with power-supply previews and transformer placement. Ventilation and VFD category headings are also visible.
+
+These tasks must be exercised through the real visible palette/tree/Inspector/context menus and drawing tools, not demonstrated only by calling helper APIs. The separate28-second clip remains the drawing/titleblock reference. Existing HB floating-shell/default-canvas requirements remain unchanged.
