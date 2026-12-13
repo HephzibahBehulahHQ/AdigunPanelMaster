@@ -23,8 +23,14 @@ const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
   await require('./topology_panel.cjs')({context,base,errors});
   await require('./engineering_workflow.cjs')({context,base,errors});
 <<<<<<< HEAD
+<<<<<<< HEAD
   await require('./native_pointer_editing.cjs')({context,base,errors});
  await require('./populated_cabinet.cjs')({context,base,errors});
+=======
+ await require('./populated_cabinet.cjs')({context,base,errors});
+  await require('./native_fit_clearance.cjs')({context,base,errors});
+ await require('./panel_coordination.cjs')({context,base,errors});
+>>>>>>> origin/main
 =======
  await require('./populated_cabinet.cjs')({context,base,errors});
   await require('./native_fit_clearance.cjs')({context,base,errors});
