@@ -26,6 +26,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_snapshot(void) {
     cJSON_AddStringToObject(root, "kind", "panelmaster-native-geometry");
     cJSON_AddNumberToObject(root, "version", 1);
     cJSON_AddStringToObject(root, "units", "mm");
+    cJSON_AddBoolToObject(root, "library_loaded", componentsLib.tree != NULL && componentsLib.extensibles != NULL);
     cJSON *trees = cJSON_AddArrayToObject(root, "trees");
     for (int i=0; i<treeListQ; ++i) {
         SurfaceTree *tree = treeList[i];

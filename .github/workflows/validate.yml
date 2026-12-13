@@ -1,7 +1,7 @@
 name: Validate independent PanelMaster foundations
 on:
   push:
-    branches: [feat/panelmaster-foundation]
+    branches: [feat/panelmaster-foundation, main]
     paths:
       - 'frontend/**'
       - 'schemas/**'
@@ -64,7 +64,7 @@ jobs:
             .work/native-menu-ocr.txt
           retention-days: 3
       - name: Save synthetic upstream baseline evidence on the work branch
-        if: always() && github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/feat/panelmaster-foundation' && github.actor != 'github-actions[bot]'
         env:
           SOURCE_SHA: ${{ github.sha }}
         run: |
@@ -113,7 +113,7 @@ jobs:
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
       - name: Preserve browser test evidence
-        if: always() && github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/feat/panelmaster-foundation' && github.actor != 'github-actions[bot]'
         env:
           SOURCE_SHA: ${{ github.sha }}
         run: |
@@ -137,8 +137,28 @@ jobs:
         if: always()
         with:
           name: panelmaster-browser-candidate
+          include-hidden-files: true
           path: |
             .work/site/
             .work/browser-*.png
             .work/browser-report.json
           retention-days: 7
+
+  publish-development-preview:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [deterministic-core, upstream-native-build, browser-cad]
+    permissions:
+      contents: write
+      pages: write
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: panelmaster-browser-candidate
+          path: .work/release-artifact
+      - run: python scripts/publish_preview.py
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          GH_TOKEN: ${{ github.token }}

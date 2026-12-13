@@ -23,11 +23,21 @@ for name,digest in build['files'].items():
 site=ROOT/'.work/site'
 if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
-for name in ['index.html','app.css','app.js']:
+for name in ['index.html','app.css','app.js','attribution.html']:
     shutil.copy2(source/name,site/name)
 shutil.copytree(source/'native',site/'native')
 shutil.copytree(ROOT/'assets',site/'assets')
 shutil.copytree(ROOT/'public',site/'public')
+notices=site/'notices'
+notices.mkdir()
+for original,name in [
+ (ROOT/'vendor/panelmaster/LICENSE','PanelMaster-Apache-2.0.txt'),
+ (ROOT/'.work/raylib-sdk/LICENSE','raylib.txt'),
+ (ROOT/'vendor/panelmaster/libs/cjson/cJSON.h','cJSON.txt'),
+ (ROOT/'vendor/panelmaster/libs/ttf2mesh/ttf2mesh.h','ttf2mesh.txt'),
+ (ROOT/'docs/licenses/IBM-Plex-OFL.txt','IBM-Plex-OFL.txt'),
+]:
+ shutil.copy2(original,notices/name)
 shutil.copy2(ROOT/'CNAME',site/'CNAME')
 (site/'.nojekyll').write_text('')
 # Fingerprint actual bytes so a refreshed HTML document selects matching assets.
