@@ -107,6 +107,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/document_package.cjs
+      - run: node tests/native_inventory.cjs
       - run: node tests/native_package.cjs
       - run: node tests/graph_review.cjs
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
@@ -192,6 +193,10 @@ jobs:
             .work/native-document-report.json
             .work/native-document-*.pdf
             .work/native-document-*.zip
+            .work/native-inventory*.json
+            .work/native-inventory*.csv
+            .work/native-inventory*.zip
+            .work/inventory-source-reference/
             .work/detailed-models-ui-report.json
             .work/detailed-models-roundtrip.zip
             .work/source-catalogue-ui-report.json
