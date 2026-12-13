@@ -39,8 +39,8 @@ EMSCRIPTEN_KEEPALIVE const char *pm_assembly_base_definition(int tree_index) {
  if(tree_index<0||tree_index>=treeListQ)return "";
  return definition(&treeList[tree_index]->baseSurface,"",tree_index);
 }
-/* The root-generated web frame skips interactive OG_UpdateFrame while a
- * genuine 3D view owns input. Explicit native edits and Solver remain live. */
+/* The root-generated workspace adapter skips only the original 2D workspace
+ * Update while 3D owns its centre. Native panel UI, edits and Solver stay live. */
 static int assembly_mode;
 static Vector2 assembly_palette_point;
 static int assembly_palette_valid;
