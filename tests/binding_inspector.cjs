@@ -5,6 +5,8 @@ module.exports=async function({page,frame,geometry,ids}){
  const read=()=>frame.locator('body').evaluate(()=>({snapshot:JSON.parse(Module.ccall('pm_snapshot','string',[],[])),registry:JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))}));
  assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_add_breaker','number',[],[])),1);
  const captured=await read(),other=captured.registry.instances.find(row=>row.uuid!==first.uuid);
+ const[idsDownload]=await Promise.all([page.waitForEvent('download'),(async()=>{await frame.locator('#project-menu').click();await frame.locator('#instance-ids').click();})()]);
+ await idsDownload.saveAs('.work/review-exported-ids.json');assert.deepEqual(JSON.parse(fs.readFileSync('.work/review-exported-ids.json','utf8')),captured.registry);
  assert.ok(other);assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_selected_instance_id','string',[],[])),other.uuid);
  fs.writeFileSync('.work/native-review-snapshot.json',JSON.stringify(captured.snapshot));fs.writeFileSync('.work/native-review-ids.json',JSON.stringify(captured.registry));
  for(const [name,uuid]of [['first',first.uuid],['other',other.uuid]])execFileSync('python',['scripts/make_binding_review_fixture.py','--instance-uuid',uuid,'--output',`.work/review-${name}.json`],{timeout:30000});
