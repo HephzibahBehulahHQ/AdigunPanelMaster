@@ -51,6 +51,9 @@ class QetSymbolSourceTests(unittest.TestCase):
         held = next(r for r in self.provenance['adopted_parts'] if r['id']=='siemens-6es7214-1ag40-0xb0-p1')
         self.assertEqual(held['runtime_distribution'], 'quarantined')
         self.assertTrue((DIRECTORY/held['file']).exists())
+        raw = (DIRECTORY/held['file']).read_bytes()
+        with self.assertRaises(ValueError):
+            import_element(raw, context(raw, held))
         self.assertNotIn(held['path'], [d['identity_material']['source']['path'] for d in self.bank['definitions']])
         supported = next(d for d in self.bank['definitions'] if '1bg40' in d['identity_material']['source']['path'])
         self.assertIn('1BG40', supported['names']['en'])

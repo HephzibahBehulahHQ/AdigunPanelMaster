@@ -22,6 +22,7 @@ MAX_NODES = 4096
 TAGS = {'line', 'rect', 'ellipse', 'polygon', 'arc', 'text', 'dynamic_text', 'terminal'}
 COLLECTION = 'qelectrotech/qelectrotech-elements'
 COMMIT = 'c74a97a96baf055309b4976e2c2ce9506f621cb5'
+QUARANTINED_BLOBS = {'e45afacb7bdbf6690ac164e9d6959b01f693ec89': 'Siemens filename1AG40 conflicts with source1BG40 title'}
 
 
 def digest(value):
@@ -167,6 +168,8 @@ def import_element(raw: bytes, source: dict):
     expected = {'repository', 'commit', 'path', 'blob_sha1', 'sha256', 'classification'}
     if not isinstance(source, dict) or set(source) != expected or source['repository'] != COLLECTION or source['commit'] != COMMIT:
         raise ValueError('Pinned QET source context required')
+    if source['blob_sha1'] in QUARANTINED_BLOBS:
+        raise ValueError('Quarantined QET source variant reference')
     if source['classification'] not in {'schematic', 'schematic-fragment', 'assembly-graphic-unscaled'}:
         raise ValueError('Explicit source representation required')
     if source['sha256'] != hashlib.sha256(raw).hexdigest() or source['blob_sha1'] != hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest():
@@ -216,14 +219,14 @@ def import_element(raw: bytes, source: dict):
                              'whole_device_terminal_coverage_verified': False},
             'licence': {'id': 'CC-BY-3.0', 'notice': 'QElectroTech collection and named contributors; source information retained',
                         'url': 'https://creativecommons.org/licenses/by/3.0/', 'ml_training_permitted': False},
-            'rendering_notes': ['Original conversion; text uses system sans-serif fonts and explicit point-to-unit presentation mapping, not bit-identical Qt font metrics.']}
+            'rendering_notes': ['Original conversion; text uses system sans-serif fonts and explicit point-to-unit presentation mapping, not bit-identical Qt font metrics; text annotation frames use documented renderer annotation bounds rather than claiming physical dimensions.']}
 
 
 def compile_local_bank(directory: Path):
     provenance = json.loads((directory/'provenance.json').read_text())
     definitions = []
     for row in provenance['adopted_parts']:
-        if row.get('runtime_distribution', 'allowed') != 'allowed':
+        if row.get('runtime_distribution', 'allowed') != 'allowed' or row['blob_sha1'] in QUARANTINED_BLOBS:
             continue
         source = {'repository': provenance['collection_repository'], 'commit': provenance['collection_commit'],
                   'path': row['path'], 'blob_sha1': row['blob_sha1'], 'sha256': row['sha256'], 'classification': row['classification']}
