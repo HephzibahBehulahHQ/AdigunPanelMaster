@@ -23,13 +23,13 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  await page.setViewportSize(viewport);await page.goto(base);
  await page.locator('#brands a').last().waitFor();
  assert.equal(await page.locator('#brands a').count(),5);
+ await page.locator('a[href="#lesson"]').click();
+ await page.locator('body.in-lesson').waitFor();
  assert.equal(await page.locator('#current').textContent(),'6.368 A');
  await page.locator('#power').fill('3000');assert.equal(await page.locator('#current').textContent(),'12.736 A');assert.equal(await page.locator('#breaker').textContent(),'16 A');
  for(const lang of ['de','yo','pcm','en']){await page.locator('#language').click();await page.locator(`#languages [data-value="${lang}"]`).click();assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('#languages').isVisible(),false);}
  await page.locator('#theme').click();await page.locator('#themes [data-value="light"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  await page.locator('#theme').click();await page.locator('#themes [data-value="dark"]').click();
- await page.locator('a[href="#lesson"]').click();
- await page.locator('body.in-lesson').waitFor();
  const resultBounds=await page.locator('.results').boundingBox(),footerBounds=await page.locator('footer').boundingBox();
  assert.ok(resultBounds.y+resultBounds.height<=footerBounds.y,`Lesson result bottom ${resultBounds.y+resultBounds.height} must remain above footer ${footerBounds.y}`);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
