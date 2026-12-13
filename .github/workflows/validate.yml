@@ -100,6 +100,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/native_package.cjs
+      - run: node tests/graph_review.cjs
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium

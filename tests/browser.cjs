@@ -137,6 +137,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.notEqual(secondID,replacementID,'Deleted native identities must never be reused for a replacement');
  assert.equal(lifecycle.deleted.instances.length,1);assert.deepEqual(lifecycle.final,beforeTransformIDs);
  assert.equal(lifecycle.acceptedInvalid,0);assert.deepEqual(lifecycle.final,lifecycle.beforeInvalid,'Rejected ID restore is atomic');
+ await require('./binding_inspector.cjs')({page,frame,geometry:moved,ids:beforeTransformIDs});
  const [projectDownload]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'save-project')]);
  await projectDownload.saveAs('.work/native-roundtrip.zip');
  const archive=require('../frontend/bridge/package.js');

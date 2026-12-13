@@ -1,14 +1,16 @@
 /* Native engine host. Files are local browser downloads/uploads; no account or cloud calls. */
 var Module={
  canvas:document.getElementById('canvas'),printErr:console.error,
- onRuntimeInitialized:function(){Module.cadReady=true;document.getElementById('status').hidden=true;document.getElementById('project-menu').disabled=false;},
+ onRuntimeInitialized:function(){Module.cadReady=true;document.getElementById('status').hidden=true;document.getElementById('project-menu').disabled=false;document.getElementById('graph-review').disabled=false;},
  onAbort:function(){const e=document.getElementById('status');e.hidden=false;e.textContent='Native CAD failed. Reload after keeping any downloaded project.';}
 };
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),button=$('project-menu'),panel=$('project-actions'),shell=button.parentElement;let timer;
-function close(focus=false){clearTimeout(timer);panel.hidden=true;button.setAttribute('aria-expanded','false');if(focus)button.focus();}
-button.addEventListener('click',()=>{const was=!panel.hidden;close();if(!was){panel.hidden=false;button.setAttribute('aria-expanded','true');}});
+function close(focus=false){clearTimeout(timer);panel.hidden=true;button.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');if(focus)button.focus();}
+function fitMenu(){if(panel.hidden)return;const r=button.getBoundingClientRect();panel.style.boxSizing='border-box';panel.style.maxHeight=Math.max(44,innerHeight-r.bottom-5-(innerHeight<420?48:128))+'px';panel.style.width=Math.max(120,Math.min(260,innerWidth-r.left-10))+'px';}
+button.addEventListener('click',()=>{const was=!panel.hidden;close();if(!was){panel.hidden=false;document.body.classList.add('menu-open');fitMenu();button.setAttribute('aria-expanded','true');}});
+window.addEventListener('resize',fitMenu);
 button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if(panel.hidden)button.click();panel.firstElementChild.focus();}});
 shell.addEventListener('pointerenter',()=>clearTimeout(timer));shell.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')timer=setTimeout(()=>{if(!shell.matches(':hover'))close();},180);});
 shell.addEventListener('focusout',()=>setTimeout(()=>{if(!shell.contains(document.activeElement))close();},0));
@@ -21,6 +23,7 @@ function action(id,fn){$(id).addEventListener('click',async()=>{close(true);try{
 action('example',()=>status(call('pm_load_example')?'Native cabinet loaded · mm':'Example not loaded: drawing may already be open'));
 action('add-breaker',()=>status(call('pm_add_breaker')?'Native sample breaker placed · physical geometry only, no vendor rating':'Open a native panel before placing the sample breaker'));
 action('snapshot',()=>download(call('pm_snapshot','string'),'application/json','adigunpanelmaster-geometry.json'));
+action('instance-ids',()=>download(call('pm_instance_ids','string'),'application/json','adigunpanelmaster-instance-ids.json'));
 action('save-project',async()=>{
  const directory=call('pm_save_project','string');if(!directory)throw Error('Panel-only ZIP requires an open panel without attached drawings, title blocks or images');
  const files=new Map();for(const name of Module.FS.readdir(directory)){if(name==='.'||name==='..')continue;files.set(name,Module.FS.readFile(directory+'/'+name));}
@@ -60,6 +63,7 @@ action('grid-menu',()=>call('pm_toggle_grid',null));
 action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first'));
 action('quick-breaker',()=>$('add-breaker').click());
 action('quick-library',()=>$('components').click());
+action('review-menu',()=>$('graph-review').click());
 $('canvas').addEventListener('dblclick',()=>{if(Module.cadReady)call('pm_show_panel','number',['number'],[0]);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Module.cadReady)call('pm_close_panels',null);if(e.target===$('canvas')&&e.key.toLowerCase()==='f'){if(call('pm_fit_key'))e.preventDefault();}});
 setInterval(()=>{if(!Module.cadReady)return;try{const view=JSON.parse(call('pm_view_json','string'));if(!Number.isFinite(view.zoom))return;$('view-pill').textContent=`X ${view.x_mm.toFixed(1)}  Y ${view.y_mm.toFixed(1)} mm · ${(100*view.zoom).toFixed(0)}% · ${view.grid_mm} mm grid`;document.body.classList.toggle('panel-open',view.panels_open);}catch(e){status(e.message);}},200);
