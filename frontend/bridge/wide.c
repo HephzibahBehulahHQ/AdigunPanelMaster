@@ -3,6 +3,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include "origami.h"
+#include "raymath.h"
 #include "main.h"
 #include "workspace.h"
 #include "cJSON.h"
@@ -10,6 +11,7 @@ extern void Solver(void);
 extern void AdigunSidePanelTab(int tab);
 extern void AdigunTreePanelTab(int tab);
 extern int pm_native_panel_show(int);
+extern int pm_native_panels_centre_rect(Rectangle*);
 static int configured;
 
 void pm_wide_view_tick(void) {
@@ -102,24 +104,36 @@ EMSCRIPTEN_KEEPALIVE int pm_rotate_selected(void){
     SetSurfaceGlobalRotation(part,part->globalRotation+90);Solver();return 1;
 }
 EMSCRIPTEN_KEEPALIVE int pm_fit_view(void){
-    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v || !activeTree)return 0;
-    float w=activeTree->baseSurface.size.x,h=activeTree->baseSurface.size.y;
-    if(w<=0 || h<=0)return 0;
-    float width=v->size.width,height=-v->size.height;
-    if(width>=700 && height>=420) {
-        /* Fit within the actual desktop HUD clearance, without resizing the
-           canvas or changing native millimetres. Keep the lower dock clear. */
-        float left=72,right=width-72,top=168,bottom=height-128;
-        float zoom=fminf((right-left)/w,(bottom-top)/h);
-        if(zoom<0.02f)zoom=0.02f;if(zoom>6)zoom=6;
-        v->camera.zoom=zoom;
-        v->camera.target=(Vector2){(v->camera.offset.x-(left+right)*0.5f)/zoom,
-                                 (v->camera.offset.y-(top+bottom)*0.5f)/zoom};
-        return 1;
+    OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v||!activeTree)return 0;
+    Rectangle centre;if(!pm_native_panels_centre_rect(&centre))return 0;
+    Camera2D axes=v->camera;axes.offset=(Vector2){0,0};axes.target=(Vector2){0,0};axes.zoom=1;
+    float xmin=INFINITY,ymin=INFINITY,xmax=-INFINITY,ymax=-INFINITY;
+    /* Actual solved source surfaces, including their source origin and world
+       rotation. Project at unit zoom through raylib's own camera matrix. */
+    for(int i=0;i<activeTree->surfacesQ;i++){
+        Surface *s=activeTree->linearSurfaceTree[i];if(!s)return 0;
+        for(int x=-1;x<=1;x+=2)for(int y=-1;y<=1;y+=2){
+            Vector2 world=Vector2Add(Vector2Rotate((Vector2){x*s->size.x*.5f-s->origin.x,y*s->size.y*.5f-s->origin.y},s->globalRotation*DEG2RAD),s->globalPos);
+            Vector2 p=GetWorldToScreen2D(world,axes);
+            if(!isfinite(p.x)||!isfinite(p.y))return 0;
+            xmin=fminf(xmin,p.x);xmax=fmaxf(xmax,p.x);ymin=fminf(ymin,p.y);ymax=fmaxf(ymax,p.y);
+        }
     }
-    float zx=(width-120)/w,zy=(height-264)/h;
-    float zoom=fminf(zx,zy);if(zoom<0.2f)zoom=0.2f;if(zoom>6)zoom=6;
-    v->camera.zoom=zoom;v->camera.target=(Vector2){0,-44/zoom};return 1;
+    float w=xmax-xmin,h=ymax-ymin;if(!(w>0)||!(h>0))return 0;
+    float zoom=fminf(centre.width/w,centre.height/h);
+    float minimum=v->minZoom>0?v->minZoom:.02f;
+    if(!isfinite(zoom)||zoom<minimum)return 0;
+    float maximum=v->maxZoom>0?fminf(6,v->maxZoom):6;
+    if(maximum<minimum)return 0;
+    if(zoom>maximum)zoom=maximum;
+    Vector2 position={v->pos.x,v->pos.y+(v->noTitleBar?0:OG_VIEWPORT_TITLE_H)};
+    Vector2 target_axes={(xmin+xmax)*.5f+(v->camera.offset.x+position.x-centre.x-centre.width*.5f)/zoom,
+                         (ymin+ymax)*.5f+(v->camera.offset.y+position.y-centre.y-centre.height*.5f)/zoom};
+    Vector2 target=GetScreenToWorld2D(target_axes,axes);
+    if(!isfinite(target.x)||!isfinite(target.y))return 0;
+    /* Commit only a complete finite fit; failed attempts preserve camera/model. */
+    v->camera.zoom=zoom;v->camera.target=target;
+    return 1;
 }
 EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     static char *out;free(out);out=NULL;
@@ -131,6 +145,25 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
     OG_Viewport *palette=OG_GetViewportByName("Adigun_NativePalette"),*inspector=OG_GetViewportByName("Adigun_NativeInspector");
     cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden)||(palette && !palette->hidden)||(inspector && !inspector->hidden));
+    out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
+}
+
+/* Explicit diagnostic export: source geometry is intentionally absent from
+   the compact viewport getter polled by HUDs and annotation tools. */
+EMSCRIPTEN_KEEPALIVE const char *pm_fit_geometry_json(void){
+    static char *out;free(out);out=NULL;
+    cJSON *j=cJSON_CreateObject();
+    /* Read-only source facts for projected-fit verification; no fabricated
+       centred bounding rectangle or independent geometry model. */
+    cJSON *facts=cJSON_AddArrayToObject(j,"fit_surfaces");
+    if(activeTree)for(int i=0;i<activeTree->surfacesQ;i++){
+        Surface *s=activeTree->linearSurfaceTree[i];if(!s)continue;
+        cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(facts,row);
+        cJSON_AddNumberToObject(row,"x",s->globalPos.x);cJSON_AddNumberToObject(row,"y",s->globalPos.y);
+        cJSON_AddNumberToObject(row,"width",s->size.x);cJSON_AddNumberToObject(row,"height",s->size.y);
+        cJSON_AddNumberToObject(row,"origin_x",s->origin.x);cJSON_AddNumberToObject(row,"origin_y",s->origin.y);
+        cJSON_AddNumberToObject(row,"rotation",s->globalRotation);
+    }
     out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
 }
 

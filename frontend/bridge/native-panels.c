@@ -25,7 +25,7 @@ static Surface *last_surface;
 static SurfaceTree *last_tree;
 static char last_uuid[37];
 static unsigned int selection_changes,automatic_opens,frames;
-static int last_shown[2],aux_wanted,aux_mode,last_aux_shown,palette_mode=1,right_override;
+static int last_shown[2],aux_wanted,aux_mode,last_aux_shown,palette_mode=1,right_override,slots_available=1;
 static const char *aux_headers[4][3]={{"Tree List","Anchor List","Surface Tree"},{"Baumliste","Ankerliste","Flaechenbaum"},{"Akojo igi","Akojo anko","Igi oju"},{"Tree List","Anchor List","Surface Tree"}};
 static const char *extensible_headers[4]={"DIN rails / ducts","DIN-Schienen / Kanaele","DIN rail / ona okun","DIN rails / ducts"};
 static const char *headers[4][2]={{"Components","Inspector / Properties"},{"Bauteile","Inspektor / Eigenschaften"},{"Awon eya","Olusayeewo / Animọ"},{"Parts","Inspector / Properties"}};
@@ -41,10 +41,30 @@ static int initialized(void){
  return 1;
 }
 static int workspace_visible(void){OG_Viewport *v=OG_GetViewportByName("Workspace");return v&&!v->hidden;}
+static int native_chrome_top(void){
+ int top=GetScreenHeight()<420?144:168;
+ #ifdef __EMSCRIPTEN__
+ double measured=EM_ASM_DOUBLE({
+  var canvas=document.getElementById('canvas');
+  if(!canvas)return 0;
+  var bounds=canvas.getBoundingClientRect();
+  if(bounds.height<=0)return 0;
+  var bottom=0;
+  var nodes=document.querySelectorAll('body > nav,#action-status');
+  for(var i=0;i<nodes.length;i++){
+   var rect=nodes[i].getBoundingClientRect();
+   if(rect.width>0&&rect.height>0)bottom=Math.max(bottom,rect.bottom-bounds.top);
+  }
+  return bottom*$0/bounds.height+8;
+ },GetScreenHeight());
+ if(isfinite(measured)&&measured>top&&measured<=100000)top=(int)ceil(measured);
+ #endif
+ return top;
+}
 static void layout(void){
- int w=GetScreenWidth(),h=GetScreenHeight(),top=h<420?78:168,bottom=h<420?54:88;
+ int w=GetScreenWidth(),h=GetScreenHeight(),top=native_chrome_top(),bottom=h<420?54:88;
  int pw=w<760?w-24:270;if(pw>340&&w<760)pw=340;if(pw<120)pw=120;
- int ph=h-top-bottom-OG_VIEWPORT_TITLE_H;if(ph>460)ph=460;if(ph<36)ph=36;
+ int available=h-top-bottom-OG_VIEWPORT_TITLE_H;slots_available=available>=36;int ph=available;if(ph>460)ph=460;if(ph<1)ph=1;
  OG_Viewport *views[]={palette,inspector};
  for(int i=0;i<2;i++){
   OG_Viewport *v=views[i];v->pos=(Vector2){i?w-pw-12:12,top};
@@ -54,9 +74,9 @@ static void layout(void){
    size_t length=strlen(caption);while(length&&MeasureTextEx(OG.defaultFont,caption,OG_VIEWPORT_TITLE_H,1).x>pw-26){length--;while(length&&((unsigned char)caption[length]&0xc0)==0x80)length--;caption[length]=0;}snprintf(caption+length,sizeof(caption)-length,"...");
   }
   if(!v->header||strcmp(v->header,caption))OG_SetHeader(v,caption);
-  v->hidden=!(enabled&&workspace_visible()&&wanted[i]&&(i!=0||!aux_wanted)&&(i!=1||!right_override)&&(w>=760||(!right_override&&chosen==i)));last_shown[i]=!v->hidden;
+  v->hidden=!(enabled&&workspace_visible()&&slots_available&&wanted[i]&&(i!=0||!aux_wanted)&&(i!=1||!right_override)&&(w>=760||(!right_override&&chosen==i)));last_shown[i]=!v->hidden;
  }
- if(left_aux){left_aux->resizable=false;left_aux->pos=(Vector2){12,top};if((int)left_aux->size.width!=pw||(int)-left_aux->size.height!=ph)OG_ResizeViewport(left_aux,pw,ph);if(!left_aux->header||strcmp(left_aux->header,aux_headers[locale][aux_mode]))OG_SetHeader(left_aux,(char*)aux_headers[locale][aux_mode]);left_aux->hidden=!(enabled&&workspace_visible()&&aux_wanted&&(w>=760||(!right_override&&chosen==0)));last_aux_shown=!left_aux->hidden;}
+ if(left_aux){left_aux->resizable=false;left_aux->pos=(Vector2){12,top};if((int)left_aux->size.width!=pw||(int)-left_aux->size.height!=ph)OG_ResizeViewport(left_aux,pw,ph);if(!left_aux->header||strcmp(left_aux->header,aux_headers[locale][aux_mode]))OG_SetHeader(left_aux,(char*)aux_headers[locale][aux_mode]);left_aux->hidden=!(enabled&&workspace_visible()&&slots_available&&aux_wanted&&(w>=760||(!right_override&&chosen==0)));last_aux_shown=!left_aux->hidden;}
 }
 static int contains(OG_Viewport *v,Vector2 p){return v&&!v->hidden&&CheckCollisionPointRec(p,(Rectangle){v->pos.x,v->pos.y,v->size.width,-v->size.height+OG_VIEWPORT_TITLE_H});}
 int pm_native_panel_fixed(OG_Viewport *v){return v==palette||v==inspector||v==left_aux;}
@@ -98,22 +118,28 @@ static void view_json(cJSON *root,const char *name,OG_Viewport *v){
  cJSON_AddStringToObject(j,"viewport",v->title);cJSON_AddStringToObject(j,"header",v->header?v->header:"");
  cJSON_AddNumberToObject(j,"ui_focus",v->ctx.focus);cJSON_AddNumberToObject(j,"number_edit",v->ctx.number_edit);cJSON_AddStringToObject(j,"number_edit_buffer",v->ctx.number_edit_buf);
 }
-static void centre_json(cJSON *root){
- int w=GetScreenWidth(),h=GetScreenHeight();float left=12,right=w-12,top=h<420?78:168,bottom=h-(h<420?54:88);
+/* Shared actual usable drawing bounds. No JSON parsing or model/camera edits. */
+int pm_native_panels_centre_rect(Rectangle *out){
+ if(!out)return 0;
+ int w=GetScreenWidth(),h=GetScreenHeight();float left=12,right=w-12,top=native_chrome_top(),bottom=h-(h<420?54:88);
  if(palette&&!palette->hidden)left=palette->pos.x+palette->size.width+12;
  if(left_aux&&!left_aux->hidden)left=left_aux->pos.x+left_aux->size.width+12;
- if(inspector&&(!inspector->hidden||(right_override&&enabled&&workspace_visible())))right=inspector->pos.x-12;
- if(right<left)right=left;if(bottom<top)bottom=top;
- cJSON *j=cJSON_AddObjectToObject(root,"centre");cJSON_AddNumberToObject(j,"x",left);cJSON_AddNumberToObject(j,"y",top);cJSON_AddNumberToObject(j,"width",right-left);cJSON_AddNumberToObject(j,"height",bottom-top);
+ if(inspector&&(!inspector->hidden||(right_override&&enabled&&slots_available&&workspace_visible())))right=inspector->pos.x-12;
+ if(left>w)left=w;if(right<left)right=left;if(bottom<top)bottom=top;
+ *out=(Rectangle){left,top,right-left,bottom-top};return out->width>0&&out->height>0;
+}
+static void centre_json(cJSON *root){
+ Rectangle rect;pm_native_panels_centre_rect(&rect);cJSON *j=cJSON_AddObjectToObject(root,"centre");
+ cJSON_AddNumberToObject(j,"x",rect.x);cJSON_AddNumberToObject(j,"y",rect.y);cJSON_AddNumberToObject(j,"width",rect.width);cJSON_AddNumberToObject(j,"height",rect.height);
 }
 EMSCRIPTEN_KEEPALIVE void pm_native_palette_cancel(void){AdigunPersistentPaletteCancel();}
 EMSCRIPTEN_KEEPALIVE const char *pm_native_panels_state(void){
  static char *output;free(output);output=NULL;cJSON *j=cJSON_CreateObject();
  OG_Viewport *legacy=OG_GetViewportByName("Workspace_SidePanel"),*legacy_tabs=OG_GetViewportByName("Workspace_SidePanel_Tabs");cJSON_AddBoolToObject(j,"legacy_sidebar_visible",legacy&&!legacy->hidden);cJSON_AddBoolToObject(j,"legacy_sidebar_tabs_visible",legacy_tabs&&!legacy_tabs->hidden);
- cJSON_AddNumberToObject(j,"frames",frames);cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
+ cJSON_AddNumberToObject(j,"frames",frames);cJSON_AddBoolToObject(j,"enabled",enabled);cJSON_AddBoolToObject(j,"narrow",GetScreenWidth()<760);cJSON_AddBoolToObject(j,"slots_available",slots_available);cJSON_AddNumberToObject(j,"selection_changes",selection_changes);cJSON_AddNumberToObject(j,"automatic_opens",automatic_opens);
  Surface *selected=activeTree?activeTree->surfaceSelection[0]:NULL;cJSON_AddStringToObject(j,"selected_uuid",selected?pm_uuid_for_surface(selected):"");cJSON_AddStringToObject(j,"selected_name",selected?selected->name:"");cJSON_AddStringToObject(j,"focused_viewport",OG.viewports.tail?OG.viewports.tail->title:"");
  cJSON_AddBoolToObject(j,"palette_dragging",AdigunPersistentPaletteDragging());cJSON_AddBoolToObject(j,"extensible_drawing",AdigunPersistentExtensibleDrawing());cJSON_AddBoolToObject(j,"palette_wanted",wanted[0]);cJSON_AddBoolToObject(j,"inspector_wanted",wanted[1]);
- cJSON_AddBoolToObject(j,"right_reserved",right_override&&enabled&&workspace_visible());cJSON_AddNumberToObject(j,"palette_mode",palette_mode);cJSON_AddNumberToObject(j,"aux_mode",aux_mode);cJSON_AddBoolToObject(j,"aux_wanted",aux_wanted);view_json(j,"left_aux",left_aux);centre_json(j);view_json(j,"palette",palette);view_json(j,"inspector",inspector);
+ cJSON_AddBoolToObject(j,"right_reserved",right_override&&enabled&&slots_available&&workspace_visible());cJSON_AddNumberToObject(j,"palette_mode",palette_mode);cJSON_AddNumberToObject(j,"aux_mode",aux_mode);cJSON_AddBoolToObject(j,"aux_wanted",aux_wanted);view_json(j,"left_aux",left_aux);centre_json(j);view_json(j,"palette",palette);view_json(j,"inspector",inspector);
  output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"{}";
 }
 
