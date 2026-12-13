@@ -1,16 +1,16 @@
 {
   "kind": "panelmaster-webassembly",
-  "source_commit": "c39a152613a82db18764ae63ca3b4720a9715793",
+  "source_commit": "4a077ce424b1dbca58f470f729348773e6a96e45",
   "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
   "scope": "Development browser build; not complete service/release acceptance",
   "files": {
-    "project-package.js": "eec09c0bf9065a83e00969b0b3304cd5ba8a6a704fb6297cdd4e22a00d98dcea",
-    "frame.js": "656910bb4fa3599ff54f6e41598dfab76d4e5928aeb5caada5efdfe247e3636c",
+    "project-package.js": "5143da02b13b255cab0304d0aa4335dadeb717aa9b2cae2e654fab7b7054f1ac",
+    "frame.js": "49fd5c3fdccc5d49664dd352598caccbf1756323fe5a6e8d01c934deba9b8f0a",
     "frame.css": "a18940444784498f1ef1237f92cafe9e0a462265633e00a102efaf2d4af532e2",
-    "engine.js": "0ee450640e547ed0e272cea615332e80b3deb8dfa1346a1280f2af15768f7c56",
+    "engine.js": "66259b49dc21757766b41323ef80c1c7e7b54964c71251fcb790a4f3f5401a63",
     "engine.data": "c6b7175eb0d92e3cac3234d3c60422f4fa15128b8d992780e05e2581ba3aceee",
     "index.html": "e96a8f2c1520049b09f726d0a1dbea3a00881748a8f1d0966316a9f52a2db9a9",
-    "engine.wasm": "ce59f1d7217327c8171ef49eabbb87ea930d087ace09b97ba92fc42c0f15d05d"
+    "engine.wasm": "d78cce534a04e9714df83ab8f29a7e3ff303f7a901f840ae18a28dea54cdac3d"
   },
-  "entrypoint": "c39a152613a82db18764ae63ca3b4720a9715793/index.html"
+  "entrypoint": "4a077ce424b1dbca58f470f729348773e6a96e45/index.html"
 }
