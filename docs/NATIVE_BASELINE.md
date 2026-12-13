@@ -7,3 +7,9 @@ Run `python scripts/check_native_model.py` with gcc. It verifies all copied sour
 The fixture checks parent/child rotation in physical units; base-surface boundaries; offset/center/mirror anchors; propagation of a real anchor edit to children and extensible rail length; global transform preservation on reparenting; and cycle/base protections. It keeps short-lived fixture allocations until process exit, so it is not a GUI/resource-lifecycle test.
 
 Passed native model checks do not prove a full renderer, documented GUI workflow, import/export/save roundtrip, complete dependency licensing, browser port, branded Studio or hardware validation. Those remain acceptance work. Use the actual native components and dimensions during later integration; do not substitute a generic canvas.
+
+## Full native build candidate
+
+`python scripts/build_native.py --fetch-sdk` explicitly downloads the pinned raylib 6.0 source archive, verifies its SHA-256, builds the SDK in `.work`, then invokes the original PanelMaster statics and Linux build with local SDK search paths. It requires separately provisioned Linux X11/OpenGL development packages. It never installs system packages or fetches a template/HB product. The output remains an upstream baseline, not the finished branded application.
+
+The repository CI runs core/model checks and a separate Linux application build with the renderer development packages provisioned on its ephemeral runner. Successful compilation must be followed by actual GUI and import/export/roundtrip acceptance; CI is not a production publisher.
