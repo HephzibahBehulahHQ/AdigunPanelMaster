@@ -67,7 +67,7 @@ action('grid-menu',()=>call('pm_toggle_grid',null));
 action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first'));
 action('quick-breaker',()=>$('add-breaker').click());
 action('quick-library',()=>$('components').click());
-for(const id of ['import-design','export-design'])$(id).addEventListener('click',()=>close(true));
+for(const id of ['import-design','export-design','edit-contact-menu'])$(id).addEventListener('click',()=>close(true));
 action('review-menu',()=>$('graph-review').click());
 $('canvas').addEventListener('dblclick',()=>{if(Module.cadReady)call('pm_show_panel','number',['number'],[0]);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&Module.cadReady)call('pm_close_panels',null);if(e.target===$('canvas')&&e.key.toLowerCase()==='f'){if(call('pm_fit_key'))e.preventDefault();}});
