@@ -46,5 +46,27 @@ console.log('PASS: native package reference, drawing scope, hierarchy cycle and 
  const invalidReport=new Map(sealedReport);invalidReport.set(api.REPORT_FILE,new TextEncoder().encode('{"format":"invalid"}'));await assert.rejects(()=>api.verify(invalidReport));
  const oversizedReport=new Map(sealedReport);oversizedReport.set(api.REPORT_FILE,new Uint8Array(2*1024*1024+1));await assert.rejects(()=>api.verify(oversizedReport),/exceeds 2 MiB/);
  assert.throws(()=>pack(new Map([['other.json',new Uint8Array()],['panel.mwt',new Uint8Array()]])));
+ const electrical=require('../frontend/bridge/electrical-design.js');
+ const graph={schema_version:'1.1',revision:1,project:'Stored authored graph · Yorùbá',components:[{id:'QF1',kind:'breaker',terminals:['1','2'],citation,rated_current_a:null}],wires:[],plc_tags:[]};
+ const design={version:1,kind:'adigun-electrical-design',graph,bindings:{version:2,graph_sha256:await electrical.fingerprint(graph),bindings:[{component_id:'QF1',instance_uuid:uuid,catalog_id:'Generic',citation}]}};
+ const designBytes=new TextEncoder().encode(JSON.stringify(design,null,2)),withDesign=new Map(original);withDesign.set(api.DESIGN_FILE,designBytes);
+ await assert.rejects(()=>api.verify(withDesign),/requires native instance identities/);
+ const sealedDesign=await api.sealIdentities(withDesign,registry),designRoundtrip=await api.verify(unpack(pack(sealedDesign)));
+ assert.deepEqual(designRoundtrip.design,design);
+ assert.deepEqual(designRoundtrip.files.get(api.DESIGN_FILE),designBytes,'Authored design bytes survive transport');
+ for(const[name,bytes]of original)assert.deepEqual(designRoundtrip.files.get(name),bytes,'Electrical storage preserves original native bytes');
+ const combined=new Map(withDesign),currentReport={...report,graph_sha256:design.bindings.graph_sha256};combined.set(api.REPORT_FILE,new TextEncoder().encode(JSON.stringify(currentReport)));
+ assert.ok((await api.sealIdentities(combined,registry)).has(api.DESIGN_FILE));
+ for(const change of [r=>r.graph_sha256='0'.repeat(64),r=>r.bindings[0].mapping_citation.clause='Different assignment',r=>r.bindings[0].instance_uuid='12345678-1234-4234-8234-123456789abc',r=>r.bindings[0].surface.id='Other',r=>r.unbound_components.push('QF1')]){
+  const stale=structuredClone(currentReport);change(stale);const conflict=new Map(combined);conflict.set(api.REPORT_FILE,new TextEncoder().encode(JSON.stringify(stale)));
+  await assert.rejects(()=>api.sealIdentities(conflict,registry),/differs from the authored/);
+ }
+ const badDesign=new Map(withDesign),changed=structuredClone(design);changed.graph.project='Changed source';badDesign.set(api.DESIGN_FILE,new TextEncoder().encode(JSON.stringify(changed)));
+ await assert.rejects(()=>api.sealIdentities(badDesign,registry),/fingerprint mismatch/);
+ const changedBytes=new Map(sealedDesign);changedBytes.set(api.DESIGN_FILE,new TextEncoder().encode(JSON.stringify(design)));
+ await assert.rejects(()=>api.verify(changedBytes),/hash mismatch/);
+ const tooLarge=new Map(sealedDesign);tooLarge.set(api.DESIGN_FILE,new Uint8Array(2*1024*1024+1));await assert.rejects(()=>api.verify(tooLarge),/exceeds 2 MiB/);
+ assert.equal((await api.verify(original)).design,null);
+ console.log('PASS: full electrical design archive, authored/native byte preservation and stale-report rejection');
  console.log('PASS: identity/report companions, exact authored/native bytes, hash tamper rejection, bounded input and legacy compatibility');
 })().catch(error=>{console.error(error);process.exitCode=1;});

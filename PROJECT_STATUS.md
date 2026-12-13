@@ -2,6 +2,10 @@
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This repository has no sibling-product runtime, service, provider or build dependency.
 
+## In progress — full-design ZIP transport
+
+Branch feat/electrical-design-archive builds on PR #23 without changing its review candidate. Local archive tests preserve full authored electrical-design JSON and original native bytes, enforce its shared fingerprint, require native identity metadata and reject reports that disagree with the logical graph or explicit UUID mapping. Studio import/export/save/reopen integration and real-browser roundtrip evidence are pending. This branch is WIP, not merged or deployed.
+
 ## In progress — canonical electrical design format
 
 Branch feat/canonical-electrical-projects adds a versioned electrical-design document containing the complete graph and explicit persistent UUID assignments. Graph 1.1 uses RFC 8785 canonical bytes shared with ECMAScript; legacy 1.0 fingerprints remain unchanged. The CLI explicitly migrates an input graph and optional matching UUID mapping. Local 29-test suite passes, including independent Node canonicalization vectors, altered-contact fingerprint rejection, migration/source preservation and CLI roundtrip. A standalone JavaScript contract also validates and fingerprints complete documents, with Python roundtrip and hostile-input checks. It is not yet attached to a Studio command. Remote CI is pending. This branch is not merged or deployed; native ZIP integration and Studio electrical editing are still pending. No canvas or live service changes are claimed.

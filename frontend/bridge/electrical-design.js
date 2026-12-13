@@ -74,6 +74,16 @@ async function parseDesign(source){
  unique(bindings.map(b=>b.component_id));unique(bindings.map(b=>b.instance_uuid));
  return {version:1,kind:'adigun-electrical-design',graph,bindings:{version:2,graph_sha256:mapping.graph_sha256,bindings}};
 }
-const api={graphModel,canonicalGraph,fingerprint,parseDesign};
+function reportMatches(report,design){
+ if(report.graph_sha256!==design.bindings.graph_sha256||report.bindings.length!==design.bindings.bindings.length)return false;
+ const components=new Map(design.graph.components.map(c=>[c.id,c]));
+ const assignments=new Map(design.bindings.bindings.map(b=>[b.component_id,b]));
+ for(const row of report.bindings){const mapping=assignments.get(row.component_id),component=components.get(row.component_id);
+  if(!mapping||!component||row.instance_uuid!==mapping.instance_uuid||row.surface.id!==mapping.catalog_id||row.kind!==component.kind||canonical(row.mapping_citation)!==canonical(mapping.citation)||canonical(row.electrical_citation)!==canonical(component.citation))return false;
+ }
+ const unbound=design.graph.components.filter(c=>!assignments.has(c.id)).map(c=>c.id).sort();
+ return canonical([...report.unbound_components].sort())===canonical(unbound);
+}
+const api={graphModel,canonicalGraph,fingerprint,parseDesign,reportMatches};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunElectricalDesign=api;
 })(globalThis);
