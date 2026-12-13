@@ -268,6 +268,10 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  stage('browser verification');
  await require('./browser_verification.cjs')({frame});
  report.scoped_drainage_verification={passed:true,python_browser_receipts_and_csv_equal:true,source_replay:true,authored_and_native_data_preserved:true};
+ // The completed original project fixture is no longer used by independent suites.
+ // Release its real renderer instead of leaving a background60fps CAD app alive.
+ await page.screenshot({path:'.work/browser-native.png'});
+ await page.close();
  stage('topology_panel');
  await require('./topology_panel.cjs')({context,base,errors});
  stage('native_layout_tools');
@@ -294,7 +298,6 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  report.synchronized_connection_view={passed:true,approved_changes_and_undo:true,svg_and_terminal_inventory:true,inspection_preserves_data:true};
  report.topology_authoring={passed:true,blank_to_connected:true,explicit_removal_undo:true,compiled_connections_verified:true,zip_roundtrip:true,native_geometry_and_bytes_preserved:true};
 
- await page.screenshot({path:'.work/browser-native.png'});
 }
 assert.deepEqual(errors,[]);report.passed=true;
 }finally{fs.mkdirSync('.work',{recursive:true});if(!report.passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
