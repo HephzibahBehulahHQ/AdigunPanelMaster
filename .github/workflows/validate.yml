@@ -98,6 +98,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install .
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '4.0.10'
@@ -111,7 +112,7 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium webkit
       - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
-      - run: python -m pip install . && python -m backend --format documents --output-dir .work/connection-report
+      - run: python -m backend --format documents --output-dir .work/connection-report
       - run: node tests/documents.cjs
         env:
           PANELMASTER_BROWSER: bundled
@@ -141,7 +142,7 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
       - run: python scripts/check_project_archive.py
-      - run: python -m pip install . && python scripts/check_native_bindings.py
+      - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
       - name: Preserve browser test evidence
         if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]'
@@ -174,6 +175,7 @@ jobs:
           name: panelmaster-browser-candidate
           include-hidden-files: true
           path: |
+            frontend/native/
             .work/site/
             .work/browser-*.png
             .work/browser-report.json
@@ -183,6 +185,10 @@ jobs:
             .work/native-identity-lifecycle.json
             .work/native-snapshot.json
             .work/native-reopened-snapshot.json
+            .work/source-catalogue-ui-report.json
+            .work/source-catalogue-ui.zip
+            .work/source-catalogue-native-report.json
+            .work/source-catalogue-all.zip
             .work/webkit-topology-report.json
             .work/webkit-topology-failure-*.png
             .work/panel-approved-*.json
