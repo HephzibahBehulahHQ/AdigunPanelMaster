@@ -1,0 +1,33 @@
+{
+  "format": "adigun-source-license-migration-v1",
+  "archived_branch": "archive/industrial-before-support-license",
+  "archived_commit": "79b118d",
+  "reason": "Explicit Apache-2.0 identification/full text for original product support helpers; original GPL model/data/generator notices retained. Source bundle and intrinsic model identities therefore versioned; physical native skin and mesh geometry unchanged.",
+  "runtime_admitted": false,
+  "models": {
+    "ccm300": {
+      "old_id": "APM_DETAIL_1f44c1d306c4ae783c9c3e89c8401b8fa0293f59",
+      "old_bundle_sha256": "280dbfea7e4e1f43a0149726c1ab21458b0eadae494a0009f1a2cb545a93477f",
+      "geometry_sha256": "92504ee052e9db4723f2013a6b4eeca920d9765dfee64af5d250f916a540b69f",
+      "new_id": "APM_DETAIL_105fde840d1d0bd0528e35deeacc55fc54083910",
+      "new_bundle_sha256": "c22409380228b532b571d3534eb9a51913ea34295f3341b0cb56ce055deaae78",
+      "geometry_unchanged": true
+    },
+    "pzem021": {
+      "old_id": "APM_DETAIL_3f6c6c7cb4535e0cca023d9a3be23c7765fd85d1",
+      "old_bundle_sha256": "bfe9f43c4615ee2544f4d562bb3826a286eddc1c68bfee12a493f4fb4f1e42d5",
+      "geometry_sha256": "e4a22c314bbb6dae5b38f9029f8944685fca35280921df8cdc6169cbaf3933ec",
+      "new_id": "APM_DETAIL_a6f1277b330540859f83ce327431fdb9dcb84f66",
+      "new_bundle_sha256": "b93e8e751d2c0b253a3a37da6397854b641df16a48d87632ce0b16a6bfec435c",
+      "geometry_unchanged": true
+    },
+    "lrs15024": {
+      "old_id": "APM_DETAIL_3f1c1365f28cf85568c0a7b87d0cf04aa9305d3b",
+      "old_bundle_sha256": "d268ca7ce46700c400093e24bb0077e82015ba0dbf62a09508ddcdebd722905c",
+      "geometry_sha256": "98ee616750b48099c76524cddc4ef136feb23f316cc67abe5a6355387aa5b791",
+      "new_id": "APM_DETAIL_cd09d4d296e2797c8a8757bc76c5a275929ebbdb",
+      "new_bundle_sha256": "57ccfa89aa26e223257cc1ef96627a942d3fa935f964cbee3112911ac57d272a",
+      "geometry_unchanged": true
+    }
+  }
+}

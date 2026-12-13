@@ -1,0 +1,24 @@
+{
+  "observed_on": "2026-12-13",
+  "official_product_link": "https://ko-fi.com/s/8372ad10ad",
+  "official_homepage": "https://panelmaster.app/",
+  "public_product_schema": [
+    {
+      "name": "PanelMaster",
+      "offers": {
+        "@type": "Offer",
+        "price": 20.0,
+        "priceCurrency": "USD",
+        "excludedDestination": "Shopping"
+      },
+      "description": "PanelMaster is a portable, lightweight parametric CAD application for electrical control panel layout design and documentation.\nhttps://panelmaster.app\n\nFeatures: \n• Design dynamic electrical control panel layouts across multiple mounting surfaces using parametric constraints and real-world dimensions.\n• Position, align, duplicate, and nest components.\n• Quickly iterate on existing designs as requirements change.\n• Replace entire panels with automatic dimension adjustment.\n• Create technical documentation for your panels.\n• Create reusable title blocks for your panel documentation.\n• Export panel cutouts to DXF for manufacturing workflows.\n• Export drawings to SVG for use in other applications.\n• Start designing with a large built-in component library.\n• Comprehensive documentation and help."
+    }
+  ],
+  "not_established": [
+    "per-library licence permitting redistribution or derivatives in another product",
+    "list/count of included native .mwc/.mwt files",
+    "whether all video component files are included",
+    "delivery archive contents/version"
+  ],
+  "actions": "Public page/terms read only; no purchase, contact, login, checkout or paid-file access."
+}

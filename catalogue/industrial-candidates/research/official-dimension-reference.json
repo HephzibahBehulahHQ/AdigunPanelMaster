@@ -1,0 +1,19 @@
+{
+  "format": "adigun-dimensional-source-review-v1",
+  "part": "Mean Well LRS-150-24",
+  "url": "https://www.meanwell.com/Upload/PDF/LRS-150/LRS-150-SPEC.PDF",
+  "sha256": "4ac9821cdbedc24656d04a900f93b300e8d45b0a7b7dab3c0985d65d64e1df12",
+  "bytes": 723772,
+  "mechanical_page": 4,
+  "edition": "2025-04-07",
+  "dimensions_mm": [
+    159,
+    97,
+    30
+  ],
+  "tolerance_mm": 1,
+  "dimensional_reference_only": true,
+  "drawing_artwork_redistribution_claimed": false,
+  "runtime_admitted": false,
+  "review_limit": "Mechanical PDF text and source parameter correspondence established; drawing-space pin/mount coordinates not yet reviewed."
+}

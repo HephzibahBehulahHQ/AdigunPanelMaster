@@ -1,0 +1,84 @@
+{
+  "format": "adigun-industrial-runtime-assessment-v1",
+  "scope": "Mechanical source admission only; no full-video, complete-PSU, hardware-fit or electrical approval.",
+  "models": [
+    {
+      "catalog_id": "APM_DETAIL_105fde840d1d0bd0528e35deeacc55fc54083910",
+      "native_sha256": "694e50170bab417f89e860f00fc02376630c0642935f250b37c04f7d29a8adf0",
+      "mesh_sha256": "5e6b8d049f490c4457328a8f773db01940939b1582aad0c45b5546883863cc58",
+      "bundle_sha256": "c22409380228b532b571d3534eb9a51913ea34295f3341b0cb56ce055deaae78",
+      "runtime_admitted": false,
+      "gates": {
+        "source_geometry_and_corresponding_source": {
+          "status": "passed",
+          "source_commit": "9cfc015e478291670e3a52be13c10496929b76b1",
+          "github_run_id": 49126165176
+        },
+        "native_placement_and_properties": {
+          "status": "pending"
+        },
+        "source_companion_zip_fresh_reopen": {
+          "status": "pending"
+        },
+        "same_uuid_live_3d_geometry": {
+          "status": "pending"
+        },
+        "chromium_and_webkit_native_errors": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "catalog_id": "APM_DETAIL_a6f1277b330540859f83ce327431fdb9dcb84f66",
+      "native_sha256": "495350c7e8138f2c8a355b4cd990dfbe7e3b87017fd5ca5b08367d1854c22395",
+      "mesh_sha256": "9a764860c7946544a6b65ce5a05bfa1f94a32dbbee85298089d14a42d1c2da25",
+      "bundle_sha256": "b93e8e751d2c0b253a3a37da6397854b641df16a48d87632ce0b16a6bfec435c",
+      "runtime_admitted": false,
+      "gates": {
+        "source_geometry_and_corresponding_source": {
+          "status": "passed",
+          "source_commit": "9cfc015e478291670e3a52be13c10496929b76b1",
+          "github_run_id": 49126165176
+        },
+        "native_placement_and_properties": {
+          "status": "pending"
+        },
+        "source_companion_zip_fresh_reopen": {
+          "status": "pending"
+        },
+        "same_uuid_live_3d_geometry": {
+          "status": "pending"
+        },
+        "chromium_and_webkit_native_errors": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "catalog_id": "APM_DETAIL_cd09d4d296e2797c8a8757bc76c5a275929ebbdb",
+      "native_sha256": "bd3fbdfdf186eaacc7e3f06b2c911bbd1e8e3d796440a2de7284260eb93d136d",
+      "mesh_sha256": "8a99050a1d245158641828e67642c38163a44dd8489b586ee0a9fa2d06906e6e",
+      "bundle_sha256": "57ccfa89aa26e223257cc1ef96627a942d3fa935f964cbee3112911ac57d272a",
+      "runtime_admitted": false,
+      "gates": {
+        "source_geometry_and_corresponding_source": {
+          "status": "passed",
+          "source_commit": "9cfc015e478291670e3a52be13c10496929b76b1",
+          "github_run_id": 49126165176
+        },
+        "native_placement_and_properties": {
+          "status": "pending"
+        },
+        "source_companion_zip_fresh_reopen": {
+          "status": "pending"
+        },
+        "same_uuid_live_3d_geometry": {
+          "status": "pending"
+        },
+        "chromium_and_webkit_native_errors": {
+          "status": "pending"
+        }
+      }
+    }
+  ]
+}

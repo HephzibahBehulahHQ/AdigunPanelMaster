@@ -1,0 +1,4 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v!==null&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
+const p=JSON.parse(fs.readFileSync('catalogue/industrial-candidates/ccm300/generated/candidate.json','utf8'));
+assert.equal('APM_DETAIL_'+crypto.createHash('sha256').update(canonical(p.identity_material)).digest('hex').slice(0,40),p.native_catalog_id);assert.equal(canonical(p.identity_material.source),canonical(p.provenance));assert.equal(p.runtime_admitted,false);assert.equal(p.license,'GPL-3.0-or-later');assert.equal(p.body_bounds_native_mm[1],106);assert.equal(p.terminal_keepout_boxes_native_mm[0].max[1]-p.terminal_keepout_boxes_native_mm[0].min[1],14);console.log('PASS industrial candidate source identity/body/keepout separation');

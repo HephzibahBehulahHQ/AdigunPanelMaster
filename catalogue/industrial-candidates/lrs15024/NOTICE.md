@@ -1,0 +1,9 @@
+# Mean Well LRS-150-24 community mechanical housing
+
+Original model copyright Chris Palmer 2018, NopSCADlib, GPL-3.0-or-later. Standalone analytic BRep mechanical-housing modification copyright HB Elektroniker 2026, GPL-3.0-or-later. See upstream/COPYING. Unrelated application code is not relicensed.
+
+This model covers the six actual authored casing panels, panel thicknesses, screw bores, explicit polygon cutouts and perforation pattern only. It is an industrial PANEL-MOUNT supply housing, NOT a DIN rail supply and NOT a complete device. Source PCB, terminals, heatsink and earth-strap/screw internals are intentionally not adopted by this scoped housing converter; no undocumented connector/pin/rating is invented. Source holes are community tap-pilot bores, not manufacturer-exact threaded solids. Original mechanical drawing corroborates 159 x 97 x 30 mm overall dimensions (page 4, edition 2025-04-07, +/-1mm tolerance); source perforations/cutouts/bores remain community approximation. Official artwork is not redistributed. Native back Z0 is a visualization datum, not a verified mounting datum/cutout or certification. Runtime admission remains false.
+
+## Independent support-code licence
+
+The original product-authored support scripts `scripts/compile_detailed_models.py` and `scripts/detailed_model_policy.py` are copyright HB Elektroniker 2026, Apache-2.0; their full licence is included alongside them at `scripts/LICENSE.Apache-2.0.txt` in the source ZIP. The candidate-local `convert_housing.py` is likewise original product support code under Apache-2.0, with its adjacent `LICENSE.Apache-2.0.txt`. These GPL-3.0-compatible support-code licences do not change the GPL-3.0-or-later upstream model/data and modified model-generator notices, or relicense unrelated application code. No third-party source has been relicensed.

@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 HB Elektroniker
+# See LICENSE.Apache-2.0.txt for this original product support code.
 """Offline exact-STEP conversion; product runtime needs no CAD SDK or network.
 
 Source assets are CC-BY-3.0. Generated meshes/projections retain attribution and
