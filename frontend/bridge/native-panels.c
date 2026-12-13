@@ -72,7 +72,7 @@ EMSCRIPTEN_KEEPALIVE void pm_native_panels_close(void){
  AdigunPersistentPaletteCancel();if(enabled)wanted[0]=wanted[1]=0;
  if(palette)palette->hidden=true;if(inspector)inspector->hidden=true;
 }
-EMSCRIPTEN_KEEPALIVE int pm_native_panels_enable(int value){enabled=value?1:0;if(initialized())layout();return enabled;}
+EMSCRIPTEN_KEEPALIVE int pm_native_panels_enable(int value){enabled=value?1:0;if(!enabled)AdigunPersistentPaletteCancel();if(initialized())layout();return enabled;}
 EMSCRIPTEN_KEEPALIVE int pm_native_panels_locale(int value){if(value<0||value>3)return 0;locale=value;if(initialized())layout();return 1;}
 static void view_json(cJSON *root,const char *name,OG_Viewport *v){
  cJSON *j=cJSON_AddObjectToObject(root,name);if(!v)return;
