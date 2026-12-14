@@ -117,6 +117,8 @@ jobs:
         run: |
           node tests/qet_workspace.cjs
           node tests/qet_workspace.cjs webkit
+        env:
+          PANELMASTER_BROWSER: bundled
       - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
       - run: python -m backend --format documents --output-dir .work/connection-report
       - run: node tests/documents.cjs
