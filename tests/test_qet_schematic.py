@@ -31,6 +31,15 @@ class QetSchematicTests(unittest.TestCase):
                     'a': {'instance_id': ONE, 'terminal_id': self.psu['terminals'][0]['id']},
                     'b': {'instance_id': TWO, 'terminal_id': self.wago['terminals'][0]['id']}, 'waypoints': []}]}
 
+    def test_large_valid_source_instances_cannot_exhaust_svg_rendering(self):
+        import uuid
+        doc = self.document()
+        original = doc['instances'][0]
+        doc['connections'] = []
+        doc['instances'] = [{**original, 'id': str(uuid.uuid4()), 'x': n} for n in range(2000)]
+        with self.assertRaisesRegex(ValueError, 'rendering budget'):
+            document_model(doc, self.bank)
+
     def test_exact_source_endpoints_move_and_rotation_update_the_actual_wire(self):
         doc = self.document(); report = connection_report(doc, self.bank)
         first = self.psu['terminals'][0]; second = self.wago['terminals'][0]

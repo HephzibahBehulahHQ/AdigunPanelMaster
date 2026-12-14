@@ -113,6 +113,10 @@ jobs:
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium webkit
+      - name: Exercise actual source terminal editing and flexible panels in both engines
+        run: |
+          node tests/qet_workspace.cjs
+          node tests/qet_workspace.cjs webkit
       - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
       - run: python -m backend --format documents --output-dir .work/connection-report
       - run: node tests/documents.cjs
