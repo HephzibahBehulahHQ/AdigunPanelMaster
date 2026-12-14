@@ -305,6 +305,9 @@ jobs:
           path: |
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/physical-terminal*.json
+            .work/physical-terminal*.png
+            .work/physical-terminal-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -414,6 +417,9 @@ jobs:
             .work/live-readback-report.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/physical-terminal*.json
+            .work/physical-terminal*.png
+            .work/physical-terminal-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
