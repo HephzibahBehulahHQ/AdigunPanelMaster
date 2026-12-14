@@ -1,3 +1,7 @@
+## Actual wire alignment passes both engines; context help clarified before final build
+
+Source03c38883 passes both actual native catalogue tasks and both extended real-wire tasks in Chromium/WebKit, including wire projection after viewport changes, unchanged physical wire coordinates, source deletion/rewiring and fresh ZIP reopening. The catalogue’s inherited2D drag hint was inaccurate for the live3D scene; four-language context help now explains scene orbit and right-inspector part movement/rotation/height. A final clean source and rerun are required for that help update. The PSU production pipeline now passes after its one failed-job retry; independent public source/hash/native verification is running before the next release.
+
 ## Deferred-layout catalogue workflow passes both browser engines
 
 Clean compiled source03c38883f1ff647bcfeb982e6ffb338529c437c5 passes the complete actual catalogue/native3D/inspector/draft/unsupported-selection/responsive/fresh-reopen task in Chromium and WebKit with zero reported page errors. The existing real-wire task now checks source endpoint projection and matching SVG/canvas widths with the catalogue open; its extended run remains in progress. Both native3D CI engines and the actual public verification now require the new separately240second-bounded catalogue task, with overall job budgets extended for the added task. No release is claimed before full CI and independent public proof.
