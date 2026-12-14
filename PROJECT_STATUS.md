@@ -1,3 +1,7 @@
+## Wire browser task now requires actual schematic deletion and rewiring
+
+The initial actual Chromium workflow passes with movement/rotation/Z, physical mapping removal/undo,4locales, two themes and fresh native ZIP reopen; its functional assertions passed even though the first copied runner had a report filename mismatch, which is corrected. The final task adds actual source-wire deletion/recreation through the SVG UI and requires the old3Dline to disappear, then the new wireUUID to retain its authored physical endpoints. This final extension has not run yet. Required native/public CI tasks now include the focused wire runner with its unchanged240second guard; overall budgets accommodate six separately bounded tasks. No feature is public from this branch.
+
 ## Actual wire browser workflow written and running
 
 The new acceptance task opens a real saved native cabinet, duplicates an actual source body through the editor, associates a real second source symbol, draws a source-terminal wire, authors its second physical endpoint by an actual surface click, then checks move/rotation/Z tracking, all4locales, both themes, mapping removal/undo and fresh native ZIP reopen. The first Chromium execution is running; no successful browser admission is claimed. The focused runner retains its240second guard and actual source receipt checks.
