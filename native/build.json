@@ -1,6 +1,6 @@
 {
   "kind": "panelmaster-webassembly",
-  "source_commit": "ad8c0dbbb70ea7bc196d1fa545c5b2585f1ffade",
+  "source_commit": "7a74d273416d8c2e0a94ddcbfc412cd147f5ecec",
   "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
   "scope": "Development browser build; not complete service/release acceptance",
   "files": {
@@ -16,7 +16,7 @@
     "graph-review.js": "7dbc217043be12f1e291c1a3640b1c39685c077e421367cc51189fef15a0e149",
     "panel-coordinator.js": "2265a2b6aa87f5c705158222ccf7c404739141315bb78d6c5bc07cdae676eb36",
     "qet-ELEMENTS.LICENSE.txt": "67b8bb50d99553e3e238f75810702105c205ce95d279a4b44de2a8033e375fd1",
-    "live-assembly-entry.js": "646c6274cb9b9376a3288772092fa22e9394d11b0f8b769dccb155a9e67d28fe",
+    "live-assembly-entry.js": "fc746482cd666da362eb775adc229a0775585dab44feaa2856e7890a0ff8f6f4",
     "APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232.mesh.json": "835186583f122e839dc643ad052786b850b5044c30a135a2bffe3e3ce2f85e5b",
     "model-sources.js": "271d46de7ad636b40cbe73cced8c4a823abfba5d330c254d85ce5e8aa0717d73",
     "frame.css": "d65bb8065c94ddac86f958896edcf035c816ef6f3c77ed37f27448c555e52e6e",
@@ -39,7 +39,7 @@
     "engine.data": "179d590f9166465ebc84e2a46212186d19d03519f2d8e90f47e9a27ac4828da8",
     "model-source-workspace.js": "97d518acd54a38f05a746d014c8ddd874711291facb59ede2b3219eb9d0c7711",
     "source-catalogue.css": "40a23c5a633a59a6172fff6b26b65f8f847d3e8ec18c638d9aabaf4776ae8a88",
-    "live-assembly.css": "cddbebf6f9291e0a7503e88b5a6cc5c6e5b8e2dfe3df7af28d8e9e9faabbc1ce",
+    "live-assembly.css": "0b58fb76f4d4b33a6bb4809541fed9a2d13c103eb5582f522f803d32407ad0e1",
     "qet-symbol-bank.json": "c3d927d4f6820432a70edad8f70564c48275dd3e1ec3e6bbae9a2813cd93c42e",
     "topology-panel.js": "8412f4307e7cf0ccb0fbd8ebda66e1f318d752f22a4c2166996aa5ff0a1ea603",
     "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d.mesh.json": "1a6484f647bbc4f06e84fee3597c908b79f7a198ce47434e615b4c1c1132d749",
@@ -48,7 +48,7 @@
     "earcut-PROVENANCE.json": "a6662508353525908806a1cf996e69a93019d0d03e9deaf0483b7ea5d0da1b5c",
     "model-source-bank.json": "7c5a5cb4e76f1b06977aed57df85c93eeaf09db4f6dc3a8f2f5f8753e880ed21",
     "detailed-CC-BY-3.0.txt": "f14f4d7cf4bf40f8f589b6b461a110d849031e2e43958235e018b3763e54b859",
-    "index.html": "fb3246476d4dce4e59a977641ee458555e49677f80268d99cd980f70a05029ef",
+    "index.html": "57b28b6e6fc52089e48a19b8d93ee43a59f1242842601816730044ce682e1347",
     "earcut-LICENSE.txt": "324139c19d87af03fda38afea1590e00ca354c4159bdb2ae9e9cec070cfa46a8",
     "floating-editor.js": "ffda7fe302ec9976d5b8413123b3d9283eaf5584212e51fed60ce70d33a4e0c0",
     "native-schematic-link-workspace.js": "b13cd5a11dcb0c04c9f1fe1232cbf4ccd7915bc585af47833955d66ddd461e1c",
@@ -61,6 +61,7 @@
     "engine.wasm": "0b064458e9c0f600be521c0acdd5b95cfdb1ef330513e3ecbc6d49470934051e",
     "APM_DETAIL_7d1d69a04432bc476a2575ff8e974fff0e8fbade.mesh.json": "f5217be9f4e8ac53b1f0520f544f59bc878a20480f3e197830da627c6296b650",
     "electrical-design.js": "d2cef5896d200a6bf1804bfc243dd01e8bcb7a7f52a0178dc502853e637053e1",
+    "physical-wire-centrelines.js": "b14d772d83c19bb9dfa294a0d7b268de254625851b7113251987be84e4d256ce",
     "detailed-models.json": "5781fa7a3d618ab985dfb7e220215e4648f5235b9530d5ca1ebef88bee2156e9",
     "topology-editor.js": "01ea05b28b55864390d67c644cffef7700f07fa21f49101780937d04841f5edc",
     "plate-storage.js": "7cd771db59de90b75b9e0ab88f002b62e622d8ceb30d1950e336766335077e9a",
@@ -68,6 +69,7 @@
     "surface-hit.js": "5448d572ee7c579eea9dad2637bc6a57d4d22c25f1412ed90ddd82897aab29ef",
     "native-inventory.js": "351f9bd0fbaa92d87854d93c7c1145a6f1faf9b37816a100f135074b03bdbf06",
     "assignment-editor.js": "368df8ae6da29be9b09f6aed2bc3dcaa99c0c4490ed08100399eebbc23ef6e63",
+    "physical-wire-workspace.js": "24a46ee1d81ef951afc2eeb32baae8d1a21328e9167a81dc78ae9ec80dc39fc7",
     "earcut.js": "a8c995c73323b32b0ed0c125517c08df18fe4a2c256bd2f27874318e18afcf03",
     "drainage-reference.json": "e7603206d9eadbf572400ef6a4052c63351a186bdc52298cf3c55922aba5e7bc",
     "native-workspace-menu.css": "f3840b9949a1934c9f69a9f1706b65d1dfef08c0386ea4b5a43536ba8ea9a90f",
@@ -82,5 +84,5 @@
     "detailed-source-manifest.json": "db3eb7267a8682619fc33092bc907c032676d7dc2fd0fecf6340db75e6222136",
     "APM_DETAIL_f7b88e25e59ec7969ca086c29d00b09ee5a70b4d.mesh.json": "ded2e8079607031281cff04f0982494e3854a0b38245a2db29a90244c7b733e5"
   },
-  "entrypoint": "ad8c0dbbb70ea7bc196d1fa545c5b2585f1ffade/index.html"
+  "entrypoint": "7a74d273416d8c2e0a94ddcbfc412cd147f5ecec/index.html"
 }
