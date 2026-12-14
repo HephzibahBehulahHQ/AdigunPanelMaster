@@ -17,5 +17,10 @@ module.exports=async({context,base,errors=[],artifactDirectory=null})=>{
  assert.deepEqual(await native(),original,'Real schematic gestures must preserve all actual native C cabinet geometry and UUIDs');assert.deepEqual(await frame.locator('#canvas').boundingBox(),canvasBefore,'Schematic overlay must not resize the native canvas');
  if(artifactDirectory)await page.screenshot({path:artifactDirectory+'/qet-native-1280x800.png'});await frame.locator('#qet-back').click();assert.deepEqual(await native(),original);assert.equal(await frame.locator('#qet-workspace').isVisible(),false);
  await command('schematic-menu');assert.deepEqual(await frame.locator('body').evaluate(()=>AdigunSchematicWorkspace.snapshot()),after,'Closing and reopening mode preserves schematic work');
- await frame.locator('#qet-back').click();await page.close();
+ await frame.locator('#qet-back').click();
+ const download=page.waitForEvent('download');await command('save-project');const saved=await download,path=await saved.path();
+ const fresh=await context.newPage();fresh.on('pageerror',e=>errors.push(e.message));await fresh.goto(base+'#studio');const reopened=fresh.frameLocator('#cad');await reopened.locator('#status').waitFor({state:'hidden',timeout:90000});await reopened.locator('#project-menu').click();const chooser=fresh.waitForEvent('filechooser');await reopened.locator('#open-project').click();await(await chooser).setFiles(path);await fresh.waitForFunction(()=>document.querySelector('#cad').contentWindow.Module.ccall('pm_has_work','number',[],[]));
+ assert.deepEqual(await reopened.locator('body').evaluate(()=>({geometry:JSON.parse(Module.ccall('pm_snapshot','string',[],[])),ids:JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))})),original,'Fresh native ZIP reopen retains exact cabinet geometry and instance identity');
+ assert.deepEqual(await reopened.locator('body').evaluate(()=>AdigunSchematicWorkspace.snapshot()),after,'The same native ZIP reopens the authored schematic with stable source identities');await fresh.close();await page.close();
+
 };

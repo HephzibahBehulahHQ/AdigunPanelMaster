@@ -89,6 +89,7 @@ def document_model(value, bank):
     if not isinstance(value['instances'], list) or len(value['instances']) > 4096 or not isinstance(value['connections'], list) or len(value['connections']) > 8192:
         raise ValueError('Schematic count budget exceeded')
     definitions, instances = bank_index(bank), {}
+    render_cost = 0
     for instance in value['instances']:
         exact(instance, ['id', 'definition_id', 'x', 'y', 'rotation_deg', 'label'])
         canonical_uuid(instance['id'])
@@ -97,6 +98,10 @@ def document_model(value, bank):
         coordinate(instance['x']); coordinate(instance['y']); text(instance['label'], 512)
         if type(instance['rotation_deg']) is not int or instance['rotation_deg'] not in {0, 90, 180, 270}:
             raise ValueError('Only explicit schematic quarter-turns are supported')
+        definition = definitions[instance['definition_id']]
+        render_cost += 2*len(definition['primitives']) + 4*len(definition['terminals']) + 10
+        if render_cost > 100000:
+            raise ValueError('Schematic rendering budget exceeded')
         instances[instance['id']] = instance
     wires, pairs = set(), set()
     for wire in value['connections']:
@@ -118,6 +123,9 @@ def document_model(value, bank):
         pairs.add(pair)
         if not isinstance(wire['waypoints'], list) or len(wire['waypoints']) > 128:
             raise ValueError('Wire waypoint budget exceeded')
+        render_cost += 5 + 4*len(wire['waypoints'])
+        if render_cost > 100000:
+            raise ValueError('Schematic rendering budget exceeded')
         for point in wire['waypoints']:
             exact(point, ['x', 'y']); coordinate(point['x']); coordinate(point['y'])
     model = copy.deepcopy(value)

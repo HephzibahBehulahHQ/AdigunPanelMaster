@@ -17,6 +17,8 @@ OUT.mkdir(exist_ok=True)
 catalogue_assets = Path(subprocess.check_output([sys.executable, str(ROOT/'scripts/build_catalogue.py')], cwd=ROOT, text=True).strip())
 qet_assets=ROOT/'.work/qet-cabinet-native'
 subprocess.run([sys.executable,str(ROOT/'scripts/compile_qet_cabinet_profiles.py'),str(qet_assets)],cwd=ROOT,check=True)
+schematic_assets=ROOT/'.work/qet-symbols'
+subprocess.run([sys.executable,str(ROOT/'scripts/build_qet_symbols.py'),'--output-dir',str(schematic_assets)],cwd=ROOT,check=True)
 subprocess.run([sys.executable, 'build.py', 'statics'], cwd=VENDOR, check=True)
 # Explicit derivative adapter: retain the original sources untouched, suppress
 # the upstream startup mark, and set our own window title through build macros.
@@ -157,6 +159,10 @@ subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
 for source_name, target_name in [('selection-inspector.js','selection-inspector.js'),('qet-cabinet.js','qet-cabinet.js'),('native-previews.js','native-previews.js'),('native-workspace-menu.js','native-workspace-menu.js'),('native-workspace-menu.css','native-workspace-menu.css'),('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('panel-coordinator.js','panel-coordinator.js'),('cabinet-views.js','cabinet-views.js')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
+
+for name in ['qet-schematic.js','qet-workspace.js','qet-workspace.css','qet-project.js']:
+    (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
+(OUT/'qet-symbol-bank.json').write_bytes((schematic_assets/'qet-symbol-bank.json').read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())
 qet_report=json.loads((qet_assets/'conversion-report.json').read_text())

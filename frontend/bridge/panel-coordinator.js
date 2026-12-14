@@ -1,8 +1,9 @@
 /* Coordinate contextual editors; preserve the existing wide paired inspector. */
 (function(){
 'use strict';
-const names=new Set(['AdigunNativeWorkspaceHelp','AdigunStarter','AdigunLayoutTools','AdigunConnectionsView','AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel','AdigunEngineeringWorkflow','AdigunSourceCatalogue','AdigunCabinetViews','AdigunDocuments','AdigunNativeInventoryPanel','AdigunDetailedModels']);
+const names=new Set(['AdigunNativeWorkspaceHelp','AdigunStarter','AdigunLayoutTools','AdigunConnectionsView','AdigunBindingInspection','AdigunContactPanel','AdigunTopologyPanel','AdigunAssignmentPanel','AdigunEngineeringWorkflow','AdigunSourceCatalogue','AdigunCabinetViews','AdigunDocuments','AdigunNativeInventoryPanel','AdigunDetailedModels','AdigunSchematicWorkspace']);
 const commands=new Map([
+ ['schematic-menu','AdigunSchematicWorkspace'],
  ['new-project','AdigunStarter'],['examples-menu','AdigunStarter'],['start-new','AdigunStarter'],['components','AdigunStarter'],['quick-library','AdigunStarter'],['start-components','AdigunStarter'],
  ['layout-menu','AdigunLayoutTools'],['connections-menu','AdigunConnectionsView'],['review-menu','AdigunBindingInspection'],['graph-review','AdigunBindingInspection'],['edit-contact-menu','AdigunContactPanel'],['topology-menu','AdigunTopologyPanel'],['assignment-menu','AdigunAssignmentPanel'],
  ['workflow-menu','AdigunEngineeringWorkflow'],['workflow-quick','AdigunEngineeringWorkflow'],['catalogue-menu','AdigunSourceCatalogue'],['starter-source-catalogue','AdigunSourceCatalogue']
