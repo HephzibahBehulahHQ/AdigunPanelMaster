@@ -42,6 +42,7 @@ jobs:
         run: |
           node tests/native_schematic_links.cjs
           node tests/surface_hit.cjs
+          node tests/physical_terminals.cjs
           node tests/native_schematic_links_package.cjs
       - name: Verify bounded source bundle and sealed native archive contracts
         run: |
