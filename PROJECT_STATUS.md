@@ -1,3 +1,7 @@
+## Named 3D source connections pass the complete workflow in both engines
+
+Clean compiled source 7ffa4e81eb89d3dbfefc09e5348d6834ac97a415 passes actual Chromium and WebKit surface endpoint authoring, readable component/port names, native movement/rotation/Z tracking, all four locales and both themes, source-wire deletion/recreation, physical mapping removal/undo and fresh native ZIP reopen with identical wire/native IDs and world coordinates. Evidence is docs/evidence/physical-wires-7ffa4e81. Pure checks also prove that moving schematic drawing symbols does not move physical endpoints. No cable routing, gauge, clearance, material or additional device simulation is inferred. Existing regressions, parent release verification, full CI and actual public checks still gate release. Broader component families and cabinet/door workflows remain unfinished.
+
 ## Preparing final named-connection candidate
 
 The full expanded wire task passes in Chromium and WebKit on source0086755f, including real source-wire deletion/recreation, mesh endpoint authoring, move/rotation/Z tracking, all four locales, both themes, mapping removal/undo and fresh native ZIP reopen. The final candidate adds readable source component/terminal names and incorporates the strict admitted-catalogue layout regression. A clean native build and both-browser rerun are required for these final labels before a release PR. The PSU and terminal count-fix pipelines remain independently gated.
