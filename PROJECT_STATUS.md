@@ -4,6 +4,10 @@ Workspace layout source 033d673a5703ee76af549dfcb85da18a69d1f29c is merged and p
 
 The next candidate contains 21 detailed QET-derived terminal front profiles with original attribution and source/dimension fingerprints. Actual local compiled-browser tests passed placement of every profile, dimensions, movement, rotation, duplication/deletion and exact geometry/identity save/fresh reopen. Selection opens the real native Properties editor; wide catalogue and inspector remain independent. A real wrong-directory loading defect was corrected before release. These profiles do not establish verified electrical pin locations, mounting datums, 3D or simulation. Other categories and the complete video workflow remain unfinished. Candidate exact-source CI, merge and publication are pending.
 
+## In progress — native drawing pages and PDF increment
+
+Scoped fix/native-drawing-pages adopts the preserved native document bridge and strict archive contract. It exposes actual linked cabinet views, editable page text/title blocks and PDF from the original engine. ZIP validation now covers title-block geometry, explicit document references and native annotation anchors; images/stickers remain rejected. The existing original CAD files, physical dimensions and identity companions remain authoritative. Document/package corruption/reference tests pass locally and existing panel-only ZIP tests still pass. Full compiled-browser creation, linked changes, PDF parsing and save/fresh reopen tests are pending; no merge or deployment is claimed.
+
 # AdigunPanel Master current status
 
 Updated 13 December 2026. Sole current status. Full goal active and incomplete; requirements: docs/ACCEPTANCE.md, docs/INTERFACE_TARGET.md and docs/OWNER_BUILD_PROMPT.md. Spice remains paused after its separate PR #12 handoff. This product has no sibling-product runtime, service, provider, secret, database or build dependency.

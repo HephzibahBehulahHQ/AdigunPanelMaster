@@ -7,7 +7,7 @@ const MAX_ZIP_BYTES=LIMIT+MAX_FILES*(76+2*100)+22;
 const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',DESIGN_FILE='adigun-electrical-design.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-function filename(name){if(name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
+function filename(name){if(name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc|mwi)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
 function pack(files){
  if(!(files instanceof Map)||files.size<2||files.size>MAX_FILES)throw Error('Invalid native package file count');
  const entries=[];let total=0,localSize=0,centralSize=0;
@@ -59,7 +59,7 @@ function validate(files){
  }
  const assemblies=[...objects].filter(([name])=>name.endsWith('.mwa'));if(assemblies.length!==1)throw Error('Expected exactly one native assembly');
  const[name,assembly]=assemblies[0];filename(assembly.template);if(!assembly.template.endsWith('.mwt')||!objects.has(assembly.template))throw Error('Native panel template is missing');
- if(!Array.isArray(assembly.title_blocks)||assembly.title_blocks.length||!assembly.main_document||!Array.isArray(assembly.main_document.pages)||assembly.main_document.pages.length)throw Error('Attached drawings/title blocks are not supported by this panel-only package yet');
+ const documents=typeof module!=='undefined'&&module.exports?require('./document-package.js'):root.AdigunDocumentPackage;
  if(!Array.isArray(assembly.surface_trees)||assembly.surface_trees.length>100)throw Error('Invalid native surface trees');
  for(const tree of assembly.surface_trees){
   if(!Array.isArray(tree.surfaces)||tree.surfaces.length>10000||!Array.isArray(tree.anchors_constraints))throw Error('Invalid native tree');
@@ -70,6 +70,10 @@ function validate(files){
   for(const a of template?.anchors||[])if(a&&typeof a.name==='string'&&[0,1].includes(a.type))anchors.set(a.name,a.type);
   if(tree.anchors!==undefined&&!Array.isArray(tree.anchors))throw Error('Invalid native anchors');
   for(const a of tree.anchors||[]){if(!a||typeof a.name!=='string'||!a.name.length||a.name.includes('\0')||![0,1].includes(a.type)||typeof a.val!=='number'||!Number.isInteger(a.opts)||anchors.has(a.name))throw Error('Invalid or duplicate native anchor');anchors.set(a.name,a.type);}
+  if(tree.annotations!==undefined){
+   if(!Array.isArray(tree.annotations)||tree.annotations.length>10000)throw Error('Invalid native annotation count');
+   for(const a of tree.annotations){if(!a||Object.keys(a).sort().join('|')!=='A|B|extension|offset|opts'||typeof a.A!=='string'||typeof a.B!=='string'||a.A===a.B||!anchors.has(a.A)||!anchors.has(a.B)||anchors.get(a.A)!==anchors.get(a.B)||typeof a.offset!=='number'||typeof a.extension!=='number'||!Number.isInteger(a.opts)||a.opts<0||a.opts>7)throw Error('Invalid native annotation reference');}
+  }
   for(let i=0;i<tree.surfaces.length;i++){
    const s=tree.surfaces[i];if(typeof s.id!=='string')throw Error('Invalid native part identity');filename(s.id+'.mwc');
    if(!(s.opts&8)&&!objects.has(s.id+'.mwc'))throw Error('Native component source is missing');
@@ -83,6 +87,7 @@ function validate(files){
    while(parent!==-1){if(!Number.isInteger(parent)||parent<0||parent>=tree.surfaces.length||seen.has(parent))throw Error('Cyclic or invalid native hierarchy');seen.add(parent);parent=tree.surfaces[parent].parent;}
   }
  }
+ documents.validate(objects,assembly);
  const identities=objects.get(ID_FILE)||null;
  const report=objects.get(REPORT_FILE)||null;
  const design=objects.get(DESIGN_FILE)||null;
