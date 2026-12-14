@@ -120,6 +120,31 @@ code=code.replace(delete_anchor,'    pm_identity_deleted(s);\n'+delete_anchor)
 code='#include "surfaces.h"\nextern void pm_identity_created(Surface*);\nextern void pm_identity_deleted(Surface*);\n'+code
 derived=ROOT/'.work/web_surfaces.c';derived.write_text(code)
 sources[sources.index(str(original))]=str(derived)
+# Derive only the original document renderer/input adapter; vendor remains exact.
+original=VENDOR/'src/documentation.c'
+code=original.read_text()
+if code.count('    struct pdf_info info;')!=1:raise SystemExit('Upstream PDF metadata anchor changed')
+code=code.replace('    struct pdf_info info;', '    struct pdf_info info = {0};')
+a=code.index('bool ExportDoc2PDF(');b=code.index('bool ExportSurface2SVG(',a)
+section=code[a:b]
+if section.count('mainDocument.selectedPage->frame.')!=8:raise SystemExit('Upstream PDF page margin anchors changed')
+code=code[:a]+section.replace('mainDocument.selectedPage->frame.','p->frame.')+code[b:]
+derived=ROOT/'.work/web_documentation.c';derived.write_text(code)
+sources[sources.index(str(original))]=str(derived)
+original=VENDOR/'src/documenteditor.c';code=original.read_text()
+input_anchor='static void CanvasUpdate(OG_Viewport *v){'
+if code.count(input_anchor)!=1:raise SystemExit('Upstream document input trace anchor changed')
+# Web callbacks may miss a one-frame press while native focus settles. Keep
+# a viewport-scoped held-button edge for the real page drag controller.
+idle='static void CanvasOnIdleState(OG_Viewport *v){'
+if code.count(idle)!=1:raise SystemExit('Upstream document drag anchor changed')
+code=code.replace(idle,'static bool adigunDocLeftDown=false,adigunDocLeftPress=false,adigunDocLeftRelease=false;\n'+idle)
+a=code.index(idle);b=code.index(input_anchor,a)
+section=code[a:b].replace('OG_IsMouseButtonPressed(v, MOUSE_LEFT_BUTTON)','(OG_IsMouseButtonPressed(v, MOUSE_LEFT_BUTTON)||adigunDocLeftPress)').replace('OG_IsMouseButtonReleased(v, MOUSE_LEFT_BUTTON)','(OG_IsMouseButtonReleased(v, MOUSE_LEFT_BUTTON)||adigunDocLeftRelease)')
+code=code[:a]+section+code[b:]
+code='extern void pm_document_input_tick(int,int,int);\n'+code.replace(input_anchor,input_anchor+'\n    bool left=OG_IsMouseButtonDown(v,MOUSE_LEFT_BUTTON);adigunDocLeftPress=left&&!adigunDocLeftDown;adigunDocLeftRelease=!left&&adigunDocLeftDown;adigunDocLeftDown=left;\n    pm_document_input_tick(IsMouseButtonPressed(MOUSE_LEFT_BUTTON),OG_IsMouseButtonPressed(v,MOUSE_LEFT_BUTTON)||adigunDocLeftPress,currentState);')
+derived=ROOT/'.work/web_documenteditor.c';derived.write_text(code)
+sources[sources.index(str(original))]=str(derived)
 command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
@@ -139,6 +164,9 @@ subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
 for source_name, target_name in [('selection-inspector.js','selection-inspector.js'),('qet-cabinet.js','qet-cabinet.js'),('native-previews.js','native-previews.js'),('native-workspace-menu.js','native-workspace-menu.js'),('native-workspace-menu.css','native-workspace-menu.css'),('index.html','index.html'),('frame.css','frame.css'),('frame.js','frame.js'),('package.js','project-package.js'),('graph-review.js','graph-review.js'),('review-panel.js','review-panel.js'),('electrical-design.js','electrical-design.js'),('electrical-project.js','electrical-project.js'),('contact-editor.js','contact-editor.js'),('contact-panel.js','contact-panel.js'),('topology-editor.js','topology-editor.js'),('topology-panel.js','topology-panel.js'),('connections.js','connections.js'),('connections-panel.js','connections-panel.js'),('starter.js','starter.js'),('layout-tools.js','layout-tools.js'),('assignment-editor.js','assignment-editor.js'),('assignment-panel.js','assignment-panel.js'),('drainage-verification.js','drainage-verification.js'),('verification-artifacts.js','verification-artifacts.js'),('engineering-workflow.js','engineering-workflow.js'),('engineering-workflow.css','engineering-workflow.css'),('drainage-reference.json','drainage-reference.json'),('source-catalogue.js','source-catalogue.js'),('source-catalogue.css','source-catalogue.css'),('panel-coordinator.js','panel-coordinator.js'),('cabinet-views.js','cabinet-views.js')]:
     (OUT/target_name).write_bytes((ROOT/'frontend/bridge'/source_name).read_bytes())
+
+for name in ['document-package.js','document-panel.js','document-panel.css']:
+    (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())
 qet_report=json.loads((qet_assets/'conversion-report.json').read_text())
