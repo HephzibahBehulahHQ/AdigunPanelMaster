@@ -25,7 +25,7 @@ body.start-empty #start-card{top:auto;bottom:54px}
 
 /* Independent, editable and movable inspector, matching the MultiEditor contract. */
 #propertyPanel,#showProperties{position:fixed;right:14px;top:168px;z-index:7;color:#e1eff7;background:#0d2030;border:1px solid #31546b;border-radius:10px;box-sizing:border-box}
-#propertyPanel{width:280px;min-width:220px;min-height:180px;max-width:calc(100% - 24px);max-height:calc(100% - 268px);margin:0;padding:0;resize:both;overflow:hidden;display:grid;grid-template-rows:44px minmax(0,1fr)}
+#propertyPanel{width:280px;min-width:220px;min-height:180px;max-width:calc(100% - 24px);max-height:calc(100% - 268px);margin:0;padding:0;resize:none;overflow:hidden;display:grid;grid-template-rows:44px minmax(0,1fr)}
 #propertyPanel[hidden],#showProperties[hidden]{display:none}
 #propertyPanel header{display:flex;align-items:center;justify-content:space-between;padding-left:12px;cursor:move;touch-action:none;border-bottom:1px solid #31546b;user-select:none}
 #propertyPanel header button{height:40px;width:40px;min-height:40px;padding:4px;font-size:23px}
@@ -48,3 +48,6 @@ body.start-empty #showProperties{display:none}
 @media(max-height:300px) and (min-width:500px){#showProperties{top:136px}}
 
 #propertyFields .property-grid label:nth-child(4){grid-column:1/-1}
+
+#propertyPanel #resizeProperties{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;min-height:24px;padding:0;margin:0;border:0;border-radius:4px 0 8px 0;background:#163246;color:#b9e8f4;font-size:19px;cursor:nwse-resize;touch-action:none}
+#propertyFields{padding-bottom:30px}html[data-theme=light] #propertyPanel #resizeProperties{background:#d7e8f2;color:#102234}
