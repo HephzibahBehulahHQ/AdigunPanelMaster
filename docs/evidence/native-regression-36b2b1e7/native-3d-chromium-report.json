@@ -1,0 +1,57 @@
+{
+  "scope": "Actual native fresh project, explicit authored boundary/thickness, actual placed source parts, same UUID XY/rotation edit and real triangle pixels, native camera preservation, strict plate/Z/native ZIP fresh reopen",
+  "plate": {
+    "hash": 1895231844,
+    "coloured": 71778
+  },
+  "initial": {
+    "hash": 3061586488,
+    "coloured": 68798
+  },
+  "ids": {
+    "version": 1,
+    "instances": [
+      {
+        "uuid": "17cff89e-5172-44f1-a477-a8c0bfd6c28e",
+        "tree_index": 0,
+        "surface_name": "EZ9F16110",
+        "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d"
+      },
+      {
+        "uuid": "50ac7dde-faaa-4a87-80f0-bd372441e2f5",
+        "tree_index": 0,
+        "surface_name": "DIN-rail",
+        "catalog_id": "APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232"
+      }
+    ]
+  },
+  "passed": true,
+  "industrial": {
+    "passed": true,
+    "scope": "Actual native transformer/meter mechanical bodies only; no terminals, electrical execution, manufacturer fit or complete-enclosure claim",
+    "ids": [
+      "901cc537-5fd7-406e-8e42-18b50da05ece",
+      "25432978-fc0f-4061-ab7e-f632a42e71d5"
+    ],
+    "source_downloads": [
+      {
+        "file": "CCM300-corresponding-source.zip",
+        "sha256": "d6857197b8550468ae2543c964b4296e69d0bf1ebe0f0527f798e7c608f70855"
+      },
+      {
+        "file": "PZEM021-corresponding-source.zip",
+        "sha256": "15bae3655f16afc015fd9bd98cbaef1bfc23765d414154a9a1471e4f694249b4"
+      }
+    ],
+    "source_http_requests": [],
+    "same_native_2d_3d_identity": true,
+    "source_preserving_fresh_reopen": true,
+    "actual_canvas_pointer_drag": true,
+    "triangles": 5124
+  },
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8784/",
+  "source_commit": "36b2b1e792b5025d0670cef72e98130176a49992",
+  "normal_tls": false,
+  "elapsed_ms": 231524
+}
