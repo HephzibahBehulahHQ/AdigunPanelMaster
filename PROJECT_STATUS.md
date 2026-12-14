@@ -1,3 +1,7 @@
+## Suite budget diagnosis from exact CI evidence
+
+The unchanged-runtime candidate's full browser suite reached the 766-component native archive report at4m27s, then hit its global300s watchdog while the newly expanded remaining tasks were still pending. No functional assertion was reported. Evidence from artifact16725923734 records successful source-catalogue native verification at07:14:30UTC. The global suite budget is now bounded at420s (the enclosing CI job remains25m); existing15s action limits and all functional assertions remain unchanged. Named phase timings and an error log before cleanup make future failures localizable instead of reporting only a watchdog. Fresh exact-head verification, merge and public release remain pending.
+
 ## Full functional CI passed; final compact-inspector test target corrected
 
 Runtime candidatee0bc2c3 passed source and packaged Chromium, both-browser four-language controls and the complete WebKit suite. The final menu step still used the legacy toolbar close control for HTML Properties on a compact screen, where that toolbar is intentionally hidden. Its inspector case now uses the visible collapse control; native panel cases still use native close. All32 menu cases, actual toolbar layout, native workspace editing, independent ZIP verification, native bindings and persistent UUID bindings pass locally with this correction. No product runtime bytes change in this checkpoint. The corrected test requires fresh CI, merge and live verification before release. Electrical connectivity remains unfinished.
