@@ -188,6 +188,8 @@ jobs:
             .work/site/
             .work/browser-*.png
             .work/browser-report.json
+            .work/qet-native-cabinet-report.json
+            .work/qet-native-cabinet.zip
             .work/native-roundtrip.zip
             .work/native-binding-report.json
             .work/persistent-binding-report.json
@@ -297,6 +299,8 @@ jobs:
           path: |
             .work/browser-*.png
             .work/browser-report.json
+            .work/qet-native-cabinet-report.json
+            .work/qet-native-cabinet.zip
             .work/live-readback-report.json
             .work/native-roundtrip.zip
             .work/native-binding-report.json

@@ -1,0 +1,76 @@
+<definition height="70" hotspot_x="50" hotspot_y="47" link_type="simple" type="element" version="0.100.1" width="90">
+    <uuid uuid="{31426379-b39a-488c-b10e-e2bc0ad6de95}"/>
+    <names>
+        <name lang="ar">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="ca">Fibaro Doble Switch 2 FGS-223</name>
+        <name lang="cs">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="da">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="de">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="el">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="en">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="lv">Fibaro Double Switch 2 FGS-223 divkanālu slēdzis</name>
+        <name lang="es">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="fi">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="hr">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="hu">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="it">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="ja">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="ko">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="mn">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="nb">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="nl">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="nl_BE">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="pl">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="pt">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="pt_BR">Módulo relé duplo de iluminação Z-Wave Fibaro Double Switch 2 (FGS-223)</name>
+        <name lang="ro">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="ru">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="sk">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="sl">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="sr">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="sv">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="tr">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="uk">Fibaro Double Switch 2 FGS-223</name>
+        <name lang="zh">双开关2 FGS-223</name>
+    </names>
+    <elementInformations>
+        <elementInformation name="description" show="1">Zwave Double switch</elementInformation>
+        <elementInformation name="designation" show="1">FGS-223</elementInformation>
+        <elementInformation name="label" show="1">-K</elementInformation>
+        <elementInformation name="manufacturer" show="1">Fibaro</elementInformation>
+    </elementInformations>
+    <informations>edited with "QET_ElementScaler"</informations>
+    <description>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="FGS-223" x="-16" y="4"/>
+        <text color="#000000" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="SWITCH 2" x="-24" y="-4"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="L" x="-1" y="-26"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="S2" x="-23" y="-26"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="S1" x="-33" y="-26"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="N" x="18" y="-26"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-35" y="-42"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="Q1" x="7" y="-26"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-25" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-15" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="-5" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="5" y="-42"/>
+        <rect antialias="false" height="10" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="10" x="15" y="-42"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-23" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-13" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-3" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="7" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="17" y="-40"/>
+        <circle antialias="false" diameter="6" style="line-style:normal;line-weight:normal;filling:none;color:black" x="-33" y="-40"/>
+        <polygon antialias="false" closed="false" style="line-style:normal;line-weight:normal;filling:none;color:black" x1="35" x2="35" x3="30" x4="-40" x5="-45" x6="-45" y1="0" y2="-32" y3="-42" y4="-42" y5="-32" y6="0"/>
+        <arc angle="180" antialias="true" height="40" start="180" style="line-style:normal;line-weight:normal;filling:none;color:black" width="80" x="-45" y="-20"/>
+        <rect antialias="false" height="7" rx="0" ry="0" style="line-style:normal;line-weight:normal;filling:none;color:black" width="7" x="-35" y="-5"/>
+        <text color="#000000" font="Liberation Sans,4,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="Q2" x="-13" y="-26"/>
+        <text color="#000000" font="Liberation Sans,6,-1,5,50,0,0,0,0,0,Regular" rotation="0" text="DOUBLE" x="-20" y="-13"/>
+        <circle antialias="false" diameter="3" style="line-style:normal;line-weight:normal;filling:black;color:black" x="-33" y="-3.2"/>
+        <terminal name="N" orientation="n" type="Generic" uuid="{54070f3e-5580-4667-83de-912b22a0748e}" x="20" y="-40"/>
+        <terminal name="L" orientation="n" type="Generic" uuid="{765a7e00-bc55-4dd3-805d-4f4e8a8055bd}" x="0" y="-40"/>
+        <terminal name="S2" orientation="n" type="Generic" uuid="{9b017ecd-7c69-4822-a892-279917882b19}" x="-20" y="-40"/>
+        <terminal name="Q2" orientation="n" type="Generic" uuid="{998804bc-6b30-4beb-92f0-82402279046e}" x="-10" y="-40"/>
+        <terminal name="S1" orientation="n" type="Generic" uuid="{7262ae79-c146-40bb-a552-c5e0dc912606}" x="-30" y="-40"/>
+        <terminal name="Q1" orientation="n" type="Generic" uuid="{3c776d33-7201-48ff-a0bf-f9fd57d7e1ee}" x="10" y="-40"/>
+    </description>
+</definition>

@@ -1,0 +1,68 @@
+<definition version="0.100.0" type="element" link_type="slave" width="90" height="70" hotspot_x="45" hotspot_y="38">
+    <uuid uuid="{8d882acf-4952-48c0-820b-c76243be8af8}"/>
+    <names>
+        <name lang="ar">Multi Extension Air digital input 24V</name>
+        <name lang="ca">Multi Extension Air digital input 24V</name>
+        <name lang="cs">Multi Extension Air digital input 24V</name>
+        <name lang="da">Multi Extension Air digital input 24V</name>
+        <name lang="de">Multi Extension Air Digital Input 24V</name>
+        <name lang="el">Multi Extension Air digital input 24V</name>
+        <name lang="en">Multi Extension Air digital input 24V</name>
+        <name lang="lv">Multi Extension Air digitālā ieeja 24 V</name>
+        <name lang="es">Multi Extension Air digital input 24V</name>
+        <name lang="fi">Multi Extension Air digital input 24V</name>
+        <name lang="fr">Multi Extension Air entree numerique 24V</name>
+        <name lang="hr">Multi Extension Air digital input 24V</name>
+        <name lang="hu">Multi Extension Air digital input 24V</name>
+        <name lang="it">Multi Extension Air digital input 24V</name>
+        <name lang="ja">Multi Extension Air digital input 24V</name>
+        <name lang="ko">Multi Extension Air digital input 24V</name>
+        <name lang="mn">Multi Extension Air digital input 24V</name>
+        <name lang="nb">Multi Extension Air digital input 24V</name>
+        <name lang="nl">Multi Extension Air digital input 24V</name>
+        <name lang="nl_BE">Multi Extension Air digital input 24V</name>
+        <name lang="pl">Multi Extension Air digital input 24V</name>
+        <name lang="pt">Multi Extension Air digital input 24V</name>
+        <name lang="pt_BR">Multi Extension Air digital input 24V</name>
+        <name lang="ro">Multi Extension Air digital input 24V</name>
+        <name lang="ru">Multi Extension Air digital input 24V</name>
+        <name lang="sk">Multi Extension Air digital input 24V</name>
+        <name lang="sl">Multi Extension Air digital input 24V</name>
+        <name lang="sr">Multi Extension Air digital input 24V</name>
+        <name lang="sv">Multi Extension Air digital input 24V</name>
+        <name lang="tr">Multi Extension Air digital input 24V</name>
+        <name lang="uk">Multi Extension Air digital input 24V</name>
+        <name lang="zh">Multi 扩展模块 Air 数字输入 24V</name>
+    </names>
+    <kindInformations>
+        <kindInformation name="type">simple</kindInformation>
+        <kindInformation name="state">NO</kindInformation>
+        <kindInformation name="number">1</kindInformation>
+    </kindInformations>
+    <elementInformations>
+        <elementInformation show="1" name="description">Multi Extension Air Digital Input 24V</elementInformation>
+        <elementInformation show="1" name="manufacturer">Loxone</elementInformation>
+        <elementInformation show="1" name="manufacturer_reference">100116</elementInformation>
+    </elementInformations>
+    <informations>Loxone 100116 - I/O-Punkt (aufgeloeste Darstellung)</informations>
+    <description>
+        <dynamic_text x="-37" y="-4" z="1" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="ElementInfo" uuid="{824f9521-d87d-412b-84c9-dd1d5af5df4c}" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular">
+            <text></text>
+            <info_name>label</info_name>
+        </dynamic_text>
+        <ellipse x="-2.5" y="-32.5" width="5" height="5" style="line-style:normal;line-weight:normal;filling:none;color:green" antialias="false"/>
+        
+        <polygon x1="-40" y1="-30" x2="-40" y2="-30" x3="-3" y3="-30" closed="false" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+        <polygon x1="3" y1="-30" x2="3" y2="-30" x3="40" y3="-30" closed="false" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+        <polygon x1="-40" y1="-30" x2="-40" y2="30" x3="-3" y3="30" closed="false" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+        <polygon x1="-5" y1="30" x2="40" y2="30" x3="40" y3="-30" closed="false" antialias="false" style="line-style:normal;line-weight:normal;filling:none;color:black"/>
+        
+        <text text="Loxone Multi Ext." x="-28.8" y="0.0" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="Digital Input" x="-19.8" y="7.5" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <text text="24V" x="-6.7" y="15.0" rotation="0" font="Liberation Sans,5,-1,5,50,0,0,0,0,0,Regular" color="#000000"/>
+        <dynamic_text x="0" y="-29" z="13" text_width="-1" Halignment="AlignLeft" Valignment="AlignTop" frame="false" rotation="0" keep_visual_rotation="true" text_from="UserText" uuid="{b29e095c-a984-4597-a674-b5d1afb0c91e}" font="Liberation Sans,5,-1,5,0,0,0,0,0,0,Regular">
+            <text>I1</text>
+        </dynamic_text>
+        <terminal uuid="{4c2aee62-581f-4d30-a025-b5f8a475e8cb}" name="I1" x="0" y="-31" orientation="n" type="Generic"/>
+    </description>
+</definition>

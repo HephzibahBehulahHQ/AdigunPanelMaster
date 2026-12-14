@@ -1,0 +1,11 @@
+{
+  "source_repository": "https://github.com/qelectrotech/qelectrotech-elements",
+  "source_commit": "661f5e9ce5caa76277cafd3ebf0e0320fc4af229",
+  "archive_sha256": "0723b551d5da5e79d58b6121ec9e8b83fbb0e09a902c1708c5b677674cc2cd7f",
+  "files": 10252,
+  "source_bytes": 99903634,
+  "modifications": "Original source files unchanged; added product-owned index and integration notes.",
+  "attribution": "QElectroTech contributors and per-element authors; original notices retained.",
+  "license_file": "upstream/ELEMENTS.LICENSE",
+  "ml_training": "Not permitted under the retained collection notice."
+}
