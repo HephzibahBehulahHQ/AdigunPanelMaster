@@ -21,10 +21,15 @@ class LiveAssemblyRenderer extends root.AdigunDetailedMeshRenderer{
   const aspect=this.canvas.clientWidth/this.canvas.clientHeight,distance=this.radius*3.3/Math.min(1,aspect)/this.zoom,f=1/Math.tan(Math.PI/8),w=distance-depth;
   return[(rx*f/aspect/w+1)*this.canvas.clientWidth/2,(1-ry*f/w)*this.canvas.clientHeight/2,w];
  }
+ pickSurface(clientX,clientY){
+  if(!this.visible||!this.assembly?.vertices.length)return null;
+  const rect=this.canvas.getBoundingClientRect();
+  return root.AdigunSurfaceHit.pick(this.assembly,this.assembly.vertices.map(p=>this.project(p)),clientX-rect.left,clientY-rect.top);
+ }
  pick(clientX,clientY){
-  if(!this.visible||!this.assembly?.vertices.length)return null;const rect=this.canvas.getBoundingClientRect(),x=clientX-rect.left,y=clientY-rect.top,projected=this.assembly.vertices.map(p=>this.project(p));let hit=null,depth=Infinity;
-  this.assembly.triangles.forEach((t,index)=>{const [a,b,c]=t.map(i=>projected[i]),den=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(den)<1e-10)return;const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/den,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/den,w=1-u-v;if(u<0||v<0||w<0)return;const d=1/(u/a[2]+v/b[2]+w/c[2]);if(d>0&&d<depth){depth=d;hit=index;}});
-  const instance=hit===null?null:this.assembly.instances.find(i=>hit>=i.first_triangle&&hit<i.first_triangle+i.triangle_count);if(instance){this.select(instance.instance_uuid);this.onSelect?.(instance.instance_uuid);}return instance?.instance_uuid||null;
+  const hit=this.pickSurface(clientX,clientY);
+  if(hit&&this.onSurfaceHit?.(hit)!==true){this.select(hit.instance_uuid);this.onSelect?.(hit.instance_uuid);}
+  return hit?.instance_uuid||null;
  }
 }
 class LiveAssemblyController{
