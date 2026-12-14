@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "explicit_associations": 2,
+  "actual_source_wire": true,
+  "fresh_native_reopen": true,
+  "orphan_export_blocked": true,
+  "explicit_remove_undo_repair": true,
+  "fixed_studio": true,
+  "scope": "Project identity associations only; no physical terminal positions or electrical simulation claim",
+  "engine": "webkit",
+  "source_commit": "b44ff93b078d68e654d17ff395fa7bd23de80099",
+  "themed_selector_and_reference_fields": true,
+  "native_properties_visible": true,
+  "verified_at_utc": "2026-12-14T14:09:17.966449+00:00"
+}

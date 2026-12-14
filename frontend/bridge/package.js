@@ -6,11 +6,12 @@ const LIMIT=16*1024*1024,MAX_FILES=1024,encoder=new TextEncoder(),decoder=new Te
 const MAX_ZIP_BYTES=LIMIT+MAX_FILES*(76+2*100)+22;
 const PLATE_FILE='adigun-authored-plates.json',ASSEMBLY_FILE='adigun-assembly-settings.json';
 const SCHEMATIC_FILE='adigun-schematic-document.json';
+const SCHEMATIC_LINK_FILE='adigun-native-schematic-links.json';
 const MODEL_SOURCE_FILE='adigun-model-sources.json';
 const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',DESIGN_FILE='adigun-electrical-design.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-function filename(name){if(name===MODEL_SOURCE_FILE||name===PLATE_FILE||name===ASSEMBLY_FILE||name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE||name===SCHEMATIC_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
+function filename(name){if(name===SCHEMATIC_LINK_FILE||name===MODEL_SOURCE_FILE||name===PLATE_FILE||name===ASSEMBLY_FILE||name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE||name===SCHEMATIC_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
 function pack(files){
  if(!(files instanceof Map)||files.size<2||files.size>MAX_FILES)throw Error('Invalid native package file count');
  const entries=[];let total=0,localSize=0,centralSize=0;
@@ -49,6 +50,7 @@ function validate(files){
  function bound(value,depth=0){if(++nodes>200000||depth>64)throw Error('Native JSON exceeds parse budget');if(typeof value==='number'&&(!Number.isFinite(value)||Math.abs(value)>1e8))throw Error('Nonfinite native value');if(typeof value==='string'&&value.length>8192)throw Error('Native string exceeds limit');if(value&&typeof value==='object')for(const child of Object.values(value))bound(child,depth+1);}
  for(const[name,data]of files){
   filename(name);
+  if(name===SCHEMATIC_LINK_FILE){if(data.length>1024*1024)throw Error('Cabinet/schematic links exceed 1 MiB');const value=JSON.parse(decoder.decode(data));bound(value);objects.set(name,value);continue;}
   // Source archives have their own bounded, asynchronous authority/byte validator.
   // Do not increase ordinary native JSON's 8192-character string allowance.
   if(name===MODEL_SOURCE_FILE){if(data.length>2*1024*1024)throw Error('Model source companion exceeds 2 MiB');objects.set(name,JSON.parse(decoder.decode(data)));continue;}
@@ -98,6 +100,7 @@ function validate(files){
  const report=objects.get(REPORT_FILE)||null;
  const design=objects.get(DESIGN_FILE)||null;
  const schematic=objects.get(SCHEMATIC_FILE)||null;
+ if(files.has(SCHEMATIC_LINK_FILE)&&(!identities||!schematic))throw Error('Cabinet/schematic links require sealed identities and a schematic');
  if(files.has(SCHEMATIC_FILE)&&!identities)throw Error('Stored schematic requires native instance identities');
  if(files.has(MODEL_SOURCE_FILE)&&!identities)throw Error('Stored model sources require sealed native identities');
  if(files.has(DESIGN_FILE)&&!identities)throw Error('Stored electrical design requires native instance identities');
@@ -109,7 +112,7 @@ function validate(files){
  const assemblySettings=files.has(ASSEMBLY_FILE)?storage.parse(files.get(ASSEMBLY_FILE),identities):null;
  const plateSettings=files.has(PLATE_FILE)?plates.parse(files.get(PLATE_FILE),assembly):null;
  const modelSourceRequired=[...objects].some(([name,value])=>name.endsWith('.mwc')&&(value.adigun_detailed_source?.license==='GPL-3.0-or-later'||value.adigun_detailed_source?.corresponding_source_bundle?.requires_project_export_companion===true));
- return {assembly:name,files,identities,report,design,schematic,assemblySettings,plateSettings,modelSourceRequired,modelSources:null};
+ return {assembly:name,files,identities,report,design,schematic,schematicLinks:null,assemblySettings,plateSettings,modelSourceRequired,modelSources:null};
 }
 function exactKeys(value,keys){if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!==keys.sort().join('|'))throw Error('Invalid instance identity fields');}
 function validateIdentities(metadata,assembly,files){
@@ -148,6 +151,11 @@ async function verify(files,options={}){const result=validate(files);
   if(!compiler||!bank)throw Error('A verified product source bank is required to open this schematic');
   await compiler.verifyBank(bank);result.schematic=compiler.validate(result.schematic,bank);
  }
+ if(files.has(SCHEMATIC_LINK_FILE)){
+  const links=typeof module!=='undefined'&&module.exports?require('./native-schematic-links.js'):root.AdigunNativeSchematicLinks;
+  if(!links)throw Error('Cabinet/schematic link support is not configured');
+  result.schematicLinks=links.parse(files.get(SCHEMATIC_LINK_FILE),result.identities,result.schematic);
+ }
  if(files.has(DESIGN_FILE)){
   const electrical=typeof module!=='undefined'&&module.exports?require('./electrical-design.js'):root.AdigunElectricalDesign;
   result.design=await electrical.parseDesign(decoder.decode(files.get(DESIGN_FILE)));
@@ -161,5 +169,5 @@ async function sealIdentities(files,registry,options={}){
  output.set(ID_FILE,encoder.encode(JSON.stringify({version:1,kind:'adigun-native-identities',native_files_sha256:hashes,instances:registry.instances})));
  await verify(output,options);return output;
 }
-const api={pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,PLATE_FILE,ASSEMBLY_FILE,ID_FILE,REPORT_FILE,DESIGN_FILE,SCHEMATIC_FILE,MODEL_SOURCE_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
+const api={pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,PLATE_FILE,ASSEMBLY_FILE,ID_FILE,REPORT_FILE,DESIGN_FILE,SCHEMATIC_FILE,SCHEMATIC_LINK_FILE,MODEL_SOURCE_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
 })(globalThis);
