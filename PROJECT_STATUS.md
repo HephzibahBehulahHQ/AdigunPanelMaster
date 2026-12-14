@@ -1,3 +1,7 @@
+## PSU source/core checks pass; actual mesh picking browser task in progress
+
+All102Python source/core tests pass, including the8PSU geometry/source tests and existing model byte reproduction. The initial PSU browser task incorrectly tried to use a still-hidden3D properties selector; it now clicks actual projected PSU triangles to open properties, matching the intended selection workflow. That revised run remains in progress; no successful native/browser admission is claimed. Source rebuild and two inspected WebGL poses are preserved in docs/evidence/psu-mechanical-source. Existing public dac4d4d2 is independently verified; contact source38f22275 is in its production pipeline.
+
 ## PSU actual-native browser task written; execution pending
 
 The independently verified PR67 physical-terminal release is live at dac4d4d24fee1cd550c2d535f6bd98278fc7d710 (production49322790222). PR68 merged only after that proof and is now publishing source38f222756ed7af4e91cf208277b37ede7a31b8ec. The PSU candidate compiles and packages with its exact source assets, preserved existing four identities and four translated category labels. A separately bounded actual-native task now checks source dimensions, placement, pointer drag, properties, 3D rotation/Z, identical UUIDs and fresh ZIP reopening plus carried source. Its first local execution is running; results are not yet established. It is required in both native browser jobs and public verification before any PSU release.
