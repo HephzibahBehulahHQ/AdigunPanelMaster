@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "scope": "Explicit project-authored ideal manual continuity only; no trip/current/voltage/hardware claim",
+  "model": {
+    "id": "6f059cfb-9e51-4720-85c0-bf9ce13daba4",
+    "kind": "ideal-manual-contact-v1",
+    "native_uuid": "3c5f82e9-ce54-4ea5-a937-497727278a48",
+    "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d",
+    "schematic_uuid": "df4f30fe-b6c6-4b7c-bc2a-399c80e0ba4f",
+    "definition_id": "QET_fd1df95aac18391bec89969294a0ec7d509e65d31b72559770e3ef065ef920a5",
+    "a_terminal_id": "c9434113-1e7a-4c60-a20c-b3f649fd217b",
+    "b_terminal_id": "5a8c6d88-58d4-4ae6-80a9-bf5d86c026fc",
+    "closed": true,
+    "citation": {
+      "document": "Owner-authored ideal manual contact",
+      "clause": "No trip or hardware behaviour",
+      "locator": "Owner ideal manual-contact assumption: no protective-trip or hardware claim"
+    }
+  },
+  "physical": {
+    "kind": "adigun-authored-physical-terminals",
+    "version": 1,
+    "units": "mm",
+    "classification": "project-authored-unverified-pinout",
+    "terminals": [
+      {
+        "id": "c9434113-1e7a-4c60-a20c-b3f649fd217b",
+        "native_uuid": "3c5f82e9-ce54-4ea5-a937-497727278a48",
+        "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d",
+        "source_sha256": "58325292174a9bdb2d1d7397c930e6c5230701db28e7b55f7f85e33cdf79c604",
+        "mesh_sha256": "1a6484f647bbc4f06e84fee3597c908b79f7a198ce47434e615b4c1c1132d749",
+        "triangle_index": 4,
+        "barycentric": [
+          0.18191080077603497,
+          0.34019985584967577,
+          0.4778893433742893
+        ],
+        "bindings": [
+          {
+            "schematic_uuid": "df4f30fe-b6c6-4b7c-bc2a-399c80e0ba4f",
+            "definition_id": "QET_fd1df95aac18391bec89969294a0ec7d509e65d31b72559770e3ef065ef920a5",
+            "terminal_id": "port-4bc9f11b-af63-4db3-86fa-e39aed2097cb"
+          }
+        ],
+        "label": "QF1 input Àpótí",
+        "citation": {
+          "document": "Owner-authored project terminal",
+          "clause": "QF1 input Àpótí",
+          "locator": "Owner project assumption — input face, no manufacturer pinout"
+        }
+      },
+      {
+        "id": "5a8c6d88-58d4-4ae6-80a9-bf5d86c026fc",
+        "native_uuid": "3c5f82e9-ce54-4ea5-a937-497727278a48",
+        "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d",
+        "source_sha256": "58325292174a9bdb2d1d7397c930e6c5230701db28e7b55f7f85e33cdf79c604",
+        "mesh_sha256": "1a6484f647bbc4f06e84fee3597c908b79f7a198ce47434e615b4c1c1132d749",
+        "triangle_index": 450,
+        "barycentric": [
+          0.22664456654660378,
+          0.15141914545467566,
+          0.6219362879987205
+        ],
+        "bindings": [
+          {
+            "schematic_uuid": "df4f30fe-b6c6-4b7c-bc2a-399c80e0ba4f",
+            "definition_id": "QET_fd1df95aac18391bec89969294a0ec7d509e65d31b72559770e3ef065ef920a5",
+            "terminal_id": "port-43b1df3a-c1d0-4947-ae97-f224c1fe15e5"
+          }
+        ],
+        "label": "QF1 output",
+        "citation": {
+          "document": "Owner-authored project terminal",
+          "clause": "QF1 output",
+          "locator": "Owner project output face assumption, pinout unverified"
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8785/",
+  "source_commit": "feadfb917f879739bf0622eea124f9e0fb997730",
+  "normal_tls": false,
+  "elapsed_ms": 41539
+}
