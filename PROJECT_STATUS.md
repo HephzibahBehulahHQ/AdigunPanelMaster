@@ -1,3 +1,7 @@
+## Three-column3D composition reserves inspector width
+
+The candidate now reserves the actual right inspector width as well as the left catalogue, so the central renderer and physical wire/terminal overlays share the same unobscured canvas dimensions. The wide-mode inspector remains resizable, with room retained for the canvas. The focused real-browser task checks pane bounds, live native placement and movement, right selection/drafts, explicit unavailable geometry, languages/themes, short/narrow closure and fresh saved-project/source identities. This combined candidate still needs a clean native build and both-engine execution before release.
+
 ## Live3D and left catalogue pairing under implementation
 
 The new local candidate preserves the existing left component catalogue beside live3D at wide Studio sizes, reserving canvas width instead of layering the catalogue over it. Other contextual editors retain their closing behaviour. New native selections feed the existing right inspector; unsupported front-only parts remain explicit unavailable geometry and do not leave a different part editable. Four-language catalogue context text explains this boundary. Narrow/short resizing closes the catalogue while preserving3D/native work. Actual browser placement, docking bounds, responsive switching, drafts and fresh ZIP reopen are not yet verified; this increment is not released.

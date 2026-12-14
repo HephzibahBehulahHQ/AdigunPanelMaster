@@ -19,6 +19,7 @@ function create({host,bank,readInventory,callNative,onMode=()=>{},onError=()=>{}
  const resizeLabels={en:'Resize panel',de:'Fenster skalieren',yo:'Yí ìwọ̀n pánẹ́ẹ̀lì padà',pcm:'Resize di panel'};
  const detailFrame=root.AdigunFloatingEditor.create(detail,panel,{title:t().edit,close:t().close,resize:resizeLabels[lang]}),reviewFrame=root.AdigunFloatingEditor.create(review,panel,{title:t().review,close:t().close,resize:resizeLabels[lang]});
  reviewTitle.remove();new ResizeObserver(()=>{panel.style.setProperty('--assembly-tools-height',toolbar.offsetHeight+'px');detailFrame.bounds();reviewFrame.bounds();}).observe(toolbar);
+ new ResizeObserver(()=>panel.style.setProperty('--assembly-inspector-width',(detail.offsetWidth+20)+'px')).observe(detail);
  disclosure.append(missingTitle,missingList);const renderer=new root.AdigunLiveAssemblyRenderer(canvas,uuid=>select(uuid),()=>fail());controller=new root.AdigunLiveAssemblyController({renderer,bank,readInventory,callNative,onRefresh:render,onError:fail});
  function fail(){message.textContent=t().error;close();onError(t().error);}
  function select(uuid){if(!controller.select(uuid))return;selected=uuid;parts.value=uuid;review.hidden=true;detail.hidden=false;detailFrame.bounds();renderFields();}
