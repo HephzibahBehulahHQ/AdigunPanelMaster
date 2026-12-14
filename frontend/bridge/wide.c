@@ -192,7 +192,22 @@ static Vector2 pm_pointer_world(double x,double y){
 EMSCRIPTEN_KEEPALIVE int pm_begin_part_drag(double x,double y){
  if(!activeTree||!isfinite(x)||!isfinite(y))return 0;
  OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return 0;
+ if(WorkspaceIsDrawingExtensible())return 0;
+ const char *names[]={"Workspace_SidePanel","Workspace_TreeView"};
+ for(int i=0;i<2;i++){OG_Viewport *panel=OG_GetViewportByName((char*)names[i]);if(panel&&!panel->hidden&&x>=panel->pos.x&&x<=panel->pos.x+fabsf(panel->size.width)&&y>=panel->pos.y&&y<=panel->pos.y+fabsf(panel->size.height)+OG_VIEWPORT_TITLE_H)return 0;}
  Vector2 p=pm_pointer_world(x,y);Surface *s=GetSurfaceAt(p,activeTree);
+ if(!s||s==&activeTree->baseSurface){
+  /* A 14 CSS-pixel pick tolerance helps narrow terminals at fitted scales.
+     Only the hit target expands; source geometry/dimensions never change. */
+  float best=14.0f/v->camera.zoom;
+  for(int i=activeTree->surfacesQ-1;i>=0;i--){Surface *candidate=activeTree->linearSurfaceTree[i];if(candidate==&activeTree->baseSurface||candidate->type!=0||(candidate->opts&SURFACE_OPT_HIDDEN))continue;
+   float angle=candidate->globalRotation*(3.14159265358979323846f/180.0f),dx=p.x-candidate->globalPos.x,dy=p.y-candidate->globalPos.y;
+   float lx=cosf(angle)*dx+sinf(angle)*dy,ly=-sinf(angle)*dx+cosf(angle)*dy;
+   float minx=-candidate->size.x/2-candidate->origin.x,miny=-candidate->size.y/2-candidate->origin.y;
+   float distance=hypotf(fmaxf(fmaxf(minx-lx,lx-minx-candidate->size.x),0),fmaxf(fmaxf(miny-ly,ly-miny-candidate->size.y),0));
+   if(distance<best){best=distance;s=candidate;}
+  }
+ }
  if(!s||s==&activeTree->baseSurface||s->type!=0)return 0;
  pm_drag_surface=s;pm_drag_delta=(Vector2){s->globalPos.x-p.x,s->globalPos.y-p.y};SelectSurface(s,false,false);return 1;
 }
