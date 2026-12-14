@@ -1,4 +1,4 @@
-"""Append only the two pinned, rights/geometry-reviewed mechanical source bodies.
+"""Append only the explicitly pinned, rights/geometry-reviewed mechanical source bodies.
 
 Source-generation capability snapshots stay unchanged. Native browser/export
 acceptance is a separate required publication gate; no electrical model inferred.
@@ -19,7 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = ROOT/'catalogue/industrial-candidates'
 REVIEW = COLLECTION/'runtime-review.json'
 ALLOWED = {'ccm300':'CCM300-community-mechanical-body',
-           'pzem021':'Peacefair-PZEM-021-community-mechanical-body'}
+           'pzem021':'Peacefair-PZEM-021-community-mechanical-body',
+           'lrs15024':'Meanwell-LRS15024-community-mechanical-body'}
 MAX_SOURCE = 1024*1024
 MAX_MESH = 16*1024*1024
 
@@ -40,8 +41,8 @@ def reviewed_models():
     if review.get('format')!='adigun-industrial-geometry-review-v1' or review.get('state')!='source-and-geometry-reviewed':
         raise ValueError('Industrial source/geometry review missing')
     rows=review.get('models')
-    if not isinstance(rows,list) or len(rows)!=2 or {r.get('folder') for r in rows}!=set(ALLOWED):
-        raise ValueError('Only the two explicitly reviewed industrial bodies are allowed')
+    if not isinstance(rows,list) or len(rows)!=len(ALLOWED) or {r.get('folder') for r in rows}!=set(ALLOWED):
+        raise ValueError('Only the explicitly reviewed industrial bodies are allowed')
     results=[]
     for row in rows:
         slug=row['folder'];folder=COLLECTION/slug;generated=folder/'generated'
@@ -83,7 +84,7 @@ def reviewed_models():
             if archive.testzip() is not None or len(names)!=len(set(names)) or len(names)>128 or any(n.startswith('/') or '..' in n.split('/') for n in names):
                 raise ValueError('Industrial source archive malformed')
             prefix='catalogue/industrial-candidates/'+slug+'/'
-            if archive.read(prefix+'NOTICE.md')!=notice or archive.read(prefix+'upstream/COPYING')!=copying or archive.read('scripts/compile_detailed_models.py')!=(ROOT/'scripts/compile_detailed_models.py').read_bytes() or archive.read('scripts/LICENSE.Apache-2.0.txt')!=(ROOT/'scripts/LICENSE.Apache-2.0.txt').read_bytes():
+            if archive.read(prefix+'NOTICE.md')!=notice or archive.read(prefix+('COPYING' if slug=='lrs15024' else 'upstream/COPYING'))!=copying or archive.read('scripts/compile_detailed_models.py')!=(ROOT/'scripts/compile_detailed_models.py').read_bytes() or archive.read('scripts/LICENSE.Apache-2.0.txt')!=(ROOT/'scripts/LICENSE.Apache-2.0.txt').read_bytes():
                 raise ValueError('Corresponding source/support notices differ')
         results.append(dict(row=row,candidate=candidate,native=native,native_bytes=native_bytes,mesh_bytes=mesh_bytes,bundle=bundle,notice=notice,copying=copying))
     return results

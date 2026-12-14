@@ -17,9 +17,9 @@ class IndustrialSourceTests(unittest.TestCase):
             stage_detailed_models(web,preload)
             originals={p.name:p.read_bytes() for p in preload.glob('*.mwc')}
             bank=industrial.stage_industrial_models(web,preload)
-            self.assertEqual(len(bank['models']),2)
-            self.assertEqual(len(json.loads((web/'detailed-models.json').read_text())['parts']),4)
-            self.assertEqual(len(json.loads((preload/'native-index.json').read_text())['parts']),4)
+            self.assertEqual(len(bank['models']),3)
+            self.assertEqual(len(json.loads((web/'detailed-models.json').read_text())['parts']),5)
+            self.assertEqual(len(json.loads((preload/'native-index.json').read_text())['parts']),5)
             self.assertLess(sum(m['source_bytes'] for m in bank['models']),industrial.MAX_SOURCE)
             for name,data in originals.items():self.assertEqual((preload/name).read_bytes(),data)
             for model in bank['models']:
@@ -36,9 +36,9 @@ class IndustrialSourceTests(unittest.TestCase):
             root=Path(tmp)/'collection';shutil.copytree(industrial.COLLECTION,root)
             review=root/'runtime-review.json'
             with patch.object(industrial,'COLLECTION',root),patch.object(industrial,'REVIEW',review):
-                value=json.loads(review.read_text());value['models'].append(dict(value['models'][0],folder='lrs15024'))
+                value=json.loads(review.read_text());value['models'].append(dict(value['models'][0],folder='unreviewed'))
                 review.write_text(json.dumps(value))
-                with self.assertRaisesRegex(ValueError,'two explicitly'):industrial.reviewed_models()
+                with self.assertRaisesRegex(ValueError,'explicitly'):industrial.reviewed_models()
                 shutil.copy2(industrial.ROOT/'catalogue/industrial-candidates/runtime-review.json',review)
                 first=json.loads(review.read_text())['models'][0];path=root/first['folder']/'generated'/(first['native_catalog_id']+'.mwc')
                 path.write_bytes(path.read_bytes()+b' ')
