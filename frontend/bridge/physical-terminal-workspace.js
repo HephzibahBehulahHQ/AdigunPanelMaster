@@ -19,13 +19,13 @@
  function cancel(){armed=null;setStatus('');if(section)render(true);}
  function render(force=false){if(!view)return;const uuid=Module.ccall('pm_selected_instance_id','string',[],[]),c=ctx(),part=view.controller.assembly?.instances.find(i=>i.instance_uuid===uuid);
   const next=JSON.stringify([uuid,part,value,c.registry,c.schematic,c.associations,document.documentElement.lang]);if(!force&&next===key)return;key=next;
-  if(selected!==uuid){armed=null;editing='';selected=uuid;status='';}section.replaceChildren();section.hidden=!part;
-  if(!part)return;section.append(element('h3',t().title),element('small',t().scope));
+  if(selected!==uuid){armed=null;editing='';selected=uuid;status='';}section.replaceChildren();section.hidden=!part&&!value.terminals.length;
+  if(section.hidden)return;section.append(element('h3',t().title),element('small',t().scope));
   const own=value.terminals.filter(r=>r.native_uuid===uuid),choose=element('select',undefined,'physical-terminal-record');choose.setAttribute('aria-label',t().list);const fresh=element('option',t().choose);fresh.value='';choose.append(fresh);
   for(const record of value.terminals){const o=element('option',record.label+(record.native_uuid===uuid?'':' · '+record.native_uuid.slice(0,8)));o.value=record.id;choose.append(o);}choose.value=editing;
   choose.addEventListener('change',()=>{editing=choose.value;armed=null;drafts.delete(uuid);render(true);});section.append(choose);
   const record=own.find(r=>r.id===editing),ports=[];
-  for(const link of c.associations?.links||[])if(link.native_uuid===uuid&&link.catalog_id===part.catalog_id){const symbol=c.schematic?.instances.find(s=>s.id===link.schematic_uuid),def=c.schematicBank?.definitions.find(d=>d.id===link.definition_id);for(const terminal of def?.terminals||[])ports.push({schematic_uuid:link.schematic_uuid,definition_id:link.definition_id,terminal_id:terminal.id,name:(symbol?.label||def.names?.en||def.id)+' · '+(terminal.name||terminal.id)});}
+  for(const link of c.associations?.links||[])if(link.native_uuid===uuid&&link.catalog_id===part?.catalog_id){const symbol=c.schematic?.instances.find(s=>s.id===link.schematic_uuid),def=c.schematicBank?.definitions.find(d=>d.id===link.definition_id);for(const terminal of def?.terminals||[])ports.push({schematic_uuid:link.schematic_uuid,definition_id:link.definition_id,terminal_id:terminal.id,name:(symbol?.label||def.names?.en||def.id)+' · '+(terminal.name||terminal.id)});}
   const save=element('button',t().save,'physical-terminal-save'),pick=element('button',t()[record?'move':'pick'],'physical-terminal-pick'),cancelButton=element('button',t().cancel,'physical-terminal-cancel'),remove=element('button',t().remove,'physical-terminal-remove'),undo=element('button',t().undo,'physical-terminal-undo');for(const b of [save,pick,cancelButton,remove,undo])b.type='button';
   const draft=drafts.get(uuid)||{binding:record?JSON.stringify(record.bindings[0]):'',label:record?.label||'',reference:record?.citation.locator||''};
   const port=element('select',undefined,'physical-terminal-port');for(const p of ports){const o=element('option',p.name);o.value=JSON.stringify({schematic_uuid:p.schematic_uuid,definition_id:p.definition_id,terminal_id:p.terminal_id});port.append(o);}if(draft.binding)port.value=draft.binding;
