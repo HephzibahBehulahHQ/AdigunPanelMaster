@@ -1,3 +1,7 @@
+## Actual wire browser workflow written and running
+
+The new acceptance task opens a real saved native cabinet, duplicates an actual source body through the editor, associates a real second source symbol, draws a source-terminal wire, authors its second physical endpoint by an actual surface click, then checks move/rotation/Z tracking, all4locales, both themes, mapping removal/undo and fresh native ZIP reopen. The first Chromium execution is running; no successful browser admission is claimed. The focused runner retains its240second guard and actual source receipt checks.
+
 ## Container Git trust restricted to the exact checked-out workspace
 
 SDK archive installation and Raylib compilation now succeed. Git then refused the differently owned container checkout while build_web read the source revision. Browser jobs now carry one exact safe.directory entry through Git environment configuration, so all subprocesses see the same approved workspace without trusting arbitrary repositories. A preflight verifies git/make/unzip/xz/emcc and the checkout revision before native compilation. Full tests and release gates are retained.
