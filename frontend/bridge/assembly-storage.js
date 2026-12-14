@@ -13,6 +13,8 @@ function parse(input,registry){if(!(input instanceof Uint8Array)||input.length>2
 let current=A.emptySettings();
 function set(settings,registry){current=validate(settings,registry);return JSON.parse(JSON.stringify(current));}
 function restoreBytes(input,registry){current=input===null?A.emptySettings():parse(input,registry);return JSON.parse(JSON.stringify(current));}
-function exportBytes(registry){return current.instances.length?bytes(current,registry):null;}
-const api={FILE,validate,bytes,parse,set,restoreBytes,exportBytes,current:()=>JSON.parse(JSON.stringify(current))};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunAssemblyStorage=api;
+function reconcile(registry){if(!registry||!Array.isArray(registry.instances))throw Error('Live native registry required');const alive=new Set(registry.instances.map(r=>r.uuid));current=validate({...current,instances:current.instances.filter(r=>alive.has(r.instance_uuid))},registry);return JSON.parse(JSON.stringify(current));}
+function copy(source,created,registry){reconcile(registry);const original=current.instances.find(r=>r.instance_uuid===source);if(original&&source!==created&&!current.instances.some(r=>r.instance_uuid===created))current=validate({...current,instances:[...current.instances,{...original,instance_uuid:created}]},registry);return JSON.parse(JSON.stringify(current));}
+function exportBytes(registry){reconcile(registry);return current.instances.length?bytes(current,registry):null;}
+const api={FILE,validate,bytes,parse,set,restoreBytes,exportBytes,reconcile,copy,current:()=>JSON.parse(JSON.stringify(current))};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunAssemblyStorage=api;
 })(globalThis);
