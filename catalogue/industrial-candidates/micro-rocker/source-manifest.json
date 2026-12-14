@@ -1,0 +1,64 @@
+{
+  "repository": "nophead/NopSCADlib",
+  "commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "license": "GPL-3.0-or-later",
+  "runtime_admitted": false,
+  "files": [
+    {
+      "path": "vitamins/rocker.scad",
+      "local": "raw/rocker.scad",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/vitamins/rocker.scad",
+      "bytes": 4287,
+      "sha256": "9ce0e482454c84f57eea4831fe0d188a6456be25273ce113609ff536443e7f40",
+      "git_blob_sha1": "75c91cc92aa47619a74c7399e77e9fe106e5fccb"
+    },
+    {
+      "path": "vitamins/rockers.scad",
+      "local": "raw/rockers.scad",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/vitamins/rockers.scad",
+      "bytes": 2440,
+      "sha256": "cdd3f1f6549cb5f2e569d20123665c855c6c47b75096a54a3e6938db79094ed8",
+      "git_blob_sha1": "3d6ba3a81bb0c71981831e73efccaa476b8cb36d"
+    },
+    {
+      "path": "vitamins/spade.scad",
+      "local": "raw/spade.scad",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/vitamins/spade.scad",
+      "bytes": 2195,
+      "sha256": "0e1e005296b54af69fd9fad23a2947d7206cb4cd39d1179e5a965ea7bed60557",
+      "git_blob_sha1": "940956cfdde3053162ebc15e2f134110086a00d6"
+    },
+    {
+      "path": "vitamins/spades.scad",
+      "local": "raw/spades.scad",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/vitamins/spades.scad",
+      "bytes": 1105,
+      "sha256": "410d403429aa071fa6f2c59d03115f69399f979bcaee96e102706dc9ff66992a",
+      "git_blob_sha1": "2ae982cc1acbe4f7ef9ed3ca70d8d3640fbd8c8f"
+    },
+    {
+      "path": "global_defs.scad",
+      "local": "raw/global_defs.scad",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/global_defs.scad",
+      "bytes": 3927,
+      "sha256": "5e0da5e636c46edeca7f20060cff4ed83e76c5bb35bb86be5c64734a2898731e",
+      "git_blob_sha1": "c9c73f1d23749e99fe2f007ac6b79faebabe612e"
+    },
+    {
+      "path": "utils/core/rounded_rectangle.scad",
+      "local": "raw/rounded_rectangle.scad",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/utils/core/rounded_rectangle.scad",
+      "bytes": 2345,
+      "sha256": "8ae55127afcf123bb18190eb794bb0a306e75bb3e943c5b7560fb0d409783516",
+      "git_blob_sha1": "bec9670b64054373014bb10d863d113ab8c161b9"
+    },
+    {
+      "path": "COPYING",
+      "local": "COPYING",
+      "url": "https://raw.githubusercontent.com/nophead/NopSCADlib/7db2734fb6e4298f5840863b628861991e7d6c84/COPYING",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "git_blob_sha1": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+    }
+  ]
+}
