@@ -343,6 +343,7 @@ jobs:
           node tests/physical_wire_acceptance.cjs ${{ matrix.engine }}
           node tests/led_renderer.cjs ${{ matrix.engine }}
           node tests/pcb_relay_renderer.cjs ${{ matrix.engine }}
+          node tests/micro_rocker_renderer.cjs ${{ matrix.engine }}
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
           node tests/pcb_relay_native_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
@@ -380,6 +381,8 @@ jobs:
             .work/pcb-relay-native*.png
             .work/pcb-relay-native-project.zip
             .work/led-renderer/
+            .work/pcb-relay-renderer/
+            .work/micro-rocker-renderer/
             .work/live-catalogue*.json
             .work/live-catalogue*.png
             .work/live-catalogue-project.zip
@@ -531,6 +534,8 @@ jobs:
             .work/pcb-relay-native*.png
             .work/pcb-relay-native-project.zip
             .work/led-renderer/
+            .work/pcb-relay-renderer/
+            .work/micro-rocker-renderer/
             .work/live-catalogue*.json
             .work/live-catalogue*.png
             .work/live-catalogue-project.zip

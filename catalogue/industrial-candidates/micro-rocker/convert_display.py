@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[3]
 import sys
 sys.path.insert(0,str(ROOT))
 from scripts.compile_detailed_models import front_edges,encoded,VERSIONS
-ANGULAR=.4
+ANGULAR=.1
 
 def weld(vertices,triangles):
     unique=sorted(set(map(tuple,vertices)));index={v:i for i,v in enumerate(unique)};mapping=[index[tuple(v)] for v in vertices];result=[]
@@ -38,7 +38,7 @@ def convert(part,manifest,raw,deflection_mm=.1):
     b=shape.BoundingBox();sizes=[b.xlen,b.ylen,b.zlen]
     if any(not math.isfinite(v) or abs(v-w)>1e-4 for v,w in zip(sizes,part['reviewed_model_bounds_mm'])):raise ValueError('Reviewed rocker bounds changed')
     cx,cy=(b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2;translation=[-cx,-cy,-b.zmin]
-    provenance={'source_repository':manifest['upstream_repository'],'source_commit':manifest['upstream_commit'],'source_path':part['upstream_path'],'source_sha256':part['source_sha256'],'source_history_author':part['source_history_author'],'license':part['license'],'modification':'Pinned OpenSCAD analytic BRep adaptation, +Z hidden-line front and bounded0.1mm/0.4rad display; exact7-decimal shared-point welding, cyclic triangle normalization, only exactly repeated-coordinate zero-area source pole triangles omitted; all nonzero-area source triangles retained.','limitations':part['limitations'],'capabilities':part['capabilities'],'source_to_native_translation_mm':translation,'native_frame':'Native front centred in X/Y; mesh back bounding plane Z=0, not a verified mounting datum.','measured_source_bounds_mm':{'min':[b.xmin,b.ymin,b.zmin],'max':[b.xmax,b.ymax,b.zmax]},'projection_direction':[0,0,1],'display_mesh_policy':{'linear_deflection_mm':deflection_mm,'angular_deflection_rad':ANGULAR,'exact_rounded_point_welding_decimals':7,'runtime_vertex_limit':100000,'runtime_triangle_limit':200000}}
+    provenance={'source_repository':manifest['upstream_repository'],'source_commit':manifest['upstream_commit'],'source_path':part['upstream_path'],'source_sha256':part['source_sha256'],'source_history_author':part['source_history_author'],'license':part['license'],'modification':'Pinned OpenSCAD analytic BRep adaptation, +Z hidden-line front and bounded0.1mm/0.1rad display; exact7-decimal shared-point welding, cyclic triangle normalization, only exactly repeated-coordinate zero-area source pole triangles omitted; all nonzero-area source triangles retained.','limitations':part['limitations'],'capabilities':part['capabilities'],'source_to_native_translation_mm':translation,'native_frame':'Native front centred in X/Y; mesh back bounding plane Z=0, not a verified mounting datum.','measured_source_bounds_mm':{'min':[b.xmin,b.ymin,b.zmin],'max':[b.xmax,b.ymax,b.zmax]},'projection_direction':[0,0,1],'display_mesh_policy':{'linear_deflection_mm':deflection_mm,'angular_deflection_rad':ANGULAR,'exact_rounded_point_welding_decimals':7,'runtime_vertex_limit':100000,'runtime_triangle_limit':200000}}
     print('Project actual BRep visible edges',flush=True);segments=front_edges(shape,deflection_mm);flat=sorted({point for line in segments for point in line});point_index={p:i for i,p in enumerate(flat)}
     identity='APM_DETAIL_'+hashlib.sha256(rfc8785.dumps({'source':provenance,'deflection_mm':deflection_mm,'converter':VERSIONS})).hexdigest()[:40]
     native={'version':0,'type':0,'id':identity,'width':round(b.xlen,7),'height':round(b.ylen,7),'skin':{'points':[{'x':round(x-cx,7),'y':round(y-cy,7)} for x,y in flat],'LOD':[{'zoom':0,'lines':[{'A':point_index[a],'B':point_index[z]} for a,z in segments]}]},'adigun_detailed_source':provenance}
