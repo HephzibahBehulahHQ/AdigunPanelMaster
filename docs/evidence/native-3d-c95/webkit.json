@@ -1,0 +1,34 @@
+{
+  "scope": "Actual native fresh project, explicit authored boundary/thickness, actual placed source parts, same UUID XY/rotation edit and real triangle pixels, native camera preservation, strict plate/Z/native ZIP fresh reopen",
+  "plate": {
+    "hash": 1818908650,
+    "coloured": 71786
+  },
+  "initial": {
+    "hash": 1055678878,
+    "coloured": 68790
+  },
+  "ids": {
+    "version": 1,
+    "instances": [
+      {
+        "uuid": "893c7dd9-8d8c-4d5c-9fb0-90a8bef031a4",
+        "tree_index": 0,
+        "surface_name": "EZ9F16110",
+        "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d"
+      },
+      {
+        "uuid": "c9968515-8193-493a-a3ee-3ffddb8df324",
+        "tree_index": 0,
+        "surface_name": "DIN-rail",
+        "catalog_id": "APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232"
+      }
+    ]
+  },
+  "passed": true,
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8766/",
+  "source_commit": "c95efe77b2e9df3c53f48f4f591409baab66c133",
+  "normal_tls": false,
+  "elapsed_ms": 55450
+}
