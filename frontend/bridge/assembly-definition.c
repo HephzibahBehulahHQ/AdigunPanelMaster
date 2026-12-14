@@ -1,0 +1,50 @@
+/* Product-owned read-only inspection of actual in-memory native definitions.
+ * Uses Apache-2.0 PanelMaster public Surface/Skin API; no filesystem reads. */
+#include <emscripten/emscripten.h>
+#include <math.h>
+#include <stdlib.h>
+#include <string.h>
+#include "main.h"
+#include "surfaces.h"
+#include "cJSON.h"
+extern const char *pm_uuid_for_surface(Surface *surface);
+static const char *definition(Surface *s,const char *uuid,int tree_index) {
+ static char *output; free(output); output=NULL;
+ if(!s||s->skin.pointsQ<1||s->skin.pointsQ>10000||!s->skin.points||s->skin.lodsQ<1||s->skin.lodsQ>16||!s->skin.lods)return "";
+ cJSON *j=cJSON_CreateObject(),*points=cJSON_AddArrayToObject(j,"points"),*lods=cJSON_AddArrayToObject(j,"lods");
+ cJSON_AddStringToObject(j,"kind","adigun-loaded-native-definition");cJSON_AddNumberToObject(j,"version",1);
+ cJSON_AddNumberToObject(j,"tree_index",tree_index);cJSON_AddStringToObject(j,"name",s->name);cJSON_AddNumberToObject(j,"x_mm",s->globalPos.x);cJSON_AddNumberToObject(j,"y_mm",s->globalPos.y);cJSON_AddNumberToObject(j,"rotation_deg",s->globalRotation);
+ cJSON_AddStringToObject(j,"uuid",uuid);cJSON_AddStringToObject(j,"catalog_id",s->id);
+ cJSON_AddNumberToObject(j,"type",s->type);cJSON_AddNumberToObject(j,"options",s->opts);
+ cJSON_AddNumberToObject(j,"width_mm",s->size.x);cJSON_AddNumberToObject(j,"height_mm",s->size.y);
+ cJSON_AddNumberToObject(j,"original_width_mm",s->ogSize.x);cJSON_AddNumberToObject(j,"original_height_mm",s->ogSize.y);
+ cJSON_AddNumberToObject(j,"origin_x_mm",s->origin.x);cJSON_AddNumberToObject(j,"origin_y_mm",s->origin.y);
+ cJSON_AddNumberToObject(j,"cutout_points",s->cutout.len);cJSON_AddNumberToObject(j,"cutout_rect_x_mm",s->cutout.rect.x);cJSON_AddNumberToObject(j,"cutout_rect_y_mm",s->cutout.rect.y);
+ cJSON_AddNumberToObject(j,"left_cut_mm",s->leftCut);cJSON_AddNumberToObject(j,"right_cut_mm",s->rightCut);
+ for(int i=0;i<s->skin.pointsQ;i++){if(!isfinite(s->skin.points[i].x)||!isfinite(s->skin.points[i].y))goto invalid;cJSON *p=cJSON_CreateArray();cJSON_AddItemToArray(points,p);cJSON_AddItemToArray(p,cJSON_CreateNumber(s->skin.points[i].x));cJSON_AddItemToArray(p,cJSON_CreateNumber(s->skin.points[i].y));}
+ int total=0;for(int l=0;l<s->skin.lodsQ;l++){SkinLod *lod=&s->skin.lods[l];if(lod->linesQ<0||lod->linesQ>20000||!lod->lines||!isfinite(lod->zoom)||(total+=lod->linesQ)>20000)goto invalid;cJSON *row=cJSON_CreateObject();cJSON_AddItemToArray(lods,row);cJSON_AddNumberToObject(row,"zoom",lod->zoom);cJSON *lines=cJSON_AddArrayToObject(row,"lines");for(int i=0;i<lod->linesQ;i++){if(lod->lines[i].A<0||lod->lines[i].B<0||lod->lines[i].A>=s->skin.pointsQ||lod->lines[i].B>=s->skin.pointsQ)goto invalid;cJSON *line=cJSON_CreateArray();cJSON_AddItemToArray(lines,line);cJSON_AddItemToArray(line,cJSON_CreateNumber(lod->lines[i].A));cJSON_AddItemToArray(line,cJSON_CreateNumber(lod->lines[i].B));}}
+ output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"";
+ invalid:cJSON_Delete(j);return "";
+}
+
+EMSCRIPTEN_KEEPALIVE const char *pm_assembly_definition(const char *uuid) {
+ if(!uuid||strlen(uuid)!=36)return "";
+ for(int t=0;t<treeListQ;t++)for(int i=1;i<treeList[t]->surfacesQ;i++){
+  Surface *s=treeList[t]->linearSurfaceTree[i];
+  if(!strcmp(uuid,pm_uuid_for_surface(s))&&s->type==SURFACE_COMPONENT)return definition(s,uuid,t);
+ }
+ return "";
+}
+EMSCRIPTEN_KEEPALIVE const char *pm_assembly_base_definition(int tree_index) {
+ if(tree_index<0||tree_index>=treeListQ)return "";
+ return definition(&treeList[tree_index]->baseSurface,"",tree_index);
+}
+/* The root-generated web frame skips interactive OG_UpdateFrame while a
+ * genuine 3D view owns input. Explicit native edits and Solver remain live. */
+static int assembly_mode;
+EMSCRIPTEN_KEEPALIVE int pm_assembly_set_mode(int enabled){assembly_mode=enabled?1:0;return assembly_mode;}
+int pm_assembly_mode_active(void){return assembly_mode;}
+EMSCRIPTEN_KEEPALIVE const char *pm_assembly_native_camera(void){
+ static char *output;free(output);output=NULL;OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return "";
+ cJSON *j=cJSON_CreateObject();cJSON_AddNumberToObject(j,"offset_x",v->camera.offset.x);cJSON_AddNumberToObject(j,"offset_y",v->camera.offset.y);cJSON_AddNumberToObject(j,"target_x",v->camera.target.x);cJSON_AddNumberToObject(j,"target_y",v->camera.target.y);cJSON_AddNumberToObject(j,"rotation",v->camera.rotation);cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);output=cJSON_PrintUnformatted(j);cJSON_Delete(j);return output?output:"";
+}
