@@ -1,0 +1,23 @@
+{
+  "repository": "nophead/NopSCADlib",
+  "commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "license": "GPL-3.0-or-later",
+  "files": [
+    {
+      "path": "vitamins/green_terminals.scad",
+      "local": "raw/green_terminals.scad",
+      "bytes": 2273,
+      "sha256": "b6eba6fb2f9d6986bc2fa9495a08fc128d21e7cc7cab8f65287d33418fe6aadf",
+      "git_blob_sha1": "400c84099086b3b622578eab95fe4ecb0cdff0dc"
+    },
+    {
+      "path": "vitamins/green_terminal.scad",
+      "local": "raw/green_terminal.scad",
+      "bytes": 7980,
+      "sha256": "c225746038db5ff208b634d0c640031f744fee32a12e10c58dcdcd12094a3dfc",
+      "git_blob_sha1": "352d9e49c79becd0e800760dfac86b0a3764ad7b"
+    }
+  ],
+  "runtime_admitted": false,
+  "review_state": "source-audit-only"
+}
