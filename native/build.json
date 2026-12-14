@@ -1,11 +1,11 @@
 {
   "kind": "panelmaster-webassembly",
-  "source_commit": "e59eca0d26d32c0ea8e68aefa1fe85239589ef0e",
+  "source_commit": "ad8c0dbbb70ea7bc196d1fa545c5b2585f1ffade",
   "upstream_revision": "4dd46de5caca6a8e4a7a31fc5b58ed1242ae74e1",
   "scope": "Development browser build; not complete service/release acceptance",
   "files": {
     "native-workspace-menu.js": "a9dcdf291a8c2b15fb42b92b684ad6e4e404311905a8b79bddb0b332ccef9c20",
-    "detailed-models.js": "879a94f2899dd1b210887860f9a66d5ff9a433c428efaacb1130f08d6a97b0d0",
+    "detailed-models.js": "b8e75eb4f0bf13dd53b894203b78dd6ecd1f28fc6b93bb55e6a8cb099cee2f5a",
     "project-package.js": "66aa3b3ba7365be21c4db2cea0681fd5b813d05b47d7d63ef4e894b22dbf371d",
     "qet-cabinet-index.json": "f4ce8196aa8ad4451a87fc5f519ceadf539e81a4a05c73b9d10aecccaac4d989",
     "frame.js": "7e084e1a5b21c66d9605330622e593bf8cee036f35955faf2e71601496e5e874",
@@ -21,8 +21,8 @@
     "model-sources.js": "271d46de7ad636b40cbe73cced8c4a823abfba5d330c254d85ce5e8aa0717d73",
     "frame.css": "d65bb8065c94ddac86f958896edcf035c816ef6f3c77ed37f27448c555e52e6e",
     "qet-cabinet.js": "1aef84370fda0dcc6adc2cc76381f22555ef2fbf1ee85a1a89ed9317891cd24f",
-    "assembly-storage.js": "c8d404f7e924de2f73826ffd8fde1205566d8cdcb5ead6b6d4e3a2a9ff360f16",
-    "engine.js": "0d4387d803598bb3dcd1fcdce0a46a252212f328090b7afc8728b9c7d19d2daa",
+    "assembly-storage.js": "4c75ac4b6d23da1c0a0dc078a87c5d601eab23afdee9007de84cebcfbad1128e",
+    "engine.js": "6ea6c0a05ab5767f29fd6596f97468588497a689c71248feba5e24139cf36ace",
     "starter.js": "7bd8ba7795b555805b209dc5722574b1e5c3814a0ee9a5998c782a74a049bc78",
     "source-catalogue.json": "a61dace97c1149f4107fc390ee2c7796333a6f123b56b2a35d4332495bed9ab4",
     "contact-editor.js": "30af645fef2ef90605fe127eb871911b8fc099aa4301e585b7aee416296dbe2c",
@@ -36,7 +36,7 @@
     "connections-panel.js": "b9cd1ac5897587257e5121bfd6a585776842d720325e48b6bb5470189d56a4c3",
     "qet-schematic.js": "0ea15517dc937987cf14dd0c92621de11b86435a23bd7829bb7f1ea1c43a184d",
     "detailed-models-renderer.js": "e8d349c6d415036894f94f9f7afcd713619b916b83f380ae4ea136f2746f136d",
-    "engine.data": "124195c549c93e5ae1c554c79d3c6c200ec606639123aea9dc626c6b507295c0",
+    "engine.data": "179d590f9166465ebc84e2a46212186d19d03519f2d8e90f47e9a27ac4828da8",
     "model-source-workspace.js": "97d518acd54a38f05a746d014c8ddd874711291facb59ede2b3219eb9d0c7711",
     "source-catalogue.css": "40a23c5a633a59a6172fff6b26b65f8f847d3e8ec18c638d9aabaf4776ae8a88",
     "live-assembly.css": "cddbebf6f9291e0a7503e88b5a6cc5c6e5b8e2dfe3df7af28d8e9e9faabbc1ce",
@@ -46,7 +46,7 @@
     "electrical-project.js": "1de32775844915009f2a0de49ebfabf6821875b4bcdab0efe7c8a2bcd91b3192",
     "physical-terminals.js": "856e89d83718f684805cf1a3f2649c515d96359891bd9a0079fa800290df792a",
     "earcut-PROVENANCE.json": "a6662508353525908806a1cf996e69a93019d0d03e9deaf0483b7ea5d0da1b5c",
-    "model-source-bank.json": "7bce5e680d7b6d4dc4c2530c052a78846a2b5ea26f857a5dfe6ec911c3eedfd5",
+    "model-source-bank.json": "7c5a5cb4e76f1b06977aed57df85c93eeaf09db4f6dc3a8f2f5f8753e880ed21",
     "detailed-CC-BY-3.0.txt": "f14f4d7cf4bf40f8f589b6b461a110d849031e2e43958235e018b3763e54b859",
     "index.html": "fb3246476d4dce4e59a977641ee458555e49677f80268d99cd980f70a05029ef",
     "earcut-LICENSE.txt": "324139c19d87af03fda38afea1590e00ca354c4159bdb2ae9e9cec070cfa46a8",
@@ -61,7 +61,7 @@
     "engine.wasm": "0b064458e9c0f600be521c0acdd5b95cfdb1ef330513e3ecbc6d49470934051e",
     "APM_DETAIL_7d1d69a04432bc476a2575ff8e974fff0e8fbade.mesh.json": "f5217be9f4e8ac53b1f0520f544f59bc878a20480f3e197830da627c6296b650",
     "electrical-design.js": "d2cef5896d200a6bf1804bfc243dd01e8bcb7a7f52a0178dc502853e637053e1",
-    "detailed-models.json": "623407745210e69aebb8aa88b71f692e031b5e7f12676a179d72fa28dc0c64e0",
+    "detailed-models.json": "5781fa7a3d618ab985dfb7e220215e4648f5235b9530d5ca1ebef88bee2156e9",
     "topology-editor.js": "01ea05b28b55864390d67c644cffef7700f07fa21f49101780937d04841f5edc",
     "plate-storage.js": "7cd771db59de90b75b9e0ab88f002b62e622d8ceb30d1950e336766335077e9a",
     "assignment-panel.js": "cf7b4e1fde2ce36bd559b2d411dd0291ab7b54fefc184103aaaecc4c2748a3e0",
@@ -77,9 +77,10 @@
     "connections.js": "f78468c4bfbd28a79d999b9bfc3eeafc3c051de7d16decff5db88cddbb8887f9",
     "source-contact-models.js": "47a5872dce3cb47beef2542487a02cd21b9eecf879a78e346c716678667e4b9d",
     "cabinet-views.js": "da3b7ffce79d65d5d3ba54c40d198980b6a545d73f846b6e248bb4c60aac161b",
+    "APM_DETAIL_1f449f7b6c5c2f8dab0a6e3781f032fc7f6a9079.mesh.json": "b5a0517047b3eb783fd3e1be188700b6703474781480fb159949fcc8aa6879ce",
     "engineering-workflow.css": "704a8442024eda38b715a9dccc3e31690f0acd5cc73dec503acff138a43f8334",
     "detailed-source-manifest.json": "db3eb7267a8682619fc33092bc907c032676d7dc2fd0fecf6340db75e6222136",
     "APM_DETAIL_f7b88e25e59ec7969ca086c29d00b09ee5a70b4d.mesh.json": "ded2e8079607031281cff04f0982494e3854a0b38245a2db29a90244c7b733e5"
   },
-  "entrypoint": "e59eca0d26d32c0ea8e68aefa1fe85239589ef0e/index.html"
+  "entrypoint": "ad8c0dbbb70ea7bc196d1fa545c5b2585f1ffade/index.html"
 }
