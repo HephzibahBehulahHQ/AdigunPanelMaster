@@ -71,8 +71,10 @@
     }
   ],
   "runtime_admitted": false,
-  "complete_corresponding_source_bundle": false,
+  "complete_corresponding_source_bundle": true,
   "manufacturer_verified_geometry": false,
   "verified_terminal_pinout": false,
-  "electrical_model": false
+  "electrical_model": false,
+  "corresponding_source_scope": "Standalone analytic BRep/display adaptation; full upstream OpenSCAD library not required or included",
+  "full_upstream_openscad_library": false
 }
