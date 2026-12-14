@@ -7,6 +7,13 @@
   "author": "Chris Palmer",
   "files": [
     {
+      "path": "global_defs.scad",
+      "local": "raw/global_defs.scad",
+      "bytes": 3927,
+      "git_blob_sha1": "c9c73f1d23749e99fe2f007ac6b79faebabe612e",
+      "sha256": "5e0da5e636c46edeca7f20060cff4ed83e76c5bb35bb86be5c64734a2898731e"
+    },
+    {
       "path": "vitamins/psu.scad",
       "local": "raw/psu.scad",
       "bytes": 13894,
@@ -19,6 +26,48 @@
       "bytes": 13052,
       "git_blob_sha1": "f379f19b0472d18978810653b9681d9cfcbc816b",
       "sha256": "c1817c04b4c3623775c8dbae14ce5ae622021fd288886077da850b837b154b5b"
+    },
+    {
+      "path": "utils/rounded_cylinder.scad",
+      "local": "raw/rounded_cylinder.scad",
+      "bytes": 2146,
+      "git_blob_sha1": "c8c60282d2242aff2dea6b0a193b6d06d194454e",
+      "sha256": "739fd656776e1fc4cb0b1ee4c417d7e29bbb121b33be742b8dfa3c89072ec752"
+    },
+    {
+      "path": "vitamins/screw.scad",
+      "local": "raw/screw.scad",
+      "bytes": 17364,
+      "git_blob_sha1": "c8d241164a0dffa908d20571483536c6b5dc7860",
+      "sha256": "b2c955c8a6e582aad5fbc5ba7efecc05c61d3a49701bf0d22d849e74ffc18539"
+    },
+    {
+      "path": "vitamins/screws.scad",
+      "local": "raw/screws.scad",
+      "bytes": 10588,
+      "git_blob_sha1": "b5c68f814705ec3eaa41b804c8ed6399c12dd91b",
+      "sha256": "0783374a9ee82de4ea7cc58c7afe4215d66dc5446348d3d394b8c3de5cc78f45"
+    },
+    {
+      "path": "vitamins/terminal.scad",
+      "local": "raw/terminal.scad",
+      "bytes": 3277,
+      "git_blob_sha1": "ccc606a20b614850954bd2545bc86eba778a7ee6",
+      "sha256": "08e1516a2412a7475ad388fbdb5c6ffbff716a92dc4aa724b4eca280df3f03a5"
+    },
+    {
+      "path": "vitamins/washer.scad",
+      "local": "raw/washer.scad",
+      "bytes": 5027,
+      "git_blob_sha1": "cf2d3166282234e8afc8642bbf51edd1189eb7d6",
+      "sha256": "69b428d1cc5dce75eb8e4de46cafc3963b4eefab4ad9d89ce5bbd0345919ecec"
+    },
+    {
+      "path": "vitamins/washers.scad",
+      "local": "raw/washers.scad",
+      "bytes": 2871,
+      "git_blob_sha1": "dc86dace8568f46f2b71209b859ceecd4fc89c97",
+      "sha256": "2b36eee26ad3a9c6325a653300ee8c5665590b2b5157f5483e99e682d5077e06"
     }
   ],
   "runtime_admitted": false,
