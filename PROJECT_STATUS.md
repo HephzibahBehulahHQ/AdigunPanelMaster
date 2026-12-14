@@ -1,3 +1,17 @@
+# Verified live checkpoint — 14 December 2026
+
+The flexible-inspector and canvas-dragging increment is merged and publicly verified. PR61 merged at c4d5a31fb4908a9f95e28f6802993a68db828f90; the existing publisher produced dd44dde5db94265ea3c6fa80be94591636fb3298. Public Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=c4d5a31#studio.
+
+Done: actual native name/X/Y/rotation edits; draft-preserving collapse/reopen; movable property header; translated pointer and keyboard resize grip; access to original cabinet constraints; captured canvas dragging and narrow-part hit targets; 5mm snap grid; explicit 100% CSS-unit baseline and Fit; responsive toolbar/dock/launcher separation. Original model dimensions, source files, UUIDs, constraints and native project formats remain authoritative. No sibling-product runtime or service dependency was added.
+
+Tested: all checks passed on candidate3e5af663 and all five production jobs in49236782359 passed, including live verification. All69 public files match the source receipt with normal TLS. An independent normal-TLS WebKit interaction check on the canonical public domain passed actual edits, drafts, constraints, panel dragging, pointer/keyboard resizing, component dragging, default/restore100%, four locales/themes and compact viewport controls. Native catalogue, rail/cabinet, source-profile ZIP reopening and UUID binding checks passed in Chromium/WebKit. CI evidence: evidence/live-c4d5a31fb4908a9f95e28f6802993a68db828f90.
+
+Remaining: verified electrical terminal locations, actual cabinet wiring and broader supported electrical models are unfinished. Source front illustrations must not be described as fully connected/simulated parts. The complete video-based product, synchronized3D and wider native editing/catalogue work remain in progress; full-project completion time is unknown. The native document workflow is preserved in PR60 and requires integration against the released input/inspector changes before merging. Nominal-profile expansion remains preserved separately; it is not part of this release.
+
+The preceding candidate journal below is historical; this checkpoint is the current release status.
+
+---
+
 ## Suite budget diagnosis from exact CI evidence
 
 The unchanged-runtime candidate's full browser suite reached the 766-component native archive report at4m27s, then hit its global300s watchdog while the newly expanded remaining tasks were still pending. No functional assertion was reported. Evidence from artifact16725923734 records successful source-catalogue native verification at07:14:30UTC. The global suite budget is now bounded at420s (the enclosing CI job remains25m); existing15s action limits and all functional assertions remain unchanged. Named phase timings and an error log before cleanup make future failures localizable instead of reporting only a watchdog. Fresh exact-head verification, merge and public release remain pending.
