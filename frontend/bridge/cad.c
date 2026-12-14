@@ -13,6 +13,7 @@
 #include "stickers.h"
 extern void Solver(void);
 extern int pm_fit_view(void);
+extern int pm_actual_size_view(void);
 
 EMSCRIPTEN_KEEPALIVE int pm_has_work(void) { return treeListQ > 0; }
 
@@ -20,7 +21,7 @@ EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
     const char *templates[]={"components/dist/MetalCabinet_500x600.mwt", "components/dist/PlasticCabinet_400x500.mwt"};
     if (treeListQ != 0 || choice < 0 || choice > 1 || !ChangeDirectory("/panelmaster")) return 0;
     if (!LoadPanelTemplate((char *)templates[choice], NULL)) return 0;
-    Solver(); OG_OpenViewportByName("Workspace"); pm_fit_view();
+    Solver(); OG_OpenViewportByName("Workspace"); pm_actual_size_view();
     return treeListQ > 0;
 }
 
@@ -146,6 +147,6 @@ EMSCRIPTEN_KEEPALIVE int pm_open_project(const char *filename) {
     if (!LoadAssembly((char *)filename, NULL)) return 0;
     Solver();
     OG_OpenViewportByName("Workspace");
-    pm_fit_view();
+    pm_actual_size_view();
     return treeListQ > 0;
 }

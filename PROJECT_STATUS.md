@@ -1,3 +1,39 @@
+## Suite budget diagnosis from exact CI evidence
+
+The unchanged-runtime candidate's full browser suite reached the 766-component native archive report at4m27s, then hit its global300s watchdog while the newly expanded remaining tasks were still pending. No functional assertion was reported. Evidence from artifact16725923734 records successful source-catalogue native verification at07:14:30UTC. The global suite budget is now bounded at420s (the enclosing CI job remains25m); existing15s action limits and all functional assertions remain unchanged. Named phase timings and an error log before cleanup make future failures localizable instead of reporting only a watchdog. Fresh exact-head verification, merge and public release remain pending.
+
+## Full functional CI passed; final compact-inspector test target corrected
+
+Runtime candidatee0bc2c3 passed source and packaged Chromium, both-browser four-language controls and the complete WebKit suite. The final menu step still used the legacy toolbar close control for HTML Properties on a compact screen, where that toolbar is intentionally hidden. Its inspector case now uses the visible collapse control; native panel cases still use native close. All32 menu cases, actual toolbar layout, native workspace editing, independent ZIP verification, native bindings and persistent UUID bindings pass locally with this correction. No product runtime bytes change in this checkpoint. The corrected test requires fresh CI, merge and live verification before release. Electrical connectivity remains unfinished.
+
+## Cross-browser resizing corrected — local Chromium and WebKit pass
+
+Local WebKit reproduced a real CSS-native resize-grip failure. The inspector now has an explicit, translated pointer grip with keyboard arrow resizing. Actual pointer resizing and keyboard resizing pass in both Chromium and WebKit, together with property edits, draft retention, native constraint access, collapse/reopen, real component dragging, 100% reset and the three responsive control rectangles. All20 common native-control language/viewport cases pass locally in each browser. The broader local WebKit suite is running; fresh exact-head remote CI, merge and actual public verification remain required. Only superseded own unmerged PR-candidate runs were retired; no production/release or other contributor pipeline was cancelled. Electrical pin/wiring support is still unfinished.
+
+## Exact candidate source and packaged gates passed; common inspector assertion corrected
+
+Candidate9017ffe passed the complete source and packaged Chromium browser workflows. Its next common-controls gate failed because that older test still asserted the native C Properties window must open. Studio search already reaches the new HTML inspector. The corrected test requires the editable panel, checks the old native window remains closed, confirms the exact selected native UUID, and uses the visible inspector collapse button on compact screens. All20 Chromium viewport/language common-control cases pass locally with this stronger assertion. Product runtime bytes are unchanged by this correction. Fresh final CI, merge and live verification remain pending.
+
+## Final inspector usability correction — candidate testing
+
+The rebuilt packaged interaction task additionally verifies that collapsed/reopened Properties preserves unapplied edits, that success feedback remains readable after refresh, and that native cabinet constraints remain accessible with no component selected. Reopening HTML Properties closes the legacy native window. Source dimension controls remain read-only. The short landscape Properties launcher is now below, rather than over, the measured bottom dock; the viewport gate checks all three control rectangles, not just toolbar/dock. These actual local pointer/edit/resize/locale/theme/100% and viewport tasks pass; all 21 detailed source profiles also pass editing and exact native ZIP/fresh reopen. Two obsolete, own unmerged PR-candidate validation runs were retired after finding further UI corrections; no production/release or other contributor pipeline was cancelled. The final candidate requires fresh exact-head CI and live release proof. Electrical terminal connectivity remains unfinished.
+
+## Full-size rail task and responsive dock correction
+
+The first CI browser gate reproduced the local full-size rail-test failure: its old endpoint clicks assumed automatic Fit and landed under the toolbar at the requested 100% default. The task now explicitly invokes Fit, retaining all original real-rail/anchor/save-reopen assertions; the separate interaction gate verifies default 100%. Cabinet/rail workflow, deterministic engineering workflow, populated cabinet, fit clearance, contextual panels and both source catalogue UI/native regressions pass locally. The compact landscape quick row now reserves the measured bottom-dock width; the added after-project viewport test passes in the rebuilt packaged candidate, as do editable/collapsible/drag/resize/native pointer/100% tasks. The corrected remote CI is pending; this is not merged/live yet.
+
+## Interaction regression gate — 14 December 2026
+
+73 Python tests, actual compiled pointer/property/resize/100% tasks, the native edit/layout workflow and all 32 viewport/locale/theme menu cases pass locally. The first broad browser run caught an overly broad empty-project status CSS rule hiding electrical-import feedback; that rule is removed rather than weakening the feedback assertion. Narrow components gain a 14 CSS-pixel pick tolerance without geometry changes. Native rail drawing and floating constraint-panel input keep authority. The new interaction workflow is included in source/packaged Chromium and WebKit CI. Final exact-source validation, merge and live verification are pending. Full electrical connectivity of source profiles remains unfinished.
+
+## Actual interaction correction — local proof, release pending
+
+Compiled Chromium now proves editable native properties, dirty-field preservation, collapse/reopen persistence, header dragging and the real CSS resize handle. Captured pointer dragging moves the same native relay UUID from 30,20 mm to 50,35 mm on the 5 mm grid, retaining 30×72 mm dimensions and 90° rotation. New/reopened projects start at an explicit 100% baseline of 96 CSS px/inch (96/25.4 px/mm); Fit is explicit and the bottom 100% control restores actual size without changing geometry. Original native constraints/solver remain authoritative. Small screens use the Properties launcher instead of auto-covering the canvas. This does not add electrical terminal connectivity or simulation to front profiles. Full source/packaged/browser/locale checks, PR merge and public release are pending.
+
+## Owner correction in progress — 14 December 2026
+
+The owner rejected the rigid native inspector and difficult dragging. The replacement is an independent MultiEditor-style editable properties form bound to the same native Surface/UUID: name, X/Y and rotation, collapse/reopen, header drag and resize, with source dimensions preserved and the original constraint editor available separately. Local compiled Chromium confirms actual property changes and panel movement. Its first pointer test reproduced the reported component-drag failure: focus changes can consume the native press edge. A Workspace-scoped held-button edge correction is now compiling for genuine pointer verification. No merge/deployment or electrical-connectivity claim for this candidate. Nominal-profile expansion work is preserved separately and paused.
+
 ## Current release checkpoint — 13 December 2026
 
 Workspace layout source 033d673a5703ee76af549dfcb85da18a69d1f29c is merged and publicly verified: left catalogue, right native Properties, bottom project dock and deduplicated edit shortcuts. Production run 49165646632 passed, including live verification.

@@ -1,6 +1,7 @@
 /* Real browser interactions; no mocked account, CAD or simulation services. */
 const { chromium }=require('playwright');
-const watchdog=setTimeout(()=>{console.error('Browser acceptance exceeded 300 seconds');process.exit(1);},300000);
+let acceptanceStep='startup';
+const watchdog=setTimeout(()=>{console.error('Browser acceptance exceeded 420 seconds during '+acceptanceStep);process.exit(1);},420000);
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
@@ -17,6 +18,8 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
 }
 
 const report={scope:'Landing and Studio shell; CAD startup only when explicitly required',viewports:[],passed:false};
+async function phase(name,action){acceptanceStep=name;const started=Date.now();console.log('BEGIN '+name);report.active_step=name;fs.mkdirSync('.work',{recursive:true});fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await action();const elapsed=Date.now()-started;(report.completed_steps??=[]).push({name,elapsed_ms:elapsed});console.log('PASS '+name+' · '+elapsed+' ms');}
+
 try{
 for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
  console.log('Checking interface viewport',viewport);
@@ -35,7 +38,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
  await page.screenshot({path:`.work/browser-lesson-${viewport.width}x${viewport.height}.png`});
  await page.locator('.product-bar a[href="#studio"]').click();await page.locator('#studio').waitFor();
- if(process.env.PANELMASTER_EXPECT_NATIVE==='1')await require('./native_ready.cjs')(page.frameLocator('#cad'));
+ if(process.env.PANELMASTER_EXPECT_NATIVE==='1')await phase('native_ready.cjs',()=>require('./native_ready.cjs')(page.frameLocator('#cad')));
  const rect=await page.locator('.workspace').boundingBox();assert.ok(rect.height>30,'Workspace has usable height');
  for(const id of ['account','trial','bot']){
    await page.locator(`#${id}`).click();assert.equal(await page.locator(`#${id}-menu`).isVisible(),true);
@@ -131,7 +134,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const cameraBeforePanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
  await frame.locator('#properties').click();
  const cameraWithPanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
- assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(cameraWithPanel.panels_open,true);
+ assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(await frame.locator('#propertyPanel').isVisible(),true);assert.equal(cameraWithPanel.panels_open,false,'HTML inspector replaces the duplicate native window');
  await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  await page.screenshot({path:'.work/browser-native-properties.png'});
  await frame.locator('#close-panels').click();
@@ -178,7 +181,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  assert.notEqual(secondID,replacementID,'Deleted native identities must never be reused for a replacement');
  assert.equal(lifecycle.deleted.instances.length,1);assert.deepEqual(lifecycle.final,beforeTransformIDs);
  assert.equal(lifecycle.acceptedInvalid,0);assert.deepEqual(lifecycle.final,lifecycle.beforeInvalid,'Rejected ID restore is atomic');
- await require('./binding_inspector.cjs')({page,frame,geometry:moved,ids:beforeTransformIDs});
+ await phase('binding_inspector.cjs',()=>require('./binding_inspector.cjs')({page,frame,geometry:moved,ids:beforeTransformIDs}));
  const importDesign=async(p,f,path)=>{const[chooser]=await Promise.all([p.waitForEvent('filechooser'),nativeAction(f,'import-design')]);await chooser.setFiles(path);};
  await importDesign(page,frame,'.work/review-first.design.json');
  await frame.locator('#action-status').filter({hasText:'Electrical design loaded'}).waitFor();
@@ -260,23 +263,24 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await restoredPage.screenshot({path:'.work/browser-native-reopened.png'});
  await restoredPage.close();
  report.native_project_roundtrip={passed:true,files:[...files.keys()],part:{id:part.id,x_mm:part.x_mm,y_mm:part.y_mm,rotation_deg:part.rotation_deg}};
- await require('./contact_panel.cjs')({page,frame,geometry:moved});
- await require('./assignment_panel.cjs')({page,frame,geometry:moved});
+ await phase('contact_panel.cjs',()=>require('./contact_panel.cjs')({page,frame,geometry:moved}));
+ await phase('assignment_panel.cjs',()=>require('./assignment_panel.cjs')({page,frame,geometry:moved}));
  report.native_assignment={passed:true,explicit_uuid_and_source:true,stale_native_context_rejected:true,undo_and_zip_roundtrip:true};
- await require('./component_properties_panel.cjs')({page,frame,geometry:moved});
+ await phase('component_properties_panel.cjs',()=>require('./component_properties_panel.cjs')({page,frame,geometry:moved}));
  report.component_properties={passed:true,declared_source_review:true,dangling_terminal_and_bound_kind_rejected:true,undo_and_native_zip_roundtrip:true};
  report.approved_contact_edit={passed:true,preview_non_mutating:true,native_geometry_unchanged:true,python_fail_pass_undo_verified:true};
- await require('./browser_verification.cjs')({frame});
+ await phase('browser_verification.cjs',()=>require('./browser_verification.cjs')({frame}));
  report.scoped_drainage_verification={passed:true,python_browser_receipts_and_csv_equal:true,source_replay:true,authored_and_native_data_preserved:true};
- await require('./topology_panel.cjs')({context,base,errors});
- await require('./native_layout_tools.cjs')({context,base});
- await require('./engineering_workflow.cjs')({context,base,errors});
- await require('./populated_cabinet.cjs')({context,base,errors});
- await require('./native_fit_clearance.cjs')({context,base,errors});
- await require('./panel_coordination.cjs')({context,base,errors});
- await require('./source_catalogue_ui.cjs')({context,base,errors});
- await require('./source_catalogue_native.cjs')({context,base,errors});
- await require('./qet_cabinet_native.cjs')({context,base,errors});
+ await phase('topology_panel.cjs',()=>require('./topology_panel.cjs')({context,base,errors}));
+ await phase('native_layout_tools.cjs',()=>require('./native_layout_tools.cjs')({context,base}));
+ await phase('engineering_workflow.cjs',()=>require('./engineering_workflow.cjs')({context,base,errors}));
+ await phase('populated_cabinet.cjs',()=>require('./populated_cabinet.cjs')({context,base,errors}));
+ await phase('native_fit_clearance.cjs',()=>require('./native_fit_clearance.cjs')({context,base,errors}));
+ await phase('panel_coordination.cjs',()=>require('./panel_coordination.cjs')({context,base,errors}));
+ await phase('source_catalogue_ui.cjs',()=>require('./source_catalogue_ui.cjs')({context,base,errors}));
+ await phase('source_catalogue_native.cjs',()=>require('./source_catalogue_native.cjs')({context,base,errors}));
+ await phase('workspace_interaction.cjs',()=>require('./workspace_interaction.cjs')({context,base,errors}));
+ await phase('qet_cabinet_native.cjs',()=>require('./qet_cabinet_native.cjs')({context,base,errors}));
  report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};
  report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};
  report.native_layout={passed:true,two_point_drawing_and_cancel:true,real_anchors_and_hierarchy:true,physical_dimensions_and_uuid_save_reopen:true};
@@ -286,5 +290,5 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await page.screenshot({path:'.work/browser-native.png'});
 }
 assert.deepEqual(errors,[]);report.passed=true;
-}finally{fs.mkdirSync('.work',{recursive:true});if(!report.passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
+}catch(error){console.error('FAILED '+acceptanceStep+': '+(error.stack||error.message));throw error;}finally{fs.mkdirSync('.work',{recursive:true});if(!report.passed){try{await page.screenshot({path:'.work/browser-failure.png',timeout:5000});}catch{}}fs.writeFileSync('.work/browser-report.json',JSON.stringify(report,null,2));await browser.close();clearTimeout(watchdog);}
 })().catch(e=>{console.error(e);process.exit(1);});
