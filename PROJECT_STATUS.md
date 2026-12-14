@@ -1,3 +1,7 @@
+## Resumed: missing image utility identified before native SDK setup
+
+Development and authorised gated releases resume after the owner pause. PR69fcdccc03 and PR70fa321ce2 image jobs failed before editor acceptance because setup-emsdk could not find unzip. The image now installs only that build archive utility in a bounded3minute step before SDK setup. Full source/native/browser gates remain required; no runtime behaviour or component identity changes. The live contact release38f22275 has a complete independent live verification receipt. PSU and terminal releases remain unmerged pending fresh CI.
+
 ## Terminal integrates corrected PSU CI environment before a fresh full run
 
 The intentionally cancelled terminal pipeline is replaced after integrating parentfcdccc03. All three browser jobs use the official Playwright1.58.2 digest-pinned prebuilt image, with actual engine/version/DOM checks instead of browser dependency downloads. All existing editor, physical/source, PSU and terminal tasks remain required;25minute native and35minute public-verification allocations preserve each individual240second task guard. The two tested CI-only helpers are the only script differences from the established terminal2d56cee7 runtime proof. New image-specific CI is pending; no deployment/complete-product claim is made. Parent contact111public file hashes and its inspector/source-contact browser checks pass; final independent verification continues.
