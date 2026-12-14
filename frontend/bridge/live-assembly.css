@@ -31,4 +31,4 @@ body.live-assembly-library-open #starter-panel[data-mode=components]{position:fi
 body.live-assembly-library-open .apm-live3d-detail{max-width:calc(100% - 240px)}
 body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) .apm-live3d-canvas,
 body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-terminal-markers,
-body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-wire-lines{width:calc(100% - var(--assembly-inspector-width,350px))}
+body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-wire-lines{width:calc(100% - var(--assembly-inspector-space,350px))}

@@ -1,3 +1,7 @@
+## Inspector reservation follows its actual position as well as width
+
+The new pointer-resize test exposed a design gap before release: after a floating inspector moves or shrinks, its width alone does not determine the clear centre-canvas area. The inspector now reports actual geometry changes; the deferred layout uses its left boundary and preserves a minimum centre region in paired mode. Existing floating editors keep their default bounds. The focused case uses an on-screen shrink gesture and a real horizontal/vertical title-bar drag, preserving the unapplied native draft. Final clean-source browser acceptance remains required; no new public release is claimed.
+
 ## Actual pointer movement/resizing added to the composed inspector task
 
 The final native catalogue task now uses real pointer drags on the right inspector’s resize handle and title bar, requires the centre canvas to keep its reserved width, and checks that an unapplied native-part draft survives both gestures. This extends the successful viewport-resize coverage; the new assertions and updated four-language3D help still require the final-source rerun. No false zero-error or public-release result is inferred from earlier compiled candidates.
