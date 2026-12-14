@@ -1,0 +1,45 @@
+{
+  "repository": "nophead/NopSCADlib",
+  "commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "license": "GPL-3.0-or-later",
+  "files": [
+    {
+      "path": "vitamins/led.scad",
+      "local": "raw/led.scad",
+      "bytes": 3318,
+      "sha256": "f00ea28f4f5985eccacdbcc0184afb5608d541188725a20e7dfcb5d3d757863d",
+      "git_blob_sha1": "77d8477521bbd78a3de323b448005a9e65ca606f"
+    },
+    {
+      "path": "vitamins/leds.scad",
+      "local": "raw/leds.scad",
+      "bytes": 1574,
+      "sha256": "43476b10cf7c62b8894cfd9365fba1140f877dc466ed16de062b641a484e65ff",
+      "git_blob_sha1": "7a3c80515cb6347e0f58590c374ef2713f583f0c"
+    },
+    {
+      "path": "utils/rounded_cylinder.scad",
+      "local": "raw/rounded_cylinder.scad",
+      "bytes": 2146,
+      "sha256": "739fd656776e1fc4cb0b1ee4c417d7e29bbb121b33be742b8dfa3c89072ec752",
+      "git_blob_sha1": "c8c60282d2242aff2dea6b0a193b6d06d194454e"
+    },
+    {
+      "path": "utils/pcb_utils.scad",
+      "local": "raw/pcb_utils.scad",
+      "bytes": 1956,
+      "sha256": "1ff46e76854693d7a70a5c6cc92da3c129692cced52ce3343624c2c8d9c69d8a",
+      "git_blob_sha1": "207b960cc62980f306078ad1445453e22f80c390"
+    },
+    {
+      "path": "global_defs.scad",
+      "local": "raw/global_defs.scad",
+      "bytes": 3927,
+      "sha256": "5e0da5e636c46edeca7f20060cff4ed83e76c5bb35bb86be5c64734a2898731e",
+      "git_blob_sha1": "c9c73f1d23749e99fe2f007ac6b79faebabe612e"
+    }
+  ],
+  "runtime_admitted": false,
+  "review_state": "mechanical-source-only",
+  "corresponding_source_scope": "Standalone analytic BRep adaptation; not an execution of upstream OpenSCAD"
+}
