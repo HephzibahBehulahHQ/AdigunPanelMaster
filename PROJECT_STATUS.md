@@ -1,3 +1,7 @@
+## Container Git trust restricted to the exact checked-out workspace
+
+SDK archive installation and Raylib compilation now succeed. Git then refused the differently owned container checkout while build_web read the source revision. Browser jobs now carry one exact safe.directory entry through Git environment configuration, so all subprocesses see the same approved workspace without trusting arbitrary repositories. A preflight verifies git/make/unzip/xz/emcc and the checkout revision before native compilation. Full tests and release gates are retained.
+
 ## SDK archive formats and make declared together
 
 The resumed image job installed unzip successfully, then exposed its missing xz decoder while unpacking the SDK Node archive. The bounded setup now declares git, make, unzip and xz-utils together and verifies their executables before setup-emsdk. No application or model changes are involved; full actual browser gates remain mandatory.
