@@ -137,6 +137,11 @@ jobs:
       contents: write
     timeout-minutes: 25
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+      options: --init --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -154,7 +159,8 @@ jobs:
       - run: node tests/graph_review.cjs
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium webkit
+      - name: Verify the pinned preinstalled browser engines
+        run: node scripts/check_browser_runtime.cjs
       - name: Exercise actual source terminal editing and flexible panels in both engines
         run: |
           node tests/qet_workspace.cjs
@@ -261,6 +267,7 @@ jobs:
             .work/webkit-topology-failure-*.png
             .work/panel-approved-*.json
             .work/panel-approved-*.png
+            .work/browser-runtime-proof.json
           retention-days: 7
 
       # Keep the release artifact rooted at .work so its existing consumer
@@ -276,6 +283,11 @@ jobs:
     needs: [browser-cad]
     timeout-minutes: 25
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+      options: --init --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     strategy:
       fail-fast: false
       matrix:
@@ -293,7 +305,8 @@ jobs:
           name: panelmaster-browser-candidate
           path: .work/native-3d-candidate
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify the pinned preinstalled browser engines
+        run: node scripts/check_browser_runtime.cjs
       - name: Start exact-source native candidate and wait for readiness
         run: |
           python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
@@ -313,6 +326,7 @@ jobs:
         with:
           name: native-3d-${{ matrix.engine }}
           path: |
+            .work/browser-runtime-proof.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
             .work/physical-terminal*.json
@@ -362,6 +376,11 @@ jobs:
       contents: write
     timeout-minutes: 35
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+      options: --init --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -375,7 +394,8 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
       - run: python -m pip install .
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - name: Verify the pinned preinstalled browser engines
+        run: node scripts/check_browser_runtime.cjs
       - run: node tests/browser.cjs
         env:
           PANELMASTER_BROWSER: bundled
@@ -437,6 +457,7 @@ jobs:
             .work/native-schematic-repaired-project.zip
             .work/qet-native-cabinet.zip
             .work/live-readback-report.json
+            .work/browser-runtime-proof.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
             .work/physical-terminal*.json
