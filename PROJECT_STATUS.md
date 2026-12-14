@@ -1,3 +1,7 @@
+## Contact creation root cause found: schematic engine load order
+
+Actual browser diagnostics show both authored ports are valid, but the contact codec captured an undefined schematic engine because its script loaded before qet-schematic.js. The module now loads immediately after that dependency; all source/physical prerequisites remain earlier. No native/profile/model guard is loosened. The failed candidate is not released. An explicit other/orphan-model removal view and bounded undo path are also available inside the existing collapsible properties section; successful changes clear stale validation messages. Clean rebuild and real browser rerun follow. PR67 is unchanged while its CI finishes.
+
 ## Contact browser found model creation failure; validation reason now visible
 
 The first clean c8ed3881 browser task successfully opens the actual saved native/physical project and authors its second distinct source port, but model creation does not complete. The test is failing and the editor is not released. The next revision exposes the precise validation reason alongside the translated review message and saves structured model/physical/registry diagnostics on test failure; root-cause rerun is next. PR67 remains unchanged in CI, with prior editable/drag/resizable/100% public sourceb4ad375e fully verified.
