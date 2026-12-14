@@ -6,13 +6,15 @@ function exact(v,keys){if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys
 function number(n){if(typeof n!=='number'||!Number.isFinite(n)||Math.abs(n)>100000)throw Error('Invalid assembly coordinate');return n;}
 async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
 function utf8(text){return new TextEncoder().encode(text);}
-async function sourceBank(manifest,readText){
+async function sourceBank(manifest,readText,approvedModels=new Map(),approvedMeshHashes=new Map()){
  if(manifest.format!=='adigun-detailed-catalogue-v1'||manifest.units!=='mm'||!Array.isArray(manifest.parts)||manifest.parts.length>128)throw Error('Invalid assembly source bank');
  const bank=new Map();for(const part of manifest.parts){
-  if(bank.has(part.native_catalog_id)||part.runtime_distribution!=='allowed'||!['EZ9F16110','DIN-rail'].includes(part.source_id)||!HEX.test(part.native_sha256)||!HEX.test(part.mesh_sha256)||!part.capabilities?.community_detailed_geometry||part.capabilities.manufacturer_exact_geometry!==false)throw Error('Unapproved assembly source');
+  if(bank.has(part.native_catalog_id)||part.runtime_distribution!=='allowed'||!HEX.test(part.native_sha256)||!HEX.test(part.mesh_sha256)||!part.capabilities?.community_detailed_geometry||part.capabilities.manufacturer_exact_geometry!==false)throw Error('Unapproved assembly source');
+  const base=['EZ9F16110','DIN-rail'].includes(part.source_id)&&part.provenance?.license==='CC-BY-3.0',approved=approvedModels instanceof Map?approvedModels.get(part.native_catalog_id):null;if(!base&&(!approved||part.provenance?.license!=='GPL-3.0-or-later'||approved.native_sha256!==part.native_sha256||approvedMeshHashes.get(part.native_catalog_id)!==part.mesh_sha256||approved.bundle_sha256!==part.provenance?.corresponding_source_bundle?.sha256))throw Error('Unapproved assembly source');
   for(const path of [part.native_file,part.mesh_file])if(typeof path!=='string'||!/^[A-Za-z0-9_.-]+$/.test(path))throw Error('Invalid assembly source path');
   const nativeText=await readText(part.native_file),meshText=await readText(part.mesh_file);
   if(utf8(nativeText).length>4*1024*1024||utf8(meshText).length>16*1024*1024||await sha(utf8(nativeText))!==part.native_sha256||await sha(utf8(meshText))!==part.mesh_sha256)throw Error('Assembly source hash mismatch');
+  if(!base){const sources=typeof module!=='undefined'&&module.exports?require('./model-sources.js'):root.AdigunModelSources;if(!sources)throw Error('Model source contract unavailable');await sources.verifyContext({models:approvedModels,definitions:new Map([[part.native_catalog_id,utf8(nativeText)]]),required:new Set([part.native_catalog_id])});}
   const profile=JSON.parse(nativeText),mesh=JSON.parse(meshText);
   if(profile.id!==part.native_catalog_id||mesh.native_catalog_id!==part.native_catalog_id||profile.width!==part.native_width_mm||profile.height!==part.native_height_mm||mesh.provenance.source_sha256!==part.provenance.source_sha256||mesh.format!=='adigun-source-triangle-mesh-v1'||mesh.units!=='mm'||mesh.vertices.length>100000||mesh.triangles.length>200000)throw Error('Assembly source identity mismatch');
   for(const p of mesh.vertices){if(!Array.isArray(p)||p.length!==3)throw Error('Invalid assembly vertex');p.forEach(number);}

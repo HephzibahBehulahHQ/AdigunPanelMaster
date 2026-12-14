@@ -38,6 +38,10 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python scripts/build_qet_symbols.py
       - run: node tests/qet_schematic.cjs && node tests/qet_project_package.cjs
+      - name: Verify bounded source bundle and sealed native archive contracts
+        run: |
+          node tests/model_sources.cjs
+          node tests/model_sources_package.cjs
       - run: python scripts/check_native_model.py
       - run: python -m backend --contact NC > /tmp/reference-passing.json
       - run: |
@@ -62,6 +66,11 @@ jobs:
           node-version: '22'
       - run: python -m pip install . -r catalogue/detailed-models/converter-requirements.txt
       - run: python -m unittest discover -s tests -p test_detailed_models.py -v
+      - name: Reproduce reviewed industrial bodies and complete source bundles
+        run: |
+          python -c "import cadquery, rfc8785"
+          python -m unittest discover -s tests -p test_industrial_models.py -v
+          node tests/model_source_workspace.cjs
       - run: |
           node tests/detailed_identity.cjs
           node tests/live_assembly.cjs
@@ -282,6 +291,10 @@ jobs:
           path: |
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/industrial-native-report.json
+            .work/industrial-native-layout.png
+            .work/industrial-native-project.zip
+            .work/industrial-source-*.zip
             .work/live-native-assembly-report.json
             .work/live-native-assembly.zip
             .work/live-native-custom-source.zip
@@ -380,6 +393,10 @@ jobs:
             .work/live-readback-report.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/industrial-native-report.json
+            .work/industrial-native-layout.png
+            .work/industrial-native-project.zip
+            .work/industrial-source-*.zip
             .work/live-native-assembly-report.json
             .work/live-native-assembly.zip
             .work/native-roundtrip.zip

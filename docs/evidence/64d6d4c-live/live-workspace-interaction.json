@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "editable_native_properties": true,
+  "collapse_persisted": true,
+  "header_drag": true,
+  "resize_handle": true,
+  "pointer_drag_mm": {
+    "x": 50,
+    "y": 35
+  },
+  "default_zoom": 1,
+  "physical_dimensions_preserved": true,
+  "uuid": "22010374-bc06-4273-b610-30383bbd1d82",
+  "scope": "Native CAD interaction only; no electrical-connectivity or simulation claim.",
+  "base": "https://adigunpanelmaster.hephzibahbehulah.com/",
+  "expected_source": "64d6d4c00d107f9afebfd19b466f9e8753158269",
+  "normal_tls": true,
+  "verified_at_utc": "2026-12-14T11:59:31.946Z"
+}

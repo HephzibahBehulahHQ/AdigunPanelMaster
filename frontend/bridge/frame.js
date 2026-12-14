@@ -35,6 +35,7 @@ action('save-project',async()=>{
  const registry=JSON.parse(call('pm_instance_ids','string'));
  const authoredPlates=AdigunPlateStorage.exportBytes();if(authoredPlates)files.set(AdigunPlateStorage.FILE,authoredPlates);
  const assemblySettings=AdigunAssemblyStorage.exportBytes(registry);if(assemblySettings)files.set(AdigunAssemblyStorage.FILE,assemblySettings);
+ const modelSources=await globalThis.AdigunModelSourceWorkspace?.exportBytes(files);if(modelSources)files.set(AdigunNativePackage.MODEL_SOURCE_FILE,modelSources);
  const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
  download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':'')+(design?' + electrical design':''));
 });
@@ -46,7 +47,7 @@ $('open-file').addEventListener('change',async()=>{
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE&&name!==AdigunNativePackage.SCHEMATIC_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunNativePackage.MODEL_SOURCE_FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE&&name!==AdigunNativePackage.SCHEMATIC_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities){
    const path='/panelmaster/.adigun-identities-restore.json',raw=new TextEncoder().encode(JSON.stringify(validated.identities));
@@ -56,6 +57,7 @@ $('open-file').addEventListener('change',async()=>{
    finally{if(Module.FS.analyzePath(path).exists)Module.FS.unlink(path);}
    if(!restored)throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
   }
+  await globalThis.AdigunModelSourceWorkspace?.restore(validated.modelSources);
   AdigunPlateStorage.restoreBytes(validated.files.get(AdigunPlateStorage.FILE)||null);
   AdigunAssemblyStorage.restoreBytes(validated.files.get(AdigunAssemblyStorage.FILE)||null,validated.identities);
   await globalThis.AdigunSchematicWorkspace?.restoreDocument(validated.schematic);
