@@ -43,5 +43,11 @@ module.exports=async({context,base,errors=[]})=>{
   assert.deepEqual(sourceRequests,[],'Compiled and project-carried sources require no source HTTP requests');assert.equal(await fresh.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1),true,'The Studio remains fixed');
   fs.writeFileSync('.work/industrial-native-report.json',JSON.stringify({passed:true,scope:'Actual native transformer/meter mechanical bodies only; no terminals, electrical execution, manufacturer fit or complete-enclosure claim',ids:expected,source_downloads:sourceDownloads,source_http_requests:sourceRequests,same_native_2d_3d_identity:true,source_preserving_fresh_reopen:true,actual_canvas_pointer_drag:true,triangles:scene.triangles},null,2));
   console.log('PASS actual native transformer/meter placement, properties/drag, source downloads, real3D picking/edit, same UUIDs and source-preserving fresh reopen');
+ }catch(error){
+  if(page&&!page.isClosed())try{
+   const diagnostic=await page.frameLocator('#cad').locator('body').evaluate(()=>({native:JSON.parse(Module.ccall('pm_edit_selection','string',[],[])),scene:AdigunLiveAssemblyView.getInstance()?.controller.assembly?.instances,settings:AdigunAssemblyStorage.current(),message:document.querySelector('.apm-live3d-message')?.textContent}));
+   fs.writeFileSync('.work/industrial-native-failure.json',JSON.stringify(diagnostic,null,2));await page.screenshot({path:'.work/industrial-native-failure.png'});console.error('Actual industrial failure state '+JSON.stringify(diagnostic));
+  }catch{}
+  throw error;
  }finally{if(fresh)await fresh.close();if(page)await page.close();await context.unroute('**/model-sources/**',rejectSourceHTTP);}
 };
