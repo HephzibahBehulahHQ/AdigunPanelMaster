@@ -20,10 +20,12 @@ async function sourceBank(manifest,readText){
   bank.set(part.native_catalog_id,{part:clone(part),profile,mesh});
  }return bank;
 }
+// Compare the native float32 value, not JSON decimal spelling of that float.
+function sameNativeFloat(value,expected){return typeof value==='number'&&Number.isFinite(value)&&Math.fround(value)===Math.fround(expected);}
 function verifyDefinition(d,uuid,source){
- if(!d||d.kind!=='adigun-loaded-native-definition'||d.version!==1||d.uuid!==uuid||d.catalog_id!==source.profile.id||d.type!==0||(d.options&8)||d.width_mm!==Math.fround(source.profile.width)||d.height_mm!==Math.fround(source.profile.height)||d.original_width_mm!==d.width_mm||d.original_height_mm!==d.height_mm||d.origin_x_mm!==0||d.origin_y_mm!==0||d.cutout_points!==0||d.cutout_rect_x_mm!==0||d.cutout_rect_y_mm!==0||d.left_cut_mm!==0||d.right_cut_mm!==0)return false;
+ if(!d||d.kind!=='adigun-loaded-native-definition'||d.version!==1||d.uuid!==uuid||d.catalog_id!==source.profile.id||d.type!==0||(d.options&8)||!sameNativeFloat(d.width_mm,source.profile.width)||!sameNativeFloat(d.height_mm,source.profile.height)||d.original_width_mm!==d.width_mm||d.original_height_mm!==d.height_mm||d.origin_x_mm!==0||d.origin_y_mm!==0||d.cutout_points!==0||d.cutout_rect_x_mm!==0||d.cutout_rect_y_mm!==0||d.left_cut_mm!==0||d.right_cut_mm!==0)return false;
  const expected=source.profile.skin;if(!Array.isArray(d.points)||d.points.length!==expected.points.length||!Array.isArray(d.lods)||d.lods.length!==expected.LOD.length)return false;
- return expected.points.every((p,i)=>Array.isArray(d.points[i])&&d.points[i].length===2&&d.points[i][0]===Math.fround(p.x)&&d.points[i][1]===Math.fround(p.y))&&expected.LOD.every((lod,i)=>d.lods[i].zoom===Math.fround(lod.zoom)&&d.lods[i].lines.length===lod.lines.length&&lod.lines.every((l,j)=>d.lods[i].lines[j][0]===l.A&&d.lods[i].lines[j][1]===l.B));
+ return expected.points.every((p,i)=>Array.isArray(d.points[i])&&d.points[i].length===2&&sameNativeFloat(d.points[i][0],p.x)&&sameNativeFloat(d.points[i][1],p.y))&&expected.LOD.every((lod,i)=>sameNativeFloat(d.lods[i].zoom,lod.zoom)&&d.lods[i].lines.length===lod.lines.length&&lod.lines.every((l,j)=>d.lods[i].lines[j][0]===l.A&&d.lods[i].lines[j][1]===l.B));
 }
 function parseSettings(value,inventory,bank){
  const s=typeof value==='string'?JSON.parse(value):clone(value);exact(s,['kind','version','units','datum','instances']);if(s.kind!=='adigun-native-assembly-settings'||s.version!==1||s.units!=='mm'||s.datum!=='source-back-bounds-unverified-mounting'||!Array.isArray(s.instances)||s.instances.length>10000)throw Error('Invalid assembly settings');

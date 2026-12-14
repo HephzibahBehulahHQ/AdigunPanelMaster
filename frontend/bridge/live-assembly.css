@@ -12,3 +12,5 @@
 .apm-live3d-message{top:auto;bottom:34px;margin:0;max-height:30px;overflow:auto}.apm-live3d-unavailable{bottom:80px}
 .detailed-part-card{min-width:0;border:1px solid #2b536a;border-radius:8px;overflow:hidden}.detailed-part-card>button{width:100%;display:flex;align-items:center;flex-direction:column;gap:6px;padding:10px}.detailed-part-card svg{display:block;width:100%;height:115px}.detailed-part-card>a{display:block;padding:6px;font-size:10px;color:inherit;overflow-wrap:anywhere}
 @media(max-width:600px),(max-height:500px){.apm-live3d-toolbar strong{width:100%}.apm-live3d-toolbar button{flex:1 1 auto}.apm-live3d-summary{font-size:10px}}
+
+.apm-live3d:has(.apm-live3d-detail:not([hidden])) .apm-live3d-unavailable,.apm-live3d:has(.apm-live3d-review:not([hidden])) .apm-live3d-unavailable{display:none}

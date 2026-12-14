@@ -45,8 +45,10 @@ EMSCRIPTEN_KEEPALIVE int pm_place_detailed_part(int choice,const char *expected_
  cJSON *row=cJSON_GetArrayItem(rows,choice);if(strcmp(expected_id,cJSON_GetObjectItemCaseSensitive(row,"id")->valuestring))return 0;
  char path[200];snprintf(path,sizeof(path),"/panelmaster/components/detailed/%s",cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring);cJSON *body=read_json(path);int valid=profile(body,row);cJSON_Delete(body);if(!valid)return 0;
  Surface *saved[SURFACE_SELECTION_BUF_LEN];memcpy(saved,activeTree->surfaceSelection,sizeof(saved));Surface *last=activeTree->lastInsertedSurface;int count=activeTree->surfacesQ;
- if(!ChangeDirectory("/panelmaster/components/detailed"))return 0;SelectSurface(&activeTree->baseSurface,false,false);
- if(!LoadSurface(cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring,NULL)){memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}
+ char *directory=strdup(GetWorkingDirectory());if(!directory)return 0;
+ if(!ChangeDirectory("/panelmaster/components/detailed")){free(directory);return 0;}SelectSurface(&activeTree->baseSurface,false,false);
+ int loaded=LoadSurface(cJSON_GetObjectItemCaseSensitive(row,"file")->valuestring,NULL);int restored=ChangeDirectory(directory);free(directory);
+ if(!loaded||!restored){if(activeTree->surfacesQ==count+1&&activeTree->lastInsertedSurface!=&activeTree->baseSurface)DeleteSurface(activeTree->lastInsertedSurface);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}
  Surface *part=activeTree->lastInsertedSurface;if(!part||part==&activeTree->baseSurface)return 0;
  if(activeTree->surfacesQ!=count+1||strcmp(part->id,expected_id)){DeleteSurface(part);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}
  char *name=ResolveSurfaceName(cJSON_GetObjectItemCaseSensitive(row,"label")->valuestring,activeTree);if(!name||SetSurfaceName(part,name)!=0){free(name);DeleteSurface(part);activeTree->lastInsertedSurface=last;memcpy(activeTree->surfaceSelection,saved,sizeof(saved));return 0;}free(name);SetSurfaceGlobalPos(part,(Vector2){0,0});SelectSurface(part,false,false);Solver();return 1;
