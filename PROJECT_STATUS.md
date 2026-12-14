@@ -1,3 +1,7 @@
+## Terminal native build packaged; actual editor task running
+
+Compiled source4a2c42e0 packages the sixth detailed source body without changing prior model IDs. The new separately bounded terminal task checks exact source dimensions, all4locale category choices, native placement/name/coordinate editing, true pointer drag, actual mesh picking, 3D rotation/Z, identicalUUIDs, fresh project reopening and carried-source download. Chromium execution is running; no native task result is claimed yet. Both browser matrix jobs and public verification require the terminal task in addition to existing native/physical/contact/PSU tasks. Independent standalone source reproduction and three visual poses pass; release remains gated.
+
 ## Three-way terminal source/display reproduction and visual review pass
 
 Candidate APM_DETAIL_1f449f7b6c5c2f8dab0a6e3781f032fc7f6a9079 reproduces all7generated files byte-for-byte from its standalone source archive. Three actual product-WebGL poses are visually inspected: slotted screws, wire openings and separate underside pins are present. The source-shaped10-solid body yields563vertices/1098triangles and50native projection points/46lines. It is explicitly pinned for local native packaging as a fourthGPL body/sixth detailed model, with the original five identities unchanged. Existing4locale terminal categories remain in use. Actual native placement, dragging, properties, sameUUID2D/3D and fresh source-preserving reopen tests still gate release; this terminal is not public. PR69 remains frozen inCI and PR68 production continues.

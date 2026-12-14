@@ -300,6 +300,7 @@ jobs:
           node tests/physical_terminal_acceptance.cjs ${{ matrix.engine }}
           node tests/source_contact_acceptance.cjs ${{ matrix.engine }}
           node tests/psu_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/terminal_native_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -320,6 +321,9 @@ jobs:
             .work/psu-native*.json
             .work/psu-native*.png
             .work/psu-native-project.zip
+            .work/terminal-native*.json
+            .work/terminal-native*.png
+            .work/terminal-native-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -380,6 +384,7 @@ jobs:
           node tests/physical_terminal_acceptance.cjs chromium
           node tests/source_contact_acceptance.cjs chromium
           node tests/psu_native_acceptance.cjs chromium
+          node tests/terminal_native_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -440,6 +445,9 @@ jobs:
             .work/psu-native*.json
             .work/psu-native*.png
             .work/psu-native-project.zip
+            .work/terminal-native*.json
+            .work/terminal-native*.png
+            .work/terminal-native-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
