@@ -1,3 +1,7 @@
+## Both-engine native indicator workflow passes; form contrast correction under verification
+
+Source b544304d passes actual native indicator catalogue placement, pointer drag/properties, same-instance2D/3D, rotation/Z and fresh saved-project/source-bundle reopen in Chromium and WebKit. Visual inspection exposed WebKit native selects painting a white widget around inherited light text in the3D properties panel. The candidate now explicitly follows the active dark/light color scheme and its native task checks both themes. A fresh compiled candidate and both-engine rerun remain required before release. No broader component completeness or public indicator release is claimed.
+
 ## Indicator candidate staged for actual native acceptance
 
 The isolated existing WebGL renderer passes actual candidate triangles in Chromium and WebKit across3distinct camera views, with no graphics errors. Geometry source/bundle staging passes while preserving previous native bytes. The local candidate adds one source-pinned PCB LED under a four-language Indicators filter and strictly adopts its model identity for saved Z settings. The new separately240second-bounded native task requires actual pointer drag/edit, 2D/3D identity, rotation/Z, source-preserving fresh reopen and fixed-page checks. Those native tasks have not run yet; this staged candidate is not public and must not be released before both engines and full CI pass. Previous releases keep their exact source and public-verification gates.
