@@ -17,6 +17,8 @@ OUT.mkdir(exist_ok=True)
 catalogue_assets = Path(subprocess.check_output([sys.executable, str(ROOT/'scripts/build_catalogue.py')], cwd=ROOT, text=True).strip())
 qet_assets=ROOT/'.work/qet-cabinet-native'
 subprocess.run([sys.executable,str(ROOT/'scripts/compile_qet_cabinet_profiles.py'),str(qet_assets)],cwd=ROOT,check=True)
+from stage_detailed_models import stage_detailed_models
+detailed_assets=stage_detailed_models(OUT, ROOT/'.work/detailed-native')
 schematic_assets=ROOT/'.work/qet-symbols'
 subprocess.run([sys.executable,str(ROOT/'scripts/build_qet_symbols.py'),'--output-dir',str(schematic_assets)],cwd=ROOT,check=True)
 subprocess.run([sys.executable, 'build.py', 'statics'], cwd=VENDOR, check=True)
@@ -40,9 +42,9 @@ loop = main[loop_start:loop_end]
 if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderFrame()) break;') != 1:
     raise SystemExit('Upstream frame adapter anchors changed')
 body = loop[loop.index('{')+1:loop.rindex('}')]
-body = body.replace('if (OG_UpdateFrame()) break;', 'pm_wide_view_tick(); if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+body = body.replace('if (OG_UpdateFrame()) break;', 'if (!pm_assembly_mode_active()) { pm_wide_view_tick(); if (OG_UpdateFrame()) return; }').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
-main = main.replace('int main(int argc, char **argv){', 'extern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
+main = main.replace('int main(int argc, char **argv){', 'extern int pm_assembly_mode_active(void);\nextern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
@@ -144,7 +146,7 @@ command = ['emcc', '-O2', '-I'+str(SDK/'src')]
 command += ['-I'+str(VENDOR/d) for d in include]
 command += ['-DPROJECT_TITLE="AdigunPanel Master"', '-DPROJECT_VERSION="BETA1_3_1"', '-DOG_ZOOM_SPEED=0.02f', '-DOG_MIN_PANEL_SIZE=10', '-DROOT="."']
 command += ['-DOG_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_BG_C=(Color){7,14,31,255}','-DOG_VIEWPORT_TITLE_C=(Color){11,25,42,255}','-DOG_CMD_BAR_C=(Color){11,25,42,255}','-DOG_TEXT_C=(Color){225,239,247,255}','-DOG_HIGHLIGHT_C=(Color){34,211,238,255}']
-command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'),str(ROOT/'frontend/bridge/qet-cabinet.c'), str(ROOT/'frontend/bridge/populated-cabinet.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
+command += sources + [str(ROOT/'frontend/bridge/cad.c'),str(ROOT/'frontend/bridge/wide.c'),str(ROOT/'frontend/bridge/identities.c'),str(ROOT/'frontend/bridge/layout.c'),str(ROOT/'frontend/bridge/catalogue.c'),str(ROOT/'frontend/bridge/qet-cabinet.c'),str(ROOT/'frontend/bridge/detailed-models.c'),str(ROOT/'frontend/bridge/assembly-definition.c'), str(ROOT/'frontend/bridge/populated-cabinet.c'), str(adapter), str(SDK/'src/libraylib.web.a'), '-lm']
 command += ['-sUSE_GLFW=3', '-sASYNCIFY', '-sALLOW_MEMORY_GROWTH=1', '-sFORCE_FILESYSTEM=1', '-sEXPORTED_RUNTIME_METHODS=["FS","ccall","cwrap"]', '-sEXIT_RUNTIME=0']
 for folder in ['data', 'components', 'titleBlocks']:
     command += ['--preload-file', f'{VENDOR/folder}@/panelmaster/{folder}']
@@ -154,6 +156,7 @@ for name in ['DinRiel.mwc','WireDuct_25mm.mwc']:
     command += ['--preload-file',f'{VENDOR/"components/dist"/name}@/panelmaster/components/dist/extensibles/{name}']
 command += ['--preload-file', f'{catalogue_assets}@/panelmaster/components/catalogue']
 command += ['--preload-file',f'{qet_assets}@/panelmaster/components/qet-cabinet']
+command += ['--preload-file',f'{detailed_assets}@/panelmaster/components/detailed']
 command += ['-o', str(OUT/'engine.js')]
 subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.
@@ -163,6 +166,10 @@ for source_name, target_name in [('selection-inspector.js','selection-inspector.
 for name in ['qet-schematic.js','qet-workspace.js','qet-workspace.css','qet-project.js']:
     (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 (OUT/'qet-symbol-bank.json').write_bytes((schematic_assets/'qet-symbol-bank.json').read_bytes())
+for name in ['detailed-models.js','detailed-models-renderer.js','native-inventory.js','live-assembly.js','assembly-storage.js','authored-plate.js','plate-storage.js','live-assembly-renderer.js','live-assembly-panel.js','live-assembly-entry.js','live-assembly.css','floating-editor.js']:
+    (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
+for name,target in [('earcut.js','earcut.js'),('LICENSE','earcut-LICENSE.txt'),('PROVENANCE.json','earcut-PROVENANCE.json')]:
+    (OUT/target).write_bytes((ROOT/'frontend/bridge/vendor/earcut'/name).read_bytes())
 
 (OUT/'source-catalogue.json').write_bytes((catalogue_assets/'catalogue.json').read_bytes())
 qet_report=json.loads((qet_assets/'conversion-report.json').read_text())
