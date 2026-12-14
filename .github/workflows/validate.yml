@@ -299,7 +299,7 @@ jobs:
 
   native-3d:
     needs: [browser-cad]
-    timeout-minutes: 35
+    timeout-minutes: 40
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -341,6 +341,7 @@ jobs:
           node tests/physical_wire_acceptance.cjs ${{ matrix.engine }}
           node tests/led_renderer.cjs ${{ matrix.engine }}
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -372,6 +373,9 @@ jobs:
             .work/led-native*.png
             .work/led-native-project.zip
             .work/led-renderer/
+            .work/live-catalogue*.json
+            .work/live-catalogue*.png
+            .work/live-catalogue-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -405,7 +409,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 45
+    timeout-minutes: 55
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -444,6 +448,7 @@ jobs:
           node tests/terminal_native_acceptance.cjs chromium
           node tests/physical_wire_acceptance.cjs chromium
           node tests/led_native_acceptance.cjs chromium
+          node tests/live_catalogue_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -515,6 +520,9 @@ jobs:
             .work/led-native*.png
             .work/led-native-project.zip
             .work/led-renderer/
+            .work/live-catalogue*.json
+            .work/live-catalogue*.png
+            .work/live-catalogue-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip

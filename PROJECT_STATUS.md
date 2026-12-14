@@ -1,3 +1,7 @@
+## Deferred-layout catalogue workflow passes both browser engines
+
+Clean compiled source03c38883f1ff647bcfeb982e6ffb338529c437c5 passes the complete actual catalogue/native3D/inspector/draft/unsupported-selection/responsive/fresh-reopen task in Chromium and WebKit with zero reported page errors. The existing real-wire task now checks source endpoint projection and matching SVG/canvas widths with the catalogue open; its extended run remains in progress. Both native3D CI engines and the actual public verification now require the new separately240second-bounded catalogue task, with overall job budgets extended for the added task. No release is claimed before full CI and independent public proof.
+
 ## WebKit layout notification feedback caught without filtering errors
 
 The complete live catalogue task passes in Chromium. WebKit performs the native placement/edit/unsupported-selection/responsive/fresh-reopen steps but correctly fails its zero-error assertion on two resize-observer notification loops. Toolbar/inspector layout writes are now scheduled outside the observer delivery phase with value guards, hidden-panel protection and observer cleanup. The actual wire task also checks projected wire endpoints and SVG/canvas widths while the real left catalogue is open, preserving physical wire coordinates. A clean compiled source and rerun of both native catalogue and wire tasks are required; no release pass is claimed yet.
