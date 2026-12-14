@@ -33,5 +33,8 @@
     }
   ],
   "runtime_admitted": false,
-  "review_state": "source-audit-only"
+  "review_state": "adaptation-source-awaiting-reproduction",
+  "complete_corresponding_source_bundle": true,
+  "full_upstream_openscad_library": false,
+  "corresponding_source_scope": "Standalone analytic BRep/display adaptation; upstream OpenSCAD library not executed"
 }
