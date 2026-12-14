@@ -9,5 +9,8 @@ requires-python = ">=3.11"
 dependencies = ["pydantic==2.13.4", "rfc8785==0.1.4"]
 description = "Independent canonical engineering graph and deterministic verification foundations"
 
+[project.optional-dependencies]
+native-document-tests = ["pypdf==6.21.4"]
+
 [tool.setuptools]
 packages = ["backend", "engines", "schemas"]

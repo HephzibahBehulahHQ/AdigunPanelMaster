@@ -14,11 +14,11 @@
 extern void Solver(void);
 extern int pm_fit_view(void);
 
-EMSCRIPTEN_KEEPALIVE int pm_has_work(void) { return treeListQ > 0; }
+EMSCRIPTEN_KEEPALIVE int pm_has_work(void) { return treeListQ > 0 || mainDocument.pagesQ > 0 || titleBlocksQ > 0 || stickers != NULL; }
 
 EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
     const char *templates[]={"components/dist/MetalCabinet_500x600.mwt", "components/dist/PlasticCabinet_400x500.mwt"};
-    if (treeListQ != 0 || choice < 0 || choice > 1 || !ChangeDirectory("/panelmaster")) return 0;
+    if (pm_has_work() || choice < 0 || choice > 1 || !ChangeDirectory("/panelmaster")) return 0;
     if (!LoadPanelTemplate((char *)templates[choice], NULL)) return 0;
     Solver(); OG_OpenViewportByName("Workspace"); pm_fit_view();
     return treeListQ > 0;
@@ -40,7 +40,7 @@ EMSCRIPTEN_KEEPALIVE int pm_place_catalog(int choice) {
 
 EMSCRIPTEN_KEEPALIVE int pm_load_example(void) {
     /* Do not silently replace an existing user's drawing. */
-    if (treeListQ != 0) return 0;
+    if (pm_has_work()) return 0;
     if (!ChangeDirectory("/panelmaster")) return 0;
     if (!LoadPanelTemplate("components/dist/MetalCabinet_500x600.mwt", NULL)) return 0;
     Solver();
@@ -128,9 +128,9 @@ EMSCRIPTEN_KEEPALIVE const char *pm_save_project(void) {
     static unsigned sequence = 0;
     static char directory[128];
     char path[160];
-    /* Panel-only packages first: attached documents/images require separate
-       source-file lifecycle tests before enabling their browser packaging. */
-    if (treeListQ == 0 || titleBlocksQ > 0 || mainDocument.pagesQ > 0 || stickers) return NULL;
+    /* Native document/title-block packages have a separate strict contract.
+       Image/sticker archives remain disabled until their lifecycle is verified. */
+    if (treeListQ == 0 || stickers) return NULL;
     snprintf(directory, sizeof(directory), "/panelmaster/export_%u", ++sequence);
     if (MakeDirectory(directory) != 0) return NULL;
     snprintf(path, sizeof(path), "%s/project.mwa", directory);
@@ -140,7 +140,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_save_project(void) {
 
 EMSCRIPTEN_KEEPALIVE int pm_open_project(const char *filename) {
     /* Existing work is retained until replacement/rollback is implemented. */
-    if (treeListQ != 0 || !filename || strlen(filename) > 100) return 0;
+    if (pm_has_work() || !filename || strlen(filename) > 100) return 0;
     if (strchr(filename, '/') || strchr(filename, '\\') || !IsFileExtension(filename, ".mwa")) return 0;
     if (!ChangeDirectory("/panelmaster/import")) return 0;
     if (!LoadAssembly((char *)filename, NULL)) return 0;

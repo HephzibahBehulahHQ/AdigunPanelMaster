@@ -98,7 +98,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install .
+      - run: python -m pip install ".[native-document-tests]"
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '4.0.10'
@@ -151,6 +151,14 @@ jobs:
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
           PANELMASTER_LAYOUT_SMOKE: '1'
           PANELMASTER_EXPECT_NATIVE: '1'
+      - name: Verify native drawing pages and PDF on packaged Chromium and WebKit
+        run: |
+          node tests/document_package.cjs
+          node tests/native_document_acceptance.cjs chromium
+          node tests/native_document_acceptance.cjs webkit
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
       - run: python scripts/check_project_archive.py
       - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
@@ -190,6 +198,9 @@ jobs:
             .work/browser-report.json
             .work/qet-native-cabinet-report.json
             .work/qet-native-cabinet.zip
+            .work/native-document-*.json
+            .work/native-document-*.pdf
+            .work/native-document-*.zip
             .work/native-roundtrip.zip
             .work/native-binding-report.json
             .work/persistent-binding-report.json
@@ -254,7 +265,7 @@ jobs:
       - run: python scripts/verify_live_release.py
         env:
           SOURCE_SHA: ${{ github.sha }}
-      - run: python -m pip install .
+      - run: python -m pip install ".[native-document-tests]"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.cjs
@@ -272,6 +283,11 @@ jobs:
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
           PANELMASTER_LAYOUT_SMOKE: '1'
           PANELMASTER_EXPECT_NATIVE: '1'
+      - name: Verify live native drawing pages, PDF and fresh reopening
+        run: node tests/native_document_acceptance.cjs chromium
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
       - run: python scripts/check_project_archive.py
       - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
@@ -302,6 +318,9 @@ jobs:
             .work/qet-native-cabinet-report.json
             .work/qet-native-cabinet.zip
             .work/live-readback-report.json
+            .work/native-document-*.json
+            .work/native-document-*.pdf
+            .work/native-document-*.zip
             .work/native-roundtrip.zip
             .work/native-binding-report.json
             .work/persistent-binding-report.json
