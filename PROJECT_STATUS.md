@@ -1,3 +1,11 @@
+## Named 3D source connections pass the complete workflow in both engines
+
+Clean compiled source 7ffa4e81eb89d3dbfefc09e5348d6834ac97a415 passes actual Chromium and WebKit surface endpoint authoring, readable component/port names, native movement/rotation/Z tracking, all four locales and both themes, source-wire deletion/recreation, physical mapping removal/undo and fresh native ZIP reopen with identical wire/native IDs and world coordinates. Evidence is docs/evidence/physical-wires-7ffa4e81. Pure checks also prove that moving schematic drawing symbols does not move physical endpoints. No cable routing, gauge, clearance, material or additional device simulation is inferred. Existing regressions, parent release verification, full CI and actual public checks still gate release. Broader component families and cabinet/door workflows remain unfinished.
+
+## Preparing final named-connection candidate
+
+The full expanded wire task passes in Chromium and WebKit on source0086755f, including real source-wire deletion/recreation, mesh endpoint authoring, move/rotation/Z tracking, all four locales, both themes, mapping removal/undo and fresh native ZIP reopen. The final candidate adds readable source component/terminal names and incorporates the strict admitted-catalogue layout regression. A clean native build and both-browser rerun are required for these final labels before a release PR. The PSU and terminal count-fix pipelines remain independently gated.
+
 ## Corrected catalogue layout regression passes on the packaged editor
 
 The strict layout/editing test passes against the packaged six-source candidate: four original previews, each admitted source exactly once, retained baseline IDs, left catalogue/right native properties, fixed canvas, exact5mm moves, duplication/deletion and hidden duplicate shortcuts. This supports both five-source PSU and six-source terminal banks without freezing the old eight-preview count. The corrected test is included before a fresh full CI run.
@@ -6,9 +14,29 @@ The strict layout/editing test passes against the packaged six-source candidate:
 
 CI passed the main editor, source association,32responsive menu and four-language control cases before an old layout assertion rejected the new PSU preview (9actual versus8expected). The layout check now retains all4original native previews and the4previously admitted source IDs, and requires one preview for every currently admitted source with no duplicates. Specific PSU/terminal source/geometry and native browser tasks remain mandatory, so missing new models cannot be hidden by this catalogue-count update. Local packaged layout regression is running before the corrected pipeline.
 
+## Connection list uses actual source component and port names
+
+The derived wire status section now identifies both ends using existing user/source labels, retaining the actual wireUUID in its tooltip. It lists mapped and review-needed connections without introducing another menu or property window. Centre-line tooltips use the same labels;4locale display-limit wording is cleaned up. The expanded Chromium task has exercised actual source-wire deletion/recreation; its final save/reopen phase is still running. Final clean native compile and both-engine acceptance of these label changes follow. This branch is not released.
+
+## Wire browser task now requires actual schematic deletion and rewiring
+
+The initial actual Chromium workflow passes with movement/rotation/Z, physical mapping removal/undo,4locales, two themes and fresh native ZIP reopen; its functional assertions passed even though the first copied runner had a report filename mismatch, which is corrected. The final task adds actual source-wire deletion/recreation through the SVG UI and requires the old3Dline to disappear, then the new wireUUID to retain its authored physical endpoints. This final extension has not run yet. Required native/public CI tasks now include the focused wire runner with its unchanged240second guard; overall budgets accommodate six separately bounded tasks. No feature is public from this branch.
+
+## Actual wire browser workflow written and running
+
+The new acceptance task opens a real saved native cabinet, duplicates an actual source body through the editor, associates a real second source symbol, draws a source-terminal wire, authors its second physical endpoint by an actual surface click, then checks move/rotation/Z tracking, all4locales, both themes, mapping removal/undo and fresh native ZIP reopen. The first Chromium execution is running; no successful browser admission is claimed. The focused runner retains its240second guard and actual source receipt checks.
+
 ## Container Git trust restricted to the exact checked-out workspace
 
 SDK archive installation and Raylib compilation now succeed. Git then refused the differently owned container checkout while build_web read the source revision. Browser jobs now carry one exact safe.directory entry through Git environment configuration, so all subprocesses see the same approved workspace without trusting arbitrary repositories. A preflight verifies git/make/unzip/xz/emcc and the checkout revision before native compilation. Full tests and release gates are retained.
+
+## Wire centre-line view integrated locally; actual browser checks pending
+
+The derived source-wire engine is wired into the existing3Dworkspace as one non-interactive centre-line overlay and a collapsible status section inside the existing properties panel. It uses all4locales, existing themes, real wire/terminal UUIDs, a512display limit, explicit missing/other-view/coincident states and stale-async clearing. It adds no archive fields, duplicate menus or physical cable/model claims. Pure source/transform/rejection tests pass; native rebuild and actual browser moving/rewiring/fresh-reopen tests are still required. This feature is not released.
+
+## Derived physical wire centre-line engine passes source/geometry contracts
+
+Independent fix/live-physical-wire-centrelines branch derives straight3Dcentre lines only from actual schematic connection UUIDs and explicit authored physical terminal bindings. Tests pass actual pinned source triangles, stable wire IDs, move/rotation/Z tracking, missing/other-view states, loaded-definition and forged-triangle rejection, unchanged authored data and source-graph restoration. It does not infer gauge, insulation, clearance, physical cable routing or a device model. Runtime renderer/UI integration and actual browser/fresh-native-project checks remain pending; this engine is not in the live app. PSU and terminal release fixes run independently with complete SDK build utilities.
 
 ## SDK archive formats and make declared together
 

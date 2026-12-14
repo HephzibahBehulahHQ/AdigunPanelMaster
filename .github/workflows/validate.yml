@@ -45,6 +45,7 @@ jobs:
           node tests/physical_terminals.cjs
           node tests/physical_terminals_package.cjs
           node tests/source_contact_models.cjs
+          node tests/physical_wire_centrelines.cjs
           node tests/source_contact_models_package.cjs
           node tests/native_schematic_links_package.cjs
       - name: Verify bounded source bundle and sealed native archive contracts
@@ -297,7 +298,7 @@ jobs:
 
   native-3d:
     needs: [browser-cad]
-    timeout-minutes: 25
+    timeout-minutes: 30
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -336,6 +337,7 @@ jobs:
           node tests/source_contact_acceptance.cjs ${{ matrix.engine }}
           node tests/psu_native_acceptance.cjs ${{ matrix.engine }}
           node tests/terminal_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/physical_wire_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -360,6 +362,9 @@ jobs:
             .work/terminal-native*.json
             .work/terminal-native*.png
             .work/terminal-native-project.zip
+            .work/physical-wires*.json
+            .work/physical-wire*.png
+            .work/physical-wire-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -393,7 +398,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 35
+    timeout-minutes: 40
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -430,6 +435,7 @@ jobs:
           node tests/source_contact_acceptance.cjs chromium
           node tests/psu_native_acceptance.cjs chromium
           node tests/terminal_native_acceptance.cjs chromium
+          node tests/physical_wire_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -494,6 +500,9 @@ jobs:
             .work/terminal-native*.json
             .work/terminal-native*.png
             .work/terminal-native-project.zip
+            .work/physical-wires*.json
+            .work/physical-wire*.png
+            .work/physical-wire-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
