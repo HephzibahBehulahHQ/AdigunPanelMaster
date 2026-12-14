@@ -1,3 +1,7 @@
+## Inspector motion confirmed; test coordinate-frame comparison corrected
+
+Recorded geometry shows the inspector actually moved20px left and12px down after a real pointer drag, with its requested width shrink. The remaining timeout came from comparing iframe-local panel.top with Playwright’s page-global header.y. The assertion now measures before/after top in the same native frame and retains the required minimum8px movement,16frame drift check, pane separation and draft assertions. The actual host-client-origin fix remains; no additional application change is made to address this test error. Final-source Chromium/WebKit catalogue and wire tasks are rerunning before release.
+
 ## Pointer task caught repeated host-border offset in floating bounds
 
 The new Chromium pointer task resized the inspector but then failed its real title-bar movement check. Bounds and freeze calculations used the host border-box origin for padding-box CSS coordinates, introducing a pixel of movement on repeated checks until the panel reached its limit. The calculation now uses the host client origin and dimensions and freezes both coordinates explicitly. The task retains its original resize/drag requirements and additionally checks sixteen subsequent frames for drift while preserving the native-part draft. A clean candidate and both-engine native/wire rerun remain required; no assertion or page error is filtered.
