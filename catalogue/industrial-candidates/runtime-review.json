@@ -1,0 +1,35 @@
+{
+  "format": "adigun-industrial-geometry-review-v1",
+  "state": "source-and-geometry-reviewed",
+  "scope": "Mechanical bodies only; actual native browser/source-export acceptance is required before publication. No terminal/electrical/manufacturer-fit claim.",
+  "models": [
+    {
+      "folder": "ccm300",
+      "source_id": "CCM300-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_7d1d69a04432bc476a2575ff8e974fff0e8fbade",
+      "candidate_sha256": "60a0483fa9cbf86a2b2603d6bc310bd3cc741c8ee8fcbb0daa414a7f95212492",
+      "native_sha256": "9cccabfd5bd7f74d4cc1f972cf4bc37150b3d4f378b673ab2af1f29d865b6e41",
+      "mesh_sha256": "f5217be9f4e8ac53b1f0520f544f59bc878a20480f3e197830da627c6296b650",
+      "packed_mesh_sha256": "7fda65d104abd39a7b4014cd1963aa820c992f39b31829ed88d28bb379a276f7",
+      "source_bundle_sha256": "d6857197b8550468ae2543c964b4296e69d0bf1ebe0f0527f798e7c608f70855",
+      "notice_sha256": "43ab9442e0b91762187da9e41bd1189e9fa28b37e36e386017623384df7b70b6",
+      "source_manifest_sha256": "6cb719e7ea2091a596f0f84692f0ed4daf733d5da5701d2702324f3901648ef4",
+      "category": "transformer",
+      "label": "CCM300 transformer body"
+    },
+    {
+      "folder": "pzem021",
+      "source_id": "Peacefair-PZEM-021-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_e9b62b32951d02fe09a0c64870d226d86d077756",
+      "candidate_sha256": "5e52ead38945a743a9e99b91c1d9dc69532908dbd8a69771c552f76c30e38211",
+      "native_sha256": "ad7d2d2f9bf1574bf4b9bda61cd3fc1b3d0b5212c342fe0f1ac4eb937cff62c9",
+      "mesh_sha256": "3535f79d708e46fec96df749841bb529c6744f2dafa902ffd28dffb54a2c90b7",
+      "packed_mesh_sha256": "b4edc0ceef399c4f6a21b08178cbe5ed3f7e7ebc0902b87fa368d355dc272813",
+      "source_bundle_sha256": "15bae3655f16afc015fd9bd98cbaef1bfc23765d414154a9a1471e4f694249b4",
+      "notice_sha256": "fcf994db4a52673677594b951330b520b06c639d4bb08b1f4aa92ede9c2e9db6",
+      "source_manifest_sha256": "fa007ef13549335c00fd741cc745bdb4e82c2aff3744fb2f34632ff66c0ba673",
+      "category": "meter",
+      "label": "PZEM-021 meter body"
+    }
+  ]
+}
