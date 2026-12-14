@@ -1,3 +1,7 @@
+## First combined browser task caught3D menu capture ordering
+
+The initial Chromium test reached actual3D but correctly rejected the paired layout because the document-level View command capture closed the left catalogue before the3D entry handler could preserve it. The capture now requests the same strictly wide-screen preservation as the entry. No assertion is waived and no combined workflow pass is claimed yet; a clean build and rerun follow.
+
 ## Three-column3D composition reserves inspector width
 
 The candidate now reserves the actual right inspector width as well as the left catalogue, so the central renderer and physical wire/terminal overlays share the same unobscured canvas dimensions. The wide-mode inspector remains resizable, with room retained for the canvas. The focused real-browser task checks pane bounds, live native placement and movement, right selection/drafts, explicit unavailable geometry, languages/themes, short/narrow closure and fresh saved-project/source identities. This combined candidate still needs a clean native build and both-engine execution before release.

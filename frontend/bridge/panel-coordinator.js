@@ -44,7 +44,7 @@ function activate(name=null,options={}){
 document.addEventListener('click',event=>{
  const button=event.target instanceof Element?event.target.closest('button'):null;
  if(!button||button.disabled)return;
- if(commands.has(button.id))activate(commands.get(button.id),{keepLiveAssembly:componentCommands.has(button.id)});
+ if(commands.has(button.id))activate(commands.get(button.id),{keepLiveAssembly:componentCommands.has(button.id),keepComponentLibrary:button.id==='native-view-three'&&wide3D()});
  else if(nativeEdits.has(button.id)&&document.body.classList.contains('qet-active'))activate(null);
  else if(nativeCommands.has(button.id))activate(null,{keepComponentLibrary:button.id==='properties'});
 },true);
