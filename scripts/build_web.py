@@ -179,7 +179,7 @@ for source_name, target_name in [('selection-inspector.js','selection-inspector.
 for name in ['qet-schematic.js','qet-workspace.js','qet-workspace.css','qet-project.js','native-schematic-links.js','native-schematic-link-workspace.js']:
     (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 (OUT/'qet-symbol-bank.json').write_bytes((schematic_assets/'qet-symbol-bank.json').read_bytes())
-for name in ['model-sources.js','model-source-workspace.js','detailed-models.js','detailed-models-renderer.js','native-inventory.js','live-assembly.js','assembly-storage.js','authored-plate.js','plate-storage.js','physical-terminals.js','physical-terminal-workspace.js','surface-hit.js','live-assembly-renderer.js','live-assembly-panel.js','live-assembly-entry.js','live-assembly.css','floating-editor.js']:
+for name in ['model-sources.js','model-source-workspace.js','detailed-models.js','detailed-models-renderer.js','native-inventory.js','live-assembly.js','assembly-storage.js','authored-plate.js','plate-storage.js','source-contact-models.js','physical-terminals.js','physical-terminal-workspace.js','surface-hit.js','live-assembly-renderer.js','live-assembly-panel.js','live-assembly-entry.js','live-assembly.css','floating-editor.js']:
     (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 for name,target in [('earcut.js','earcut.js'),('LICENSE','earcut-LICENSE.txt'),('PROVENANCE.json','earcut-PROVENANCE.json')]:
     (OUT/target).write_bytes((ROOT/'frontend/bridge/vendor/earcut'/name).read_bytes())
