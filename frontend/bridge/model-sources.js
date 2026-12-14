@@ -16,6 +16,17 @@ function decode(text){if(typeof text!=='string'||text.length>Math.ceil(MAX_BYTES
 function filename(value){if(typeof value!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,90}[.]zip$/.test(value))throw Error('Unsafe model source download filename');return value;}
 function context(value){if(!value||!(value.models instanceof Map)||!(value.definitions instanceof Map)||!(value.required instanceof Set)||value.required.size>MAX_MODELS)throw Error('Missing trusted model source context');for(const id of value.required)if(!ID.test(id)||!value.models.has(id)||!(value.definitions.get(id) instanceof Uint8Array))throw Error('Unknown required model source');return value;}
 function descriptor(row){fields(row,['catalog_id','native_sha256','source_identity','license','notice_sha256','bundle_sha256']);if(!ID.test(row.catalog_id)||!HASH.test(row.native_sha256)||!HASH.test(row.notice_sha256)||!HASH.test(row.bundle_sha256)||row.license!=='GPL-3.0-or-later')throw Error('Unsupported model source descriptor');metadata(row.source_identity);}
+function contextForFiles(files,approved){
+ if(!(files instanceof Map)||!(approved instanceof Map))throw Error('Missing approved model source bank');
+ const definitions=new Map(),required=new Set();
+ for(const [name,bytes] of files){if(!name.endsWith('.mwc'))continue;if(!(bytes instanceof Uint8Array)||bytes.length>16*1024*1024)throw Error('Invalid native source file bytes');const native=JSON.parse(decoder.decode(bytes)),source=native.adigun_detailed_source;
+  if(source?.license!=='GPL-3.0-or-later'&&source?.corresponding_source_bundle?.requires_project_export_companion!==true&&!approved.has(native.id))continue;
+  const expected=approved.get(native.id);if(!expected)throw Error('Native model source is not in the approved bank');descriptor(expected);
+  if(name!==native.id+'.mwc'||required.has(native.id)||canonical(source)!==canonical(expected.source_identity.source))throw Error('Native model source declaration differs from approved source');
+  definitions.set(native.id,bytes);required.add(native.id);
+ }
+ return context({models:approved,definitions,required});
+}
 async function validate(input,trusted){
  const ctx=context(trusted);let document;
  if(input instanceof Uint8Array){if(input.length>MAX_JSON)throw Error('Model source companion exceeds 2 MiB');document=JSON.parse(decoder.decode(input));}
@@ -36,5 +47,5 @@ async function build(trusted,sourceBundles){
  for(const id of [...ctx.required].sort()){const row=ctx.models.get(id);descriptor(row);models.push(row);if(seen.has(row.bundle_sha256))continue;const bytes=sourceBundles.get(row.bundle_sha256),source=row.source_identity?.source?.corresponding_source_bundle;if(!(bytes instanceof Uint8Array)||!source)throw Error('Required source bundle unavailable');total+=bytes.length;if(!bytes.length||total>MAX_BYTES)throw Error('Model source bundle quota exceeded');bundles.push({sha256:row.bundle_sha256,file:filename(source.file),byte_length:bytes.length,base64:base64(bytes)});seen.add(row.bundle_sha256);}
  const bytes=encoder.encode(JSON.stringify({format:FORMAT,version:1,models,bundles}));await validate(bytes,ctx);return bytes;
 }
-const api={FILE,FORMAT,MAX_JSON,MAX_BYTES,MAX_MODELS,MAX_BUNDLES,validate,build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
+const api={FILE,FORMAT,MAX_JSON,MAX_BYTES,MAX_MODELS,MAX_BUNDLES,contextForFiles,validate,build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
 })(globalThis);
