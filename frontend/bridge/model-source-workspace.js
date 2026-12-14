@@ -19,8 +19,8 @@ function create({exists,readFile,fetchBundle,download}){
    if(value.license.id!=='GPL-3.0-or-later'||await S.sha256(encoder.encode(value.license.text))!==value.license.sha256)throw Error('Compiled licence bytes differ');
    const models=new Map(),rows=new Map(),definitions=new Map(),shared=new Map();
    for(const row of value.models){
-    exact(row,['descriptor','source_file','source_bytes','notice_file','notice_text']);const d=row.descriptor;
-    if(!d||!/^APM_DETAIL_[0-9a-f]{40}$/.test(d.catalog_id)||models.has(d.catalog_id)||zipName(row.source_file)!==d.source_identity?.source?.corresponding_source_bundle?.file||!Number.isSafeInteger(row.source_bytes)||row.source_bytes<1||row.source_bytes>S.MAX_BYTES||typeof row.notice_file!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,90}[.]txt$/.test(row.notice_file))throw Error('Invalid compiled source binding');
+    exact(row,['descriptor','mesh_sha256','source_file','source_bytes','notice_file','notice_text']);const d=row.descriptor;
+    if(typeof row.mesh_sha256!=='string'||!/^[0-9a-f]{64}$/.test(row.mesh_sha256)||!d||!/^APM_DETAIL_[0-9a-f]{40}$/.test(d.catalog_id)||models.has(d.catalog_id)||zipName(row.source_file)!==d.source_identity?.source?.corresponding_source_bundle?.file||!Number.isSafeInteger(row.source_bytes)||row.source_bytes<1||row.source_bytes>S.MAX_BYTES||typeof row.notice_file!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,90}[.]txt$/.test(row.notice_file))throw Error('Invalid compiled source binding');
     text(row.notice_text,8192);if(await S.sha256(encoder.encode(row.notice_text))!==d.notice_sha256)throw Error('Compiled modification notice differs');
     const previous=shared.get(d.bundle_sha256);if(previous&&(previous.source_file!==row.source_file||previous.source_bytes!==row.source_bytes))throw Error('Shared source bundle declarations differ');shared.set(d.bundle_sha256,row);
     definitions.set(d.catalog_id,readFile(BASE+d.catalog_id+'.mwc'));models.set(d.catalog_id,d);rows.set(d.catalog_id,row);
@@ -51,7 +51,7 @@ function create({exists,readFile,fetchBundle,download}){
  }
  async function downloadSource(id){const row=(await approved()).rows.get(id);if(!row)throw Error('Model source unavailable');download(row.source_file,await bundle(row),'application/zip');}
  async function downloadNotice(id){const b=await approved(),row=b.rows.get(id);if(!row)throw Error('Model notice unavailable');download(row.notice_file.replace(/[.]txt$/,'-and-GPL.txt'),encoder.encode(row.notice_text+'\n\n'+b.license.text),'text/plain;charset=utf-8');}
- return {approvedModels:async()=>new Map([...((await approved()).models)].map(([id,d])=>[id,JSON.parse(JSON.stringify(d))])),exportBytes,restore,downloadSource,downloadNotice};
+ return {approvedMeshHashes:async()=>new Map([...((await approved()).rows)].map(([id,row])=>[id,row.mesh_sha256])),approvedModels:async()=>new Map([...((await approved()).models)].map(([id,d])=>[id,JSON.parse(JSON.stringify(d))])),exportBytes,restore,downloadSource,downloadNotice};
 }
 async function fetchBundle(file,limit){
  if(!root.Module?.cadReady)throw Error('Native CAD unavailable');

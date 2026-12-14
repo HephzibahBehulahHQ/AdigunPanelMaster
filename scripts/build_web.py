@@ -19,6 +19,8 @@ qet_assets=ROOT/'.work/qet-cabinet-native'
 subprocess.run([sys.executable,str(ROOT/'scripts/compile_qet_cabinet_profiles.py'),str(qet_assets)],cwd=ROOT,check=True)
 from stage_detailed_models import stage_detailed_models
 detailed_assets=stage_detailed_models(OUT, ROOT/'.work/detailed-native')
+from stage_industrial_models import stage_industrial_models
+stage_industrial_models(OUT,detailed_assets)
 schematic_assets=ROOT/'.work/qet-symbols'
 subprocess.run([sys.executable,str(ROOT/'scripts/build_qet_symbols.py'),'--output-dir',str(schematic_assets)],cwd=ROOT,check=True)
 subprocess.run([sys.executable, 'build.py', 'statics'], cwd=VENDOR, check=True)
@@ -166,7 +168,7 @@ for source_name, target_name in [('selection-inspector.js','selection-inspector.
 for name in ['qet-schematic.js','qet-workspace.js','qet-workspace.css','qet-project.js']:
     (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 (OUT/'qet-symbol-bank.json').write_bytes((schematic_assets/'qet-symbol-bank.json').read_bytes())
-for name in ['detailed-models.js','detailed-models-renderer.js','native-inventory.js','live-assembly.js','assembly-storage.js','authored-plate.js','plate-storage.js','live-assembly-renderer.js','live-assembly-panel.js','live-assembly-entry.js','live-assembly.css','floating-editor.js']:
+for name in ['model-sources.js','model-source-workspace.js','detailed-models.js','detailed-models-renderer.js','native-inventory.js','live-assembly.js','assembly-storage.js','authored-plate.js','plate-storage.js','live-assembly-renderer.js','live-assembly-panel.js','live-assembly-entry.js','live-assembly.css','floating-editor.js']:
     (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 for name,target in [('earcut.js','earcut.js'),('LICENSE','earcut-LICENSE.txt'),('PROVENANCE.json','earcut-PROVENANCE.json')]:
     (OUT/target).write_bytes((ROOT/'frontend/bridge/vendor/earcut'/name).read_bytes())

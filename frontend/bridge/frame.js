@@ -35,6 +35,7 @@ action('save-project',async()=>{
  const registry=JSON.parse(call('pm_instance_ids','string'));
  const authoredPlates=AdigunPlateStorage.exportBytes();if(authoredPlates)files.set(AdigunPlateStorage.FILE,authoredPlates);
  const assemblySettings=AdigunAssemblyStorage.exportBytes(registry);if(assemblySettings)files.set(AdigunAssemblyStorage.FILE,assemblySettings);
+ const modelSources=await globalThis.AdigunModelSourceWorkspace?.exportBytes(files);if(modelSources)files.set(AdigunNativePackage.MODEL_SOURCE_FILE,modelSources);
  const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
  download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':'')+(design?' + electrical design':''));
 });
@@ -56,6 +57,7 @@ $('open-file').addEventListener('change',async()=>{
    finally{if(Module.FS.analyzePath(path).exists)Module.FS.unlink(path);}
    if(!restored)throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
   }
+  await globalThis.AdigunModelSourceWorkspace?.restore(validated.modelSources);
   AdigunPlateStorage.restoreBytes(validated.files.get(AdigunPlateStorage.FILE)||null);
   AdigunAssemblyStorage.restoreBytes(validated.files.get(AdigunAssemblyStorage.FILE)||null,validated.identities);
   await globalThis.AdigunSchematicWorkspace?.restoreDocument(validated.schematic);
