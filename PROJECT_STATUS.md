@@ -1,3 +1,7 @@
+## SDK archive formats and make declared together
+
+The resumed image job installed unzip successfully, then exposed its missing xz decoder while unpacking the SDK Node archive. The bounded setup now declares git, make, unzip and xz-utils together and verifies their executables before setup-emsdk. No application or model changes are involved; full actual browser gates remain mandatory.
+
 ## Resumed: missing image utility identified before native SDK setup
 
 Development and authorised gated releases resume after the owner pause. PR69fcdccc03 and PR70fa321ce2 image jobs failed before editor acceptance because setup-emsdk could not find unzip. The image now installs only that build archive utility in a bounded3minute step before SDK setup. Full source/native/browser gates remain required; no runtime behaviour or component identity changes. The live contact release38f22275 has a complete independent live verification receipt. PSU and terminal releases remain unmerged pending fresh CI.
