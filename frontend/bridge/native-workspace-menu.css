@@ -42,3 +42,5 @@ html[data-theme=light] #propertyPanel,html[data-theme=light] #showProperties{bac
 
 body.start-empty #showProperties{display:none}
 @media(max-height:420px){#propertyPanel{min-height:80px}body.inspector-open #native-icon-row,body.inspector-open .native-dock{visibility:hidden}}
+
+@media(max-height:300px) and (min-width:500px){body:not(.start-empty) .native-quick-toolbar{max-width:calc(100% - var(--native-dock-width,200px) - 36px)}}
