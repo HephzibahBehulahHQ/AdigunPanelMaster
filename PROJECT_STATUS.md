@@ -1,3 +1,15 @@
+## Preparing final named-connection candidate
+
+The full expanded wire task passes in Chromium and WebKit on source0086755f, including real source-wire deletion/recreation, mesh endpoint authoring, move/rotation/Z tracking, all four locales, both themes, mapping removal/undo and fresh native ZIP reopen. The final candidate adds readable source component/terminal names and incorporates the strict admitted-catalogue layout regression. A clean native build and both-browser rerun are required for these final labels before a release PR. The PSU and terminal count-fix pipelines remain independently gated.
+
+## Corrected catalogue layout regression passes on the packaged editor
+
+The strict layout/editing test passes against the packaged six-source candidate: four original previews, each admitted source exactly once, retained baseline IDs, left catalogue/right native properties, fixed canvas, exact5mm moves, duplication/deletion and hidden duplicate shortcuts. This supports both five-source PSU and six-source terminal banks without freezing the old eight-preview count. The corrected test is included before a fresh full CI run.
+
+## Catalogue layout check now follows the admitted source set
+
+CI passed the main editor, source association,32responsive menu and four-language control cases before an old layout assertion rejected the new PSU preview (9actual versus8expected). The layout check now retains all4original native previews and the4previously admitted source IDs, and requires one preview for every currently admitted source with no duplicates. Specific PSU/terminal source/geometry and native browser tasks remain mandatory, so missing new models cannot be hidden by this catalogue-count update. Local packaged layout regression is running before the corrected pipeline.
+
 ## Connection list uses actual source component and port names
 
 The derived wire status section now identifies both ends using existing user/source labels, retaining the actual wireUUID in its tooltip. It lists mapped and review-needed connections without introducing another menu or property window. Centre-line tooltips use the same labels;4locale display-limit wording is cleaned up. The expanded Chromium task has exercised actual source-wire deletion/recreation; its final save/reopen phase is still running. Final clean native compile and both-engine acceptance of these label changes follow. This branch is not released.
