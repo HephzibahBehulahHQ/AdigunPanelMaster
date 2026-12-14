@@ -1,6 +1,6 @@
 # Cabinet and schematic identity associations
 
-Development contract only. This codec is not yet loaded by the Studio or accepted in project ZIPs.
+Development contract only. The development ZIP validator accepts the optional companion after validating the sealed native identities and verified source schematic. The codec is not yet loaded by the Studio; saving, restoring and editing associations through the UI remain unfinished. This branch is not released.
 
 An owner-authored association identifies one placed native component by its UUID and exact catalogue identity, and one source schematic symbol by its UUID and exact verified definition identity. A contactor or relay may have multiple associated symbols; each symbol can belong to only one physical instance. Catalogue IDs and display names never auto-match or transfer an association to another component.
 

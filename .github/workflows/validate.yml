@@ -38,6 +38,10 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python scripts/build_qet_symbols.py
       - run: node tests/qet_schematic.cjs && node tests/qet_project_package.cjs
+      - name: Verify explicit native and schematic identity associations
+        run: |
+          node tests/native_schematic_links.cjs
+          node tests/native_schematic_links_package.cjs
       - name: Verify bounded source bundle and sealed native archive contracts
         run: |
           node tests/model_sources.cjs
