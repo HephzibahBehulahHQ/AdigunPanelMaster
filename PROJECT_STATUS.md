@@ -1,3 +1,7 @@
+## Terminal archive guards pass; initial browser visibility defect corrected
+
+Real-source terminal ZIP contract tests pass: exact native/source/schematic association roundtrip, missing-context rejection, changed native MWC refusal even when resealed, modified companion hash rejection and legacy compatibility. The first actual pointer browser task correctly found a hidden terminal section because its refresh key omitted the newly loaded assembly part. The key now includes that actual part, pending browser rerun. Detail edits/moves preserve additional declared bindings, and marker picking has a bounded triangle budget. None of this terminal UI is public yet.
+
 ## First compiled next-stage regression passes; terminal browser task added
 
 The eed0868f compiled source-bank/surface-picker candidate passes actual native3D Chromium acceptance, including source mesh picking, native drag, editable rotations/Z, source preservation and same-UUID save/fresh reopen. Both Chromium and WebKit pass source workspace/legacySVG/label-layout tests with the new breaker symbol. A full pointer terminal-authoring, detail editing, remove/undo, rotation-stable identity and ZIP fresh-reopen browser task is now written but not yet passed. The latest terminal workspace change requires a clean rebuild; the package integrity guard correctly refused a manual module-copy candidate, and that candidate was not published.
