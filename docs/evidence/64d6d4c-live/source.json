@@ -1,0 +1,15 @@
+{
+  "verified_at_utc": "2026-12-14T12:00:57.761867+00:00",
+  "source_commit": "64d6d4c00d107f9afebfd19b466f9e8753158269",
+  "publisher_commit": "d5f1df73a4184e87199a90de28adc30807fee550",
+  "public_files_verified": 94,
+  "public_webkit_cold_start_3d_and_native_interaction": "passed with normal TLS",
+  "chromium_cold_start_3d": "passed against exact published package served locally over HTTP",
+  "harness_source_commit": "a4e392fe6d62e684ed04b53144a9e99e6efdc6b5",
+  "production_workflow": 49276313834,
+  "production_workflow_conclusion": "failure: old focused3D readiness test reached blank iframe; broad public browser passed",
+  "test_only_fix_pr": 64,
+  "test_only_fix_workflow": 49280765674,
+  "test_only_fix_status": "in progress",
+  "scope": "Two reviewed physical source meshes plus explicit authored plate, same native UUID placement/edit/pick/parent/duplicate/delete and strict save/reopen; no complete product/catalogue or electrical simulation claim"
+}

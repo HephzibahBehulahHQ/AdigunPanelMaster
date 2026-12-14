@@ -1,0 +1,34 @@
+{
+  "scope": "Actual native fresh project, explicit authored boundary/thickness, actual placed source parts, same UUID XY/rotation edit and real triangle pixels, native camera preservation, strict plate/Z/native ZIP fresh reopen",
+  "plate": {
+    "hash": 1818908650,
+    "coloured": 71786
+  },
+  "initial": {
+    "hash": 1055678878,
+    "coloured": 68790
+  },
+  "ids": {
+    "version": 1,
+    "instances": [
+      {
+        "uuid": "04de8b5b-0021-4ea8-bbe5-4b19e32b3d8e",
+        "tree_index": 0,
+        "surface_name": "EZ9F16110",
+        "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d"
+      },
+      {
+        "uuid": "2603a887-ae45-46ef-8f19-fb21f6641a32",
+        "tree_index": 0,
+        "surface_name": "DIN-rail",
+        "catalog_id": "APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232"
+      }
+    ]
+  },
+  "passed": true,
+  "engine": "webkit",
+  "base": "https://adigunpanelmaster.hephzibahbehulah.com/?v=64d6d4c00d107f9afebfd19b466f9e8753158269",
+  "source_commit": "64d6d4c00d107f9afebfd19b466f9e8753158269",
+  "normal_tls": true,
+  "elapsed_ms": 62284
+}
