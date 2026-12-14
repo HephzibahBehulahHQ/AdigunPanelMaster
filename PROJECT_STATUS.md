@@ -1,3 +1,11 @@
+## Reproduction check rejected stale superseded relay outputs
+
+After the licence-notice/source-bundle update changed the intrinsic relay identity, the standalone all-files check correctly failed because the output directory still contained the previous identity’s two generated display/native files. Only those two superseded candidate outputs have been removed. The strict exact-file-set assertion is retained and the six-check suite is rerunning. No published file or user project is affected.
+
+## Relay staged for native browser acceptance; not published
+
+The independently reviewed relay front and mesh are now appended to the source bank without replacing prior parts, with strict pinned identity and authored-depth persistence. Industrial source staging and export/offline-source/forgery-rejection checks pass for six GPL source bodies/eight detailed bodies overall. Complete original KiCad licence bytes remain in its source bundle; distribution uses the same full GPL3 text as the existing bank, with both copies retained. Identity changed with the notice/bundle update toAPM_DETAIL_a789a4b718c41e43648f0bf7283c550c2275016c. Native build, actual placement/edit/3D/source-carry/fresh-reopen tasks and final-identity renderer checks remain required before runtime publication. No relay release is claimed.
+
 ## Actual relay renderer passes Chromium and WebKit; native admission remains pending
 
 Six source/geometry/reproduction checks pass. The existing renderer draws the actual468vertices/912triangles in three distinct views in Chromium and WebKit, with zero reported graphics/page errors. The underside image confirms source housing and projecting pins; uniform renderer shading is not a manufacturer texture or logo. Reports and one image are preserved in docs/evidence/pcb-relay-mechanical-b3116076. CI’s two native-browser jobs now require the isolated relay renderer task as well. This remains a mechanical candidate, not an admitted native editor part; actual placement/edit/identity/save-reopen proof is still required before its release.

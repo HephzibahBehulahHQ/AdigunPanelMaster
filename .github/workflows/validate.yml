@@ -343,6 +343,7 @@ jobs:
           node tests/led_renderer.cjs ${{ matrix.engine }}
           node tests/pcb_relay_renderer.cjs ${{ matrix.engine }}
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/pcb_relay_native_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -374,6 +375,9 @@ jobs:
             .work/led-native*.json
             .work/led-native*.png
             .work/led-native-project.zip
+            .work/pcb-relay-native*.json
+            .work/pcb-relay-native*.png
+            .work/pcb-relay-native-project.zip
             .work/led-renderer/
             .work/live-catalogue*.json
             .work/live-catalogue*.png
@@ -450,6 +454,7 @@ jobs:
           node tests/terminal_native_acceptance.cjs chromium
           node tests/physical_wire_acceptance.cjs chromium
           node tests/led_native_acceptance.cjs chromium
+          node tests/pcb_relay_native_acceptance.cjs chromium
           node tests/live_catalogue_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -521,6 +526,9 @@ jobs:
             .work/led-native*.json
             .work/led-native*.png
             .work/led-native-project.zip
+            .work/pcb-relay-native*.json
+            .work/pcb-relay-native*.png
+            .work/pcb-relay-native-project.zip
             .work/led-renderer/
             .work/live-catalogue*.json
             .work/live-catalogue*.png
