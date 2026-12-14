@@ -46,3 +46,5 @@ body.start-empty #showProperties{display:none}
 @media(max-height:300px) and (min-width:500px){body:not(.start-empty) .native-quick-toolbar{max-width:calc(100% - var(--native-dock-width,200px) - 36px)}}
 
 @media(max-height:300px) and (min-width:500px){#showProperties{top:136px}}
+
+#propertyFields .property-grid label:nth-child(4){grid-column:1/-1}
