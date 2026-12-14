@@ -1,3 +1,7 @@
+## WebKit layout notification feedback caught without filtering errors
+
+The complete live catalogue task passes in Chromium. WebKit performs the native placement/edit/unsupported-selection/responsive/fresh-reopen steps but correctly fails its zero-error assertion on two resize-observer notification loops. Toolbar/inspector layout writes are now scheduled outside the observer delivery phase with value guards, hidden-panel protection and observer cleanup. The actual wire task also checks projected wire endpoints and SVG/canvas widths while the real left catalogue is open, preserving physical wire coordinates. A clean compiled source and rerun of both native catalogue and wire tasks are required; no release pass is claimed yet.
+
 ## Public engineering workflow failure traced to detached loading indicator
 
 The published PSU source passed native/CAD gates but its public verification stopped at the Project keyboard check. Five independent live probes showed that the old hidden-status wait can succeed while the iframe has no native canvas and Module.cadReady is false. The complete actual public engineering fault/correction/rerun/BOM/save-reopen task passes after the existing native-ready helper, retaining every functional assertion. One retry of the sole failed CI verification job is running; following releases remain held. This candidate replaces that unsafe wait with the established canvas/runtime/paint readiness gate. No functional check is removed or declared passed from the failed run.
