@@ -39,6 +39,15 @@ module.exports = async ({context, base, errors = []}) => {
       await frame.locator('#qet-link-apply').click();
       assert.equal((await snapshot()).associations.links.length, n + 1);
     }
+    for (const theme of ['light', 'dark']) {
+      await page.locator('#theme').click();await page.locator(`#themes [data-value="${theme}"]`).click();
+      await page.waitForFunction(value => document.querySelector('#cad').contentDocument.querySelector('#qet-workspace').dataset.theme === value, theme);
+      const styles = await frame.locator('body').evaluate(() => ['qet-prop-label', 'qet-link-native', 'qet-link-reason'].map(id => {
+        const s = getComputedStyle(document.getElementById(id));return [s.backgroundColor, s.color, s.fontFamily, s.fontSize, s.borderTopColor];
+      }));
+      assert.deepEqual(styles[1], styles[0], 'The association selector uses the existing themed field style');
+      assert.deepEqual(styles[2], styles[0], 'The project reference uses the existing themed field style');
+    }
     const drawn = await snapshot();
     const bank = await frame.locator('body').evaluate(() => AdigunSchematicWorkspace.sourceBank());
     const source = bank.definitions.find(d => d.id === drawn.schematic.instances[0].definition_id);
