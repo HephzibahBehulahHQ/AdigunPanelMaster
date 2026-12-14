@@ -72,6 +72,17 @@ for filename, expected in [('loader.c', 2), ('sidepanel.c', 3)]:
         raise SystemExit('Upstream resource adapter anchor changed: '+filename)
     derived = ROOT/'.work'/('web_'+filename)
     code=code.replace(resource_prefix, '"/panelmaster/data/%s",')
+    if filename=='loader.c':
+        # Fixed components already support arbitrary rotation in the editor.
+        # Preserve that angle on reopen; extensible mounting geometry retains
+        # upstream's quarter-turn restriction. Never modify vendored sources.
+        angle_guard = 'if (!(rotation->valuedouble == 0.0 || rotation->valuedouble == 90.0 || rotation->valuedouble == 180.0 || rotation->valuedouble == 270.0)) {'
+        if code.count(angle_guard) != 1:
+            raise SystemExit('Upstream assembly rotation guard changed')
+        code = '#include <math.h>\n' + code.replace(angle_guard,
+            'if (!isfinite(rotation->valuedouble) || fabs(rotation->valuedouble) > 360000.0 || '
+            '(type->valueint == SURFACE_EXTENSIBLE && !(rotation->valuedouble == 0.0 || '
+            'rotation->valuedouble == 90.0 || rotation->valuedouble == 180.0 || rotation->valuedouble == 270.0))) {')
     if filename=='sidepanel.c':
         code+='\nvoid AdigunSidePanelTab(int tab){if(tab>=0 && tab<3)activeTab=tab;}\n'
     derived.write_text(code)
