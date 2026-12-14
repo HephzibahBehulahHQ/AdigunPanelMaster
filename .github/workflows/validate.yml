@@ -341,6 +341,7 @@ jobs:
           node tests/terminal_native_acceptance.cjs ${{ matrix.engine }}
           node tests/physical_wire_acceptance.cjs ${{ matrix.engine }}
           node tests/led_renderer.cjs ${{ matrix.engine }}
+          node tests/pcb_relay_renderer.cjs ${{ matrix.engine }}
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
