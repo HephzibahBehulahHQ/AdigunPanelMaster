@@ -1,3 +1,7 @@
+## Owner correction in progress — 14 December 2026
+
+The owner rejected the rigid native inspector and difficult dragging. The replacement is an independent MultiEditor-style editable properties form bound to the same native Surface/UUID: name, X/Y and rotation, collapse/reopen, header drag and resize, with source dimensions preserved and the original constraint editor available separately. Local compiled Chromium confirms actual property changes and panel movement. Its first pointer test reproduced the reported component-drag failure: focus changes can consume the native press edge. A Workspace-scoped held-button edge correction is now compiling for genuine pointer verification. No merge/deployment or electrical-connectivity claim for this candidate. Nominal-profile expansion work is preserved separately and paused.
+
 ## Current release checkpoint — 13 December 2026
 
 Workspace layout source 033d673a5703ee76af549dfcb85da18a69d1f29c is merged and publicly verified: left catalogue, right native Properties, bottom project dock and deduplicated edit shortcuts. Production run 49165646632 passed, including live verification.

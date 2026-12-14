@@ -2,6 +2,8 @@
 #include <emscripten/emscripten.h>
 #include <math.h>
 #include <stdlib.h>
+#include <string.h>
+#include "surfaces.h"
 #include "origami.h"
 #include "main.h"
 #include "workspace.h"
@@ -157,4 +159,24 @@ EMSCRIPTEN_KEEPALIVE int pm_fit_key(void){
     OG_Viewport *root=OG_GetViewportByName("Workspace");
     if(OG.modalViewport || (OG.viewports.tail!=main && OG.viewports.tail!=root))return 0;
     return pm_fit_view();
+}
+
+/* Browser properties form binds to the same selected native Surface. */
+extern const char *pm_uuid_for_surface(Surface *surface);
+EMSCRIPTEN_KEEPALIVE const char *pm_edit_selection(void){
+ static char *out=NULL;free(out);out=NULL;
+ Surface *s=activeTree?activeTree->surfaceSelection[0]:NULL;
+ if(!s||s==&activeTree->baseSurface)return "null";
+ cJSON *j=cJSON_CreateObject();cJSON_AddStringToObject(j,"uuid",pm_uuid_for_surface(s));
+ cJSON_AddStringToObject(j,"name",s->name);cJSON_AddStringToObject(j,"id",s->id);
+ cJSON_AddNumberToObject(j,"x",s->globalPos.x);cJSON_AddNumberToObject(j,"y",s->globalPos.y);
+ cJSON_AddNumberToObject(j,"rotation",s->globalRotation);cJSON_AddNumberToObject(j,"width",s->size.x);cJSON_AddNumberToObject(j,"height",s->size.y);
+ out=cJSON_PrintUnformatted(j);cJSON_Delete(j);return out;
+}
+EMSCRIPTEN_KEEPALIVE int pm_edit_properties(const char *uuid,const char *name,double x,double y,double rotation){
+ Surface *s=activeTree?activeTree->surfaceSelection[0]:NULL;
+ if(!s||s==&activeTree->baseSurface||!uuid||strcmp(uuid,pm_uuid_for_surface(s))||!name||!name[0]||strlen(name)>128||!isfinite(x)||!isfinite(y)||!isfinite(rotation)||fabs(x)>1e6||fabs(y)>1e6||fabs(rotation)>360000)return 0;
+ /* Validate the name before changing geometry. Constraints still run in Solver. */
+ if(strcmp(name,s->name)&&SetSurfaceName(s,(char*)name)!=0)return 0;
+ SetSurfaceGlobalPos(s,(Vector2){x,y});SetSurfaceGlobalRotation(s,rotation);Solver();return 1;
 }

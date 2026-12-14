@@ -80,6 +80,24 @@ for filename in ['workspace.c','treeview.c']:
         code=code.replace('#define DEFAULT_ZOOM 0.48f','#define DEFAULT_ZOOM 1.0f')
         code=code.replace('    DrawViewportGrid(v, inspectorSettings.gridSpacing, GRID_C, !inspectorSettings.enableGrid);','    pm_draw_grid(v);')
         code=code.replace('#define DEFAULT_ZOOM 1.0f','#define DEFAULT_ZOOM 1.0f\nextern void pm_draw_grid(OG_Viewport*);')
+        # A focus switch can consume the one-frame native mouse press. Detect
+        # the held-button edge after the Workspace owns input, not before.
+        pointer_helpers = """
+static bool pm_workspace_down,pm_workspace_pressed,pm_workspace_released;
+static void pm_workspace_pointer(OG_Viewport *v){
+ bool down=OG_IsMouseButtonDown(v,MOUSE_LEFT_BUTTON);
+ pm_workspace_pressed=down&&!pm_workspace_down;
+ pm_workspace_released=!IsMouseButtonDown(MOUSE_LEFT_BUTTON)&&pm_workspace_down;
+ if(down)pm_workspace_down=true;
+ else if(!IsMouseButtonDown(MOUSE_LEFT_BUTTON))pm_workspace_down=false;
+}
+"""
+        code=code.replace('static void IdleState(OG_Viewport *v){',pointer_helpers+'\nstatic void IdleState(OG_Viewport *v){')
+        code=code.replace('    switch (currentState){','    pm_workspace_pointer(v);\n    switch (currentState){')
+        code=code.replace('OG_IsMouseButtonPressed(v, MOUSE_LEFT_BUTTON)','(OG_IsMouseButtonPressed(v, MOUSE_LEFT_BUTTON)||pm_workspace_pressed)')
+        code=code.replace('OG_IsMouseButtonReleased(v, MOUSE_LEFT_BUTTON)','(OG_IsMouseButtonReleased(v, MOUSE_LEFT_BUTTON)||pm_workspace_released)')
+        code=code.replace('OG_IsKeyDown(v, KEY_LEFT_CONTROL)','(OG_IsKeyDown(v, KEY_LEFT_CONTROL)||OG_IsKeyDown(v, KEY_SPACE))')
+
     else:
         code+='\nvoid AdigunTreePanelTab(int tab){if(tab>=0 && tab<3)activeTab=tab;}\n'
     derived=ROOT/'.work'/('web_'+filename)
