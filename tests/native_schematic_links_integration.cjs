@@ -54,6 +54,12 @@ module.exports = async ({context, base, errors = []}) => {
       assert((await frame.locator('#qet-cabinet-associations').innerText()).length > 20);
     }
     await frame.locator('#qet-back').click();
+    await frame.locator('#properties').click();
+    const selected = await frame.locator('body').evaluate(() => JSON.parse(Module.ccall('pm_edit_selection', 'string', [], [])));
+    await frame.locator('#propertySchematicLinks').click();
+    assert.equal(await frame.locator('#qet-link-native').inputValue(), selected.uuid, 'Native properties navigate to the associated source symbol');
+    assert.deepEqual((await snapshot()).geometry, cabinet.geometry, 'Association navigation does not edit native geometry');
+    await frame.locator('#qet-back').click();
     const before = await snapshot(), [download] = await Promise.all([page.waitForEvent('download'), command('save-project')]);
     const path = '.work/native-schematic-linked-project.zip';await download.saveAs(path);
     const P = require('../frontend/bridge/package.js');

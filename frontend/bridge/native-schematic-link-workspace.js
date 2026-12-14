@@ -11,13 +11,15 @@
   };
   let records = [], past = [], drafts = new Map(), message = '';
   const clone = value => JSON.parse(JSON.stringify(value));
+  const nativeLabels = {en: 'Schematic associations', de: 'Schaltplanzuordnungen', yo: 'Ìbáṣepọ̀ àwòrán iná', pcm: 'Schematic associations'};
+  let nativeSelection = null;
   const value = () => ({kind: C.KIND, version: 1, links: clone(records)});
   const registry = () => {
     if (!root.Module?.cadReady) throw Error('Native context unavailable');
     return JSON.parse(Module.ccall('pm_instance_ids', 'string', [], []));
   };
   const schematic = () => root.AdigunSchematicWorkspace?.snapshot();
-  const refresh = () => root.AdigunSchematicWorkspace?.refreshProperties();
+  const refresh = () => {root.AdigunSchematicWorkspace?.refreshProperties();updateNative(nativeSelection);};
   function node(tag, text, id) {
     const element = document.createElement(tag);
     if (text !== undefined) element.textContent = text;
@@ -25,6 +27,26 @@
     return element;
   }
   function remember() {past.push(clone(records));if (past.length > 100) past.shift();}
+  const nativeButton = node('button', '', 'propertySchematicLinks');nativeButton.type = 'button';nativeButton.disabled = true;
+  document.getElementById('propertyAdvanced')?.insertAdjacentElement('afterend', nativeButton);
+  function updateNative(selected) {
+    nativeSelection = selected ? clone(selected) : null;
+    const locale = document.documentElement.lang;
+    const count = selected ? records.filter(r => r.native_uuid === selected.uuid && r.catalog_id === selected.id).length : 0;
+    nativeButton.textContent = (nativeLabels[locale] || nativeLabels.en) + ' · ' + count;
+    nativeButton.disabled = !selected;
+  }
+  nativeButton.addEventListener('click', async () => {
+    const selected = nativeSelection;
+    if (!selected) return;
+    try {
+      const actual = registry().instances.find(r => r.uuid === selected.uuid && r.catalog_id === selected.id);
+      if (!actual) throw Error('Native selection changed');
+      const associated = records.find(r => r.native_uuid === actual.uuid && r.catalog_id === actual.catalog_id);
+      await root.AdigunSchematicWorkspace.open();
+      root.AdigunSchematicWorkspace.inspectInstance(associated?.schematic_uuid || null);
+    } catch {document.getElementById('propertyFeedback').textContent = (words[document.documentElement.lang] || words.en).failed;}
+  });
   function render(container, selected, locale) {
     const t = words[locale] || words.en;
     const section = node('section', undefined, 'qet-cabinet-associations');
@@ -93,5 +115,6 @@
     const checked = input ? C.validate(input, registry(), schematic()).links : [];
     records = checked;past = [];drafts.clear();message = '';refresh();
   }
-  root.AdigunNativeSchematicLinkWorkspace = {render, exportBytes, restore, snapshot: () => value()};
+  root.AdigunNativeSchematicLinkWorkspace = {render, exportBytes, restore, updateNative, snapshot: () => value()};
+  updateNative(null);
 })(globalThis);
