@@ -41,6 +41,12 @@ module.exports = async page => {
       await rejects(new XMLSerializer().serializeToString(tampered));
       rotations.push(rotation_deg);
     }
+    const breaker = bank.definitions.find(d => d.id === 'QET_fd1df95aac18391bec89969294a0ec7d509e65d31b72559770e3ef065ef920a5');
+    if (!breaker) throw Error('Pinned breaker definition missing');
+    const project = C.fresh();project.instances.push({id: crypto.randomUUID(), definition_id: breaker.id, x: 0, y: 0, rotation_deg: 0, label: 'QF1'});
+    const authored = C.draw(project, bank);
+    if (authored.querySelector('[data-user-label]')?.textContent !== 'QF1' || authored.textContent.includes('-F1')) throw Error('A source default designator duplicates the project label');
+    if (!breaker.primitives.some(p => p.type === 'dynamic_text' && p.info_name === 'label' && p.text === '-F1')) throw Error('Original source designator was changed');
     return {legacy_instances: imported.instances.length, rotations, strict_legacy_and_current_graphics: true};
   }, legacy);
   assert.equal(result.legacy_instances, 32);assert.deepEqual(result.rotations, [0, 90, 180, 270]);

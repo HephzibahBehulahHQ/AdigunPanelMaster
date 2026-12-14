@@ -23,7 +23,12 @@ function drawDefinitionLegacy(parent,d,label='',rotation=0){const doc=parent.own
 function drawDefinition(parent,d,label='',rotation=0){
  // The source's dynamic label slot can overlap its fixed model text. Keep
  // source geometry/pin labels intact and place project text above its bounds.
- drawDefinitionLegacy(parent,d,'',rotation);
+ // Newly admitted sources may supply a default project designator (e.g. -F1).
+ // Once a project label exists, show it only in the external annotation.
+ // The original eight definitions have empty label slots: their SVG2 output
+ // remains identical, and the original source/fingerprint is never mutated.
+ const display=label?{...d,primitives:d.primitives.filter(p=>!(p.type==='dynamic_text'&&p.info_name==='label'&&p.text))}:d;
+ drawDefinitionLegacy(parent,display,'',rotation);
  if(!label)return;
  const [x,y,w,h]=d.view_box,corners=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>quarter(a,b,rotation));
  const left=Math.min(...corners.map(p=>p[0])),top=Math.min(...corners.map(p=>p[1]));

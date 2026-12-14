@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "scope": "Project-authored actual surface point; manufacturer pinout and electrical model not claimed",
+  "native_uuid": "b47d7345-815a-488b-bc49-4d7bd442f21b",
+  "sourcePorts": [
+    "QF1 · IN.1",
+    "QF1 · OUT.2"
+  ],
+  "authored": {
+    "kind": "adigun-authored-physical-terminals",
+    "version": 1,
+    "units": "mm",
+    "classification": "project-authored-unverified-pinout",
+    "terminals": [
+      {
+        "id": "e2517a83-1d5d-49df-99d3-6d4089a476b4",
+        "native_uuid": "b47d7345-815a-488b-bc49-4d7bd442f21b",
+        "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d",
+        "source_sha256": "58325292174a9bdb2d1d7397c930e6c5230701db28e7b55f7f85e33cdf79c604",
+        "mesh_sha256": "1a6484f647bbc4f06e84fee3597c908b79f7a198ce47434e615b4c1c1132d749",
+        "triangle_index": 0,
+        "barycentric": [
+          0.3295012932770242,
+          0.34104236355967327,
+          0.32945634316330247
+        ],
+        "bindings": [
+          {
+            "schematic_uuid": "136656f5-84ed-4e6a-8b41-c0fa2d1cdc6c",
+            "definition_id": "QET_fd1df95aac18391bec89969294a0ec7d509e65d31b72559770e3ef065ef920a5",
+            "terminal_id": "port-4bc9f11b-af63-4db3-86fa-e39aed2097cb"
+          }
+        ],
+        "label": "QF1 input Àpótí",
+        "citation": {
+          "document": "Owner-authored project terminal",
+          "clause": "QF1 input Àpótí",
+          "locator": "Owner project assumption — input face, no manufacturer pinout"
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8784/",
+  "source_commit": "36b2b1e792b5025d0670cef72e98130176a49992",
+  "normal_tls": false,
+  "elapsed_ms": 101950
+}

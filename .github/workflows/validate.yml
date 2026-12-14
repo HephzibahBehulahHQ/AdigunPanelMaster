@@ -41,6 +41,9 @@ jobs:
       - name: Verify explicit native and schematic identity associations
         run: |
           node tests/native_schematic_links.cjs
+          node tests/surface_hit.cjs
+          node tests/physical_terminals.cjs
+          node tests/physical_terminals_package.cjs
           node tests/native_schematic_links_package.cjs
       - name: Verify bounded source bundle and sealed native archive contracts
         run: |
@@ -288,7 +291,9 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
-      - run: node tests/live_assembly_acceptance.cjs ${{ matrix.engine }}
+      - run: |
+          node tests/live_assembly_acceptance.cjs ${{ matrix.engine }}
+          node tests/physical_terminal_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -300,6 +305,9 @@ jobs:
           path: |
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/physical-terminal*.json
+            .work/physical-terminal*.png
+            .work/physical-terminal-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -355,7 +363,9 @@ jobs:
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
       - name: Verify the actual same-instance3D workflow on the public editor
-        run: node tests/live_assembly_acceptance.cjs chromium
+        run: |
+          node tests/live_assembly_acceptance.cjs chromium
+          node tests/physical_terminal_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -407,6 +417,9 @@ jobs:
             .work/live-readback-report.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/physical-terminal*.json
+            .work/physical-terminal*.png
+            .work/physical-terminal-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip

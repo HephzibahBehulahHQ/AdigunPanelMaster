@@ -1,0 +1,25 @@
+/* Geometric reference cases; not a declaration of physical electrical pins. */
+const assert = require('node:assert/strict'), H = require('../frontend/bridge/surface-hit.js');
+const owner = {instance_uuid: '12345678-1234-4123-8123-123456789abc', catalog_id: 'SourceMesh', source_sha256: '1'.repeat(64), mesh_sha256: '2'.repeat(64), first_triangle: 0, triangle_count: 1};
+const scene = {kind: 'adigun-live-native-assembly', version: 1, units: 'mm', vertices: [[0, 0, 0], [2, 0, 2], [0, 2, 2]], triangles: [[0, 1, 2]], instances: [owner]};
+const projected = [[0, 0, 1], [2, 0, 2], [0, 2, 2]];
+const close = (a, b) => assert(Math.abs(a - b) < 1e-12, a + ' != ' + b);
+const hit = H.pick(scene, projected, .5, .5);
+assert.equal(hit.instance_uuid, owner.instance_uuid);assert.equal(hit.triangle_index, 0);
+[2 / 3, 1 / 6, 1 / 6].forEach((n, i) => close(hit.barycentric[i], n));
+[1 / 3, 1 / 3, 2 / 3].forEach((n, i) => close(hit.world_mm[i], n));close(hit.depth_mm, 4 / 3);
+[-1 / Math.sqrt(3), -1 / Math.sqrt(3), 1 / Math.sqrt(3)].forEach((n, i) => close(hit.normal_world[i], n));
+assert.equal(H.pick(scene, projected, 3, 3), null);
+assert.deepEqual(H.pick(scene, projected, 0, 0).world_mm, [0, 0, 0]);
+const blocked = {...scene, vertices: [...scene.vertices, ...scene.vertices], triangles: [[0, 1, 2], [3, 4, 5]]};
+const screens = [...projected.map(p => [p[0], p[1], 3]), ...projected.map(p => [p[0], p[1], 1])];
+assert.equal(H.pick(blocked, screens, .5, .5), null, 'An unowned plate in front prevents picking the part behind');
+const foreground = {...owner, instance_uuid: '22345678-1234-4123-8123-123456789abc', first_triangle: 1};
+assert.equal(H.pick({...blocked, instances: [owner, foreground]}, screens, .5, .5).instance_uuid, foreground.instance_uuid);
+assert.throws(() => H.pick({...scene, instances: [owner, {...owner}]}, projected, .5, .5), /ownership/);
+assert.equal(H.pick(scene, [[0, 0, -1], [2, 0, -2], [0, 2, -2]], .5, .5), null);
+assert.equal(H.pick(scene, [[0, 0, 1], [1, 0, 1], [2, 0, 1]], .5, 0), null);
+assert.throws(() => H.pick({...scene, triangles: [[0, 1, 9]]}, projected, .5, .5), /index/);
+assert.throws(() => H.pick(scene, projected, NaN, 0), /context/);
+hit.world_mm[0] = 999;assert.equal(scene.vertices[0][0], 0, 'Returned data never aliases source geometry');
+console.log('PASS perspective-correct actual-triangle points, source ownership, closest surface, plate occlusion, edge hits and invalid/behind/degenerate rejection; no pinout claim');

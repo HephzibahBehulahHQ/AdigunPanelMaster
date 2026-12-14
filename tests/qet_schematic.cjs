@@ -3,9 +3,9 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const C=require('../frontend/bridge/qet-schematic.js');
 (async()=>{
  const bank=JSON.parse(fs.readFileSync(process.env.QET_SYMBOL_BANK||path.resolve('.work/qet-symbols/qet-symbol-bank.json'),'utf8'));
- const defs=await C.verifyBank(bank);assert.equal(defs.size,8);assert.equal([...defs.values()].reduce((n,d)=>n+d.terminals.length,0),91);
+ const defs=await C.verifyBank(bank);assert.equal(defs.size,9);assert.equal([...defs.values()].reduce((n,d)=>n+d.terminals.length,0),93);
  assert.equal([...defs.values()].filter(d=>!d.terminals.length).length,2);
- assert.equal([...defs.values()].flatMap(d=>d.terminals).filter(p=>p.name).length,6,'Only the six actual named WAGO ports have source names');
+ assert.equal([...defs.values()].flatMap(d=>d.terminals).filter(p=>p.name).length,8,'Six WAGO ports and two breaker ports retain their actual source names');
  const d=[...defs.values()].find(d=>d.terminals.length),id1=crypto.randomUUID(),id2=crypto.randomUUID(),wire=crypto.randomUUID();
  const doc=C.fresh();doc.instances=[{id:id1,definition_id:d.id,x:10,y:20,rotation_deg:90,label:'Àpótí <&> 😀'},{id:id2,definition_id:d.id,x:200,y:80,rotation_deg:0,label:''}];doc.connections=[{id:wire,a:{instance_id:id1,terminal_id:d.terminals[0].id},b:{instance_id:id2,terminal_id:d.terminals[1].id},waypoints:[{x:100,y:40}]}];
  assert.deepEqual(C.validate(doc,bank),doc);const points=C.wires(doc,bank)[0].points,p=d.terminals[0];assert.deepEqual(points[0],{x:10-p.y,y:20+p.x});assert.deepEqual(points[1],{x:100,y:40});
