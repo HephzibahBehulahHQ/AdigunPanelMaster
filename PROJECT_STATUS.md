@@ -1,3 +1,7 @@
+## Actual pointer movement/resizing added to the composed inspector task
+
+The final native catalogue task now uses real pointer drags on the right inspector’s resize handle and title bar, requires the centre canvas to keep its reserved width, and checks that an unapplied native-part draft survives both gestures. This extends the successful viewport-resize coverage; the new assertions and updated four-language3D help still require the final-source rerun. No false zero-error or public-release result is inferred from earlier compiled candidates.
+
 ## Actual wire alignment passes both engines; context help clarified before final build
 
 Source03c38883 passes both actual native catalogue tasks and both extended real-wire tasks in Chromium/WebKit, including wire projection after viewport changes, unchanged physical wire coordinates, source deletion/rewiring and fresh ZIP reopening. The catalogue’s inherited2D drag hint was inaccurate for the live3D scene; four-language context help now explains scene orbit and right-inspector part movement/rotation/height. A final clean source and rerun are required for that help update. The PSU production pipeline now passes after its one failed-job retry; independent public source/hash/native verification is running before the next release.
