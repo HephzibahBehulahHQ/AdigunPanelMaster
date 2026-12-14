@@ -1,0 +1,29 @@
+{
+  "kind": "adigun-pinned-source-audit",
+  "version": 1,
+  "repository": "nophead/NopSCADlib",
+  "commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "license": "GPL-3.0-or-later",
+  "author": "Chris Palmer",
+  "files": [
+    {
+      "path": "vitamins/psu.scad",
+      "local": "raw/psu.scad",
+      "bytes": 13894,
+      "git_blob_sha1": "017a7b8faf4fe83fa33d6fee4c3c11564652e36e",
+      "sha256": "36302422261ef522241a80e8edc907115dfd19c98dd033c7547226bcd29c721e"
+    },
+    {
+      "path": "vitamins/psus.scad",
+      "local": "raw/psus.scad",
+      "bytes": 13052,
+      "git_blob_sha1": "f379f19b0472d18978810653b9681d9cfcbc816b",
+      "sha256": "c1817c04b4c3623775c8dbae14ce5ae622021fd288886077da850b837b154b5b"
+    }
+  ],
+  "runtime_admitted": false,
+  "complete_corresponding_source_bundle": false,
+  "manufacturer_verified_geometry": false,
+  "verified_terminal_pinout": false,
+  "electrical_model": false
+}
