@@ -25,10 +25,10 @@ class QetSymbolSourceTests(unittest.TestCase):
         cls.bank = compile_local_bank(DIRECTORY)
 
     def test_exact_assets_author_data_and_real_ports_preserved(self):
-        self.assertEqual(len(self.bank['definitions']), 8)
+        self.assertEqual(len(self.bank['definitions']), 9)
         self.assertFalse(self.bank['source_program_code_adopted'])
-        self.assertEqual(sum(bool(d['terminals']) for d in self.bank['definitions']), 6)
-        self.assertEqual(sum(len(d['terminals']) for d in self.bank['definitions']), 91)
+        self.assertEqual(sum(bool(d['terminals']) for d in self.bank['definitions']), 7)
+        self.assertEqual(sum(len(d['terminals']) for d in self.bank['definitions']), 93)
         source_by_path = {r['path']: r for r in self.provenance['adopted_parts']}
         for definition in self.bank['definitions']:
             row = source_by_path[definition['identity_material']['source']['path']]
@@ -90,9 +90,10 @@ class QetSymbolSourceTests(unittest.TestCase):
                     self.assertEqual(primitive['frame'], primitive['source_attributes'].get('frame', 'false')=='true')
                     self.assertEqual(primitive['keep_visual_rotation'], primitive['source_attributes'].get('keep_visual_rotation', 'true')=='true')
         # Five selected vendor definitions leave names blank; the WAGO source
-        # explicitly names six actual terminals. Both cases must remain exact.
+        # explicitly names six actual terminals; the breaker names IN.1/OUT.2.
+        # All existing anonymous source terminals must remain anonymous.
         named = {p['name'] for d in self.bank['definitions'] for p in d['terminals'] if p['name']}
-        self.assertEqual(named, {'L1.in', 'L1.out', 'N.in', 'N.out', 'PE.in', 'PE.out'})
+        self.assertEqual(named, {'L1.in', 'L1.out', 'N.in', 'N.out', 'PE.in', 'PE.out', 'IN.1', 'OUT.2'})
         self.assertEqual(sum(not p['name'] for d in self.bank['definitions'] for p in d['terminals']), 85)
         graphics = [d for d in self.bank['definitions'] if not d['terminals']]
         self.assertEqual(len(graphics), 2)

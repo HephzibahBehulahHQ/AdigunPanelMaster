@@ -35,7 +35,7 @@ def main():
     (out/'connected-source-example.svg').write_text(render_svg(document, bank))
     (out/'connected-source-example-connectivity.json').write_text(json.dumps(connection_report(document, bank), ensure_ascii=False, indent=2)+'\n')
     gallery = {'kind': 'adigun-schematic-document', 'version': 1, 'units': UNITS,
-               'view_box': [0, 0, 2000, 900], 'instances': [], 'connections': []}
+               'view_box': [0, 0, 2000, max(900, ((len(bank['definitions'])+3)//4)*430+40)], 'instances': [], 'connections': []}
     for i, definition in enumerate(bank['definitions']):
         gallery['instances'].append({'id': str(uuid.UUID(int=i+100, version=4)), 'definition_id': definition['id'],
             'x': (i%4)*500+100, 'y': (i//4)*430+100, 'rotation_deg': 0, 'label': f'SOURCE-{i+1}'})
