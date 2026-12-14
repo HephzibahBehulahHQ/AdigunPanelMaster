@@ -17,9 +17,9 @@ class IndustrialSourceTests(unittest.TestCase):
             stage_detailed_models(web,preload)
             originals={p.name:p.read_bytes() for p in preload.glob('*.mwc')}
             bank=industrial.stage_industrial_models(web,preload)
-            self.assertEqual(len(bank['models']),4)
-            self.assertEqual(len(json.loads((web/'detailed-models.json').read_text())['parts']),6)
-            self.assertEqual(len(json.loads((preload/'native-index.json').read_text())['parts']),6)
+            self.assertEqual(len(bank['models']),5)
+            self.assertEqual(len(json.loads((web/'detailed-models.json').read_text())['parts']),7)
+            self.assertEqual(len(json.loads((preload/'native-index.json').read_text())['parts']),7)
             self.assertLess(sum(m['source_bytes'] for m in bank['models']),industrial.MAX_SOURCE)
             for name,data in originals.items():self.assertEqual((preload/name).read_bytes(),data)
             for model in bank['models']:

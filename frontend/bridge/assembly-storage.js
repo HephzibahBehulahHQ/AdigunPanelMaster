@@ -4,6 +4,7 @@ const A=typeof module!=='undefined'&&module.exports?require('./live-assembly.js'
 const FILE='adigun-assembly-settings.json',encoder=new TextEncoder(),decoder=new TextDecoder('utf-8',{fatal:true});
 // Reviewed, distributable source identities. A source change needs explicit adoption.
 const pinned=new Map([
+ ['APM_DETAIL_83134d935659c6a6cab530cbb9a900672bc1600a', 'f00ea28f4f5985eccacdbcc0184afb5608d541188725a20e7dfcb5d3d757863d'],
  ['APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d','58325292174a9bdb2d1d7397c930e6c5230701db28e7b55f7f85e33cdf79c604'],
  ['APM_DETAIL_53902cca41d787eaf4a7d83ca0e42e278e544232','b0fc1c394788449b7477b3c75fdc326639620a005696a9e111cb7458120a3f38'],
  ['APM_DETAIL_7d1d69a04432bc476a2575ff8e974fff0e8fbade','85c3ec0edb31bfa414a0186638237e0fb295e1ec6b8a41914b68d7a8389213b2'],

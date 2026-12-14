@@ -299,7 +299,7 @@ jobs:
 
   native-3d:
     needs: [browser-cad]
-    timeout-minutes: 30
+    timeout-minutes: 35
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -339,6 +339,8 @@ jobs:
           node tests/psu_native_acceptance.cjs ${{ matrix.engine }}
           node tests/terminal_native_acceptance.cjs ${{ matrix.engine }}
           node tests/physical_wire_acceptance.cjs ${{ matrix.engine }}
+          node tests/led_renderer.cjs ${{ matrix.engine }}
+          node tests/led_native_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -366,6 +368,10 @@ jobs:
             .work/physical-wires*.json
             .work/physical-wire*.png
             .work/physical-wire-project.zip
+            .work/led-native*.json
+            .work/led-native*.png
+            .work/led-native-project.zip
+            .work/led-renderer/
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -399,7 +405,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 40
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -437,6 +443,7 @@ jobs:
           node tests/psu_native_acceptance.cjs chromium
           node tests/terminal_native_acceptance.cjs chromium
           node tests/physical_wire_acceptance.cjs chromium
+          node tests/led_native_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -504,6 +511,10 @@ jobs:
             .work/physical-wires*.json
             .work/physical-wire*.png
             .work/physical-wire-project.zip
+            .work/led-native*.json
+            .work/led-native*.png
+            .work/led-native-project.zip
+            .work/led-renderer/
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
