@@ -77,9 +77,9 @@ for filename in ['workspace.c','treeview.c']:
         start=code.index('    // Draw camera zoom and offset')
         end=code.index('    if (currentState == OFFSET_TOOL_MODE_STATE)',start)
         code=code[:start]+code[end:]
-        code=code.replace('#define DEFAULT_ZOOM 0.48f','#define DEFAULT_ZOOM 1.0f')
+        code=code.replace('#define DEFAULT_ZOOM 0.48f','#define DEFAULT_ZOOM (96.0f/25.4f)')
         code=code.replace('    DrawViewportGrid(v, inspectorSettings.gridSpacing, GRID_C, !inspectorSettings.enableGrid);','    pm_draw_grid(v);')
-        code=code.replace('#define DEFAULT_ZOOM 1.0f','#define DEFAULT_ZOOM 1.0f\nextern void pm_draw_grid(OG_Viewport*);')
+        code=code.replace('#define DEFAULT_ZOOM (96.0f/25.4f)','#define DEFAULT_ZOOM (96.0f/25.4f)\nextern void pm_draw_grid(OG_Viewport*);')
         # A focus switch can consume the one-frame native mouse press. Detect
         # the held-button edge after the Workspace owns input, not before.
         pointer_helpers = """

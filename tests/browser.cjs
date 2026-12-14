@@ -131,7 +131,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const cameraBeforePanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
  await frame.locator('#properties').click();
  const cameraWithPanel=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_view_json','string',[],[])));
- assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(cameraWithPanel.panels_open,true);
+ assert.equal(cameraWithPanel.width_px,cameraBeforePanel.width_px);assert.equal(cameraWithPanel.height_px,cameraBeforePanel.height_px);assert.equal(await frame.locator('#propertyPanel').isVisible(),true);assert.equal(cameraWithPanel.panels_open,false,'HTML inspector replaces the duplicate native window');
  await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
  await page.screenshot({path:'.work/browser-native-properties.png'});
  await frame.locator('#close-panels').click();
@@ -276,6 +276,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await require('./panel_coordination.cjs')({context,base,errors});
  await require('./source_catalogue_ui.cjs')({context,base,errors});
  await require('./source_catalogue_native.cjs')({context,base,errors});
+ await require('./workspace_interaction.cjs')({context,base,errors});
  await require('./qet_cabinet_native.cjs')({context,base,errors});
  report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};
  report.visible_engineering_workflow={passed:true,computed_fail_correct_pass_undo:true,source_linked_exports:true,native_preservation:true};

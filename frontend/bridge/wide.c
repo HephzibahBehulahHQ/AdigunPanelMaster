@@ -38,7 +38,7 @@ void pm_wide_view_tick(void) {
         root->noTitleBar=true;root->noBorder=true;root->hideCmd=true;root->resizable=false;
         main->renderAlways=true;
         main->UI=NULL;main->hideCmd=true;main->noBorder=true;
-        inspectorSettings.enableGrid=1;inspectorSettings.gridSpacing=20;
+        inspectorSettings.enableGrid=1;inspectorSettings.gridSpacing=5;
         OG_OpenViewportByName("Workspace");
         configured=1;
     }
@@ -145,7 +145,7 @@ EMSCRIPTEN_KEEPALIVE const char *pm_view_json(void){
     OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return "{}";
     cJSON *j=cJSON_CreateObject();
     cJSON_AddNumberToObject(j,"width_px",v->size.width);cJSON_AddNumberToObject(j,"height_px",-v->size.height);
-    cJSON_AddNumberToObject(j,"zoom",v->camera.zoom);cJSON_AddNumberToObject(j,"grid_mm",inspectorSettings.gridSpacing);
+    cJSON_AddNumberToObject(j,"zoom",v->camera.zoom/(96.0f/25.4f));cJSON_AddNumberToObject(j,"pixels_per_mm",v->camera.zoom);cJSON_AddNumberToObject(j,"grid_mm",inspectorSettings.gridSpacing);
     Vector2 p=OG_GetMouseViewportPosition(v);cJSON_AddNumberToObject(j,"x_mm",p.x);cJSON_AddNumberToObject(j,"y_mm",p.y);
     OG_Viewport *side=OG_GetViewportByName("Workspace_SidePanel"),*tree=OG_GetViewportByName("Workspace_TreeView");
     cJSON_AddBoolToObject(j,"panels_open",(side && !side->hidden)||(tree && !tree->hidden));
@@ -179,4 +179,38 @@ EMSCRIPTEN_KEEPALIVE int pm_edit_properties(const char *uuid,const char *name,do
  /* Validate the name before changing geometry. Constraints still run in Solver. */
  if(strcmp(name,s->name)&&SetSurfaceName(s,(char*)name)!=0)return 0;
  SetSurfaceGlobalPos(s,(Vector2){x,y});SetSurfaceGlobalRotation(s,rotation);Solver();return 1;
+}
+
+/* Browser pointer capture keeps a genuine native drag alive across HUD/focus
+   boundaries. Native anchors/solver/fixed axes retain authority. */
+static Surface *pm_drag_surface;
+static Vector2 pm_drag_delta;
+static Vector2 pm_pointer_world(double x,double y){
+ OG_Viewport *v=OG_GetViewportByName("Workspace_Main");
+ return GetScreenToWorld2D((Vector2){x-v->pos.x,y-v->pos.y-(v->noTitleBar?0:OG_VIEWPORT_TITLE_H)},v->camera);
+}
+EMSCRIPTEN_KEEPALIVE int pm_begin_part_drag(double x,double y){
+ if(!activeTree||!isfinite(x)||!isfinite(y))return 0;
+ OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return 0;
+ Vector2 p=pm_pointer_world(x,y);Surface *s=GetSurfaceAt(p,activeTree);
+ if(!s||s==&activeTree->baseSurface||s->type!=0)return 0;
+ pm_drag_surface=s;pm_drag_delta=(Vector2){s->globalPos.x-p.x,s->globalPos.y-p.y};SelectSurface(s,false,false);return 1;
+}
+EMSCRIPTEN_KEEPALIVE int pm_drag_part_to(double x,double y){
+ if(!pm_drag_surface||!activeTree||!isfinite(x)||!isfinite(y))return 0;
+ /* Selection changes/deletions cannot redirect a held drag to a different part. */
+ Surface *s=NULL;for(int i=0;i<activeTree->surfacesQ;i++)if(activeTree->linearSurfaceTree[i]==pm_drag_surface)s=pm_drag_surface;
+ if(!s||activeTree->surfaceSelection[0]!=s){pm_drag_surface=NULL;return 0;}
+ Vector2 p=pm_pointer_world(x,y),original=s->pos;p.x+=pm_drag_delta.x;p.y+=pm_drag_delta.y;
+ float grid=inspectorSettings.gridSpacing;if(grid>0){p.x=roundf(p.x/grid)*grid;p.y=roundf(p.y/grid)*grid;}
+ SetSurfaceGlobalPos(s,p);
+ if(s->opts&SURFACE_OPT_FIXED_X)s->pos.x=original.x;
+ if(s->opts&SURFACE_OPT_FIXED_Y)s->pos.y=original.y;
+ Solver();return 1;
+}
+EMSCRIPTEN_KEEPALIVE void pm_end_part_drag(void){pm_drag_surface=NULL;}
+/* 100% is the CSS physical baseline, 96 px/inch, while model units stay mm. */
+EMSCRIPTEN_KEEPALIVE int pm_actual_size_view(void){
+ OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return 0;
+ v->camera.zoom=96.0f/25.4f;v->camera.target=(Vector2){0,0};return 1;
 }

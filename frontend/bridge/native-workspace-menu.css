@@ -24,8 +24,8 @@ body.start-empty #start-card{top:auto;bottom:54px}
 @media(max-width:700px){.native-quick-toolbar{max-width:calc(100% - 16px)}}
 
 /* Independent, editable and movable inspector, matching the MultiEditor contract. */
-#propertyPanel,#showProperties{position:fixed;right:14px;top:112px;z-index:7;color:#e1eff7;background:#0d2030;border:1px solid #31546b;border-radius:10px;box-sizing:border-box}
-#propertyPanel{width:280px;min-width:220px;min-height:180px;max-width:calc(100% - 24px);max-height:calc(100% - 212px);margin:0;padding:0;resize:both;overflow:hidden;display:grid;grid-template-rows:44px minmax(0,1fr)}
+#propertyPanel,#showProperties{position:fixed;right:14px;top:168px;z-index:7;color:#e1eff7;background:#0d2030;border:1px solid #31546b;border-radius:10px;box-sizing:border-box}
+#propertyPanel{width:280px;min-width:220px;min-height:180px;max-width:calc(100% - 24px);max-height:calc(100% - 268px);margin:0;padding:0;resize:both;overflow:hidden;display:grid;grid-template-rows:44px minmax(0,1fr)}
 #propertyPanel[hidden],#showProperties[hidden]{display:none}
 #propertyPanel header{display:flex;align-items:center;justify-content:space-between;padding-left:12px;cursor:move;touch-action:none;border-bottom:1px solid #31546b;user-select:none}
 #propertyPanel header button{height:40px;width:40px;min-height:40px;padding:4px;font-size:23px}
@@ -39,3 +39,6 @@ body.start-empty #start-card{top:auto;bottom:54px}
 #showProperties{min-height:40px;padding:8px 12px;font-size:12px}
 html[data-theme=light] #propertyPanel,html[data-theme=light] #showProperties{background:#f3f8fb;color:#102234;border-color:#7894a8}html[data-theme=light] #propertyFields input{background:#fff;color:#102234}html[data-theme=light] #propertyFields input[readonly]{background:#e5edf3;color:#304858}
 @media(max-height:420px){#propertyPanel,#showProperties{top:74px}#propertyPanel{max-height:calc(100% - 174px)}}
+
+body.start-empty #showProperties,body.start-empty #action-status{display:none}
+@media(max-height:420px){#propertyPanel{min-height:80px}body.inspector-open #native-icon-row,body.inspector-open .native-dock{visibility:hidden}}
