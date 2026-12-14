@@ -1,3 +1,7 @@
+## Connection list uses actual source component and port names
+
+The derived wire status section now identifies both ends using existing user/source labels, retaining the actual wireUUID in its tooltip. It lists mapped and review-needed connections without introducing another menu or property window. Centre-line tooltips use the same labels;4locale display-limit wording is cleaned up. The expanded Chromium task has exercised actual source-wire deletion/recreation; its final save/reopen phase is still running. Final clean native compile and both-engine acceptance of these label changes follow. This branch is not released.
+
 ## Wire browser task now requires actual schematic deletion and rewiring
 
 The initial actual Chromium workflow passes with movement/rotation/Z, physical mapping removal/undo,4locales, two themes and fresh native ZIP reopen; its functional assertions passed even though the first copied runner had a report filename mismatch, which is corrected. The final task adds actual source-wire deletion/recreation through the SVG UI and requires the old3Dline to disappear, then the new wireUUID to retain its authored physical endpoints. This final extension has not run yet. Required native/public CI tasks now include the focused wire runner with its unchanged240second guard; overall budgets accommodate six separately bounded tasks. No feature is public from this branch.
