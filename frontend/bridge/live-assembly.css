@@ -23,3 +23,7 @@
 
 /* Native form widgets must follow the actual assembly theme in WebKit. */
 .apm-live3d{color-scheme:dark}.apm-live3d[data-theme=light]{color-scheme:light}
+
+/* A real left catalogue reserves width beside3D instead of covering the canvas. */
+body.live-assembly-library-open .apm-live3d{left:344px}
+body.live-assembly-library-open #starter-panel[data-mode=components]{position:fixed;left:10px;right:auto;top:88px;bottom:48px;width:320px;max-width:320px}
