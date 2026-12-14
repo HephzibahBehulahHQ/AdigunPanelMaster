@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "engines": [
+    "chromium",
+    "webkit"
+  ],
+  "source_renderer_sha256": "41c07e0752006f1369acb9a5a2df416be9680fe29ba2981c0d94a7e8d7f7ab60",
+  "frozen_renderer1_sha256": "0fee1b7bdaeeed48c1388191b6c9960e680cfcbb8a1684f05b43cb5917e5c200",
+  "legacy_instances": 32,
+  "label_rotations": [
+    0,
+    90,
+    180,
+    270
+  ],
+  "strict_graphics_rejection": true,
+  "new_renderer": 2,
+  "source_compatibility_tests_revision": "f8cd26ea"
+}
