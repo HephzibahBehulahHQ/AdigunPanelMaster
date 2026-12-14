@@ -1,3 +1,7 @@
+## Active — source-backed terminal workspace integration
+
+The preserved QET schematic compiler/editor and its separately pinned attributed source subset are adopted on fix/native-schematic-integration. The subset contains8 accepted definitions,6 with91 actual declared source terminals and2 unscaled reference graphics; a conflicting Siemens source remains quarantined. Twelve Python source/endpoint tests and the independent JavaScript source-fingerprint/terminal-transform/undo contract pass locally. This is WIP: native Studio entry, independent palette/properties coordination, strict native ZIP companion lifecycle and combined browser acceptance are not yet integrated or released. Source drawing units are not physical cabinet mm; pin naming, physical mounting correspondence and device simulation are not inferred. The prior inspector release below remains the verified public release.
+
 # Verified live checkpoint — 14 December 2026
 
 The flexible-inspector and canvas-dragging increment is merged and publicly verified. PR61 merged at c4d5a31fb4908a9f95e28f6802993a68db828f90; the existing publisher produced dd44dde5db94265ea3c6fa80be94591636fb3298. Public Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=c4d5a31#studio.
