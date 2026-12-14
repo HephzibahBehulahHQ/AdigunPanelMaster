@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{execFileSync}=require('node:child_process');
 module.exports=async({context,base,errors=[]})=>{
  const page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+'#studio');const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});
+ await page.goto(base+'#studio');const frame=page.frameLocator('#cad');await require('./native_ready.cjs')(frame);
  const action=async id=>{await frame.locator('#project-menu').click();await frame.locator('#'+id).click();};
  const state=()=>frame.locator('body').evaluate(()=>({design:AdigunElectricalProject.getDesign(),geometry:JSON.parse(Module.ccall('pm_snapshot','string',[],[])),ids:JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))}));
  const idle=()=>frame.locator('#workflow-panel[aria-busy="false"]').waitFor();
