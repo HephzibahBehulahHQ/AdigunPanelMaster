@@ -1,3 +1,7 @@
+## Pointer task caught repeated host-border offset in floating bounds
+
+The new Chromium pointer task resized the inspector but then failed its real title-bar movement check. Bounds and freeze calculations used the host border-box origin for padding-box CSS coordinates, introducing a pixel of movement on repeated checks until the panel reached its limit. The calculation now uses the host client origin and dimensions and freezes both coordinates explicitly. The task retains its original resize/drag requirements and additionally checks sixteen subsequent frames for drift while preserving the native-part draft. A clean candidate and both-engine native/wire rerun remain required; no assertion or page error is filtered.
+
 ## Inspector reservation follows its actual position as well as width
 
 The new pointer-resize test exposed a design gap before release: after a floating inspector moves or shrinks, its width alone does not determine the clear centre-canvas area. The inspector now reports actual geometry changes; the deferred layout uses its left boundary and preserves a minimum centre region in paired mode. Existing floating editors keep their default bounds. The focused case uses an on-screen shrink gesture and a real horizontal/vertical title-bar drag, preserving the unapplied native draft. Final clean-source browser acceptance remains required; no new public release is claimed.
