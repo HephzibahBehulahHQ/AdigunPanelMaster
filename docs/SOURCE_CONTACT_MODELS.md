@@ -1,0 +1,9 @@
+# Explicit ideal manual continuity — development only
+
+This next-stage engine is not exposed in the Studio, not included in project archives and not released. It does not claim breaker protective-trip behaviour, voltage/current simulation or hardware certification.
+
+Its first bounded contract permits only the reviewed community EZ9F16110 mechanical source and the pinned no-rating one-pole QElectroTech definition. A project must explicitly author two distinct physical source-triangle locations bound to the actual IN.1/OUT.2 source ports, then cite its ideal-contact assumption. There is no automatic model assignment. Execution also compares the actual currently loaded native profile against the reviewed source; a same-ID modified profile is rejected.
+
+An explicitly closed ideal manual contact adds a logical connection between those two declared source ports. An open contact adds none. Actual schematic wires provide the other known graph edges. Every returned known path cites actual wire/model UUIDs; no voltage/current or prerecorded trace is produced. Unknown devices are potential internal paths, not silently open contacts: if a possible route depends on such internals, the result is unsupported, never a false connected/disconnected claim. An unrelated unknown device cannot manufacture a route. Physical-location coincidence and aliases do not automatically conduct.
+
+The strict versioned schema has bounded bytes/counts, exact identities/fields, referenced physical mappings and author citations. Tests use actual pinned source geometry/ports and native profiles, and cover open/closed series contacts, real wire proofs, same-ID geometry tamper, unsupported internals, no route, persistence and invalid mappings. UI, sealed archive transport, interactive state edits and browser/release proof remain pending.
