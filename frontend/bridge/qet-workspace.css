@@ -22,3 +22,8 @@ body.qet-active #native-icon-row,body.qet-active .native-dock,body.qet-active #s
 .qet-cabinet-associations{border-top:1px solid var(--qet-border,#3b6575);margin-top:12px;padding-top:10px;overflow-wrap:anywhere}.qet-cabinet-associations label{display:block;margin-top:8px}.qet-cabinet-associations select,.qet-cabinet-associations textarea{width:100%;max-width:100%;box-sizing:border-box}.qet-cabinet-associations details>div{border-top:1px solid #47708066;margin-top:8px;padding-top:6px}
 
 .qet-cabinet-associations textarea{resize:vertical}
+/* WebKit can retain the previous inherited custom-property values on native
+   selects after a rebuilt inspector changes theme. Explicit current-theme
+   selectors also keep the operating-system picker in the matching scheme. */
+.qet-workspace[data-theme=light] select{background:#fff;color:#122d3d;border-color:#59788a;color-scheme:light}
+.qet-workspace:not([data-theme=light]) select{background:#10283a;color:#e1eff7;border-color:#2b536a;color-scheme:dark}
