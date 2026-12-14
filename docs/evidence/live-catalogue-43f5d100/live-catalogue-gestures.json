@@ -1,0 +1,46 @@
+{
+  "originalInspectorPage": {
+    "x": 1249,
+    "y": 192,
+    "width": 330,
+    "height": 641
+  },
+  "headerPage": {
+    "x": 1250,
+    "y": 193,
+    "width": 293,
+    "height": 36
+  },
+  "frameTopBeforeDrag": 137,
+  "afterInFrame": {
+    "panel": {
+      "x": 1229,
+      "y": 149,
+      "width": 295,
+      "height": 621,
+      "bottom": 770
+    },
+    "host": {
+      "x": 344,
+      "y": 74,
+      "width": 1246,
+      "height": 785,
+      "bottom": 859
+    },
+    "tools": {
+      "x": 355,
+      "y": 85,
+      "width": 604.90625,
+      "height": 44,
+      "bottom": 129
+    },
+    "style": "max-width: 994px; max-height: 641px; left: 884px; top: 74px; right: auto; width: 295px; height: 621px;",
+    "hostClient": {
+      "width": 1244,
+      "height": 783,
+      "left": 1,
+      "top": 1
+    },
+    "source_has_client_origin": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "scope": "Actual source-wire centre lines over authored mesh endpoints; no cable size/routing/clearance or additional device model",
+  "wire": {
+    "wire_id": "b0182ccd-a5a4-4a6c-97b1-775e71910483",
+    "source_a": {
+      "instance_id": "df4f30fe-b6c6-4b7c-bc2a-399c80e0ba4f",
+      "terminal_id": "port-43b1df3a-c1d0-4947-ae97-f224c1fe15e5"
+    },
+    "source_b": {
+      "instance_id": "ed4a3c91-a869-47e1-bd61-7d07b36cd4c3",
+      "terminal_id": "port-4bc9f11b-af63-4db3-86fa-e39aed2097cb"
+    },
+    "physical_a": "5a8c6d88-58d4-4ae6-80a9-bf5d86c026fc",
+    "physical_b": "b2724417-b6c4-449c-9e9e-fe34c76d38da",
+    "state": "ready",
+    "points_mm": [
+      [
+        13.19637936510585,
+        -3.4513525265515685,
+        64.5
+      ],
+      [
+        142.27328304034066,
+        -2.85290978937849,
+        71.5
+      ]
+    ]
+  },
+  "native_ids": [
+    {
+      "uuid": "3c5f82e9-ce54-4ea5-a937-497727278a48",
+      "tree_index": 0,
+      "surface_name": "EZ9F16110",
+      "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d"
+    },
+    {
+      "uuid": "e9378aef-0bab-4b71-9d37-97440c549d7e",
+      "tree_index": 0,
+      "surface_name": "QF2",
+      "catalog_id": "APM_DETAIL_9b6167c7a185e5f7e8c0c65b9ddc6f01c572d89d"
+    }
+  ],
+  "errors": [],
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8790/",
+  "source_commit": "43f5d10023d310dab8eff66d54e2b78b654f0ce8",
+  "normal_tls": false,
+  "elapsed_ms": 145534
+}

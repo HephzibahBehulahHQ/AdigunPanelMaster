@@ -1,3 +1,9 @@
+## Final catalogue and wire workflows pass both browser engines
+
+Compiled source43f5d10023d310dab8eff66d54e2b78b654f0ce8 passes all four focused actual-editor tasks: catalogue/inspector and physical source wires in Chromium and WebKit. Evidence is preserved in docs/evidence/live-catalogue-43f5d100. Actual placement, selection, property edits, pointer movement/resizing, draft retention, sixteen-frame no-drift checks, four locales/two themes, responsive bounds and fresh native ZIP reopening pass. Wires remain aligned with the actual canvas when the catalogue opens and retain source identity through deletion/rewiring and fresh reopening. Runtime inputs match this compiled source exactly; subsequent changes are evidence/tests/status only.
+
+The PSU releasee59eca0 is independently verified public. The terminal releasead8c0db passed production and all117 public file hashes; its independent public browser workflows are still running. This catalogue increment remains held behind the wire and LED releases and their public proof. The whole cabinet/category/simulation goal remains unfinished; unsupported mechanical/electrical states remain explicit.
+
 ## Inspector motion confirmed; test coordinate-frame comparison corrected
 
 Recorded geometry shows the inspector actually moved20px left and12px down after a real pointer drag, with its requested width shrink. The remaining timeout came from comparing iframe-local panel.top with Playwright’s page-global header.y. The assertion now measures before/after top in the same native frame and retains the required minimum8px movement,16frame drift check, pane separation and draft assertions. The actual host-client-origin fix remains; no additional application change is made to address this test error. Final-source Chromium/WebKit catalogue and wire tasks are rerunning before release.

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "scope": "Real left catalogue beside actual native3D; right selected-part inspector, draft retention, supported/unsupported selection, responsive closure and fresh native/source reopen",
+  "breaker": "a4c06d54-3729-4f9a-84a5-85001513c910",
+  "led": "2ba94e64-6639-4292-beab-14bce1f8ef2b",
+  "bounds": {
+    "left": {
+      "x": 10,
+      "y": 143,
+      "width": 320,
+      "height": 771
+    },
+    "canvas": {
+      "x": 345,
+      "y": 130,
+      "width": 874,
+      "height": 783
+    },
+    "right": {
+      "x": 1229,
+      "y": 204,
+      "width": 295,
+      "height": 621
+    }
+  },
+  "errors": [],
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8790/",
+  "source_commit": "43f5d10023d310dab8eff66d54e2b78b654f0ce8",
+  "normal_tls": false,
+  "elapsed_ms": 50591
+}
