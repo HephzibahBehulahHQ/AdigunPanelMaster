@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "id": "APM_DETAIL_f7b88e25e59ec7969ca086c29d00b09ee5a70b4d",
+  "uuid": "bf11db9a-35e3-4b43-9cea-d29855b09cf5",
+  "scene": {
+    "triangles": 74244,
+    "nonempty": true
+  },
+  "source_sha256": "259b22cc606803a56def7fbd9d3a0ea2dbc2b0a75e1def1ce6496a4d01b62477",
+  "scope": "Community PSU mechanical geometry, native pointer drag/edit, 2D/3D identity and source-preserving fresh reopen; no electrical model or verified pinout",
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8786/",
+  "source_commit": "3eb0084ffcf5a067e80e4041945fe0c1dc84d4ac",
+  "normal_tls": false,
+  "elapsed_ms": 52859
+}
