@@ -272,7 +272,7 @@ jobs:
 
   native-3d:
     needs: [browser-cad]
-    timeout-minutes: 10
+    timeout-minutes: 15
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -296,6 +296,7 @@ jobs:
       - run: |
           node tests/live_assembly_acceptance.cjs ${{ matrix.engine }}
           node tests/physical_terminal_acceptance.cjs ${{ matrix.engine }}
+          node tests/source_contact_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -310,6 +311,9 @@ jobs:
             .work/physical-terminal*.json
             .work/physical-terminal*.png
             .work/physical-terminal-project.zip
+            .work/source-contact*.json
+            .work/source-contact*.png
+            .work/source-contact-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -368,6 +372,7 @@ jobs:
         run: |
           node tests/live_assembly_acceptance.cjs chromium
           node tests/physical_terminal_acceptance.cjs chromium
+          node tests/source_contact_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -422,6 +427,9 @@ jobs:
             .work/physical-terminal*.json
             .work/physical-terminal*.png
             .work/physical-terminal-project.zip
+            .work/source-contact*.json
+            .work/source-contact*.png
+            .work/source-contact-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
