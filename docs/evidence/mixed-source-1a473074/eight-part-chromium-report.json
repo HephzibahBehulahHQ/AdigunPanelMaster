@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "source_commit": "1a473074dfe18518de107ff4f7a608e245a3b46c",
+  "categories": [
+    "breaker",
+    "mounting-hardware",
+    "transformer",
+    "meter",
+    "power-supply",
+    "terminal-block",
+    "indicator",
+    "relay"
+  ],
+  "source_parts": 8,
+  "instances": 9,
+  "duplicate": "004addb8-67bb-4110-8f72-9a6584016af3",
+  "carried_height_mm": 8,
+  "triangles": 86996,
+  "errors": [],
+  "scope": "Actual visible catalogue/properties/duplicate and same source geometry in2D/3D/native fresh ZIP; no cabinet shell, verified mounting or new electrical model claim"
+}

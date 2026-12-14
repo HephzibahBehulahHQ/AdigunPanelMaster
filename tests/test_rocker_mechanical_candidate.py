@@ -1,10 +1,16 @@
 """Mechanical source review, not native/runtime or electrical admission."""
 import importlib.util
+import hashlib
+import json
 import math
+import os
 from pathlib import Path
 import shutil
 import tempfile
+import subprocess
+import sys
 import unittest
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'catalogue/industrial-candidates/micro-rocker'
@@ -67,6 +73,27 @@ class RockerMechanicalCandidate(unittest.TestCase):
         self.assertTrue(restored.isValid())
         self.assertEqual(len(restored.Solids()), 4)
         self.assertAlmostEqual(restored.Volume(), shape.Volume(), places=5)
+
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'Pinned source SDK required')
+    def test_standalone_source_reproduces_all_generated_bytes(self):
+        generated = SOURCE / 'generated'
+        receipt = json.loads((generated / 'candidate.json').read_text())
+        archive = generated / receipt['corresponding_source_file']
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), receipt['corresponding_source_sha256'])
+        with tempfile.TemporaryDirectory() as tmp:
+            root, output = Path(tmp) / 'source', Path(tmp) / 'output'
+            root.mkdir()
+            with zipfile.ZipFile(archive) as bundle:
+                self.assertFalse(any(n.startswith('/') or '..' in n.split('/') for n in bundle.namelist()))
+                bundle.extractall(root)
+            result = subprocess.run([sys.executable, str(root / 'catalogue/industrial-candidates/micro-rocker/generate_micro_rocker.py'), '--output', str(output)], cwd=root, env=os.environ.copy(), capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual({p.name for p in output.iterdir()}, {p.name for p in generated.iterdir()})
+            for path in output.iterdir():
+                self.assertEqual(path.read_bytes(), (generated / path.name).read_bytes(), path.name)
+        audit = receipt['provenance']['source_pole_triangle_audit']
+        self.assertEqual(audit['source_triangles'], audit['retained_triangles'] + audit['exact_repeated_coordinate_zero_area_triangles'])
+        self.assertEqual(audit['nonzero_surface_area_removed_mm2'], 0)
 
 
 if __name__ == '__main__':
