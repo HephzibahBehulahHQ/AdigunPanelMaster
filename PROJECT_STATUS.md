@@ -1,3 +1,7 @@
+## Wire centre-line view integrated locally; actual browser checks pending
+
+The derived source-wire engine is wired into the existing3Dworkspace as one non-interactive centre-line overlay and a collapsible status section inside the existing properties panel. It uses all4locales, existing themes, real wire/terminal UUIDs, a512display limit, explicit missing/other-view/coincident states and stale-async clearing. It adds no archive fields, duplicate menus or physical cable/model claims. Pure source/transform/rejection tests pass; native rebuild and actual browser moving/rewiring/fresh-reopen tests are still required. This feature is not released.
+
 ## Derived physical wire centre-line engine passes source/geometry contracts
 
 Independent fix/live-physical-wire-centrelines branch derives straight3Dcentre lines only from actual schematic connection UUIDs and explicit authored physical terminal bindings. Tests pass actual pinned source triangles, stable wire IDs, move/rotation/Z tracking, missing/other-view states, loaded-definition and forged-triangle rejection, unchanged authored data and source-graph restoration. It does not infer gauge, insulation, clearance, physical cable routing or a device model. Runtime renderer/UI integration and actual browser/fresh-native-project checks remain pending; this engine is not in the live app. PSU and terminal release fixes run independently with complete SDK build utilities.
