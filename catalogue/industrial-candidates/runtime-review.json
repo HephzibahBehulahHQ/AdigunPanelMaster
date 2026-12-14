@@ -44,6 +44,20 @@
       "source_manifest_sha256": "e0ae7b764f799f577ebec27ada2db624cf4c7531f5fe76f713891240d8c6ad2c",
       "category": "power-supply",
       "label": "LRS15024 power-supply body"
+    },
+    {
+      "folder": "green-terminal",
+      "source_id": "Green-terminal-5p08-3way-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_1f449f7b6c5c2f8dab0a6e3781f032fc7f6a9079",
+      "candidate_sha256": "f6f518c561f7d945b55ae597c461340a6f0ef7e76e84a4373a10eb07f97afb57",
+      "native_sha256": "ed3d9287c977823d668b86c22b3af2a669c09f0bc74b7e43343442c25a7bbde8",
+      "mesh_sha256": "b5a0517047b3eb783fd3e1be188700b6703474781480fb159949fcc8aa6879ce",
+      "packed_mesh_sha256": "ae4e085068a4b6f26f8875a69731736739aa6b7eceefe03143d6048c9c0bbcbc",
+      "source_bundle_sha256": "19bb66b5e01433d1a70f6313a54e08617a00d29864aec0b1a9c6222cf461e183",
+      "notice_sha256": "0c8d5e1d8e618194da70c5456e7fe487e4509ac5fc0aa4349f4862398ce93960",
+      "source_manifest_sha256": "5f24a9a85b613d40b3497e1316f6fb76e8f0fc64da5a942bb85c894f49d918db",
+      "category": "terminal-block",
+      "label": "5.08 mm three-way terminal body"
     }
   ]
 }

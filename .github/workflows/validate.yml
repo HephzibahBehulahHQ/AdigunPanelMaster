@@ -80,6 +80,7 @@ jobs:
           python -c "import cadquery, rfc8785"
           python -m unittest discover -s tests -p test_industrial_models.py -v
           python -m unittest tests.test_psu_geometry -v
+          python -m unittest tests.test_terminal_geometry -v
           node tests/model_source_workspace.cjs
       - run: |
           node tests/detailed_identity.cjs
@@ -296,7 +297,7 @@ jobs:
 
   native-3d:
     needs: [browser-cad]
-    timeout-minutes: 15
+    timeout-minutes: 25
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -334,6 +335,7 @@ jobs:
           node tests/physical_terminal_acceptance.cjs ${{ matrix.engine }}
           node tests/source_contact_acceptance.cjs ${{ matrix.engine }}
           node tests/psu_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/terminal_native_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -355,6 +357,9 @@ jobs:
             .work/psu-native*.json
             .work/psu-native*.png
             .work/psu-native-project.zip
+            .work/terminal-native*.json
+            .work/terminal-native*.png
+            .work/terminal-native-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -388,7 +393,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 15
+    timeout-minutes: 35
     runs-on: ubuntu-24.04
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
@@ -424,6 +429,7 @@ jobs:
           node tests/physical_terminal_acceptance.cjs chromium
           node tests/source_contact_acceptance.cjs chromium
           node tests/psu_native_acceptance.cjs chromium
+          node tests/terminal_native_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -485,6 +491,9 @@ jobs:
             .work/psu-native*.json
             .work/psu-native*.png
             .work/psu-native-project.zip
+            .work/terminal-native*.json
+            .work/terminal-native*.png
+            .work/terminal-native-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip

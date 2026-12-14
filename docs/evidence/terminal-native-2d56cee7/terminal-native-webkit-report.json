@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "id": "APM_DETAIL_1f449f7b6c5c2f8dab0a6e3781f032fc7f6a9079",
+  "uuid": "ec1e713d-9acb-4274-bfe5-8c311897a62a",
+  "scene": {
+    "triangles": 1098,
+    "nonempty": true
+  },
+  "source_sha256": "19bb66b5e01433d1a70f6313a54e08617a00d29864aec0b1a9c6222cf461e183",
+  "scope": "Community terminal mechanical geometry, native pointer drag/edit, 2D/3D identity and source-preserving fresh reopen; no electrical model or verified pinout",
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8787/",
+  "source_commit": "2d56cee7d62df9f358a4c8cf9fb3a5f6dbcc806d",
+  "normal_tls": false,
+  "elapsed_ms": 29506
+}

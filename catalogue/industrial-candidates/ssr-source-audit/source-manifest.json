@@ -1,0 +1,23 @@
+{
+  "repository": "nophead/NopSCADlib",
+  "commit": "7db2734fb6e4298f5840863b628861991e7d6c84",
+  "license": "GPL-3.0-or-later",
+  "files": [
+    {
+      "path": "vitamins/ssrs.scad",
+      "local": "raw/ssrs.scad",
+      "bytes": 1484,
+      "sha256": "accf80a5145a431cb9aff95cfb62333d34fe7960345a0a346ae29eee1dbb6556",
+      "git_blob_sha1": "858486d4325b736ef26e0d0db7b63f4f73489503"
+    },
+    {
+      "path": "vitamins/ssr.scad",
+      "local": "raw/ssr.scad",
+      "bytes": 2911,
+      "sha256": "fd3633093f15f306835c4029043e4f42d9b3afd1f80fbeac031f0be3b4e0fdcd",
+      "git_blob_sha1": "0d192740d1780102a8bf369871f709b44aa41844"
+    }
+  ],
+  "runtime_admitted": false,
+  "review_state": "rejected-insufficient-device-detail"
+}
