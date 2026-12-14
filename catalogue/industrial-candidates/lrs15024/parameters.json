@@ -1,0 +1,62 @@
+{
+  "kind": "adigun-source-parameter-review",
+  "version": 1,
+  "source_record": "LRS_150_24",
+  "units": "mm",
+  "bounds": [
+    159,
+    97,
+    30
+  ],
+  "left_bay": 11,
+  "right_bay": 4.5,
+  "terminal_descriptor": [
+    7,
+    11,
+    [
+      9.525,
+      1.5,
+      15,
+      17.8,
+      7,
+      15
+    ]
+  ],
+  "face_order": [
+    "bottom",
+    "top",
+    "left",
+    "right",
+    "front",
+    "back"
+  ],
+  "face_thickness": [
+    1.5,
+    0.5,
+    0.5,
+    1.5,
+    1.5,
+    0.5
+  ],
+  "grilled_faces": [
+    1,
+    5
+  ],
+  "grill_hole_diameter": 4.5,
+  "grill_gap": 1.5,
+  "source_status": "Community geometric reference; no manufacturer exactness or electrical behaviour inferred",
+  "adapter_status": "not implemented",
+  "terminal_profile": {
+    "pitch": 9.525,
+    "divider": 1.5,
+    "divider_height": 15,
+    "depth": 17.8,
+    "base_height": 7,
+    "contact_well_depth": 15
+  },
+  "mounting_pilot_radius": 1.25,
+  "M3_pan_head": {
+    "diameter": 5.4,
+    "height": 2.0
+  }
+}

@@ -30,6 +30,20 @@
       "source_manifest_sha256": "fa007ef13549335c00fd741cc745bdb4e82c2aff3744fb2f34632ff66c0ba673",
       "category": "meter",
       "label": "PZEM-021 meter body"
+    },
+    {
+      "folder": "lrs15024",
+      "source_id": "Meanwell-LRS15024-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_f7b88e25e59ec7969ca086c29d00b09ee5a70b4d",
+      "candidate_sha256": "351a370d3a28bf7a15d40659e4dad373f27aaef0e742f386d854e68c0273e56a",
+      "native_sha256": "9896f8106a030f78896a61920d6af02d76bbd14c774ae210f08ab9e4f6572881",
+      "mesh_sha256": "ded2e8079607031281cff04f0982494e3854a0b38245a2db29a90244c7b733e5",
+      "packed_mesh_sha256": "0e79fba53120c55a4b66e01654fcd2c6913aa7a3a48eedfce6364f1f50ea0142",
+      "source_bundle_sha256": "259b22cc606803a56def7fbd9d3a0ea2dbc2b0a75e1def1ce6496a4d01b62477",
+      "notice_sha256": "ffe6a4ad0264063fe338800d7eee02164eb2e6c2127ab37172dc50648875fdb0",
+      "source_manifest_sha256": "e0ae7b764f799f577ebec27ada2db624cf4c7531f5fe76f713891240d8c6ad2c",
+      "category": "power-supply",
+      "label": "LRS15024 power-supply body"
     }
   ]
 }

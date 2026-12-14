@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": "Standalone actual product mesh renderer, not native runtime admission",
+  "native_catalog_id": "APM_DETAIL_f7b88e25e59ec7969ca086c29d00b09ee5a70b4d",
+  "pixels": {
+    "triangles": 74244,
+    "coloured": 341662
+  },
+  "errors": []
+}

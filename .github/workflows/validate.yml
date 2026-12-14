@@ -79,6 +79,7 @@ jobs:
         run: |
           python -c "import cadquery, rfc8785"
           python -m unittest discover -s tests -p test_industrial_models.py -v
+          python -m unittest tests.test_psu_geometry -v
           node tests/model_source_workspace.cjs
       - run: |
           node tests/detailed_identity.cjs
@@ -135,15 +136,36 @@ jobs:
       contents: write
     timeout-minutes: 25
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+      options: --init --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install .
+      - name: Install native SDK build utilities
+        timeout-minutes: 3
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20
+          apt-get install -y --no-install-recommends git make unzip xz-utils
+          command -v git make unzip xz
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '4.0.10'
+      - name: Verify native build utilities and exact workspace ownership
+        run: |
+          command -v git make unzip xz emcc
+          git rev-parse --verify HEAD
+          emcc --version
       - run: python scripts/build_native.py --fetch-sdk --platform web
       - uses: actions/setup-node@v4
         with:
@@ -152,7 +174,8 @@ jobs:
       - run: node tests/graph_review.cjs
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium webkit
+      - name: Verify the pinned preinstalled browser engines
+        run: node scripts/check_browser_runtime.cjs
       - name: Exercise actual source terminal editing and flexible panels in both engines
         run: |
           node tests/qet_workspace.cjs
@@ -259,6 +282,7 @@ jobs:
             .work/webkit-topology-failure-*.png
             .work/panel-approved-*.json
             .work/panel-approved-*.png
+            .work/browser-runtime-proof.json
           retention-days: 7
 
       # Keep the release artifact rooted at .work so its existing consumer
@@ -274,6 +298,14 @@ jobs:
     needs: [browser-cad]
     timeout-minutes: 15
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+      options: --init --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${{ github.workspace }}
     strategy:
       fail-fast: false
       matrix:
@@ -291,12 +323,17 @@ jobs:
           name: panelmaster-browser-candidate
           path: .work/native-3d-candidate
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
+      - name: Verify the pinned preinstalled browser engines
+        run: node scripts/check_browser_runtime.cjs
+      - name: Start exact-source native candidate and wait for readiness
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
+          python scripts/wait_for_local_site.py --url http://127.0.0.1:8766/release.json --source "${{ github.sha }}"
       - run: |
           node tests/live_assembly_acceptance.cjs ${{ matrix.engine }}
           node tests/physical_terminal_acceptance.cjs ${{ matrix.engine }}
           node tests/source_contact_acceptance.cjs ${{ matrix.engine }}
+          node tests/psu_native_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -306,6 +343,7 @@ jobs:
         with:
           name: native-3d-${{ matrix.engine }}
           path: |
+            .work/browser-runtime-proof.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
             .work/physical-terminal*.json
@@ -314,6 +352,9 @@ jobs:
             .work/source-contact*.json
             .work/source-contact*.png
             .work/source-contact-project.zip
+            .work/psu-native*.json
+            .work/psu-native*.png
+            .work/psu-native-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip
@@ -349,6 +390,14 @@ jobs:
       contents: write
     timeout-minutes: 15
     runs-on: ubuntu-24.04
+    container:
+      image: mcr.microsoft.com/playwright:v1.58.2-noble@sha256:65cefd09a5e943921ecd3a6e5414c603db2eb161e9eb48f2e2ccc63486dc7dc0
+      options: --init --ipc=host
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -362,7 +411,8 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
       - run: python -m pip install .
       - run: npm install --no-save --no-package-lock playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - name: Verify the pinned preinstalled browser engines
+        run: node scripts/check_browser_runtime.cjs
       - run: node tests/browser.cjs
         env:
           PANELMASTER_BROWSER: bundled
@@ -373,6 +423,7 @@ jobs:
           node tests/live_assembly_acceptance.cjs chromium
           node tests/physical_terminal_acceptance.cjs chromium
           node tests/source_contact_acceptance.cjs chromium
+          node tests/psu_native_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
           PANELMASTER_BROWSER: bundled
@@ -422,6 +473,7 @@ jobs:
             .work/native-schematic-repaired-project.zip
             .work/qet-native-cabinet.zip
             .work/live-readback-report.json
+            .work/browser-runtime-proof.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
             .work/physical-terminal*.json
@@ -430,6 +482,9 @@ jobs:
             .work/source-contact*.json
             .work/source-contact*.png
             .work/source-contact-project.zip
+            .work/psu-native*.json
+            .work/psu-native*.png
+            .work/psu-native-project.zip
             .work/industrial-native-report.json
             .work/industrial-native-layout.png
             .work/industrial-native-project.zip

@@ -1,3 +1,67 @@
+## Corrected catalogue layout regression passes on the packaged editor
+
+The strict layout/editing test passes against the packaged six-source candidate: four original previews, each admitted source exactly once, retained baseline IDs, left catalogue/right native properties, fixed canvas, exact5mm moves, duplication/deletion and hidden duplicate shortcuts. This supports both five-source PSU and six-source terminal banks without freezing the old eight-preview count. The corrected test is included before a fresh full CI run.
+
+## Catalogue layout check now follows the admitted source set
+
+CI passed the main editor, source association,32responsive menu and four-language control cases before an old layout assertion rejected the new PSU preview (9actual versus8expected). The layout check now retains all4original native previews and the4previously admitted source IDs, and requires one preview for every currently admitted source with no duplicates. Specific PSU/terminal source/geometry and native browser tasks remain mandatory, so missing new models cannot be hidden by this catalogue-count update. Local packaged layout regression is running before the corrected pipeline.
+
+## Container Git trust restricted to the exact checked-out workspace
+
+SDK archive installation and Raylib compilation now succeed. Git then refused the differently owned container checkout while build_web read the source revision. Browser jobs now carry one exact safe.directory entry through Git environment configuration, so all subprocesses see the same approved workspace without trusting arbitrary repositories. A preflight verifies git/make/unzip/xz/emcc and the checkout revision before native compilation. Full tests and release gates are retained.
+
+## SDK archive formats and make declared together
+
+The resumed image job installed unzip successfully, then exposed its missing xz decoder while unpacking the SDK Node archive. The bounded setup now declares git, make, unzip and xz-utils together and verifies their executables before setup-emsdk. No application or model changes are involved; full actual browser gates remain mandatory.
+
+## Resumed: missing image utility identified before native SDK setup
+
+Development and authorised gated releases resume after the owner pause. PR69fcdccc03 and PR70fa321ce2 image jobs failed before editor acceptance because setup-emsdk could not find unzip. The image now installs only that build archive utility in a bounded3minute step before SDK setup. Full source/native/browser gates remain required; no runtime behaviour or component identity changes. The live contact release38f22275 has a complete independent live verification receipt. PSU and terminal releases remain unmerged pending fresh CI.
+
+## PSU CI browser setup exceeded its budget; pinned image validation pending
+
+PR69 sourceaf67a551 passed core/source/native-build/CodeQL, but browser setup consumed20m33s and the25minute browser job was cancelled before full acceptance. It is not merged or released. The correction pins the official Playwright1.58.2 Noble image by SHA256 in browser-only jobs, replacing dependency downloads with an actual two-engine version/launch check while retaining every application assertion. The exact-source readiness helper and its3passingHTTP tests are included. Local image extraction exceeded sandbox disk capacity and cleaned up; image-specific execution is therefore pending on the normal GitHub runner, with release still gated. The established local PSU3eb0084f and terminal2d56cee7 browser/source proofs remain valid for their runtime code. PR70 validation was explicitly cancelled to integrate this corrected parent before a fresh full run. Parent contact production passed all jobs; independent public checks continue.
+
+## Detailed PSU passes actual native editing and fresh reopen in both engines
+
+Compiled source3eb0084ffcf5a067e80e4041945fe0c1dc84d4ac passes Chromium127555ms and WebKit52859ms actual source dimensions, four translated category choices, native placement/name/coordinate editing, real pointer dragging, actual mesh picking, 3D rotation/Z edits, identical2D/3D UUIDs and fresh native ZIP reopen with exact source download. The WebKit screenshot is inspected; Studio remains fixed. Evidence is docs/evidence/psu-native-3eb0084f. All102Python source/core tests pass. The compiled source-workspace regression now explicitly checks all3GPL bodies and5total detailed bodies (previously2/4), retaining all strict byte/source/mesh/orphan/cache rejection checks, and passes alongside physical/contact engine tests. Full CI, existing native regressions and actual public verification still gate release; this PSU is not yet public. ParentPR68 production continues. Broader categories and simulation remain unfinished.
+
+## PSU source/core checks pass; actual mesh picking browser task in progress
+
+All102Python source/core tests pass, including the8PSU geometry/source tests and existing model byte reproduction. The initial PSU browser task incorrectly tried to use a still-hidden3D properties selector; it now clicks actual projected PSU triangles to open properties, matching the intended selection workflow. That revised run remains in progress; no successful native/browser admission is claimed. Source rebuild and two inspected WebGL poses are preserved in docs/evidence/psu-mechanical-source. Existing public dac4d4d2 is independently verified; contact source38f22275 is in its production pipeline.
+
+## PSU actual-native browser task written; execution pending
+
+The independently verified PR67 physical-terminal release is live at dac4d4d24fee1cd550c2d535f6bd98278fc7d710 (production49322790222). PR68 merged only after that proof and is now publishing source38f222756ed7af4e91cf208277b37ede7a31b8ec. The PSU candidate compiles and packages with its exact source assets, preserved existing four identities and four translated category labels. A separately bounded actual-native task now checks source dimensions, placement, pointer drag, properties, 3D rotation/Z, identical UUIDs and fresh ZIP reopening plus carried source. Its first local execution is running; results are not yet established. It is required in both native browser jobs and public verification before any PSU release.
+
+## PSU source/display review complete; native admission testing pending
+
+Final candidate APM_DETAIL_f7b88e25e59ec7969ca086c29d00b09ee5a70b4d reproduces all seven generated files byte-for-byte from its standalone corresponding-source archive. Actual product WebGL renders were inspected from two viewpoints: ventilated housing, seven divided terminal wells/fasteners and cutout geometry are recognisable. It is now explicitly pinned for local packaging, without altering the existing four model identities or capability snapshots. Native placement, live properties/drag, 2D/3D identity and save/fresh reopen tests are still required before any release. PR67 production checks and public byte verification pass; independent public browser checks continue. PR68 remains held until that proof completes.
+
+## PSU standalone source rebuild passes all generated bytes
+
+The first candidateAPM_DETAIL_a5539cc6689e0337f684597e9a89bb70dda191b2 reproduces all7generated files byte-for-byte from only its corresponding-source archive and declared pinned SDKs: native profile, STEP, mesh, geometry review, receipt, source archive and COPYING. It has4885native points/4871actual projected lines,36160mesh vertices/74244triangles and27valid BRep solids. Runtime caps remain unchanged. The manifest/notice now accurately distinguish the complete standalone adaptation source from the unused full upstream OpenSCAD library; this documentary change will produce a new candidate source hash/ID, so final generation/reproduction is rerunning. Visual review, runtime source admission and actual native placement/browser tests remain pending. PR68 has allCI green and is held for PR67's final public verification.
+
+## PSU branch isolated after preserving concurrent bot evidence
+
+The previous feat/reviewed-psu-body push triggered an existing feature-branch pipeline, which added9c38d83f native-startup evidence while local converter development continued. Its documentation-only commit is merged without force or work loss, and ongoing development now uses fix/reviewed-psu-body so partial checkpoints do not trigger extra builds. Source-only core tests remain runnable without CadQuery; all8PSU geometry/source tests are explicitly mandatory after the source-geometry job installs the pinned CAD SDK. The first display generation has not run because its checkpoint push safely stopped on that concurrent update. Geometry tests pass; no runtime PSU admission is made.
+
+## PSU display/source conversion written — unverified candidate only
+
+All8meaningful source/geometry/STEP tests pass. Measured0.1rad tessellation exceeds unchanged runtime bounds;0.4rad at the same0.1mm chord tolerance produces74244triangles and36160exact rounded unique vertices, allowing useful cabinet combinations without raising limits. A separate display converter now welds only exact7-decimal coordinates, cyclically normalizes/sorts triangle occurrences without removing triangles and leaves the existing4source converters untouched. A deterministic STEP-label/source-archive/native/mesh generator is written with explicit GPL/Apache notices and33mm actual depth. No generation/reproduction/visual/native-browser check has run yet for these files, and runtime admission remains false. PR67 production and fully-green PR68 held release continue independently.
+
+## First detailed PSU analytic body builds locally — admission still pending
+
+The source-driven analytic candidate builds27valid solids,387top and108back ventilation holes, real face cutouts, curved terminal dividers/wells, seven source-dimensioned fasteners, board notch, earth hardware and bent heatsink. Raw source parameters are parsed with a bounded non-executing AST evaluator and all upstream bytes remain hash pinned. Actual bounds are159×97×33mm because the source earth screw protrudes3mm below the nominal30mm case; no clipping/forced nominal box is used. Meaningful geometry tests now probe real vent voids/webs, terminal wells/dividers, board notch, source dimensions, tamper rejection and STEP reopen, but have not run yet. Reproducible normalization/source bundle, mesh/native conversion, separate review and browser admission are pending. Nothing from this PSU candidate is public or runtime-admitted.
+
+## PSU source detail extended — still not a runtime model
+
+The same pinned source edition now supplies terminal-block, M3 screw/washer and rounded-head helper definitions, all retaining GPL notices and exact Git/SHA pins. The terminal descriptor is resolved from actual accessors:9.525mm pitch,1.5mm divider,15mm divider height,17.8mm depth,7mm base and15mm contact-well depth. Source M3 pilot radius is1.25mm and pan-head diameter/height5.4/2.0mm. No guessed terminal pitch or fastener dimensions are used. Faithful analytic geometry, complete reproducible source bundle, geometry review and browser admission are still pending. PR68 has now passed all6compiled local browser tasks (native3D, physical terminals and explicit continuity, both engines); its CI and preceding PR67 production continue unchanged.
+
+## Next category source audit — detailed power supply, not admitted
+
+A separate PSU worktree pins original NopSCADlib psus.scad/psu.scad bytes at the already-used7db2734f edition. Exact Git blob and SHA256 checks pass against the connected GitHub source. The LRS_150_24 reference declares159×97×30mm, six different face definitions, holes/cutouts, staggered ventilation grills, bays and a7-terminal descriptor; original GPL notices and COPYING are retained. This is a candidate source review only: no adapter, complete source bundle, native/mesh catalogue admission, electrical model or browser proof exists yet. The two released/publicly verified mechanical stages and ongoing PR67/PR68 releases are unchanged. PR68 contact workflow has passed its new two-engine task; existing native/physical regressions and fullCI remain release gates.
+
 ## Contact sourcefeadfb91 passes final two-engine local acceptance
 
 The clean compiledfeadfb917f879739bf0622eea124f9e0fb997730 candidate passes actual Chromium and WebKit model creation, explicit assumption, distinct physical/source mappings, open/disconnected and closed/connected correction/rerun, actual model UUID evidence,4locales, two themed field sets, source/physical/model/native ZIP fresh reopen and deleted-component export refusal plus explicit orphan-model removal/undo. Screenshot is visually reviewed. Evidence is docs/evidence/source-contact-feadfb91. Existing full editor/physical regressions and CI still gate release; this feature is not public. Normal-TLS sourceb4ad375e public inspector/native3D/association evidence is preserved in docs/evidence/b4ad375e-live. PR67 original3D exclusive Chromium231524ms and WebKit96693ms pass on36b2b1e7; its fullCI browser job passed and final3D/physical jobs run. Broad families, enclosure/route geometry and additional electrical models remain unfinished.
