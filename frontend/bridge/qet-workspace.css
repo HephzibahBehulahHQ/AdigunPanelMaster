@@ -18,3 +18,5 @@ body.qet-active #native-icon-row,body.qet-active .native-dock,body.qet-active #s
 .qet-floating-body{overflow:auto;min-height:0;padding:10px 10px 30px;overscroll-behavior:contain}
 .qet-workspace .qet-panel-grip{position:absolute;bottom:0;right:0;z-index:5;min-height:24px;width:24px;height:24px;margin:0;padding:0;cursor:nwse-resize;touch-action:none}
 @media(max-height:420px){.qet-panel-active .qet-tools{visibility:hidden}.qet-floating{top:8px;max-height:calc(100% - 72px)}}
+
+.qet-cabinet-associations{border-top:1px solid var(--qet-border,#3b6575);margin-top:12px;padding-top:10px;overflow-wrap:anywhere}.qet-cabinet-associations label{display:block;margin-top:8px}.qet-cabinet-associations select,.qet-cabinet-associations textarea{width:100%;max-width:100%;box-sizing:border-box}.qet-cabinet-associations details>div{border-top:1px solid #47708066;margin-top:8px;padding-top:6px}
