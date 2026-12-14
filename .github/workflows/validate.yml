@@ -142,6 +142,9 @@ jobs:
       options: --init --ipc=host
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -159,6 +162,11 @@ jobs:
       - uses: mymindstorm/setup-emsdk@v14
         with:
           version: '4.0.10'
+      - name: Verify native build utilities and exact workspace ownership
+        run: |
+          command -v git make unzip xz emcc
+          git rev-parse --verify HEAD
+          emcc --version
       - run: python scripts/build_native.py --fetch-sdk --platform web
       - uses: actions/setup-node@v4
         with:
@@ -296,6 +304,9 @@ jobs:
       options: --init --ipc=host
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${{ github.workspace }}
     strategy:
       fail-fast: false
       matrix:
@@ -389,6 +400,9 @@ jobs:
       options: --init --ipc=host
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

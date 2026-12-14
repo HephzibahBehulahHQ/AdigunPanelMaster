@@ -1,3 +1,7 @@
+## Container Git trust restricted to the exact checked-out workspace
+
+SDK archive installation and Raylib compilation now succeed. Git then refused the differently owned container checkout while build_web read the source revision. Browser jobs now carry one exact safe.directory entry through Git environment configuration, so all subprocesses see the same approved workspace without trusting arbitrary repositories. A preflight verifies git/make/unzip/xz/emcc and the checkout revision before native compilation. Full tests and release gates are retained.
+
 ## Wire centre-line view integrated locally; actual browser checks pending
 
 The derived source-wire engine is wired into the existing3Dworkspace as one non-interactive centre-line overlay and a collapsible status section inside the existing properties panel. It uses all4locales, existing themes, real wire/terminal UUIDs, a512display limit, explicit missing/other-view/coincident states and stale-async clearing. It adds no archive fields, duplicate menus or physical cable/model claims. Pure source/transform/rejection tests pass; native rebuild and actual browser moving/rewiring/fresh-reopen tests are still required. This feature is not released.
