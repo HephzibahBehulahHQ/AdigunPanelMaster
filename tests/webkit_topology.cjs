@@ -28,6 +28,7 @@ const base=process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/';
  await require('./source_catalogue_ui.cjs')({context,base,errors});
  await require('./source_catalogue_native.cjs')({context,base,errors});
  await require('./workspace_interaction.cjs')({context,base,errors});
+ await require('./live_assembly_native.cjs')({context,base,errors});
  await require('./qet_native_integration.cjs')({context,base,errors});
   receipt.sourceCatalogue={sourceCount:766,nativeBoundsAndArchivePreserved:true};
   receipt.visibleEngineeringWorkflow={computedFailCorrectPassUndo:true,sourceExports:true,nativePreserved:true};

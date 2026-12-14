@@ -280,6 +280,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await phase('source_catalogue_ui.cjs',()=>require('./source_catalogue_ui.cjs')({context,base,errors}));
  await phase('source_catalogue_native.cjs',()=>require('./source_catalogue_native.cjs')({context,base,errors}));
  await phase('workspace_interaction.cjs',()=>require('./workspace_interaction.cjs')({context,base,errors}));
+ await phase('live_assembly_native.cjs',()=>require('./live_assembly_native.cjs')({context,base,errors}));
  await phase('qet_native_integration.cjs',()=>require('./qet_native_integration.cjs')({context,base,errors}));
  await phase('qet_cabinet_native.cjs',()=>require('./qet_cabinet_native.cjs')({context,base,errors}));
  report.source_catalogue={source_count:766,passed:true,native_dimensions_and_uuid_archive_preserved:true,scope:'Dimensioned front envelopes; no electrical model or manufacturer CAD claim'};

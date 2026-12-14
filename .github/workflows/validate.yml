@@ -45,6 +45,28 @@ jobs:
           python -m backend --contact NO > /tmp/reference-failing.json
           result=$?
           test "$result" -eq 1
+  source-geometry:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            catalogue/detailed-models/converter-requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install . -r catalogue/detailed-models/converter-requirements.txt
+      - run: python -m unittest discover -s tests -p test_detailed_models.py -v
+      - run: |
+          node tests/detailed_identity.cjs
+          node tests/live_assembly.cjs
+          node tests/authored_plate.cjs
+          node tests/native_inventory.cjs
   upstream-native-build:
     permissions:
       contents: write
@@ -227,7 +249,7 @@ jobs:
 
   publish-development-preview:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [deterministic-core, upstream-native-build, browser-cad]
+    needs: [deterministic-core, source-geometry, upstream-native-build, browser-cad]
     permissions:
       contents: write
       pages: write

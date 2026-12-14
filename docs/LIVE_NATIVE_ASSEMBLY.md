@@ -1,4 +1,4 @@
-# Live native assembly increment — isolated, not integrated
+# Native source geometry and authored plate views
 
 This module draws only actual audited source triangles for the real community
 Schneider EZ9F16110 approximation and the fixed 100 mm DIN rail. Original
@@ -143,7 +143,7 @@ on 2D/3D switches. A missing compiled helper disables entry before exposing a
 partial scene. Errors close the 3D view and return native input, with translated
 status; Escape, menu switching and 2D return also release mode.
 
-## Validation and remaining acceptance
+## Historical source-branch checks
 
 `node tests/live_assembly.cjs` passes exact actual source hashes, all source
 triangles, whole-view XY/90-degree transform, same UUID position response,
@@ -169,19 +169,4 @@ aggregate test, not actual-C user editing or compiled native ZIP-open proof.
 `node --check` passes the new JS modules. Storage patch applies cleanly to the
 scoped base. These are contract checks, not actual-C browser or release proof.
 
-Pending: compiled helper inclusion and actual in-memory native source verification, integrated execution of the four-locale controls, native real
-placement/move/rotation/deletion/UUID→mesh/pixel change, triangle picking,
-independent camera preservation, patched ZIP/fresh-tab reopen with explicit Z,
-four locales/themes/responsive HB bounds, and root final integration acceptance.
-This branch is not a complete working user-facing 3D workflow or video parity.
-
-`tests/live_assembly_native.cjs` is the exact integrated acceptance entry for
-root's compiled browser suite. It is authored and syntax-checked, not yet run
-locally (emcc is unavailable here). It checks an empty fresh native project,
-blank required plate thickness, explicit plate creation, real detailed native
-placement, same-UUID UI move/rotation and source-triangle pixel change, explicit
-Z, native rail/anchor creation + attachment/anchor edit while 3D owns input,
-solver-driven child global/mesh position, unavailable native rail disclosure,
-four locales/themes, exact native camera after 2D return and original native +
-plate/Z ZIP fresh-tab reopen. Do not report this native gate as passed before
-running the root compiled build.
+The current integrated acceptance is `tests/live_assembly_native.cjs`. It runs against the actual compiled engine and covers source placement through the existing catalogue, same-UUID2D/3D edits/picking/pixels, flexible Properties and retained drafts, explicit plate/Z settings, native rail-parent/anchor movement, unchanged2D camera and strict project fresh reopen. It also checks that custom same-ID native linework remains unavailable in3D instead of acquiring a source mesh. `tests/live_assembly_package.cjs` uses the real browser-produced archive for adversarial companion/schema/hash/legacy/coexistence checks. Current implementation/release status is recorded only in PROJECT_STATUS.md.
