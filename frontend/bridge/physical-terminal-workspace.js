@@ -19,7 +19,7 @@
  function cancel(){armed=null;setStatus('');if(section)render(true);}
  function render(force=false){if(!view)return;const uuid=Module.ccall('pm_selected_instance_id','string',[],[]),c=ctx(),part=view.controller.assembly?.instances.find(i=>i.instance_uuid===uuid);
   const next=JSON.stringify([uuid,part,value,c.registry,c.schematic,c.associations,document.documentElement.lang]);if(!force&&next===key)return;key=next;
-  if(selected!==uuid){armed=null;editing='';selected=uuid;status='';}section.replaceChildren();section.hidden=!part&&!value.terminals.length;
+  if(selected!==uuid){armed=null;editing='';selected=uuid;status='';}section.replaceChildren();section.hidden=!part&&!value.terminals.length&&!past.length;
   if(section.hidden)return;section.append(element('h3',t().title),element('small',t().scope));
   const own=value.terminals.filter(r=>r.native_uuid===uuid),choose=element('select',undefined,'physical-terminal-record');choose.setAttribute('aria-label',t().list);const fresh=element('option',t().choose);fresh.value='';choose.append(fresh);
   for(const record of value.terminals){const o=element('option',record.label+(record.native_uuid===uuid?'':' · '+record.native_uuid.slice(0,8)));o.value=record.id;choose.append(o);}choose.value=editing;
