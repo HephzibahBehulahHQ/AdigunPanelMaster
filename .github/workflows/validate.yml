@@ -291,6 +291,10 @@ jobs:
           path: |
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/industrial-native-report.json
+            .work/industrial-native-layout.png
+            .work/industrial-native-project.zip
+            .work/industrial-source-*.zip
             .work/live-native-assembly-report.json
             .work/live-native-assembly.zip
             .work/live-native-custom-source.zip
@@ -389,6 +393,10 @@ jobs:
             .work/live-readback-report.json
             .work/native-3d-*-report.json
             .work/native-3d-layout.png
+            .work/industrial-native-report.json
+            .work/industrial-native-layout.png
+            .work/industrial-native-project.zip
+            .work/industrial-source-*.zip
             .work/live-native-assembly-report.json
             .work/live-native-assembly.zip
             .work/native-roundtrip.zip
