@@ -232,6 +232,11 @@ jobs:
             .work/browser-*.png
             .work/browser-report.json
             .work/qet-native-cabinet-report.json
+            .work/native-schematic-associations-report.json
+            .work/native-schematic-associations-failure.json
+            .work/native-schematic-associations-failure.png
+            .work/native-schematic-linked-project.zip
+            .work/native-schematic-repaired-project.zip
             .work/qet-native-cabinet.zip
             .work/native-roundtrip.zip
             .work/native-binding-report.json
@@ -393,6 +398,11 @@ jobs:
             .work/browser-*.png
             .work/browser-report.json
             .work/qet-native-cabinet-report.json
+            .work/native-schematic-associations-report.json
+            .work/native-schematic-associations-failure.json
+            .work/native-schematic-associations-failure.png
+            .work/native-schematic-linked-project.zip
+            .work/native-schematic-repaired-project.zip
             .work/qet-native-cabinet.zip
             .work/live-readback-report.json
             .work/native-3d-*-report.json

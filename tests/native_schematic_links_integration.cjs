@@ -85,5 +85,9 @@ module.exports = async ({context, base, errors = []}) => {
       fresh_native_reopen: true, orphan_export_blocked: true, explicit_remove_undo_repair: true, fixed_studio: true,
       scope: 'Project identity associations only; no physical terminal positions or electrical simulation claim'}, null, 2));
     console.log('PASS actual native/source association editing, real source wiring, sealed fresh reopen, orphan export guard and explicit removal/undo/repair');
+  } catch (error) {
+    const failed = fresh || initial;
+    try {fs.writeFileSync('.work/native-schematic-associations-failure.json', JSON.stringify(await failed.snapshot(), null, 2));await failed.page.screenshot({path: '.work/native-schematic-associations-failure.png'});} catch {}
+    throw error;
   } finally {await fresh?.page.close();await page.close();}
 };
