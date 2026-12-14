@@ -1,3 +1,11 @@
+## Corrected catalogue layout regression passes on the packaged editor
+
+The strict layout/editing test passes against the packaged six-source candidate: four original previews, each admitted source exactly once, retained baseline IDs, left catalogue/right native properties, fixed canvas, exact5mm moves, duplication/deletion and hidden duplicate shortcuts. This supports both five-source PSU and six-source terminal banks without freezing the old eight-preview count. The corrected test is included before a fresh full CI run.
+
+## Catalogue layout check now follows the admitted source set
+
+CI passed the main editor, source association,32responsive menu and four-language control cases before an old layout assertion rejected the new PSU preview (9actual versus8expected). The layout check now retains all4original native previews and the4previously admitted source IDs, and requires one preview for every currently admitted source with no duplicates. Specific PSU/terminal source/geometry and native browser tasks remain mandatory, so missing new models cannot be hidden by this catalogue-count update. Local packaged layout regression is running before the corrected pipeline.
+
 ## Container Git trust restricted to the exact checked-out workspace
 
 SDK archive installation and Raylib compilation now succeed. Git then refused the differently owned container checkout while build_web read the source revision. Browser jobs now carry one exact safe.directory entry through Git environment configuration, so all subprocesses see the same approved workspace without trusting arbitrary repositories. A preflight verifies git/make/unzip/xz/emcc and the checkout revision before native compilation. Full tests and release gates are retained.
