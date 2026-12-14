@@ -40,5 +40,5 @@ body.start-empty #start-card{top:auto;bottom:54px}
 html[data-theme=light] #propertyPanel,html[data-theme=light] #showProperties{background:#f3f8fb;color:#102234;border-color:#7894a8}html[data-theme=light] #propertyFields input{background:#fff;color:#102234}html[data-theme=light] #propertyFields input[readonly]{background:#e5edf3;color:#304858}
 @media(max-height:420px){#propertyPanel,#showProperties{top:74px}#propertyPanel{max-height:calc(100% - 174px)}}
 
-body.start-empty #showProperties,body.start-empty #action-status{display:none}
+body.start-empty #showProperties{display:none}
 @media(max-height:420px){#propertyPanel{min-height:80px}body.inspector-open #native-icon-row,body.inspector-open .native-dock{visibility:hidden}}
