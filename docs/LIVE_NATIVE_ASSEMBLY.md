@@ -48,34 +48,11 @@ No inferred offsets or alignment are applied. It rejects unknown fields, stale
 UUIDs, changed catalog/source identities, duplicates and nonfinite/oversize Z.
 Native identity sealing hashes every companion byte.
 
-`docs/integration/LIVE_ASSEMBLY_STORAGE.patch` applies to the scoped base and
-provides package filename/validation plus save/reopen hooks. It deliberately
-excludes the companion from the native filesystem import. Native-only restore
-clears previous settings. Apply/adapt in root integration; original package and
-frame files were not edited here. The storage API holds state before the 3D
-controller exists, allowing save/reopen independently of opening the 3D view.
+The current `project-package.js`/`frame.js` integration validates and seals authored plate/Z companions with the existing schematic/electrical companions. These files stay outside native C loading. Native-only restore clears prior companion state. Storage works before the3D controller is created, so ordinary project save/reopen does not depend on first opening the3D view.
 
-`docs/integration/LIVE_ASSEMBLY_BUILD.patch` adds the C helper, copies new
-modules/CSS/earcut license and provenance, and places scripts in dependency
-order. While 3D owns input, generated native frame code skips only interactive
-`OG_UpdateFrame`; native `Solver()` and render still run on every original
-frame, and explicit `pm_move_selected` / `pm_resize_extensible` call `Solver()`.
-This prevents native pan/delete shortcuts behind the 3D canvas. No native
-camera/state is replaced. A read-only `pm_assembly_native_camera` exposes exact
-camera fields for acceptance. Root's newer source-companion exclusions and
-readiness fixes should be retained when adapting both integration patches.
+`scripts/build_web.py` stages only the reviewed source bank, includes `assembly-definition.c`/`detailed-models.c`, retains the original native source and adds local modules in dependency order. Native interactive viewport updates pause while3D owns input. Native Solver/render and explicit edits remain live. A read-only native camera helper supports exact return-to2D checks.
 
-Root build integration must add `assembly-definition.c` to C sources and copy
-`live-assembly.js`, `assembly-storage.js`, `live-assembly-renderer.js`. Load in
-that order after `detailed-models-renderer.js`, before package/frame use. All
-exports use EMSCRIPTEN_KEEPALIVE as existing helpers do. Create one controller
-with a bounded floating canvas, actual current inventory reader, trusted bank,
-`Module.ccall` adapter and native selection callback. Before showing use the
-actual `pm_layout_state().active_tree`. Provide the existing shell's four-locale
-2D/3D controls, explicit unsupported geometry count/reasons, selected native
-XY/rotation editing and explicit Z datum label. Preserve underlying native
-canvas/camera; do not make a new demonstration scene or clear native work.
-No Run button is introduced: root owns the separately verified simulation.
+The existing left Components picker includes the admitted source parts; it does not create another model-picker workspace. A bounded3D canvas leaves shared Studio menus accessible. Its source parts retain native UUIDs and current XY/rotation. Z uses the explicit unverified source-back-bounds datum. The right edit/review panels support pointer drag, pointer/keyboard resize, close and retained drafts. Unsupported native geometry remains an explicit list rather than a substituted solid. No Run button is introduced for these models.
 
 ## User-authored mounting plate from the actual native boundary
 
@@ -119,7 +96,7 @@ explicit test inputs, not inferred/source/manufacturer facts.
 
 `adigun-authored-plates.json` is a separate strict own version 1 companion. It
 stores tree index/name, current boundary/outer hashes, required thickness and
-explicit contour review choices. The package patch validates tree identities,
+explicit contour review choices. The package validates tree identities,
 versions, duplicate plates/contours, finite bounds and fields; identity sealing
 hashes exact companion bytes. The live compiler verifies the current inspected
 boundary hash before drawing; changed source/dimensions invalidate review.
@@ -154,11 +131,7 @@ closed manifolds/Euler 2, 0 and -18; no-hole area 245659.23677278776 mm² and
 volume 614148.0919319692 mm³; bounds ±225×±275×[0,2.5] mm. The tested area is
 smaller than a 450×550 rectangle because the actual outer shape is retained.
 It rejects stale source review, zero thickness, open boundaries and missing
-triangles. `node tests/assembly_storage_patch.cjs` applies the actual patch in a
-disposable copy and passes exact native/source/UUID/plate/Z bytes through ZIP,
-settings restore, native-only clearing and hash/UUID/version/budget rejection.
-
-`tests/live_assembly_renderer.cjs` passes actual isolated Chromium WebGL:
+triangles. `tests/live_assembly_renderer.cjs` passes actual isolated Chromium WebGL:
 source aggregate moves/rotation/orbit change pixels, real triangle picking
 returns the correct UUID, refreshed camera stays fixed, altered same-ID skins
 are unavailable, light theme changes pixels, and authored plate + source parts
@@ -166,7 +139,6 @@ render real triangles/reference lines. Selecting holes changes pixels and
 retains manifold proofs. No graphics/page errors. This is a source-fixture
 aggregate test, not actual-C user editing or compiled native ZIP-open proof.
 
-`node --check` passes the new JS modules. Storage patch applies cleanly to the
-scoped base. These are contract checks, not actual-C browser or release proof.
+`node --check` passes the new JS modules. These historical isolated checks are distinct from the current actual-C browser gates.
 
 The current integrated acceptance is `tests/live_assembly_native.cjs`. It runs against the actual compiled engine and covers source placement through the existing catalogue, same-UUID2D/3D edits/picking/pixels, flexible Properties and retained drafts, explicit plate/Z settings, native rail-parent/anchor movement, unchanged2D camera and strict project fresh reopen. It also checks that custom same-ID native linework remains unavailable in3D instead of acquiring a source mesh. `tests/live_assembly_package.cjs` uses the real browser-produced archive for adversarial companion/schema/hash/legacy/coexistence checks. Current implementation/release status is recorded only in PROJECT_STATUS.md.
