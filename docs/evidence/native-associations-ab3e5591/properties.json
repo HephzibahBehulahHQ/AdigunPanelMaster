@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "editable_native_properties": true,
+  "collapse_persisted": true,
+  "header_drag": true,
+  "resize_handle": true,
+  "pointer_drag_mm": {
+    "x": 50,
+    "y": 35
+  },
+  "default_zoom": 1,
+  "physical_dimensions_preserved": true,
+  "uuid": "5863a991-ae62-4b6b-af00-a220a9b52cb0",
+  "scope": "Native CAD interaction only; no electrical-connectivity or simulation claim.",
+  "engine": "chromium",
+  "source_commit": "ab3e5591a35930d8df86b7f9781ce6fac50e9f9e"
+}
