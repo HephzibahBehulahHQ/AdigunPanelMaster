@@ -16,6 +16,20 @@
       "bytes": 7980,
       "sha256": "c225746038db5ff208b634d0c640031f744fee32a12e10c58dcdcd12094a3dfc",
       "git_blob_sha1": "352d9e49c79becd0e800760dfac86b0a3764ad7b"
+    },
+    {
+      "path": "utils/pcb_utils.scad",
+      "local": "raw/pcb_utils.scad",
+      "bytes": 1956,
+      "sha256": "1ff46e76854693d7a70a5c6cc92da3c129692cced52ce3343624c2c8d9c69d8a",
+      "git_blob_sha1": "207b960cc62980f306078ad1445453e22f80c390"
+    },
+    {
+      "path": "global_defs.scad",
+      "local": "raw/global_defs.scad",
+      "bytes": 3927,
+      "sha256": "5e0da5e636c46edeca7f20060cff4ed83e76c5bb35bb86be5c64734a2898731e",
+      "git_blob_sha1": "c9c73f1d23749e99fe2f007ac6b79faebabe612e"
     }
   ],
   "runtime_admitted": false,
