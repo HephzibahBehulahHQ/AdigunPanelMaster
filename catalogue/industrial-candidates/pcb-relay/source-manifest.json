@@ -1,0 +1,48 @@
+{
+  "repository": "https://gitlab.com/kicad/libraries/kicad-footprint-generator",
+  "commit": "5d921087f483d1523fe1995bcd16a40d4e426a62",
+  "licence": "GPL-3.0-or-later (repository default); model.py retains its GPL-2.0-or-later header",
+  "files": [
+    {
+      "path": "src/generators/relay/THT/relay_tht.py",
+      "local": "upstream/relay_tht.py",
+      "url": "https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/raw/5d921087f483d1523fe1995bcd16a40d4e426a62/src/generators/relay/THT/relay_tht.py",
+      "bytes": 16347,
+      "sha256": "5d97506bd13f26a72f57674e5db416b55871c3a6aa80ac5def803d73ad9a4f8a",
+      "git_blob_sha1": "693ff53f08653cb795dbff96a5020f758a44ee11"
+    },
+    {
+      "path": "src/generators/relay/THT/model.py",
+      "local": "upstream/model.py",
+      "url": "https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/raw/5d921087f483d1523fe1995bcd16a40d4e426a62/src/generators/relay/THT/model.py",
+      "bytes": 4626,
+      "sha256": "a73cb08b86dcb479dbae53c890c34c1f7302773f690263edb2d71ab7b00601d2",
+      "git_blob_sha1": "b705b3e4f01f80a5686c70127fde6ad5d4c5b9b6"
+    },
+    {
+      "path": "data/relay/THT/cq_parameters.yaml",
+      "local": "upstream/cq_parameters.yaml",
+      "url": "https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/raw/5d921087f483d1523fe1995bcd16a40d4e426a62/data/relay/THT/cq_parameters.yaml",
+      "bytes": 13480,
+      "sha256": "b271eca751574aeff93d82fa7a31d523eeae140ed64027a40b3504304c926471",
+      "git_blob_sha1": "5478c48946ba0b5e24e8636a2e337816962a755a"
+    },
+    {
+      "path": "LICENSE.GPL",
+      "local": "upstream/COPYING",
+      "url": "https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/raw/5d921087f483d1523fe1995bcd16a40d4e426a62/LICENSE.GPL",
+      "bytes": 35142,
+      "sha256": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+      "git_blob_sha1": "733c072369ca77331f392c40da7404c85c36542c"
+    },
+    {
+      "path": "README.md",
+      "local": "upstream/README.md",
+      "url": "https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/raw/5d921087f483d1523fe1995bcd16a40d4e426a62/README.md",
+      "bytes": 1819,
+      "sha256": "ebb331c367e2c8c8147df35cf22371c5d6764e4706b5ef5a6a98c26c5a427a36",
+      "git_blob_sha1": "c48dc2c0c710d11393ad727b6bd51378d0b917cc"
+    }
+  ],
+  "runtime_admitted": false
+}

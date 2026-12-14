@@ -1,3 +1,7 @@
+## Next relay candidate source review started; not admitted
+
+A separate scoped branch pins KiCad’s current through-hole relay generator and parameter data at5d921087f483d1523fe1995bcd16a40d4e426a62, with original author notices, repository licence declaration and full GPL text. The selected SRD FormC record includes housing/rim and five real pins; no new runtime part or simulation is claimed. An unused hidden upstream top dummy must be excluded. The cited manufacturer drawing remains to be validated independently. Catalogue PR73 is undergoing full CI; the terminal releasead8c0db is independently verified live and wire PR71 has merged after that proof. Whole-goal completion remains pending.
+
 ## Final catalogue and wire workflows pass both browser engines
 
 Compiled source43f5d10023d310dab8eff66d54e2b78b654f0ce8 passes all four focused actual-editor tasks: catalogue/inspector and physical source wires in Chromium and WebKit. Evidence is preserved in docs/evidence/live-catalogue-43f5d100. Actual placement, selection, property edits, pointer movement/resizing, draft retention, sixteen-frame no-drift checks, four locales/two themes, responsive bounds and fresh native ZIP reopening pass. Wires remain aligned with the actual canvas when the catalogue opens and retain source identity through deletion/rewiring and fresh reopening. Runtime inputs match this compiled source exactly; subsequent changes are evidence/tests/status only.
