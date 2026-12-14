@@ -1,3 +1,7 @@
+## Relay actual native editing and fresh reopening pass both engines
+
+Compiled source1a473074dfe18518de107ff4f7a608e245a3b46c passes the full relay native-editor task in Chromium and WebKit: actual catalogue placement, pointer drag20×15mm, editable properties, same UUID in2D/3D, actual mesh picking,30degree rotation,8mm authored height, four exact locale category labels, two themes, fixed page bounds, saved native ZIP/fresh reopen and carried corresponding-source download hash. Immutable local evidence is in docs/evidence/pcb-relay-native-1a473074. Runtime inputs remain byte-identical to that compiled source; later changes are tests/status/evidence. Six source/geometry/reproduction tests and source staging/export rejection tests pass. This is ready for full PR validation, held behind PR73 and independent production proof; not live yet. The complete cabinet/category/simulation goal remains unfinished.
+
 ## Relay native test corrected to assert actual four-language category labels
 
 The first actual native relay task reached placement and locale switching, then rejected the correct four-character Yorùbá labelRílè because it inherited a LED-specific length>4 assertion. It now asserts the exact existing Relais/Rílè/Relays/Relays labels for de/yo/pcm/en rather than guessing a minimum character count. No application source is changed for this test error. The compiled1a473074 candidate is retained; the complete native task must still pass both engines.
