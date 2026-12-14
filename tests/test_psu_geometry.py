@@ -19,6 +19,7 @@ class PsuSourceTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp:
    target=Path(tmp)/'source';shutil.copytree(G.HERE,target);p=json.loads((target/'parameters.json').read_text());p['bounds'][0]=160;(target/'parameters.json').write_text(json.dumps(p))
    with patch.object(G,'HERE',target),self.assertRaisesRegex(ValueError,'Source/parameter mismatch'):G.checked()
+@unittest.skipUnless(importlib.util.find_spec('cadquery'), 'CadQuery geometry is required by the source-geometry job')
 class PsuMechanicalTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
