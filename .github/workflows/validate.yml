@@ -294,7 +294,10 @@ jobs:
           path: .work/native-3d-candidate
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.engine }}
-      - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
+      - name: Start exact-source native candidate and wait for readiness
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
+          python scripts/wait_for_local_site.py --url http://127.0.0.1:8766/release.json --source "${{ github.sha }}"
       - run: |
           node tests/live_assembly_acceptance.cjs ${{ matrix.engine }}
           node tests/physical_terminal_acceptance.cjs ${{ matrix.engine }}

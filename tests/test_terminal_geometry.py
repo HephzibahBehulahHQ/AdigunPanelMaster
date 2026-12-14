@@ -1,5 +1,5 @@
 """Probe actual source-derived terminal voids/material, not labelled envelopes."""
-import importlib.util,json,shutil,tempfile,unittest
+import hashlib,importlib.util,json,os,shutil,subprocess,sys,tempfile,unittest,zipfile
 from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
@@ -46,6 +46,17 @@ class TerminalMechanicalTests(unittest.TestCase):
    with self.subTest(family=family):
     body,review=M.build(family,2);self.assertTrue(body.isValid());self.assertEqual(review['solids'],7);self.assertAlmostEqual(review['bounds_mm']['size'][1],2*M.parameters(family)[1],places=6)
     if family=='gt_6p35':self.assertAlmostEqual(review['bounds_mm']['max'][2],21.4,places=6)
+ def test_standalone_corresponding_source_rebuilds_every_generated_byte(self):
+  generated=FOLDER/'generated';receipt=json.loads((generated/'candidate.json').read_text());archive=generated/receipt['corresponding_source_file']
+  self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(),receipt['corresponding_source_sha256'])
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)/'source';output=Path(tmp)/'output';root.mkdir()
+   with zipfile.ZipFile(archive) as source:
+    self.assertFalse(any(n.startswith('/') or '..' in n.split('/') for n in source.namelist()));source.extractall(root)
+   result=subprocess.run([sys.executable,str(root/'catalogue/industrial-candidates/green-terminal/generate_green_terminal.py'),'--output',str(output)],cwd=root,env=os.environ.copy(),capture_output=True,text=True)
+   self.assertEqual(result.returncode,0,result.stderr)
+   self.assertEqual({p.name for p in output.iterdir()},{p.name for p in generated.iterdir()})
+   for file in output.iterdir():self.assertEqual(file.read_bytes(),(generated/file.name).read_bytes(),file.name)
  def test_step_fresh_reopen_retains_geometry(self):
   with tempfile.TemporaryDirectory() as tmp:
    file=Path(tmp)/'body.step';self.body.exportStep(str(file));again=self.cq.importers.importStep(str(file)).val();self.assertTrue(again.isValid());self.assertEqual(len(again.Solids()),10)
