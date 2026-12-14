@@ -247,9 +247,49 @@ jobs:
           path: frontend/native/
           retention-days: 7
 
+  native-3d:
+    needs: [browser-cad]
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: panelmaster-browser-candidate
+          path: .work/native-3d-candidate
+      - run: npm install --no-save --no-package-lock playwright@1.58.2
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/native-3d-candidate/site > /tmp/native-3d-http.log 2>&1 &
+      - run: node tests/live_assembly_acceptance.cjs ${{ matrix.engine }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-3d-${{ matrix.engine }}
+          path: |
+            .work/native-3d-*-report.json
+            .work/native-3d-layout.png
+            .work/live-native-assembly-report.json
+            .work/live-native-assembly.zip
+            .work/live-native-custom-source.zip
+          retention-days: 7
+
   publish-development-preview:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [deterministic-core, source-geometry, upstream-native-build, browser-cad]
+    needs: [deterministic-core, source-geometry, upstream-native-build, browser-cad, native-3d]
     permissions:
       contents: write
       pages: write
@@ -292,6 +332,12 @@ jobs:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
+      - name: Verify the actual same-instance3D workflow on the public editor
+        run: node tests/live_assembly_acceptance.cjs chromium
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: https://adigunpanelmaster.hephzibahbehulah.com/?v=${{ github.sha }}
       - name: Verify the scoped menu unit on the live native editor
         run: |
           node tests/native_workspace_menus.cjs
@@ -332,6 +378,10 @@ jobs:
             .work/qet-native-cabinet-report.json
             .work/qet-native-cabinet.zip
             .work/live-readback-report.json
+            .work/native-3d-*-report.json
+            .work/native-3d-layout.png
+            .work/live-native-assembly-report.json
+            .work/live-native-assembly.zip
             .work/native-roundtrip.zip
             .work/native-binding-report.json
             .work/persistent-binding-report.json
