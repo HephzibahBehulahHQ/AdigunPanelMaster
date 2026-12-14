@@ -1,3 +1,7 @@
+## Relay native test corrected to assert actual four-language category labels
+
+The first actual native relay task reached placement and locale switching, then rejected the correct four-character Yorùbá labelRílè because it inherited a LED-specific length>4 assertion. It now asserts the exact existing Relais/Rílè/Relays/Relays labels for de/yo/pcm/en rather than guessing a minimum character count. No application source is changed for this test error. The compiled1a473074 candidate is retained; the complete native task must still pass both engines.
+
 ## Reproduction check rejected stale superseded relay outputs
 
 After the licence-notice/source-bundle update changed the intrinsic relay identity, the standalone all-files check correctly failed because the output directory still contained the previous identity’s two generated display/native files. Only those two superseded candidate outputs have been removed. The strict exact-file-set assertion is retained and the six-check suite is rerunning. No published file or user project is affected.
