@@ -1,3 +1,7 @@
+## Public engineering workflow failure traced to detached loading indicator
+
+The published PSU source passed native/CAD gates but its public verification stopped at the Project keyboard check. Five independent live probes showed that the old hidden-status wait can succeed while the iframe has no native canvas and Module.cadReady is false. The complete actual public engineering fault/correction/rerun/BOM/save-reopen task passes after the existing native-ready helper, retaining every functional assertion. One retry of the sole failed CI verification job is running; following releases remain held. This candidate replaces that unsafe wait with the established canvas/runtime/paint readiness gate. No functional check is removed or declared passed from the failed run.
+
 ## First combined browser task caught3D menu capture ordering
 
 The initial Chromium test reached actual3D but correctly rejected the paired layout because the document-level View command capture closed the left catalogue before the3D entry handler could preserve it. The capture now requests the same strictly wide-screen preservation as the entry. No assertion is waived and no combined workflow pass is claimed yet; a clean build and rerun follow.
