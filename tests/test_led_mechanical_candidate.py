@@ -1,6 +1,11 @@
 """Mechanical source audit only: does not admit a runtime or electrical model."""
 import importlib.util
 import json
+import hashlib
+import os
+import subprocess
+import sys
+import zipfile
 from pathlib import Path
 import tempfile
 import unittest
@@ -13,6 +18,7 @@ spec.loader.exec_module(model)
 
 
 class LEDMechanicalCandidate(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'Pinned source SDK required')
     def test_round_source_families_retain_flange_flat_and_full_leads(self):
         for family in ['LED3mm', 'LED5mm', 'LED8mm', 'LED10mm']:
             with self.subTest(family=family):
@@ -30,6 +36,7 @@ class LEDMechanicalCandidate(unittest.TestCase):
                 for lead in leads:
                     self.assertAlmostEqual(lead.Volume(), thickness * thickness * 5, places=6)
 
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'Pinned source SDK required')
     def test_geometry_roundtrips_with_separate_leads(self):
         import cadquery as cq
         shape, review = model.build()
@@ -42,6 +49,7 @@ class LEDMechanicalCandidate(unittest.TestCase):
         self.assertAlmostEqual(restored.Volume(), shape.Volume(), places=5)
         self.assertAlmostEqual(restored.BoundingBox().zlen, review['bounds_mm']['size'][2], places=6)
 
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'Pinned source SDK required')
     def test_lead_parameter_changes_only_full_lead_extent(self):
         short, _ = model.build(lead_mm=2)
         long, _ = model.build(lead_mm=8)
@@ -49,6 +57,7 @@ class LEDMechanicalCandidate(unittest.TestCase):
         self.assertAlmostEqual(long.BoundingBox().zmax, short.BoundingBox().zmax, places=6)
         self.assertAlmostEqual(long.Volume() - short.Volume(), 2 * .4 * .4 * 6, places=6)
 
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'Pinned source SDK required')
     def test_unsupported_geometry_and_invalid_lead_choices_reject(self):
         for lead in [True, float('nan'), float('inf'), -.1, 0, 51, '5']:
             with self.subTest(lead=lead), self.assertRaises(ValueError):
@@ -73,6 +82,27 @@ class LEDMechanicalCandidate(unittest.TestCase):
                     model.parameters()
             finally:
                 model.HERE = original
+
+    @unittest.skipUnless(importlib.util.find_spec('cadquery'), 'Pinned source SDK required')
+    def test_standalone_corresponding_source_rebuilds_every_generated_byte(self):
+        generated = SOURCE / 'generated'
+        receipt = json.loads((generated / 'candidate.json').read_text())
+        archive = generated / receipt['corresponding_source_file']
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), receipt['corresponding_source_sha256'])
+        with tempfile.TemporaryDirectory() as tmp:
+            root, output = Path(tmp) / 'source', Path(tmp) / 'output'
+            root.mkdir()
+            with zipfile.ZipFile(archive) as source:
+                self.assertFalse(any(n.startswith('/') or '..' in n.split('/') for n in source.namelist()))
+                source.extractall(root)
+            result = subprocess.run([sys.executable, str(root / 'catalogue/industrial-candidates/led-indicator/generate_led_indicator.py'), '--output', str(output)], cwd=root, env=os.environ.copy(), capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual({p.name for p in output.iterdir()}, {p.name for p in generated.iterdir()})
+            for path in output.iterdir():
+                self.assertEqual(path.read_bytes(), (generated / path.name).read_bytes(), path.name)
+        audit = receipt['provenance']['source_pole_triangle_audit']
+        self.assertEqual(audit['source_triangles'], audit['retained_triangles'] + audit['exact_repeated_coordinate_zero_area_triangles'])
+        self.assertEqual(audit['nonzero_surface_area_removed_mm2'], 0)
 
     def test_candidate_remains_outside_runtime_admission(self):
         manifest = json.loads((SOURCE / 'source-manifest.json').read_text())
