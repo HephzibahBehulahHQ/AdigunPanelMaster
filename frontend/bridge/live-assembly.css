@@ -20,3 +20,15 @@
 #source-contact-editor{border-top:1px solid var(--assembly-border);padding-top:8px;margin-top:12px}#source-contact-editor summary{cursor:pointer;font-weight:600}#source-contact-editor input[type=checkbox]{width:auto;margin-right:6px;min-height:0}#source-contact-editor button{margin:3px 4px 3px 0}#source-contact-editor pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 
 #physical-wire-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}#physical-wire-lines line{stroke:#20d6e8;stroke-width:2;stroke-dasharray:6 3}#physical-wire-lines[data-theme=light] line{stroke:#075865}#physical-wire-overview{border-top:1px solid var(--assembly-border);margin-top:12px;padding-top:8px}#physical-wire-overview small,#physical-wire-overview output{display:block;overflow-wrap:anywhere}#physical-wire-overview li{overflow-wrap:anywhere}
+
+/* Native form widgets must follow the actual assembly theme in WebKit. */
+.apm-live3d{color-scheme:dark}.apm-live3d[data-theme=light]{color-scheme:light}
+
+/* A real left catalogue reserves width beside3D instead of covering the canvas. */
+body.live-assembly-library-open .apm-live3d{left:344px}
+body.live-assembly-library-open #starter-panel[data-mode=components]{position:fixed;left:10px;right:auto;top:88px;bottom:48px;width:320px;max-width:320px}
+
+body.live-assembly-library-open .apm-live3d-detail{max-width:calc(100% - 240px)}
+body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) .apm-live3d-canvas,
+body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-terminal-markers,
+body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-wire-lines{width:calc(100% - var(--assembly-inspector-space,350px))}

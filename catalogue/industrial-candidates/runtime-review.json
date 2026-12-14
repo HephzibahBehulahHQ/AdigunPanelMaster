@@ -58,6 +58,20 @@
       "source_manifest_sha256": "5f24a9a85b613d40b3497e1316f6fb76e8f0fc64da5a942bb85c894f49d918db",
       "category": "terminal-block",
       "label": "5.08 mm three-way terminal body"
+    },
+    {
+      "folder": "led-indicator",
+      "source_id": "LED5mm-through-hole-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_83134d935659c6a6cab530cbb9a900672bc1600a",
+      "candidate_sha256": "682fff19b86c2ba46542926065f191779c23bdfd887d316bedd2322da6458f08",
+      "native_sha256": "bc90f54aff001c9d32ea2f869d282ab343fcd1594ff4b3eadd556c7b247b7bbb",
+      "mesh_sha256": "f25a15e5fea276bfdf6c8c667865031285ae310a56b6ed7bdb8a836e0b5a7c1f",
+      "packed_mesh_sha256": "cb1757b445ad767b6f4aec14d09bf140cd7db9508444e93802e168cbfa1eb083",
+      "source_bundle_sha256": "08d9c1846d0577a0ad39dc7bcf60087721c1fdd44eaa19698b91efe6b330d331",
+      "notice_sha256": "c4e07ca7f77486937e50da8913fc336b8f9faae6afdadc3e0cfb51f6bc66e345",
+      "source_manifest_sha256": "ac70644b1a266c2d768c2985d81255677c5e3d06709fb7a9b3d02accf0c8b33b",
+      "category": "indicator",
+      "label": "5 mm through-hole LED body"
     }
   ]
 }

@@ -1,3 +1,81 @@
+## Full native CI exposed an old inspector-toggle assumption; release held
+
+PR73 validation49412767000 passed core/source/native build and broad browser CAD, then both native3D jobs failed in live_assembly_native.cjs:7 because the selected-part dropdown was hidden. With the catalogue preserved in3D, the new intended behavior opens the selected-part inspector automatically; the old test blindly clicked its toggle and closed it. The test now uses the already visible inspector, or opens it with the real control, and explicitly requires visibility before selecting. Every existing edit/pick/drag/resize/draft/ZIP assertion remains. Full local actual-native tasks in both engines are required before updated CI; no retry/pass is inferred. The included LED/catalogue release remains behind independent wire-release proof, with both features’ validation gates retained; one duplicate intermediate deploy is avoided.
+
+## Final catalogue and wire workflows pass both browser engines
+
+Compiled source43f5d10023d310dab8eff66d54e2b78b654f0ce8 passes all four focused actual-editor tasks: catalogue/inspector and physical source wires in Chromium and WebKit. Evidence is preserved in docs/evidence/live-catalogue-43f5d100. Actual placement, selection, property edits, pointer movement/resizing, draft retention, sixteen-frame no-drift checks, four locales/two themes, responsive bounds and fresh native ZIP reopening pass. Wires remain aligned with the actual canvas when the catalogue opens and retain source identity through deletion/rewiring and fresh reopening. Runtime inputs match this compiled source exactly; subsequent changes are evidence/tests/status only.
+
+The PSU releasee59eca0 is independently verified public. The terminal releasead8c0db passed production and all117 public file hashes; its independent public browser workflows are still running. This catalogue increment remains held behind the wire and LED releases and their public proof. The whole cabinet/category/simulation goal remains unfinished; unsupported mechanical/electrical states remain explicit.
+
+## Inspector motion confirmed; test coordinate-frame comparison corrected
+
+Recorded geometry shows the inspector actually moved20px left and12px down after a real pointer drag, with its requested width shrink. The remaining timeout came from comparing iframe-local panel.top with Playwright’s page-global header.y. The assertion now measures before/after top in the same native frame and retains the required minimum8px movement,16frame drift check, pane separation and draft assertions. The actual host-client-origin fix remains; no additional application change is made to address this test error. Final-source Chromium/WebKit catalogue and wire tasks are rerunning before release.
+
+## Pointer task caught repeated host-border offset in floating bounds
+
+The new Chromium pointer task resized the inspector but then failed its real title-bar movement check. Bounds and freeze calculations used the host border-box origin for padding-box CSS coordinates, introducing a pixel of movement on repeated checks until the panel reached its limit. The calculation now uses the host client origin and dimensions and freezes both coordinates explicitly. The task retains its original resize/drag requirements and additionally checks sixteen subsequent frames for drift while preserving the native-part draft. A clean candidate and both-engine native/wire rerun remain required; no assertion or page error is filtered.
+
+## Inspector reservation follows its actual position as well as width
+
+The new pointer-resize test exposed a design gap before release: after a floating inspector moves or shrinks, its width alone does not determine the clear centre-canvas area. The inspector now reports actual geometry changes; the deferred layout uses its left boundary and preserves a minimum centre region in paired mode. Existing floating editors keep their default bounds. The focused case uses an on-screen shrink gesture and a real horizontal/vertical title-bar drag, preserving the unapplied native draft. Final clean-source browser acceptance remains required; no new public release is claimed.
+
+## Actual pointer movement/resizing added to the composed inspector task
+
+The final native catalogue task now uses real pointer drags on the right inspector’s resize handle and title bar, requires the centre canvas to keep its reserved width, and checks that an unapplied native-part draft survives both gestures. This extends the successful viewport-resize coverage; the new assertions and updated four-language3D help still require the final-source rerun. No false zero-error or public-release result is inferred from earlier compiled candidates.
+
+## Actual wire alignment passes both engines; context help clarified before final build
+
+Source03c38883 passes both actual native catalogue tasks and both extended real-wire tasks in Chromium/WebKit, including wire projection after viewport changes, unchanged physical wire coordinates, source deletion/rewiring and fresh ZIP reopening. The catalogue’s inherited2D drag hint was inaccurate for the live3D scene; four-language context help now explains scene orbit and right-inspector part movement/rotation/height. A final clean source and rerun are required for that help update. The PSU production pipeline now passes after its one failed-job retry; independent public source/hash/native verification is running before the next release.
+
+## Deferred-layout catalogue workflow passes both browser engines
+
+Clean compiled source03c38883f1ff647bcfeb982e6ffb338529c437c5 passes the complete actual catalogue/native3D/inspector/draft/unsupported-selection/responsive/fresh-reopen task in Chromium and WebKit with zero reported page errors. The existing real-wire task now checks source endpoint projection and matching SVG/canvas widths with the catalogue open; its extended run remains in progress. Both native3D CI engines and the actual public verification now require the new separately240second-bounded catalogue task, with overall job budgets extended for the added task. No release is claimed before full CI and independent public proof.
+
+## WebKit layout notification feedback caught without filtering errors
+
+The complete live catalogue task passes in Chromium. WebKit performs the native placement/edit/unsupported-selection/responsive/fresh-reopen steps but correctly fails its zero-error assertion on two resize-observer notification loops. Toolbar/inspector layout writes are now scheduled outside the observer delivery phase with value guards, hidden-panel protection and observer cleanup. The actual wire task also checks projected wire endpoints and SVG/canvas widths while the real left catalogue is open, preserving physical wire coordinates. A clean compiled source and rerun of both native catalogue and wire tasks are required; no release pass is claimed yet.
+
+## Public engineering workflow failure traced to detached loading indicator
+
+The published PSU source passed native/CAD gates but its public verification stopped at the Project keyboard check. Five independent live probes showed that the old hidden-status wait can succeed while the iframe has no native canvas and Module.cadReady is false. The complete actual public engineering fault/correction/rerun/BOM/save-reopen task passes after the existing native-ready helper, retaining every functional assertion. One retry of the sole failed CI verification job is running; following releases remain held. This candidate replaces that unsafe wait with the established canvas/runtime/paint readiness gate. No functional check is removed or declared passed from the failed run.
+
+## First combined browser task caught3D menu capture ordering
+
+The initial Chromium test reached actual3D but correctly rejected the paired layout because the document-level View command capture closed the left catalogue before the3D entry handler could preserve it. The capture now requests the same strictly wide-screen preservation as the entry. No assertion is waived and no combined workflow pass is claimed yet; a clean build and rerun follow.
+
+## Three-column3D composition reserves inspector width
+
+The candidate now reserves the actual right inspector width as well as the left catalogue, so the central renderer and physical wire/terminal overlays share the same unobscured canvas dimensions. The wide-mode inspector remains resizable, with room retained for the canvas. The focused real-browser task checks pane bounds, live native placement and movement, right selection/drafts, explicit unavailable geometry, languages/themes, short/narrow closure and fresh saved-project/source identities. This combined candidate still needs a clean native build and both-engine execution before release.
+
+## Live3D and left catalogue pairing under implementation
+
+The new local candidate preserves the existing left component catalogue beside live3D at wide Studio sizes, reserving canvas width instead of layering the catalogue over it. Other contextual editors retain their closing behaviour. New native selections feed the existing right inspector; unsupported front-only parts remain explicit unavailable geometry and do not leave a different part editable. Four-language catalogue context text explains this boundary. Narrow/short resizing closes the catalogue while preserving3D/native work. Actual browser placement, docking bounds, responsive switching, drafts and fresh ZIP reopen are not yet verified; this increment is not released.
+
+## LED CI caught an obsolete total-source count before browser admission
+
+The new source/geometry and full CAD suites pass, but both3D runners stop in the older industrial regression at its fixed six-source total; the indicator correctly makes seven. The regression now requires seven total source bodies while retaining its exact transformer/meter geometry, identity, source-carrying and fresh-reopen checks. The public engineering task also adopts the existing actual-native-ready helper after five live probes demonstrated detached-status false readiness. These are test-only corrections; the clean compiled44ee276a runtime and source geometry remain unchanged. Fresh full CI is required; the failed run is not treated as a release pass.
+
+## Indicator native workflow and theme correction verified in both engines
+
+Clean compiled source44ee276abb9e4d28abd1100406bf5bbbc4231895 passes actual catalogue placement, pointer drag/properties,3D triangle selection, rotation/Z,4locales,2themes, saved native/source identities and fresh ZIP reopen in Chromium and WebKit. Visual proof confirms readable native3D select widgets. Evidence is docs/evidence/led-native-44ee276a. Isolated three-view rendering,7geometry/reproduction checks and legacy source-bank/identity/assembly regressions pass. A strict old4-source count was updated to5reviewed GPL models and7total source bodies; all source/hash/export/tamper checks remain required. These local results do not establish public release; ordered parent releases, full CI and actual public browser verification still gate merge/deploy. Contactors, PLCs, complete operator/cabinet workflows and broader supported simulation remain unfinished.
+
+## Both-engine native indicator workflow passes; form contrast correction under verification
+
+Source b544304d passes actual native indicator catalogue placement, pointer drag/properties, same-instance2D/3D, rotation/Z and fresh saved-project/source-bundle reopen in Chromium and WebKit. Visual inspection exposed WebKit native selects painting a white widget around inherited light text in the3D properties panel. The candidate now explicitly follows the active dark/light color scheme and its native task checks both themes. A fresh compiled candidate and both-engine rerun remain required before release. No broader component completeness or public indicator release is claimed.
+
+## Indicator candidate staged for actual native acceptance
+
+The isolated existing WebGL renderer passes actual candidate triangles in Chromium and WebKit across3distinct camera views, with no graphics errors. Geometry source/bundle staging passes while preserving previous native bytes. The local candidate adds one source-pinned PCB LED under a four-language Indicators filter and strictly adopts its model identity for saved Z settings. The new separately240second-bounded native task requires actual pointer drag/edit, 2D/3D identity, rotation/Z, source-preserving fresh reopen and fixed-page checks. Those native tasks have not run yet; this staged candidate is not public and must not be released before both engines and full CI pass. Previous releases keep their exact source and public-verification gates.
+
+## Indicator candidate source bundle reproduces all generated bytes
+
+Seven focused source/geometry/reproduction checks pass. The5mm through-hole LED candidate has3valid solids,23projected points/lines and498display triangles. Its generated source bundle independently rebuilds all7files byte-for-byte, including stable native/model identity. The OCP tessellator emits one triangle with two exactly identical source coordinates at the dome pole; the isolated LED converter records and omits that zero-area triangle while retaining all nonzero-area surface triangles. Other model converters and identities are unchanged. This PCB indicator is not a22mm cabinet indicator and is not runtime-admitted. Actual renderer review and both-engine native placement/editing/fresh reopen remain pending.
+
+## Through-hole indicator mechanical source reviewed separately from runtime admission
+
+A pinned GPL-3.0-or-later NopSCADlib LED candidate now produces an actual domed body, asymmetric flange and two independent rectangular leads. Four round source families retain the source dimensions, lead pitch and default5mm leads. This is a PCB indicator, not a22mm cabinet operator. Six focused checks cover source hashes/tampering, valid solids and dimensions, STEP roundtrip, lead parameter geometry, unsupported choices and continued exclusion from runtime. No polarity/rating/electrical model is inferred. Runtime generation, independent reproduction, visual review and both-engine native editing remain pending. The separate PSU/terminal/wire releases retain their existing gates; no new model is live from this branch.
+
 ## Named 3D source connections pass the complete workflow in both engines
 
 Clean compiled source 7ffa4e81eb89d3dbfefc09e5348d6834ac97a415 passes actual Chromium and WebKit surface endpoint authoring, readable component/port names, native movement/rotation/Z tracking, all four locales and both themes, source-wire deletion/recreation, physical mapping removal/undo and fresh native ZIP reopen with identical wire/native IDs and world coordinates. Evidence is docs/evidence/physical-wires-7ffa4e81. Pure checks also prove that moving schematic drawing symbols does not move physical endpoints. No cable routing, gauge, clearance, material or additional device simulation is inferred. Existing regressions, parent release verification, full CI and actual public checks still gate release. Broader component families and cabinet/door workflows remain unfinished.

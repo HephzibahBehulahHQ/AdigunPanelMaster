@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "id": "APM_DETAIL_83134d935659c6a6cab530cbb9a900672bc1600a",
+  "uuid": "1b9db749-91bf-4051-a6fd-05ca19ee082e",
+  "scene": {
+    "triangles": 498,
+    "nonempty": true
+  },
+  "source_sha256": "08d9c1846d0577a0ad39dc7bcf60087721c1fdd44eaa19698b91efe6b330d331",
+  "scope": "Community PCB LED mechanical geometry, native pointer drag/edit, 2D/3D identity and source-preserving fresh reopen; no electrical model or verified pinout",
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8789/",
+  "source_commit": "44ee276abb9e4d28abd1100406bf5bbbc4231895",
+  "normal_tls": false,
+  "elapsed_ms": 19852
+}
