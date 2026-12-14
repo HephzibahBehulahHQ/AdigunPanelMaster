@@ -1,3 +1,21 @@
+## Active — source-backed terminal workspace integration
+
+The preserved QET schematic compiler/editor and its separately pinned attributed source subset are adopted on fix/native-schematic-integration. The subset contains8 accepted definitions,6 with91 actual declared source terminals and2 unscaled reference graphics; a conflicting Siemens source remains quarantined. Twelve Python source/endpoint tests and the independent JavaScript source-fingerprint/terminal-transform/undo contract pass locally. This is WIP: native Studio entry, independent palette/properties coordination, strict native ZIP companion lifecycle and combined browser acceptance are not yet integrated or released. Source drawing units are not physical cabinet mm; pin naming, physical mounting correspondence and device simulation are not inferred. The prior inspector release below remains the verified public release.
+
+# Verified live checkpoint — 14 December 2026
+
+The flexible-inspector and canvas-dragging increment is merged and publicly verified. PR61 merged at c4d5a31fb4908a9f95e28f6802993a68db828f90; the existing publisher produced dd44dde5db94265ea3c6fa80be94591636fb3298. Public Studio: https://adigunpanelmaster.hephzibahbehulah.com/?v=c4d5a31#studio.
+
+Done: actual native name/X/Y/rotation edits; draft-preserving collapse/reopen; movable property header; translated pointer and keyboard resize grip; access to original cabinet constraints; captured canvas dragging and narrow-part hit targets; 5mm snap grid; explicit 100% CSS-unit baseline and Fit; responsive toolbar/dock/launcher separation. Original model dimensions, source files, UUIDs, constraints and native project formats remain authoritative. No sibling-product runtime or service dependency was added.
+
+Tested: all checks passed on candidate3e5af663 and all five production jobs in49236782359 passed, including live verification. All69 public files match the source receipt with normal TLS. An independent normal-TLS WebKit interaction check on the canonical public domain passed actual edits, drafts, constraints, panel dragging, pointer/keyboard resizing, component dragging, default/restore100%, four locales/themes and compact viewport controls. Native catalogue, rail/cabinet, source-profile ZIP reopening and UUID binding checks passed in Chromium/WebKit. CI evidence: evidence/live-c4d5a31fb4908a9f95e28f6802993a68db828f90.
+
+Remaining: verified electrical terminal locations, actual cabinet wiring and broader supported electrical models are unfinished. Source front illustrations must not be described as fully connected/simulated parts. The complete video-based product, synchronized3D and wider native editing/catalogue work remain in progress; full-project completion time is unknown. The native document workflow is preserved in PR60 and requires integration against the released input/inspector changes before merging. Nominal-profile expansion remains preserved separately; it is not part of this release.
+
+The preceding candidate journal below is historical; this checkpoint is the current release status.
+
+---
+
 ## Suite budget diagnosis from exact CI evidence
 
 The unchanged-runtime candidate's full browser suite reached the 766-component native archive report at4m27s, then hit its global300s watchdog while the newly expanded remaining tasks were still pending. No functional assertion was reported. Evidence from artifact16725923734 records successful source-catalogue native verification at07:14:30UTC. The global suite budget is now bounded at420s (the enclosing CI job remains25m); existing15s action limits and all functional assertions remain unchanged. Named phase timings and an error log before cleanup make future failures localizable instead of reporting only a watchdog. Fresh exact-head verification, merge and public release remain pending.
@@ -215,3 +233,9 @@ Scoped fix/organise-studio-tools builds on the visual-preview increment: bottom 
 
 Scoped fix/pin-native-properties-right keeps the actual native Properties editor at the right and the original component/extensible panels at the left, matching the owner's MultiEditor reference. This changes viewport positions only; native surfaces, geometry, controls and archive formats remain unchanged. Native source/model checks pass locally. Compiled GUI position/selection checks, merge and publication remain pending. Release layout checks now wait for the real native ready state and menu APIs before asserting, fixing the late live-startup race without weakening layout or geometry assertions; eight real local viewport/theme cases pass. The preceding preview and toolbar increments remain separate release candidates.
 
+
+## Active increment — source terminal workspace integrated with native project transport
+
+Branch `fix/native-schematic-integration` selectively adopts the preserved eight-definition QElectroTech schematic editor and pinned original sources; it does not merge unrelated older native/3D work. The eight accepted definitions expose 91 declared source terminals (six named), preserve source attribution and explicitly distinguish drawing units from physical millimetres. A ninth conflicting source remains quarantined. No physical pin mapping or device simulation is inferred.
+
+The native cabinet can switch to this owned schematic view. Its left catalogue and selected-symbol right properties support actual pointer placement/movement, editable labels/coordinates, rotation, explicit source-terminal connections/bends, undo and strict editable SVG. Property panels now drag, explicitly resize by pointer or keyboard, and close. A native project ZIP carries the strict schematic companion under the existing identity/hash seal; a fresh actual native Studio reopened identical cabinet geometry/UUIDs and schematic state locally. Malformed companions, invented terminals, missing trust and oversized rendering workloads are rejected. Native-only ZIP compatibility passes. The standalone actual Chromium and WebKit gesture/save/reopen/four-language tests pass; latest automatic selection-to-properties change is still being rechecked. Combined release CI, production merge and live verification remain pending. This increment is not yet live.

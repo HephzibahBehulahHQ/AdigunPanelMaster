@@ -36,6 +36,8 @@ jobs:
           node-version: '22'
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_qet_symbols.py
+      - run: node tests/qet_schematic.cjs && node tests/qet_project_package.cjs
       - run: python scripts/check_native_model.py
       - run: python -m backend --contact NC > /tmp/reference-passing.json
       - run: |
@@ -111,6 +113,12 @@ jobs:
       - run: python -c "import zipfile; z=zipfile.ZipFile('.work/native-package-test.zip'); assert z.testzip() is None; assert z.read('project.mwa') == b'{\"version\":1}'"
       - run: npm install --no-save --no-package-lock playwright@1.58.2
       - run: npx playwright install --with-deps chromium webkit
+      - name: Exercise actual source terminal editing and flexible panels in both engines
+        run: |
+          node tests/qet_workspace.cjs
+          node tests/qet_workspace.cjs webkit
+        env:
+          PANELMASTER_BROWSER: bundled
       - run: python -m http.server 8765 --bind 127.0.0.1 > /tmp/panelmaster-http.log 2>&1 &
       - run: python -m backend --format documents --output-dir .work/connection-report
       - run: node tests/documents.cjs
