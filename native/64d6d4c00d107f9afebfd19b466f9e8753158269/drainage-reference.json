@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "kind": "adigun-electrical-design",
+  "graph": {
+    "schema_version": "1.1",
+    "revision": 1,
+    "project": "Drainage pit reference",
+    "components": [
+      {
+        "id": "THR1",
+        "kind": "overload",
+        "terminals": [
+          "95",
+          "96"
+        ],
+        "citation": {
+          "document": "drainage-reference-v1",
+          "clause": "REQ-14",
+          "locator": "Duty trip must start standby within 0.5 s"
+        },
+        "rated_current_a": null
+      },
+      {
+        "id": "PLC1",
+        "kind": "plc",
+        "terminals": [
+          "X04",
+          "COM"
+        ],
+        "citation": {
+          "document": "drainage-reference-v1",
+          "clause": "REQ-14",
+          "locator": "Duty trip must start standby within 0.5 s"
+        },
+        "rated_current_a": null
+      },
+      {
+        "id": "P1",
+        "kind": "motor",
+        "terminals": [
+          "U",
+          "V",
+          "W"
+        ],
+        "citation": {
+          "document": "drainage-reference-v1",
+          "clause": "REQ-14",
+          "locator": "Duty trip must start standby within 0.5 s"
+        },
+        "rated_current_a": null
+      },
+      {
+        "id": "P2",
+        "kind": "motor",
+        "terminals": [
+          "U",
+          "V",
+          "W"
+        ],
+        "citation": {
+          "document": "drainage-reference-v1",
+          "clause": "REQ-14",
+          "locator": "Duty trip must start standby within 0.5 s"
+        },
+        "rated_current_a": null
+      }
+    ],
+    "wires": [
+      {
+        "id": "W_X04",
+        "source": {
+          "component": "THR1",
+          "terminal": "96"
+        },
+        "destination": {
+          "component": "PLC1",
+          "terminal": "X04"
+        },
+        "role": "control",
+        "contact": "NO",
+        "gauge_mm2": 1.5,
+        "citation": {
+          "document": "E-103",
+          "clause": "THR1 auxiliary contact",
+          "locator": "X04 control input"
+        }
+      }
+    ],
+    "plc_tags": [
+      {
+        "id": "duty_overload_healthy",
+        "address": "X04",
+        "wire_id": "W_X04",
+        "expected_contact": "NC",
+        "citation": {
+          "document": "PLC-main",
+          "clause": "Rung 48",
+          "locator": "NOT X04 AND duty-command AND NOT duty-feedback"
+        }
+      }
+    ]
+  },
+  "bindings": {
+    "version": 2,
+    "graph_sha256": "ac4d34b5e740da02085ba2d41c391ec33d9c76a32b7578822e3e8a7c55de015c",
+    "bindings": []
+  }
+}
