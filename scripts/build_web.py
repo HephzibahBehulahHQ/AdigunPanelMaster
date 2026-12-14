@@ -104,6 +104,8 @@ new_draw="""    // Draw canvas, floating editors, then modal/context UI. Input o
         }
     }"""
 if code.count(old_draw)!=1:raise SystemExit('Upstream viewport draw adapter anchor changed')
+if code.count('    DrawLogs();')!=1:raise SystemExit('Upstream native log overlay anchor changed')
+code=code.replace('    DrawLogs();','    /* Host status controls replace the debug log overlay; stdout diagnostics remain. */')
 derived=ROOT/'.work/web_origami.c'
 derived.write_text(code.replace(old_draw,new_draw))
 sources[sources.index(str(original))]=str(derived)
