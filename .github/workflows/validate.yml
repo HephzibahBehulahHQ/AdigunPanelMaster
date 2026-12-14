@@ -83,6 +83,7 @@ jobs:
           python -m unittest tests.test_psu_geometry -v
           python -m unittest tests.test_terminal_geometry -v
           python -m unittest tests.test_led_mechanical_candidate -v
+          python -m unittest tests.test_pcb_relay_candidate -v
           node tests/model_source_workspace.cjs
       - run: |
           node tests/detailed_identity.cjs

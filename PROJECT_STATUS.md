@@ -1,3 +1,7 @@
+## Relay mechanical review passes; runtime still withheld
+
+The pinned SRD FormC source executes directly through CadQuery: one rounded/rimmed housing plus five separate pins, six valid solids, full bounds19.6×15.4×19.0mm including pins. Four local checks pass: exact source parameter/pin layout, source tamper rejection, solid/extent/pin-position checks and STEP roundtrip with retained solids/volume. The unused hidden source top patch is excluded explicitly. The SDK CI job now requires the same test with CadQuery installed; core source checks need no additional YAML dependency. The source-cited manufacturer drawing has not been independently validated; no manufacturer-exact, pin-role, rating, DIN-mounting, simulation or runtime claim is made. Further rendering/native/save-reopen checks remain necessary.
+
 ## Next relay candidate source review started; not admitted
 
 A separate scoped branch pins KiCad’s current through-hole relay generator and parameter data at5d921087f483d1523fe1995bcd16a40d4e426a62, with original author notices, repository licence declaration and full GPL text. The selected SRD FormC record includes housing/rim and five real pins; no new runtime part or simulation is claimed. An unused hidden upstream top dummy must be excluded. The cited manufacturer drawing remains to be validated independently. Catalogue PR73 is undergoing full CI; the terminal releasead8c0db is independently verified live and wire PR71 has merged after that proof. Whole-goal completion remains pending.
