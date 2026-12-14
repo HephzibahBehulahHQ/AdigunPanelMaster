@@ -274,7 +274,7 @@ jobs:
 
   native-3d:
     needs: [browser-cad]
-    timeout-minutes: 15
+    timeout-minutes: 25
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -360,7 +360,7 @@ jobs:
     needs: [publish-development-preview]
     permissions:
       contents: write
-    timeout-minutes: 15
+    timeout-minutes: 35
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
