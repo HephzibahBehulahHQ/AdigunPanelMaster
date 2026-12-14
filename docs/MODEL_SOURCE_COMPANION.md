@@ -3,6 +3,13 @@
 Status: isolated codec and trusted-context Node native-archive support; not
 loaded or configured by the Studio. No GPL source candidate is admitted.
 
+The prepared `model-source-workspace.js` reads an approved bank and the opaque
+source bundles from the native preload. Its browser provider makes no source
+network request. Verified notice/licence text also preloads. On reopen it can
+retain the exact validated project-carried bundles for export/download without
+falling back to library resources. A native-only reopen clears carried sources.
+It is a tested factory at this stage, not a loaded Studio feature.
+
 `frontend/bridge/model-sources.js` builds and verifies the proposed
 `adigun-model-sources.json` companion. It retains source archives as opaque binary
 downloads. It never extracts, executes or passes source files to native C.

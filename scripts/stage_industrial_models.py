@@ -94,12 +94,15 @@ def stage_industrial_models(web_output: Path, preload_output: Path):
     index=json.loads((preload_output/'native-index.json').read_bytes())
     if report.get('format')!='adigun-detailed-catalogue-v1' or report.get('units')!='mm' or index.get('format')!='adigun-detailed-native-index-v1':
         raise ValueError('Stage the existing detailed bank first')
-    reviewed=reviewed_models();source_dir=web_output/'model-sources'
+    reviewed=reviewed_models();source_dir=web_output/'model-sources';native_sources=preload_output/'model-sources'
     ids={p['native_catalog_id'] for p in report['parts']}
     if any(d['row']['native_catalog_id'] in ids for d in reviewed):raise ValueError('Duplicate industrial catalogue identity')
     if source_dir.is_symlink():raise ValueError('Industrial output must not be a symlink')
+    if native_sources.is_symlink():raise ValueError('Industrial source preload must not be a symlink')
     if source_dir.exists():shutil.rmtree(source_dir)
+    if native_sources.exists():shutil.rmtree(native_sources)
     source_dir.mkdir()
+    native_sources.mkdir()
     model_rows=[];licence=None
     for data in reviewed:
         row,c,n=data['row'],data['candidate'],data['native'];identity=row['native_catalog_id']
@@ -110,6 +113,7 @@ def stage_industrial_models(web_output: Path, preload_output: Path):
         (preload_output/(identity+'.mwc')).write_bytes(data['native_bytes'])
         (web_output/(identity+'.mesh.json')).write_bytes(data['mesh_bytes'])
         (source_dir/source['file']).write_bytes(data['bundle'])
+        (native_sources/source['file']).write_bytes(data['bundle'])
         (source_dir/notice_name).write_bytes(data['notice'])
         descriptor={'catalog_id':identity,'native_sha256':row['native_sha256'],'source_identity':c['identity_material'],'license':'GPL-3.0-or-later','notice_sha256':row['notice_sha256'],'bundle_sha256':row['source_bundle_sha256']}
         model_rows.append({'descriptor':descriptor,'source_file':source['file'],'source_bytes':len(data['bundle']),'notice_file':notice_name,'notice_text':data['notice'].decode('utf-8')})

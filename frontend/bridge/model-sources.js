@@ -27,6 +27,8 @@ function contextForFiles(files,approved){
  }
  return context({models:approved,definitions,required});
 }
+async function verifyModel(row,ctx){descriptor(row);if(!ctx.required.has(row.catalog_id))throw Error('Unexpected or duplicate model source');const expected=ctx.models.get(row.catalog_id);descriptor(expected);if('APM_DETAIL_'+(await hash(encoder.encode(canonical(row.source_identity)))).slice(0,40)!==row.catalog_id)throw Error('Model source intrinsic identity mismatch');if(canonical(row)!==canonical(expected))throw Error('Model source differs from approved descriptor');if(await hash(ctx.definitions.get(row.catalog_id))!==row.native_sha256)throw Error('Saved native definition differs from model source');}
+async function verifyContext(trusted){const ctx=context(trusted);for(const id of ctx.required)await verifyModel(ctx.models.get(id),ctx);return true;}
 async function validate(input,trusted){
  const ctx=context(trusted);let document;
  if(input instanceof Uint8Array){if(input.length>MAX_JSON)throw Error('Model source companion exceeds 2 MiB');document=JSON.parse(decoder.decode(input));}
@@ -35,7 +37,7 @@ async function validate(input,trusted){
  fields(document,['format','version','models','bundles']);
  if(document.format!==FORMAT||document.version!==1||!Array.isArray(document.models)||document.models.length>MAX_MODELS||!Array.isArray(document.bundles)||document.bundles.length>MAX_BUNDLES)throw Error('Unsupported model source companion');
  const models=new Map(),bundles=new Map(),names=new Set();let total=0;
- for(const row of document.models){descriptor(row);if(models.has(row.catalog_id)||!ctx.required.has(row.catalog_id))throw Error('Unexpected or duplicate model source');const expected=ctx.models.get(row.catalog_id);descriptor(expected);if('APM_DETAIL_'+(await hash(encoder.encode(canonical(row.source_identity)))).slice(0,40)!==row.catalog_id)throw Error('Model source intrinsic identity mismatch');if(canonical(row)!==canonical(expected))throw Error('Model source differs from approved descriptor');if(await hash(ctx.definitions.get(row.catalog_id))!==row.native_sha256)throw Error('Saved native definition differs from model source');models.set(row.catalog_id,row);}
+ for(const row of document.models){if(models.has(row.catalog_id))throw Error('Unexpected or duplicate model source');await verifyModel(row,ctx);models.set(row.catalog_id,row);}
  if(models.size!==ctx.required.size)throw Error('Required model source missing');
  for(const row of document.bundles){fields(row,['sha256','file','byte_length','base64']);if(!HASH.test(row.sha256)||bundles.has(row.sha256)||!Number.isSafeInteger(row.byte_length)||row.byte_length<1||row.byte_length>MAX_BYTES)throw Error('Invalid or duplicate model source bundle');filename(row.file);if(names.has(row.file.toLowerCase()))throw Error('Duplicate model source download filename');names.add(row.file.toLowerCase());const bytes=decode(row.base64);total+=bytes.length;if(total>MAX_BYTES||bytes.length!==row.byte_length||await hash(bytes)!==row.sha256)throw Error('Model source bundle byte mismatch or quota exceeded');bundles.set(row.sha256,{file:row.file,bytes});}
  const used=new Set();for(const row of models.values()){const bundle=bundles.get(row.bundle_sha256),source=row.source_identity?.source?.corresponding_source_bundle;if(!source||source.requires_project_export_companion!==true||source.license!==row.license||source.sha256!==row.bundle_sha256||!bundle||filename(source.file)!==bundle.file)throw Error('Model source bundle binding missing');used.add(row.bundle_sha256);}
@@ -47,5 +49,5 @@ async function build(trusted,sourceBundles){
  for(const id of [...ctx.required].sort()){const row=ctx.models.get(id);descriptor(row);models.push(row);if(seen.has(row.bundle_sha256))continue;const bytes=sourceBundles.get(row.bundle_sha256),source=row.source_identity?.source?.corresponding_source_bundle;if(!(bytes instanceof Uint8Array)||!source)throw Error('Required source bundle unavailable');total+=bytes.length;if(!bytes.length||total>MAX_BYTES)throw Error('Model source bundle quota exceeded');bundles.push({sha256:row.bundle_sha256,file:filename(source.file),byte_length:bytes.length,base64:base64(bytes)});seen.add(row.bundle_sha256);}
  const bytes=encoder.encode(JSON.stringify({format:FORMAT,version:1,models,bundles}));await validate(bytes,ctx);return bytes;
 }
-const api={FILE,FORMAT,MAX_JSON,MAX_BYTES,MAX_MODELS,MAX_BUNDLES,contextForFiles,validate,build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
+const api={FILE,FORMAT,MAX_JSON,MAX_BYTES,MAX_MODELS,MAX_BUNDLES,contextForFiles,verifyContext,sha256:hash,validate,build};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunModelSources=api;
 })(globalThis);

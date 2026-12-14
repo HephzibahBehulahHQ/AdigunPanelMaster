@@ -70,6 +70,7 @@ jobs:
         run: |
           python -c "import cadquery, rfc8785"
           python -m unittest discover -s tests -p test_industrial_models.py -v
+          node tests/model_source_workspace.cjs
       - run: |
           node tests/detailed_identity.cjs
           node tests/live_assembly.cjs

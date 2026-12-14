@@ -25,6 +25,7 @@ class IndustrialSourceTests(unittest.TestCase):
             for model in bank['models']:
                 row=model['descriptor'];self.assertEqual(industrial.sha((preload/(row['catalog_id']+'.mwc')).read_bytes()),row['native_sha256'])
                 self.assertEqual(industrial.sha((web/'model-sources'/model['source_file']).read_bytes()),row['bundle_sha256'])
+                self.assertEqual((preload/'model-sources'/model['source_file']).read_bytes(),(web/'model-sources'/model['source_file']).read_bytes(),'Source bytes also preload with the native engine for network-free preservation')
                 self.assertEqual(industrial.sha(model['notice_text'].encode()),row['notice_sha256'])
             before={p.name:p.read_bytes() for p in (web/'model-sources').iterdir()}
             with self.assertRaisesRegex(ValueError,'Duplicate'):industrial.stage_industrial_models(web,preload)
