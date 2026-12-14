@@ -1,3 +1,7 @@
+## Rocker staged for actual native acceptance; no release yet
+
+The refined source-sized rocker is appended to the existing source bank and Operators category with strict intrinsic identity/pinned-source hashes. Staging and source-export/offline-cache/forgery-rejection checks pass for seven GPL mechanical bodies/nine detailed bodies overall. Existing source IDs, indexes and geometry remain intact. A focused native task now requires visible catalogue placement, actual canvas drag, editable properties,3D triangle picking, authored rotation/height, four exact operator-category locale labels, two themes and source-preserving fresh native ZIP reopening. Both native-browser jobs and public verification require that task. Native compilation and the two local browser runs remain pending; this is not a live rocker claim.
+
 ## Refined rocker renderer passes both engines; catalogue/LED integration merged
 
 Rocker display angular deflection is refined from0.4rad to0.1rad while retaining0.1mm linear deflection and the same exact source BRep. All five source/STEP/reproduction checks pass again. CandidateAPM_DETAIL_cb265e30c79e569aaadc9fea4adc26d8786dc19b has1268vertices/2528triangles; actual Chromium/WebKit renderers pass three distinct views with no reported graphics/page errors. Two superseded identity outputs are removed; strict source reproduction retains its exact-file-set check. Evidence is in docs/evidence/rocker-renderer-cb265e30. Native/runtime admission and editor/save-reopen acceptance remain pending; no live rocker claim.

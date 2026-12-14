@@ -86,6 +86,20 @@
       "source_manifest_sha256": "d6869847c2024382e843bb570776fdd95faf491a61382736fc09e90863b921b8",
       "category": "relay",
       "label": "SRD FormC PCB relay body"
+    },
+    {
+      "folder": "micro-rocker",
+      "source_id": "Micro-rocker-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_cb265e30c79e569aaadc9fea4adc26d8786dc19b",
+      "candidate_sha256": "b0b2269068f6e08b3adf0df4181a350430ad7ac5633b8c5e55fd8ad1fc4e5bde",
+      "native_sha256": "a6db51b8f87ef106aea597a93761c7a3de01822ca65363bff41e6d834a3ee3cd",
+      "mesh_sha256": "e8ead702a764b3150c2e2e6d2800ce0c48650702177fa6e3a10769761fe8d07c",
+      "packed_mesh_sha256": "0bd0adc2b46bb9f92e33995df2500c4a99e7d495a4db75e296a6f45f7c5ecaa7",
+      "source_bundle_sha256": "1bf3aa27b34e5538dc3dbee18b1cde9357fac5f79adf77cb3a4f6fd9f4aa9c68",
+      "notice_sha256": "460f98d1a592d38e294d8440ffeb9d68a50272cbdf0d70f19aa06512707db1f8",
+      "source_manifest_sha256": "69f74875e3151f0e0aae28c2e010594147ca21c3250378af16acffded2e3af4b",
+      "category": "operator",
+      "label": "Micro rocker switch body"
     }
   ]
 }

@@ -346,6 +346,7 @@ jobs:
           node tests/micro_rocker_renderer.cjs ${{ matrix.engine }}
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
           node tests/pcb_relay_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/micro_rocker_native_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -380,6 +381,9 @@ jobs:
             .work/pcb-relay-native*.json
             .work/pcb-relay-native*.png
             .work/pcb-relay-native-project.zip
+            .work/micro-rocker-native*.json
+            .work/micro-rocker-native*.png
+            .work/micro-rocker-native-project.zip
             .work/led-renderer/
             .work/pcb-relay-renderer/
             .work/micro-rocker-renderer/
@@ -459,6 +463,7 @@ jobs:
           node tests/physical_wire_acceptance.cjs chromium
           node tests/led_native_acceptance.cjs chromium
           node tests/pcb_relay_native_acceptance.cjs chromium
+          node tests/micro_rocker_native_acceptance.cjs chromium
           node tests/live_catalogue_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -533,6 +538,9 @@ jobs:
             .work/pcb-relay-native*.json
             .work/pcb-relay-native*.png
             .work/pcb-relay-native-project.zip
+            .work/micro-rocker-native*.json
+            .work/micro-rocker-native*.png
+            .work/micro-rocker-native-project.zip
             .work/led-renderer/
             .work/pcb-relay-renderer/
             .work/micro-rocker-renderer/
