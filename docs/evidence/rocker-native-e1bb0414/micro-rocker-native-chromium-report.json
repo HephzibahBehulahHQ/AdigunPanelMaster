@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "id": "APM_DETAIL_cb265e30c79e569aaadc9fea4adc26d8786dc19b",
+  "uuid": "56750311-40af-417c-94ba-ac5cbc1d6dda",
+  "scene": {
+    "triangles": 2528,
+    "nonempty": true
+  },
+  "source_sha256": "1bf3aa27b34e5538dc3dbee18b1cde9357fac5f79adf77cb3a4f6fd9f4aa9c68",
+  "scope": "Community rocker switch mechanical geometry, native pointer drag/edit, 2D/3D identity and source-preserving fresh reopen; no electrical model or verified pinout",
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8792/",
+  "source_commit": "e1bb0414433e05a1e80d670863f9a5006c1c910f",
+  "normal_tls": false,
+  "elapsed_ms": 22260
+}

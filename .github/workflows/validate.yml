@@ -84,6 +84,7 @@ jobs:
           python -m unittest tests.test_terminal_geometry -v
           python -m unittest tests.test_led_mechanical_candidate -v
           python -m unittest tests.test_pcb_relay_candidate -v
+          python -m unittest tests.test_rocker_mechanical_candidate -v
           node tests/model_source_workspace.cjs
       - run: |
           node tests/detailed_identity.cjs
@@ -342,8 +343,10 @@ jobs:
           node tests/physical_wire_acceptance.cjs ${{ matrix.engine }}
           node tests/led_renderer.cjs ${{ matrix.engine }}
           node tests/pcb_relay_renderer.cjs ${{ matrix.engine }}
+          node tests/micro_rocker_renderer.cjs ${{ matrix.engine }}
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
           node tests/pcb_relay_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/micro_rocker_native_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -378,7 +381,12 @@ jobs:
             .work/pcb-relay-native*.json
             .work/pcb-relay-native*.png
             .work/pcb-relay-native-project.zip
+            .work/micro-rocker-native*.json
+            .work/micro-rocker-native*.png
+            .work/micro-rocker-native-project.zip
             .work/led-renderer/
+            .work/pcb-relay-renderer/
+            .work/micro-rocker-renderer/
             .work/live-catalogue*.json
             .work/live-catalogue*.png
             .work/live-catalogue-project.zip
@@ -455,6 +463,7 @@ jobs:
           node tests/physical_wire_acceptance.cjs chromium
           node tests/led_native_acceptance.cjs chromium
           node tests/pcb_relay_native_acceptance.cjs chromium
+          node tests/micro_rocker_native_acceptance.cjs chromium
           node tests/live_catalogue_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -529,7 +538,12 @@ jobs:
             .work/pcb-relay-native*.json
             .work/pcb-relay-native*.png
             .work/pcb-relay-native-project.zip
+            .work/micro-rocker-native*.json
+            .work/micro-rocker-native*.png
+            .work/micro-rocker-native-project.zip
             .work/led-renderer/
+            .work/pcb-relay-renderer/
+            .work/micro-rocker-renderer/
             .work/live-catalogue*.json
             .work/live-catalogue*.png
             .work/live-catalogue-project.zip

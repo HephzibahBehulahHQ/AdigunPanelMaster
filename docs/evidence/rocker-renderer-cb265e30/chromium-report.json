@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "engine": "chromium",
+  "id": "APM_DETAIL_cb265e30c79e569aaadc9fea4adc26d8786dc19b",
+  "mesh_triangles": 2528,
+  "views": [
+    {
+      "name": "side",
+      "coloured": 69779,
+      "hash": 325191246,
+      "gl_error": 0
+    },
+    {
+      "name": "front",
+      "coloured": 64952,
+      "hash": 2199357480,
+      "gl_error": 0
+    },
+    {
+      "name": "underside",
+      "coloured": 54381,
+      "hash": 2200774921,
+      "gl_error": 0
+    }
+  ],
+  "errors": [],
+  "scope": "Isolated real mechanical source triangles only; native placement/2D3D/reopen still pending"
+}
