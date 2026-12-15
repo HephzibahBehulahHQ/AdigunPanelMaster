@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "API-authored rectangular native footprint, actual C load/save/fresh-tab reopen; metadata and pure compiled geometry only, no authoring UI/rendering/mounting approval",
+  "enclosure_uuid": "e5c6a636-a853-4a4c-9599-c499acf55d43",
+  "door_uuid": "97e407f4-5b6c-44d8-8e90-0a48e3bfcd74",
+  "native_template_bytes_unchanged": true,
+  "native_boundaries_and_compiled_geometry_unchanged": true,
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8793/",
+  "source_commit": "016101ba48c818b25ed4fa62566387752a4f4e27",
+  "normal_tls": false,
+  "elapsed_ms": 13552
+}

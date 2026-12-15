@@ -1,3 +1,7 @@
+## Actual native enclosure metadata transport passes both engines
+
+Compiled source016101ba passes Chromium and WebKit with a deliberately owner-authored400×500mm rectangular native template. The actual C engine loads it, supplies the fresh boundary, saves its ZIP and reopens it in a new Studio tab. Separate shell/door UUIDs,180mm depth, wall/door thickness, right-hinged65degree pose, native source bytes and freshly compiled geometry match exactly. Records are seeded through the authoring API; no authoring controls or enclosure scene rendering are claimed. Immutable local evidence is in docs/evidence/enclosure-transport-016101ba. Native CI and public verification now require this scoped transport task. Existing concave/open stock outlines remain explicitly unsupported for rectangular shells.
+
 ## Stock native outline audit refuses fabricated rectangular shells
 
 Inspection of the pinned MetalCabinet template confirms its mounting plate has a136-point concave outer contour. Door-front/back drawings are not closed plate boundaries, and the flange contains nested reference contours. The current rectangular authored-shell core correctly rejects these cases; it does not substitute their bounding boxes. A regression now checks the actual stock mounting outline remains unsupported. An explicit custom rectangular native-footprint creation flow and actual browser metadata transport are the next steps; existing stock cabinet templates are not claimed as complete3D shells. All current source-native geometry remains unchanged.
