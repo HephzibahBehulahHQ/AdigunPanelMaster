@@ -19,14 +19,20 @@ function footprint(b){
  const refs=b.loops.slice(1).map(l=>l.loop_sha256);if(refs.some(h=>!HEX.test(h))||new Set(refs).size!==refs.length)throw Error('Invalid native reference contours');
  return{x0,x1,y0,y1,width:x1-x0,height:y1-y0,references:refs};
 }
-function validate(s,b){
+function validateRecord(s){
  exact(s,['kind','version','units','enclosure_uuid','door_uuid','tree_index','tree_name','native_boundary_sha256','outer_loop_sha256','depth_mm','wall_mm','door_mm','door_angle_deg','hinge_side','reference_contours','assumption_reference']);
- const f=footprint(b);
- if(s.kind!=='adigun-authored-native-enclosure-settings'||s.version!==1||s.units!=='mm'||!UUID.test(s.enclosure_uuid)||!UUID.test(s.door_uuid)||s.enclosure_uuid===s.door_uuid||s.tree_index!==b.tree_index||s.tree_name!==b.tree_name||s.native_boundary_sha256!==b.native_boundary_sha256||s.outer_loop_sha256!==b.loops[0].loop_sha256)throw Error('Stale or invalid enclosure identity');
+ if(s.kind!=='adigun-authored-native-enclosure-settings'||s.version!==1||s.units!=='mm'||!UUID.test(s.enclosure_uuid)||!UUID.test(s.door_uuid)||s.enclosure_uuid===s.door_uuid||!Number.isSafeInteger(s.tree_index)||s.tree_index<0||s.tree_index>=1024||typeof s.tree_name!=='string'||!s.tree_name||s.tree_name.length>8192||!HEX.test(s.native_boundary_sha256)||!HEX.test(s.outer_loop_sha256))throw Error('Stale or invalid enclosure identity');
  const depth=finite(s.depth_mm),wall=finite(s.wall_mm),door=finite(s.door_mm),angle=finite(s.door_angle_deg);
- if(!(depth>0&&wall>0&&wall<depth&&wall<f.width/2&&wall<f.height/2&&door>0&&door<=Math.min(f.width,f.height,depth))||angle<0||angle>90||!['left','right'].includes(s.hinge_side))throw Error('Unsupported enclosure dimensions or door pose');
- if(!Array.isArray(s.reference_contours)||s.reference_contours.some(h=>!HEX.test(h))||s.reference_contours.slice().sort().join('|')!==f.references.slice().sort().join('|')||typeof s.assumption_reference!=='string'||!s.assumption_reference.trim()||s.assumption_reference.length>1024)throw Error('Explicit reference-contour and authored-dimension review required');
+ if(!(depth>0&&wall>0&&wall<depth&&door>0&&door<=depth)||angle<0||angle>90||!['left','right'].includes(s.hinge_side))throw Error('Unsupported enclosure dimensions or door pose');
+ if(!Array.isArray(s.reference_contours)||s.reference_contours.length>2000||s.reference_contours.some(h=>!HEX.test(h))||new Set(s.reference_contours).size!==s.reference_contours.length||typeof s.assumption_reference!=='string'||!s.assumption_reference.trim()||s.assumption_reference.length>1024)throw Error('Explicit reference-contour and authored-dimension review required');
  return copy(s);
+}
+function validate(setting,b){
+ const s=validateRecord(setting),f=footprint(b);
+ if(s.tree_index!==b.tree_index||s.tree_name!==b.tree_name||s.native_boundary_sha256!==b.native_boundary_sha256||s.outer_loop_sha256!==b.loops[0].loop_sha256)throw Error('Stale or invalid enclosure identity');
+ if(s.wall_mm>=f.width/2||s.wall_mm>=f.height/2||s.door_mm>Math.min(f.width,f.height))throw Error('Unsupported enclosure dimensions or door pose');
+ if(s.reference_contours.slice().sort().join('|')!==f.references.slice().sort().join('|'))throw Error('Explicit reference-contour and authored-dimension review required');
+ return s;
 }
 function mesh(vertices,quads,expectedVolume){
  const triangles=[];
@@ -49,5 +55,5 @@ function compile(boundary,setting){
  const capabilities={user_authored_geometry:true,manufacturer_exact_geometry:false,verified_mounting:false,electrical_execution:false,hinge_hardware:false};
  return{kind:'adigun-user-authored-native-enclosure',version:1,units:'mm',settings:s,body:{...body,uuid:s.enclosure_uuid,label:'User-authored enclosure body'},door:{...door,uuid:s.door_uuid,label:'User-authored door'},source_boundary_sha256:s.native_boundary_sha256,reference_contours:f.references.slice(),capabilities,datum:'User-authored back Z=0; open front Z=depth. Door pivot is an authored edge axis, not a hardware hinge. Reference contours remain uncut.'};
 }
-const api={footprint,validate,compile};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunAuthoredEnclosure=api;
+const api={footprint,validateRecord,validate,compile};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunAuthoredEnclosure=api;
 })(globalThis);
