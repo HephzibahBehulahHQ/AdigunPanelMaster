@@ -1,0 +1,53 @@
+.native-workspace-actions{position:fixed;top:calc(100% + 5px);z-index:10;box-sizing:border-box;overflow:auto;padding:6px;border:1px solid #30475a;border-radius:7px;background:#101e30;box-shadow:0 10px 24px #0008;overscroll-behavior:contain}.native-workspace-actions button,.native-workspace-actions a{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;border:0;text-align:left;white-space:normal;color:inherit;text-decoration:none;font:inherit}.native-workspace-actions button:hover,.native-workspace-actions a:hover{background:#1b344c}.native-menu-symbol{display:none}#native-workspace-guide li{margin:0 0 12px;line-height:1.55}#native-workspace-guide ol{padding-left:22px}#native-workspace-guide-close{width:44px;flex-shrink:0}html[data-theme=light] .native-workspace-actions{background:#f3f8fb;color:#102234;border-color:#7894a8}html[data-theme=light] .native-workspace-actions button{background:#fff;color:#102234}html[data-theme=light] .native-workspace-actions button:hover,html[data-theme=light] .native-workspace-actions a:hover{background:#d7f6fc}
+@media(max-width:700px){nav{gap:2px;padding-inline:4px}nav #project-menu{box-sizing:border-box;max-width:76px;padding-inline:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}nav .tool-icon,.native-workspace-shell>button{box-sizing:border-box;width:32px;min-width:32px;height:44px;padding:4px}nav .native-menu-label{display:none}nav .native-menu-symbol{display:inline;font-size:20px;color:inherit}.native-workspace-actions{font-size:13px}}
+
+.native-quick-toolbar .tool-icon{box-sizing:border-box;width:44px;min-width:44px;height:44px;padding:8px;flex-shrink:0}.native-quick-toolbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+
+/* Keep the existing New/Open chooser clear of the expanded quick row. */
+body.start-empty #start-card{top:168px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:340px;max-width:calc(100% - 24px)}
+@media(max-height:420px){body.panel-open #native-icon-row{display:flex}body.layout-drawing #native-icon-row{display:none}}
+
+/* Owner layout: the start dock belongs at the bottom, catalogue at left. */
+body.start-empty #start-card{top:auto;bottom:54px}
+#starter-panel[data-mode=components]{left:14px;right:auto;width:min(360px,calc(100% - 28px));bottom:128px}
+#catalogue-panel{left:14px;right:auto;width:min(360px,calc(100% - 28px));margin:0;bottom:128px}
+#catalogue-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+#catalogue-rows article{padding:8px}
+#catalogue-rows svg{height:72px}
+#catalogue-panel .catalogue-tools input,#catalogue-panel .catalogue-tools select{min-width:0;flex-basis:100%}
+.native-dock #quick-library{width:auto;min-width:110px;padding-inline:12px;white-space:nowrap}
+@media(max-width:700px),(max-height:420px){
+ #starter-panel[data-mode=components],#catalogue-panel{left:10px;right:10px;width:auto;top:78px;bottom:48px}
+ #catalogue-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.native-quick-toolbar{box-sizing:border-box;max-width:calc(100% - 28px)}
+@media(max-width:700px){.native-quick-toolbar{max-width:calc(100% - 16px)}}
+
+/* Independent, editable and movable inspector, matching the MultiEditor contract. */
+#propertyPanel,#showProperties{position:fixed;right:14px;top:168px;z-index:7;color:#e1eff7;background:#0d2030;border:1px solid #31546b;border-radius:10px;box-sizing:border-box}
+#propertyPanel{width:280px;min-width:220px;min-height:180px;max-width:calc(100% - 24px);max-height:calc(100% - 268px);margin:0;padding:0;resize:none;overflow:hidden;display:grid;grid-template-rows:44px minmax(0,1fr)}
+#propertyPanel[hidden],#showProperties[hidden]{display:none}
+#propertyPanel header{display:flex;align-items:center;justify-content:space-between;padding-left:12px;cursor:move;touch-action:none;border-bottom:1px solid #31546b;user-select:none}
+#propertyPanel header button{height:40px;width:40px;min-height:40px;padding:4px;font-size:23px}
+#propertyFields{min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px;scrollbar-gutter:stable}
+#propertyFields fieldset{margin:0;padding:0;border:0;min-width:0}#propertyFields fieldset[hidden]{display:none}
+#propertyFields .property-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#propertyFields label{display:grid;gap:5px;font-size:12px;min-width:0}#propertyFields label:first-child{grid-column:1/-1}
+#propertyFields input{box-sizing:border-box;width:100%;min-width:0;min-height:38px;border:1px solid #42657a;border-radius:5px;background:#071723;color:inherit;padding:8px;font:inherit;font-size:14px;user-select:text;cursor:text}
+#propertyFields input[readonly]{color:#a7becd;background:#112331;cursor:default}
+#propertyFields p{font-size:12px;line-height:1.5;overflow-wrap:anywhere}#propertyFields button{min-height:40px;width:100%;margin-bottom:8px}#propertySource{font-family:monospace}#propertyFeedback{display:block;font-size:12px;line-height:1.5}
+#showProperties{min-height:40px;padding:8px 12px;font-size:12px}
+html[data-theme=light] #propertyPanel,html[data-theme=light] #showProperties{background:#f3f8fb;color:#102234;border-color:#7894a8}html[data-theme=light] #propertyFields input{background:#fff;color:#102234}html[data-theme=light] #propertyFields input[readonly]{background:#e5edf3;color:#304858}
+@media(max-height:420px){#propertyPanel,#showProperties{top:74px}#propertyPanel{max-height:calc(100% - 174px)}}
+
+body.start-empty #showProperties{display:none}
+@media(max-height:420px){#propertyPanel{min-height:80px}body.inspector-open #native-icon-row,body.inspector-open .native-dock{visibility:hidden}}
+
+@media(max-height:300px) and (min-width:500px){body:not(.start-empty) .native-quick-toolbar{max-width:calc(100% - var(--native-dock-width,200px) - 36px)}}
+
+@media(max-height:300px) and (min-width:500px){#showProperties{top:136px}}
+
+#propertyFields .property-grid label:nth-child(4){grid-column:1/-1}
+
+#propertyPanel #resizeProperties{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;min-height:24px;padding:0;margin:0;border:0;border-radius:4px 0 8px 0;background:#163246;color:#b9e8f4;font-size:19px;cursor:nwse-resize;touch-action:none}
+#propertyFields{padding-bottom:30px}html[data-theme=light] #propertyPanel #resizeProperties{background:#d7e8f2;color:#102234}
