@@ -351,6 +351,7 @@ jobs:
           node tests/pcb_relay_native_acceptance.cjs ${{ matrix.engine }}
           node tests/micro_rocker_native_acceptance.cjs ${{ matrix.engine }}
           node tests/enclosure_native_transport_acceptance.cjs ${{ matrix.engine }}
+          node tests/enclosure_authoring_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -469,6 +470,7 @@ jobs:
           node tests/pcb_relay_native_acceptance.cjs chromium
           node tests/micro_rocker_native_acceptance.cjs chromium
           node tests/enclosure_native_transport_acceptance.cjs chromium
+          node tests/enclosure_authoring_acceptance.cjs chromium
           node tests/live_catalogue_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}
