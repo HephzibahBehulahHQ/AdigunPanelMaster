@@ -1,3 +1,7 @@
+## Actual authored shell/door scene and pose checks progressing
+
+Compiled source755c827a renders the40actual shell/door triangles in Chromium, retains both UUIDs while changing the door angle0↔65degrees through the authoring API, rejects a hash-tampered companion before the C engine mutates, and restores native boundary/settings/compiled geometry in a new tab. The prior renderer/reopen task passed WebKit; the newly expanded pose/tamper task is currently running there. No authoring controls, whole-cabinet native view mapping, manufacturer fit or released enclosure claim.
+
 ## Authored enclosure scene composition checkpoint; browser rendering pending
 
 The pure compiler now appends the separate hollow shell and door to the existing live assembly with explicit owner-authored capability records, separate triangle ranges/UUIDs, exact bounds, source-context checks and scene budgets. Unit checks preserve input assembly data and reject wrong trees, duplicate enclosure append and oversized scenes. The existing live controller freshly validates and compiles saved enclosure records before drawing; invalid records still clear rather than fabricate geometry. Native compilation and actual render/door-pose browser tests are pending; no authoring controls or released enclosure claim.
