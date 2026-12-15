@@ -92,6 +92,7 @@ jobs:
           node tests/authored_plate.cjs
           node tests/authored_enclosure.cjs
           node tests/enclosure_storage.cjs
+          node tests/enclosure_package.cjs
           node tests/native_inventory.cjs
   upstream-native-build:
     permissions:
