@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "API-authored rectangular native footprint, actual C load/save/fresh-tab reopen; metadata and pure compiled geometry only, no authoring UI/rendering/mounting approval",
+  "enclosure_uuid": "b0ea9357-4b1d-4734-a6ca-75876f514b1e",
+  "door_uuid": "ca6230df-513d-42b2-ba5b-ab146ebda0d5",
+  "native_template_bytes_unchanged": true,
+  "native_boundaries_and_compiled_geometry_unchanged": true,
+  "engine": "webkit",
+  "base": "http://127.0.0.1:8793/",
+  "source_commit": "016101ba48c818b25ed4fa62566387752a4f4e27",
+  "normal_tls": false,
+  "elapsed_ms": 15541
+}

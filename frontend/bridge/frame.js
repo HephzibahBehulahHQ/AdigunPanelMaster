@@ -36,6 +36,7 @@ action('save-project',async()=>{
  const schematicLinks=globalThis.AdigunNativeSchematicLinkWorkspace?.exportBytes(registry);if(schematicLinks)files.set(AdigunNativePackage.SCHEMATIC_LINK_FILE,schematicLinks);
  const physicalTerminals=await globalThis.AdigunPhysicalTerminalWorkspace?.exportBytes();if(physicalTerminals)files.set(AdigunNativePackage.PHYSICAL_TERMINAL_FILE,physicalTerminals);
  const contactModels=await globalThis.AdigunSourceContactWorkspace?.exportBytes();if(contactModels)files.set(AdigunNativePackage.CONTACT_MODEL_FILE,contactModels);
+ const authoredEnclosures=globalThis.AdigunEnclosureStorage?.exportBytes();if(authoredEnclosures)files.set(AdigunNativePackage.ENCLOSURE_FILE,authoredEnclosures);
  const authoredPlates=AdigunPlateStorage.exportBytes();if(authoredPlates)files.set(AdigunPlateStorage.FILE,authoredPlates);
  const assemblySettings=AdigunAssemblyStorage.exportBytes(registry);if(assemblySettings)files.set(AdigunAssemblyStorage.FILE,assemblySettings);
  const modelSources=await globalThis.AdigunModelSourceWorkspace?.exportBytes(files);if(modelSources)files.set(AdigunNativePackage.MODEL_SOURCE_FILE,modelSources);
@@ -49,11 +50,12 @@ $('open-file').addEventListener('change',async()=>{
   if(file.size>AdigunNativePackage.MAX_ZIP_BYTES)throw Error('Native package exceeds 16 MiB');
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
+  if(validated.enclosureSettings&&!globalThis.AdigunEnclosureStorage)throw Error('Authored enclosure support unavailable; original project retained');
   if(validated.contactModels&&!globalThis.AdigunSourceContactWorkspace)throw Error('Ideal contact editor unavailable; original project retained');
   if(validated.physicalTerminals&&!globalThis.AdigunPhysicalTerminalWorkspace)throw Error('Physical terminal editor unavailable; original project retained');
   if(validated.schematicLinks&&!globalThis.AdigunNativeSchematicLinkWorkspace)throw Error('Cabinet/schematic association editor unavailable; original project retained');
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.CONTACT_MODEL_FILE&&name!==AdigunNativePackage.PHYSICAL_TERMINAL_FILE&&name!==AdigunNativePackage.SCHEMATIC_LINK_FILE&&name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunNativePackage.MODEL_SOURCE_FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE&&name!==AdigunNativePackage.SCHEMATIC_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.ENCLOSURE_FILE&&name!==AdigunNativePackage.CONTACT_MODEL_FILE&&name!==AdigunNativePackage.PHYSICAL_TERMINAL_FILE&&name!==AdigunNativePackage.SCHEMATIC_LINK_FILE&&name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunNativePackage.MODEL_SOURCE_FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE&&name!==AdigunNativePackage.SCHEMATIC_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities){
    const path='/panelmaster/.adigun-identities-restore.json',raw=new TextEncoder().encode(JSON.stringify(validated.identities));
@@ -64,6 +66,7 @@ $('open-file').addEventListener('change',async()=>{
    if(!restored)throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
   }
   await globalThis.AdigunModelSourceWorkspace?.restore(validated.modelSources);
+  globalThis.AdigunEnclosureStorage?.restoreBytes(validated.files.get(AdigunNativePackage.ENCLOSURE_FILE)||null);
   AdigunPlateStorage.restoreBytes(validated.files.get(AdigunPlateStorage.FILE)||null);
   AdigunAssemblyStorage.restoreBytes(validated.files.get(AdigunAssemblyStorage.FILE)||null,validated.identities);
   await globalThis.AdigunSchematicWorkspace?.restoreDocument(validated.schematic);

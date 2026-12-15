@@ -90,6 +90,9 @@ jobs:
           node tests/detailed_identity.cjs
           node tests/live_assembly.cjs
           node tests/authored_plate.cjs
+          node tests/authored_enclosure.cjs
+          node tests/enclosure_storage.cjs
+          node tests/enclosure_package.cjs
           node tests/native_inventory.cjs
   upstream-native-build:
     permissions:
@@ -347,6 +350,8 @@ jobs:
           node tests/led_native_acceptance.cjs ${{ matrix.engine }}
           node tests/pcb_relay_native_acceptance.cjs ${{ matrix.engine }}
           node tests/micro_rocker_native_acceptance.cjs ${{ matrix.engine }}
+          node tests/enclosure_native_transport_acceptance.cjs ${{ matrix.engine }}
+          node tests/enclosure_authoring_acceptance.cjs ${{ matrix.engine }}
           node tests/live_catalogue_acceptance.cjs ${{ matrix.engine }}
         env:
           SOURCE_SHA: ${{ github.sha }}
@@ -464,6 +469,8 @@ jobs:
           node tests/led_native_acceptance.cjs chromium
           node tests/pcb_relay_native_acceptance.cjs chromium
           node tests/micro_rocker_native_acceptance.cjs chromium
+          node tests/enclosure_native_transport_acceptance.cjs chromium
+          node tests/enclosure_authoring_acceptance.cjs chromium
           node tests/live_catalogue_acceptance.cjs chromium
         env:
           SOURCE_SHA: ${{ github.sha }}

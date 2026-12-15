@@ -1,3 +1,63 @@
+## Final cabinet candidate83fe5b21 is under sequential browser acceptance
+
+Root/native receipts now both identify83fe5b21ee20cd1a8a00f7bb24e26ac59fb7233e. Geometry, bounded storage, sealed enclosure transport and the complete native ZIP/budget checks pass. The final candidate sequentially runs visible authoring/removal/stock refusal, actual metadata/door rendering and existing plate/source editing workflows in Chromium and WebKit. CI and public verification now require the visible authoring task as well as native enclosure transport. Local browser completion and full PR validation are still pending; no enclosure live claim. Relay production5657747e passes all GitHub gates and125 published hashes; independent public browser checks continue. Rocker PR75 is gated behind that proof.
+
+## Expanded prior-source cabinet task passes; final shared-editor regressions next
+
+The resumed Chromium task on compiledb770d7ff passes the additional safe shell removal, unchanged native source parts and explicit unsupported-stock refusal checks. Subsequent code also separates plate/enclosure contexts and localizes validation feedback, so final acceptance must use a fresh candidate. The expanded task now closes each finished native page before opening the next and has stage diagnostics. Its dedicated timeout is360seconds for three complete native sessions and added removal/stock tests, replacing the copied240second two-session budget; all assertions remain required. Final-source authoring, metadata transport and existing mounting-plate/source workflows will run sequentially in both engines. No cabinet release claim.
+
+## Separate enclosure review context preserves the existing plate editor
+
+Source review found that reusing the plate-review class would make the unchanged plate workflow selectors include the hidden enclosure form. The enclosure panel now has its own context class while sharing the same flexible-panel styling. It hides the unavailable-geometry disclosure while open, and keeps its canvas reservation, avoiding overlapping contextual controls. Tests wait for asynchronous native-boundary review before asserting that footprint fields or unsupported-state Apply controls are disabled. Rebuild and both-engine enclosure/plate workflow regressions remain pending. No guards were relaxed.
+
+## Workspace recovered; verified cabinet controls retained and final guards resumed
+
+The Cloud executor recovered after startup failures. The interrupted localization edit had not applied; it was checked before retrying. Native creation, door editing, stable source-component/door identities, flexible panels/drafts, four languages/two themes and native fresh reopening already pass Chromium and WebKit on compiledb770d7ff. Expanded removal, unsupported-stock and explicit canvas-separation checks are rerunning. A small localization correction now keeps validation feedback in the selected language as well as labels; new assertions require that behavior. These runtime changes need a new build and both-engine acceptance. Relay production49429134525 passes every GitHub job; its independent public verification and the gated rocker controller have been safely resumed. No enclosure release claim.
+
+## Enclosure draft/selection/layout guards added; creation test reached native3D
+
+The actual creation task creates the requested native420×540mm footprint and its shell/door successfully, but its first run then clicked an intentionally hidden legacy Components icon. The test now uses the existing visible Components menu, matching the accepted catalogue workflow; no interface shortcut was enabled. The editor now preserves unapplied field drafts across close/reopen, closes when source-part Properties takes focus, and reserves a desktop canvas area beside the enclosure panel. Runtime syntax/diff checks pass. Rebuild and both-engine end-to-end/layout verification remain pending.
+
+## Visible enclosure authoring controls wired; native acceptance pending
+
+New project now offers an explicit custom enclosure beside the two unchanged stock templates. The localized form collects dimensions, independent door angle/pivot, an assumption reference and review acknowledgment; it calls the guarded native footprint creator and stores separately identified shell/door settings. The existing3D toolbar opens the same editor in a draggable/resizable review panel, with source-sized footprint fields locked for existing projects, remove support and explicit refusal of unsupported stock contours. Four locale labels and unique field identities are retained. Syntax/diff checks pass; native rebuild, actual creation/edit/remove/reopen browser checks and layout coverage are pending. Catalogue/LED release2893718d is independently verified public; relay PR74 merged5657747e and its production49429134525 is running. No enclosure release claim.
+
+## Both browser engines prove live enclosure pose/persistence; native creation adapter added
+
+Compiled source755c827a passes the expanded actual shell/door rendering,0↔65degree pose change with stable UUIDs, safe tampered-import refusal and exact fresh native ZIP reopening in both Chromium and WebKit. Evidence is in docs/evidence/enclosure-scene-755c827a. These records were authored through the API, not a finished form. A new guarded native adapter now generates an explicitly owner-authored rectangular template from finite1–100000mm dimensions, refuses existing work, retains its actual source for native saving and opens at100%. This new adapter is not yet compiled or browser-tested. Visible creation/editing controls are being connected next.
+
+## Actual authored shell/door scene and pose checks progressing
+
+Compiled source755c827a renders the40actual shell/door triangles in Chromium, retains both UUIDs while changing the door angle0↔65degrees through the authoring API, rejects a hash-tampered companion before the C engine mutates, and restores native boundary/settings/compiled geometry in a new tab. The prior renderer/reopen task passed WebKit; the newly expanded pose/tamper task is currently running there. No authoring controls, whole-cabinet native view mapping, manufacturer fit or released enclosure claim.
+
+## Authored enclosure scene composition checkpoint; browser rendering pending
+
+The pure compiler now appends the separate hollow shell and door to the existing live assembly with explicit owner-authored capability records, separate triangle ranges/UUIDs, exact bounds, source-context checks and scene budgets. Unit checks preserve input assembly data and reject wrong trees, duplicate enclosure append and oversized scenes. The existing live controller freshly validates and compiles saved enclosure records before drawing; invalid records still clear rather than fabricate geometry. Native compilation and actual render/door-pose browser tests are pending; no authoring controls or released enclosure claim.
+
+## Actual native enclosure metadata transport passes both engines
+
+Compiled source016101ba passes Chromium and WebKit with a deliberately owner-authored400×500mm rectangular native template. The actual C engine loads it, supplies the fresh boundary, saves its ZIP and reopens it in a new Studio tab. Separate shell/door UUIDs,180mm depth, wall/door thickness, right-hinged65degree pose, native source bytes and freshly compiled geometry match exactly. Records are seeded through the authoring API; no authoring controls or enclosure scene rendering are claimed. Immutable local evidence is in docs/evidence/enclosure-transport-016101ba. Native CI and public verification now require this scoped transport task. Existing concave/open stock outlines remain explicitly unsupported for rectangular shells.
+
+## Stock native outline audit refuses fabricated rectangular shells
+
+Inspection of the pinned MetalCabinet template confirms its mounting plate has a136-point concave outer contour. Door-front/back drawings are not closed plate boundaries, and the flange contains nested reference contours. The current rectangular authored-shell core correctly rejects these cases; it does not substitute their bounding boxes. A regression now checks the actual stock mounting outline remains unsupported. An explicit custom rectangular native-footprint creation flow and actual browser metadata transport are the next steps; existing stock cabinet templates are not claimed as complete3D shells. All current source-native geometry remains unchanged.
+
+## Enclosure companion integrated with sealed package transport; browser proof pending
+
+The archive format now reserves a bounded authored-enclosure companion, requires sealed native identities, validates native tree names and rejects shell/door UUID collisions with actual native parts. The Frame save path includes the record; import validates before opening native geometry, excludes this metadata from the C-loader files and restores it independently. The new modules are included in the native asset-copy list and loaded before package support. No enclosure authoring controls or scene rendering are connected yet.
+
+Synthetic sealed-ZIP checks pass for exact native bytes, metadata roundtrip, legacy absence, hash tampering, ID collision, changed tree, forged capabilities and unknown-file rejection. Existing native ZIP/budget tests and six existing assembly/model-source/schematic/physical-terminal/contact archive tests pass. Four schematic tests initially lacked this fresh worktree’s generated QET bank; rebuilding it with the existing Python dependency path resolves that prerequisite. Actual native save/fresh reopening with these records remains to be verified before a browser-transport claim.
+
+## Bounded enclosure record codec passes; project ZIP/Studio still pending
+
+A separate2MiB/64-enclosure UTF8 codec preserves versioned owner-authored records, distinct shell/door UUIDs, source boundary fingerprints, dimensions, pose and assumption text. Structural decoding is explicitly separate from fresh-native geometry approval; compile still requires the actual inspected footprint. Tests pass for Unicode/byte roundtrip, duplicate tree/UUID refusal, unknown fields/version/malformed UTF8/oversize rejection, copy isolation, failed-restore atomicity, stale-boundary refusal and independent door-pose roundtrip. The geometry regression still passes after extracting structural record validation. No native/source bytes are modified. This codec is not registered with the actual project ZIP loader or Studio controls yet, so full persistence/browser support is not claimed.
+
+## Authored enclosure geometry core started; not integrated or released
+
+A separate branch adds a user-authored hollow-shell/door compiler over a freshly inspected rectangular native footprint. Depth, wall/door thickness, pivot side/angle and assumption reference must be explicit; dimensions, hinges and cutouts are not inferred. Existing inner contours require explicit reference-only acknowledgment and remain uncut. Separate version4 UUIDs identify shell and door. Pure Node checks pass for closed oriented manifolds, analytic shell/door material volumes, genuinely open front-rim area, both0–90degree door pivots, native-frame pose, invalid/stale input refusal and settings roundtrip. These use synthetic native-format outlines through the existing inspector; no actual native-browser or whole-cabinet claim is made.
+
+The module is deliberately not loaded by the Studio. Native view bindings, user-input/review flow, archive persistence, actual native/browser/fresh-reopen proof and release remain pending. Existing cabinet templates are not claimed as complete3D enclosures. Rocker PR75 is in full CI after both local native-browser tasks passed; catalogue/LED production2893718d is still being checked. Wire7a74d273 remains independently verified live.
+
 ## Rocker actual native editing and source-preserving reopening pass both engines
 
 Compiled sourcee1bb0414433e05a1e80d670863f9a5006c1c910f passes the complete micro-rocker native task in Chromium and WebKit: real Operators catalogue placement,20×15mm pointer drag, editable native properties, actual3D triangle picking, same UUID,30degree rotation/8mm authored height, four exact category labels, two themes, fixed page bounds and source-preserving native ZIP/fresh reopen. Evidence is in docs/evidence/rocker-native-e1bb0414. Five source/geometry/reproduction checks, both isolated renderers and source staging/export/offline/forgery-rejection checks pass. Application runtime inputs match the compiled candidate exactly; only status/evidence follows. This is ready for full PR validation, held behind relay PR74’s actual production/public proof; no live rocker claim. Whole cabinet/category completion remains pending.
