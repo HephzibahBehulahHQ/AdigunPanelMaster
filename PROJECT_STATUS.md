@@ -1,3 +1,7 @@
+## Expanded prior-source cabinet task passes; final shared-editor regressions next
+
+The resumed Chromium task on compiledb770d7ff passes the additional safe shell removal, unchanged native source parts and explicit unsupported-stock refusal checks. Subsequent code also separates plate/enclosure contexts and localizes validation feedback, so final acceptance must use a fresh candidate. The expanded task now closes each finished native page before opening the next and has stage diagnostics. Its dedicated timeout is360seconds for three complete native sessions and added removal/stock tests, replacing the copied240second two-session budget; all assertions remain required. Final-source authoring, metadata transport and existing mounting-plate/source workflows will run sequentially in both engines. No cabinet release claim.
+
 ## Separate enclosure review context preserves the existing plate editor
 
 Source review found that reusing the plate-review class would make the unchanged plate workflow selectors include the hidden enclosure form. The enclosure panel now has its own context class while sharing the same flexible-panel styling. It hides the unavailable-geometry disclosure while open, and keeps its canvas reservation, avoiding overlapping contextual controls. Tests wait for asynchronous native-boundary review before asserting that footprint fields or unsupported-state Apply controls are disabled. Rebuild and both-engine enclosure/plate workflow regressions remain pending. No guards were relaxed.
