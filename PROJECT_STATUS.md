@@ -1,3 +1,7 @@
+## Both browser engines prove live enclosure pose/persistence; native creation adapter added
+
+Compiled source755c827a passes the expanded actual shell/door rendering,0↔65degree pose change with stable UUIDs, safe tampered-import refusal and exact fresh native ZIP reopening in both Chromium and WebKit. Evidence is in docs/evidence/enclosure-scene-755c827a. These records were authored through the API, not a finished form. A new guarded native adapter now generates an explicitly owner-authored rectangular template from finite1–100000mm dimensions, refuses existing work, retains its actual source for native saving and opens at100%. This new adapter is not yet compiled or browser-tested. Visible creation/editing controls are being connected next.
+
 ## Actual authored shell/door scene and pose checks progressing
 
 Compiled source755c827a renders the40actual shell/door triangles in Chromium, retains both UUIDs while changing the door angle0↔65degrees through the authoring API, rejects a hash-tampered companion before the C engine mutates, and restores native boundary/settings/compiled geometry in a new tab. The prior renderer/reopen task passed WebKit; the newly expanded pose/tamper task is currently running there. No authoring controls, whole-cabinet native view mapping, manufacturer fit or released enclosure claim.

@@ -25,6 +25,29 @@ EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
     return treeListQ > 0;
 }
 
+/* Explicit owner-authored footprint. No existing manufacturer template is
+   resized or replaced. The normal native saver carries this source file. */
+EMSCRIPTEN_KEEPALIVE int pm_new_authored_panel(double width, double height) {
+    if (treeListQ != 0 || !isfinite(width) || !isfinite(height) ||
+        width < 1 || height < 1 || width > 100000 || height > 100000) return 0;
+    if (!ChangeDirectory("/panelmaster")) return 0;
+    float w=(float)width,h=(float)height;
+    char json[2048];
+    int length=snprintf(json,sizeof(json),
+        "{\"version\":0,\"surfaces\":[{\"name\":\"OwnerRectangularPanel_0\","
+        "\"width\":%.9g,\"height\":%.9g,\"anchors\":[],\"skin\":{\"points\":["
+        "{\"x\":%.9g,\"y\":%.9g},{\"x\":%.9g,\"y\":%.9g},"
+        "{\"x\":%.9g,\"y\":%.9g},{\"x\":%.9g,\"y\":%.9g}],"
+        "\"LOD\":[{\"zoom\":0,\"lines\":[{\"A\":0,\"B\":1},{\"A\":1,\"B\":2},"
+        "{\"A\":2,\"B\":3},{\"A\":3,\"B\":0}]}]}}]}",
+        w,h,-w/2,-h/2,w/2,-h/2,w/2,h/2,-w/2,h/2);
+    if (length<=0 || length>=(int)sizeof(json) ||
+        !SaveFileText("OwnerRectangularPanel.mwt",json) ||
+        !LoadPanelTemplate("OwnerRectangularPanel.mwt",NULL)) return 0;
+    Solver(); OG_OpenViewportByName("Workspace"); pm_actual_size_view();
+    return treeListQ > 0;
+}
+
 EMSCRIPTEN_KEEPALIVE int pm_place_catalog(int choice) {
     const char *parts[]={"Breaker2P.mwc","Relay.mwc","GreenSelectorWCollar_22mm.mwc","Controller_96x96mm.mwc"};
     if (!activeTree || choice < 0 || choice > 3 || !ChangeDirectory("/panelmaster/components/dist")) return 0;
