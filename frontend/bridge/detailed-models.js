@@ -12,8 +12,8 @@ async function getCatalogue(){if(catalogue)return catalogue;if(!loading)loading=
 function appendTo(host,{locale='en',hasWork=false,onPlaced=()=>{},onError=()=>{}}={}){
  if(!globalThis.Module?.cadReady)return;
  if(!catalogue){getCatalogue().catch(()=>onError(t(locale).error));return;}
- const aliases={indicator:'LED light indicator Leuchtdiode Anzeige ìmọ́lẹ̀ atoka indicator light','terminal-block':'terminal block Klemme Ẹ̀yà ìsopọ̀ three way 5.08mm','power-supply':'power supply Netzteil Ohun ìpèsè agbára PSU LRS15024',breaker:'breaker Schutzschalter Bírẹ́kà bireka circuit breaker','mounting-hardware':'DIN rail DIN-Schiene mounting',transformer:'transformer Transformator Tránsifọ́mà CCM300',meter:'meter Messgerät Mítà PZEM-021'};
- const categories={indicator:'indicators','terminal-block':'terminals','power-supply':'supplies',breaker:'breakers','mounting-hardware':'mounting',transformer:'transformers',meter:'meters'};
+ const aliases={relay:'relay Relais Rílè PCB SRD Form C',indicator:'LED light indicator Leuchtdiode Anzeige ìmọ́lẹ̀ atoka indicator light','terminal-block':'terminal block Klemme Ẹ̀yà ìsopọ̀ three way 5.08mm','power-supply':'power supply Netzteil Ohun ìpèsè agbára PSU LRS15024',breaker:'breaker Schutzschalter Bírẹ́kà bireka circuit breaker','mounting-hardware':'DIN rail DIN-Schiene mounting',transformer:'transformer Transformator Tránsifọ́mà CCM300',meter:'meter Messgerät Mítà PZEM-021'};
+ const categories={relay:'relays',indicator:'indicators','terminal-block':'terminals','power-supply':'supplies',breaker:'breakers','mounting-hardware':'mounting',transformer:'transformers',meter:'meters'};
  for(const [index,part]of catalogue.parts.entries()){
   const gpl=part.provenance.license==='GPL-3.0-or-later',card=document.createElement('article');card.className='detailed-part-card';card.dataset.search=[part.category,part.source_id,part.label||'',part.provenance.source_path,aliases[part.category]||'','physical 3d'].join(' ');card.dataset.category=categories[part.category]||'';
   const button=document.createElement('button');button.type='button';button.id='detailed-part-'+index;button.disabled=!hasWork;

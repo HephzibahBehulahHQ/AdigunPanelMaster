@@ -13,7 +13,7 @@ module.exports=async({context,base,errors=[]})=>{
   const action=async id=>{await f.locator(id==='native-view-three'?'#native-view-menu':'#project-menu').click();await f.locator('#'+id).click();};
   assert.equal((await native('pm_instance_ids')).instances.length,0);await action('new-project');await f.locator('#starter-metal').click();
   await f.locator('#components').click();await f.locator('#detailed-part-3').waitFor({state:'visible'});
-  const catalogue=await f.locator('body').evaluate(async()=>await AdigunDetailedModels.getCatalogue());assert.equal(catalogue.parts.length,7);
+  const catalogue=await f.locator('body').evaluate(async()=>await AdigunDetailedModels.getCatalogue());assert.equal(catalogue.parts.length,8);
   const gpl=catalogue.parts.slice(2,4);assert.equal(gpl.length,2);assert.deepEqual(gpl.map(p=>p.category),['transformer','meter']);for(const p of gpl){assert.equal(p.provenance.license,'GPL-3.0-or-later');assert.equal(p.capabilities.electrical_execution,false);assert.equal(p.capabilities.verified_terminal_locations,false);}
   const bank=await f.locator('body').evaluate(async()=>({models:[...await AdigunModelSourceWorkspace.approvedModels()],text:JSON.parse(Module.FS.readFile('/panelmaster/components/detailed/model-source-bank.json',{encoding:'utf8'}))})),options={modelSourceBank:new Map(bank.models)};
   const expected=[],sourceDownloads=[];

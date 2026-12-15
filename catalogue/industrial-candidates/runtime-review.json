@@ -72,6 +72,20 @@
       "source_manifest_sha256": "ac70644b1a266c2d768c2985d81255677c5e3d06709fb7a9b3d02accf0c8b33b",
       "category": "indicator",
       "label": "5 mm through-hole LED body"
+    },
+    {
+      "folder": "pcb-relay",
+      "source_id": "PCB-relay-SRD-FormC-community-mechanical-body",
+      "native_catalog_id": "APM_DETAIL_a789a4b718c41e43648f0bf7283c550c2275016c",
+      "candidate_sha256": "f59277793d4daf360400502a7ee6b711b366327085941c0bb0350e6a5c2870a5",
+      "native_sha256": "5ee32894d399a3462c01158b4e91db28ed8ced6c66f36cd4e0ccf19dfb00a8d7",
+      "mesh_sha256": "a59d30d22142db4c107cc6723310aa2093c404d1ec220ab96f0e98693130580b",
+      "packed_mesh_sha256": "080514a2142f01712fc47b57540228f6dd11eb1bbbbc62591a8d4fb33f29ca6c",
+      "source_bundle_sha256": "1151b26f89412e9b12f17549f22196fd48447020169a166276579bc7f168b8a8",
+      "notice_sha256": "b06cd0dde4b8094b314ce754ad473112974c3d5dce1b8be365c26ce91c50e5f8",
+      "source_manifest_sha256": "d6869847c2024382e843bb570776fdd95faf491a61382736fc09e90863b921b8",
+      "category": "relay",
+      "label": "SRD FormC PCB relay body"
     }
   ]
 }
