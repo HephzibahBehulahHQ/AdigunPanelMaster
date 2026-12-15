@@ -1,3 +1,7 @@
+## Stock native outline audit refuses fabricated rectangular shells
+
+Inspection of the pinned MetalCabinet template confirms its mounting plate has a136-point concave outer contour. Door-front/back drawings are not closed plate boundaries, and the flange contains nested reference contours. The current rectangular authored-shell core correctly rejects these cases; it does not substitute their bounding boxes. A regression now checks the actual stock mounting outline remains unsupported. An explicit custom rectangular native-footprint creation flow and actual browser metadata transport are the next steps; existing stock cabinet templates are not claimed as complete3D shells. All current source-native geometry remains unchanged.
+
 ## Enclosure companion integrated with sealed package transport; browser proof pending
 
 The archive format now reserves a bounded authored-enclosure companion, requires sealed native identities, validates native tree names and rejects shell/door UUID collisions with actual native parts. The Frame save path includes the record; import validates before opening native geometry, excludes this metadata from the C-loader files and restores it independently. The new modules are included in the native asset-copy list and loaded before package support. No enclosure authoring controls or scene rendering are connected yet.
