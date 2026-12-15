@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "scope": "Visible owner-authored rectangular native creation and flexible cabinet editing, independent door identity/pose, unchanged source component, four locales/two themes, fixed layout and native fresh reopen; no verified mounting or whole manufacturer cabinet model",
+  "dimensions_mm": [
+    420,
+    540,
+    220
+  ],
+  "instance_uuid": "218917ce-58c7-44cb-8360-d4c4d7beb268",
+  "enclosure_uuid": "7d436ced-f909-4fbc-8cef-a68aef90afab",
+  "door_uuid": "c7b0cd00-0f06-4a0c-88cc-b24c51bc36f1",
+  "engine": "chromium",
+  "base": "http://127.0.0.1:8793/",
+  "source_commit": "83fe5b21ee20cd1a8a00f7bb24e26ac59fb7233e",
+  "normal_tls": false,
+  "elapsed_ms": 185011
+}

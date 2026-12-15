@@ -1,3 +1,7 @@
+## Owner-requested pause and durable handoff — 2026-12-15T06:38:12.167618+00:00
+
+Work is paused at the owner’s request. PR74 is independently verified live; PR75 mergedb24178c0 with production49480585494 still running; cabinet draft PR76 heade5a830ad is pushed but not merged/deployed. Final-source83fe5b21 cabinet authoring and transport pass Chromium; remaining shared-source/WebKit checks are unfinished and local controllers were stopped intentionally. See docs/HANDOFF_2026-12-15.md and its exact-source evidence before resuming. No whole-goal completion claim.
+
 ## Rocker actual native editing and source-preserving reopening pass both engines
 
 Compiled sourcee1bb0414433e05a1e80d670863f9a5006c1c910f passes the complete micro-rocker native task in Chromium and WebKit: real Operators catalogue placement,20×15mm pointer drag, editable native properties, actual3D triangle picking, same UUID,30degree rotation/8mm authored height, four exact category labels, two themes, fixed page bounds and source-preserving native ZIP/fresh reopen. Evidence is in docs/evidence/rocker-native-e1bb0414. Five source/geometry/reproduction checks, both isolated renderers and source staging/export/offline/forgery-rejection checks pass. Application runtime inputs match the compiled candidate exactly; only status/evidence follows. This is ready for full PR validation, held behind relay PR74’s actual production/public proof; no live rocker claim. Whole cabinet/category completion remains pending.
