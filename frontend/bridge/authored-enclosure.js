@@ -55,5 +55,13 @@ function compile(boundary,setting){
  const capabilities={user_authored_geometry:true,manufacturer_exact_geometry:false,verified_mounting:false,electrical_execution:false,hinge_hardware:false};
  return{kind:'adigun-user-authored-native-enclosure',version:1,units:'mm',settings:s,body:{...body,uuid:s.enclosure_uuid,label:'User-authored enclosure body'},door:{...door,uuid:s.door_uuid,label:'User-authored door'},source_boundary_sha256:s.native_boundary_sha256,reference_contours:f.references.slice(),capabilities,datum:'User-authored back Z=0; open front Z=depth. Door pivot is an authored edge axis, not a hardware hinge. Reference contours remain uncut.'};
 }
-const api={footprint,validateRecord,validate,compile};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunAuthoredEnclosure=api;
+function append(assembly,enclosure){
+ if(assembly.kind!=='adigun-live-native-assembly'||assembly.tree_index!==enclosure.settings.tree_index||assembly.authored_enclosures?.length)throw Error('Enclosure assembly context mismatch');
+ const meshes=[enclosure.body,enclosure.door];
+ if(assembly.vertices.length+meshes.reduce((n,m)=>n+m.vertices.length,0)>100000||assembly.triangles.length+meshes.reduce((n,m)=>n+m.triangles.length,0)>200000)throw Error('Enclosure assembly budget exceeded');
+ const out=JSON.parse(JSON.stringify(assembly)),records=[];
+ for(const m of meshes){const offset=out.vertices.length,first=out.triangles.length;out.vertices.push(...m.vertices);out.triangles.push(...m.triangles.map(t=>t.map(i=>i+offset)));records.push({uuid:m.uuid,label:m.label,first_triangle:first,triangle_count:m.triangles.length,proof:m.proof});for(const point of m.vertices){if(!out.bounds_mm)out.bounds_mm={min:point.slice(),max:point.slice()};else for(let k=0;k<3;k++){out.bounds_mm.min[k]=Math.min(out.bounds_mm.min[k],point[k]);out.bounds_mm.max[k]=Math.max(out.bounds_mm.max[k],point[k]);}}}
+ out.authored_enclosures=[{settings:enclosure.settings,parts:records,capabilities:enclosure.capabilities,datum:enclosure.datum,reference_contours:enclosure.reference_contours}];return out;
+}
+const api={footprint,validateRecord,validate,compile,append};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunAuthoredEnclosure=api;
 })(globalThis);

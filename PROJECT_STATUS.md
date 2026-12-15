@@ -1,3 +1,7 @@
+## Authored enclosure scene composition checkpoint; browser rendering pending
+
+The pure compiler now appends the separate hollow shell and door to the existing live assembly with explicit owner-authored capability records, separate triangle ranges/UUIDs, exact bounds, source-context checks and scene budgets. Unit checks preserve input assembly data and reject wrong trees, duplicate enclosure append and oversized scenes. The existing live controller freshly validates and compiles saved enclosure records before drawing; invalid records still clear rather than fabricate geometry. Native compilation and actual render/door-pose browser tests are pending; no authoring controls or released enclosure claim.
+
 ## Actual native enclosure metadata transport passes both engines
 
 Compiled source016101ba passes Chromium and WebKit with a deliberately owner-authored400×500mm rectangular native template. The actual C engine loads it, supplies the fresh boundary, saves its ZIP and reopens it in a new Studio tab. Separate shell/door UUIDs,180mm depth, wall/door thickness, right-hinged65degree pose, native source bytes and freshly compiled geometry match exactly. Records are seeded through the authoring API; no authoring controls or enclosure scene rendering are claimed. Immutable local evidence is in docs/evidence/enclosure-transport-016101ba. Native CI and public verification now require this scoped transport task. Existing concave/open stock outlines remain explicitly unsupported for rectangular shells.
