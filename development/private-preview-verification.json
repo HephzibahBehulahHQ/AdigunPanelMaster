@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "base": "https://adigunpanelmaster-cinematic-review.balancedgnat256.chatgpt.site",
+  "scope": "Actual owner-private Site, supported Site authorization only; no product session/auth bypass. Chromium ignoreHTTPSErrors solely environment proxy CA.",
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 18
+  },
+  "corporateLinks": 5,
+  "existingFooterLinks": 9,
+  "realNativeTransform": true,
+  "realOriginalZIPRoundtrip": true,
+  "fourWrittenLocales": true,
+  "lessonRetainsWork": true,
+  "originalStudioSeparateEmpty": true,
+  "unavailableAccountButtons": 2,
+  "errors": [],
+  "unexpectedExternalRuntimeRequests": []
+}
