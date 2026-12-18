@@ -206,6 +206,7 @@ jobs:
       - name: Verify cinematic layout and actual native learning round trip
         run: |
           node tests/cinematic_landing.cjs
+          node tests/cinematic_motion.cjs
           node tests/cinematic_native_roundtrip.cjs
         env:
           CINEMATIC_BASE_URL: http://127.0.0.1:8765/frontend/

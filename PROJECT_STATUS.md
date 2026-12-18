@@ -1,3 +1,7 @@
+## Reviewed cinematic source checkpoint — added open cabinet
+
+Root approved the clean desktop/phone frame, original real control-panel film and additional real opened-cabinet inspection scene. Same owner-private website now serves the extra choice; actual remote movie switching/original restoration, native20/15mm+90°transform, original ZIP roundtrip, four written locales and separate unchanged Studio passed. Existing accounts/trials/AI remain unavailable. Source-flat native entry compatibility is verified with the actual native engine. Common landing acceptance is updated to the relocated real controls, preserves sizing/native-preview assertions and passes20Chromium viewport/locale cases; WebKit remains for requiredCI. Scene changes now preserve pause/reduced motion. Production remains unmerged while final exact-source CI/review record is refreshed. Whole multi-panel workshop-wide footage remains unfinished research; no close-up is mislabeled as complete workshop coverage.
+
 ## Cinematic rollout checkpoint — native lesson verified
 
 Local frontend candidate: isolated actual C/WASM sample breaker transforms passed (+20/+15 mm,90°, stableUUID). Original native ZIP201002bytes saves and reopens in a fresh editor with exact geometry/UUID registry; lesson close/open retains work. Original Studio/account/trial/AI state unchanged. Source and evidence in frontend/cinematic*.js and development/. Media/private preview/root review/requiredCI/release remain pending. No production deployment claimed.

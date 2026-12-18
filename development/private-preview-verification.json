@@ -5,8 +5,15 @@
   "media": {
     "width": 1920,
     "height": 1080,
-    "frames": 18
+    "frames": 24
   },
+  "addedScene": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 7,
+    "source": "https://adigunpanelmaster-cinematic-review.balancedgnat256.chatgpt.site/assets/media/open-cabinet-inspection.webm"
+  },
+  "originalSceneRestored": true,
   "corporateLinks": 5,
   "existingFooterLinks": 9,
   "realNativeTransform": true,

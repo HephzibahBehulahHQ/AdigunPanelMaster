@@ -3,8 +3,8 @@
   "authorization": "owner-delegated-root-reviewed-frontend-release-2026-12-18",
   "reviewer": "/root",
   "authorizationBasis": "Owner delegated root review/merge/deploy authority. Root reviewed purpose-specific real electrical cabinet footage, actual native lesson, desktop and phone frame; authorized verified private preview and normal exact-head CI/merge/publisher/public proof.",
-  "reviewedPrivatePackage": "770678d63152f4ef49027a3c5c494aa51bcbc19d",
-  "reviewedPrivateProductSource": "7d72b230d46ac5e81f15efbf6a733924cdf2006a",
+  "reviewedPrivatePackage": "6d41a51a7056394373a41b56ff66d4d48631ae3d",
+  "reviewedPrivateProductSource": "e466dcb4d6629073810560e16391dd4fa3ea53e1",
   "privateURL": "https://adigunpanelmaster-cinematic-review.balancedgnat256.chatgpt.site",
   "changesAccountBackendServices": false,
   "acceptedPendingGates": [
@@ -32,6 +32,7 @@
     "assets/brand/hephzibah-behulah-official.jpg",
     "assets/brand/navigation.json",
     "assets/media/Pexels-license-reference.txt",
+    "assets/media/Pixabay-license-reference.txt",
     "assets/media/cabinet-cinema.jpg",
     "assets/media/cabinet-cinema.mp4",
     "assets/media/cabinet-cinema.provenance.json",
@@ -45,6 +46,10 @@
     "assets/media/native-demo.yo.vtt",
     "assets/media/native-studio-preview.png",
     "assets/media/native-studio-preview.provenance.json",
+    "assets/media/open-cabinet-inspection.jpg",
+    "assets/media/open-cabinet-inspection.mp4",
+    "assets/media/open-cabinet-inspection.provenance.json",
+    "assets/media/open-cabinet-inspection.webm",
     "backend/__init__.py",
     "backend/__main__.py",
     "catalogue/README.md",
@@ -10621,6 +10626,7 @@
     "tests/canonical_graph.cjs",
     "tests/cinematic_entrypoints.mjs",
     "tests/cinematic_landing.cjs",
+    "tests/cinematic_motion.cjs",
     "tests/cinematic_native_roundtrip.cjs",
     "tests/common_landing_controls.cjs",
     "tests/common_native_controls.cjs",
@@ -10838,6 +10844,8 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "4cbb650482117386e028f16974cbe8db6aeca4524ee4c82a7fba6bfcc4eb1dc0",
-  "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change."
+  "sourceDigest": "4a16ac4ce57d2aeeba5a32975692178f9fcf80ad4122fb4dbe0a89cf022c028a",
+  "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
+  "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
+  "boundedFunctionalFollowup": "Preserve existing native preview link on demand, pause/reduced-motion state across scene selection, current real control selectors and byte-versioned module imports. No Studio/backend/account/service change."
 }
