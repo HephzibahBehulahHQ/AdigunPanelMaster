@@ -16,3 +16,6 @@ __pycache__/
 /studio/.next/
 /studio/out/
 /frontend/workbench/
+
+/node_modules/
+/dist/

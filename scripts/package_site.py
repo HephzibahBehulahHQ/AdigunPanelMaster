@@ -23,7 +23,7 @@ for name,digest in build['files'].items():
 site=ROOT/'.work/site'
 if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
-for name in ['index.html','app.css','app.js','attribution.html']:
+for name in ['index.html','app.css','app.js','attribution.html','cinematic.js','cinematic-native.js','cinematic.css']:
     shutil.copy2(source/name,site/name)
 (site/'bridge').mkdir()
 for name in ['studio-toolbar-layout.js','studio-toolbar-layout.css']:
