@@ -39,6 +39,7 @@ jobs:
       - name: Verify product-specific delegated frontend release scope
         run: |
           node tests/panelmaster_reviewed_frontend_release.mjs
+          node tests/cinematic_entrypoints.mjs
           node scripts/panelmaster-reviewed-frontend-release.mjs
       - run: python scripts/build_qet_symbols.py
       - run: node tests/qet_schematic.cjs && node tests/qet_project_package.cjs

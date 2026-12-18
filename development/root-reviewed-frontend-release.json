@@ -10619,6 +10619,7 @@
     "tests/browser.cjs",
     "tests/browser_verification.cjs",
     "tests/canonical_graph.cjs",
+    "tests/cinematic_entrypoints.mjs",
     "tests/cinematic_landing.cjs",
     "tests/cinematic_native_roundtrip.cjs",
     "tests/common_landing_controls.cjs",
@@ -10837,5 +10838,6 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "5f1921ccb25570a36b2fc81ef1ee6f523371bdfe12ca363649e75e45ccc8570e"
+  "sourceDigest": "4cbb650482117386e028f16974cbe8db6aeca4524ee4c82a7fba6bfcc4eb1dc0",
+  "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change."
 }

@@ -38,3 +38,10 @@ export function nativeStudyAction(frame, action) {
   if (!control) throw new Error('Original native editor control is unavailable.');
   control.click();
 }
+
+// Source builds are flat; packaged releases use their verified immutable revision.
+export function localNativeEntry(build) {
+  const entry=build?.entrypoint||'index.html';
+  if(build?.kind!=='panelmaster-webassembly'||!/^[a-f0-9]{40}$/.test(build?.source_commit)||(entry!=='index.html'&&entry!==build.source_commit+'/index.html')) throw new Error('Invalid local native build');
+  return entry;
+}
