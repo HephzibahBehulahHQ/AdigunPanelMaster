@@ -10844,9 +10844,10 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "33bea635887ee2dcc5491888127c6e42de45dbf75d3effdd2879d7a7e4e05b03",
+  "sourceDigest": "f81f94b934bd82d7af18aa8c6ffda2f2b79966853e2a8ebebcf1435632322ce0",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
-  "evidencePolicy": "Only refs/heads/feat/cinematic-native-preview skips docs-autopush evidence steps. Existing artifact uploads, all native/browser checks, main and unrelated branch policies/publisher retained."
+  "evidencePolicy": "Only refs/heads/feat/cinematic-native-preview skips docs-autopush evidence steps. Existing artifact uploads, all native/browser checks, main and unrelated branch policies/publisher retained.",
+  "confirmedTooltipFix": "Actual reduced-motion/German check reproduced incorrect Pause label while paused. State-aware relabeling now preserves Play semantics through language/theme changes; real video-state regression passed. No layout/native/backend change."
 }
