@@ -1,0 +1,66 @@
+{
+  "title": "Electrician testing an industrial electrical panel",
+  "sourcePage": "https://pixabay.com/videos/electrician-electrical-panel-circuit-159674/",
+  "creator": "CreativeCommonsCentral",
+  "creatorPage": "https://pixabay.com/users/creativecommonscentral-35567788/",
+  "license": "Pixabay Content License",
+  "licenseURL": "https://pixabay.com/service/license-summary/",
+  "sourceURL": "https://cdn.pixabay.com/video/2023/04/19/159674-819378829_large.mp4",
+  "sourceSHA256": "388f2146fb64578d7d252e7c59986b1ffa44afa281fad4454edbaec0089bbca5",
+  "sourceDimensions": [
+    1920,
+    1080
+  ],
+  "sourceFPS": 25,
+  "derivative": "Silent7-second excerpt0.2\u20137.2s,1920\u00d71080,25fps,WebMVP9/MP4H264. Poster at0.2s. No upscaling, generated/interpolated frames or staged CAD used as real equipment.",
+  "subject": "A technician inspecting an already-open electrical cabinet with breakers and wiring. Does not depict a verified door-opening sequence or a whole electrical workshop.",
+  "rightsScope": "Integrated illustrative film within this original interactive CAD website, not standalone stock redistribution, trademark use, endorsement or equipment-control/manufacturer-rating claim. Visible labels are not used to promote a manufacturer.",
+  "files": {
+    "open-cabinet-inspection.webm": {
+      "sha256": "9fb6eec0b13286f3841581a1b0102b7bf240d30a2109fb29093845da8029e55d",
+      "bytes": 633023,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "7.000000"
+        }
+      }
+    },
+    "open-cabinet-inspection.mp4": {
+      "sha256": "d7105c175ff547d1cb03527d2c7016b7ee9f1c8f597ff0bb4315fda352dfcd98",
+      "bytes": 1585336,
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "25/1"
+          }
+        ],
+        "format": {
+          "duration": "7.000000"
+        }
+      }
+    },
+    "open-cabinet-inspection.jpg": {
+      "sha256": "442e124c5a7631bc27b4b201f15a4b7928cf75d748b1e45776e795ef4e446cb4",
+      "bytes": 105219
+    }
+  },
+  "actualDecodedFrames": {
+    "count": 175,
+    "unique": 175
+  }
+}

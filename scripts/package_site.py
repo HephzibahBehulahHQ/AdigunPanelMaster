@@ -23,7 +23,7 @@ for name,digest in build['files'].items():
 site=ROOT/'.work/site'
 if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
-for name in ['index.html','app.css','app.js','attribution.html']:
+for name in ['index.html','app.css','app.js','attribution.html','cinematic.js','cinematic-native.js','cinematic.css']:
     shutil.copy2(source/name,site/name)
 (site/'bridge').mkdir()
 for name in ['studio-toolbar-layout.js','studio-toolbar-layout.css']:
@@ -53,9 +53,16 @@ for original,name in [
  shutil.copy2(original,notices/name)
 shutil.copy2(ROOT/'CNAME',site/'CNAME')
 (site/'.nojekyll').write_text('')
+# Version the leaf native adapter before its importing cinematic entry module.
+# All filenames follow the actual packaged bytes, never an unrelated cache label.
+leaf='cinematic-native.js'
+leaf_target='cinematic-native.'+hashlib.sha256((site/leaf).read_bytes()).hexdigest()[:12]+'.js'
+(site/leaf).rename(site/leaf_target)
+cinematic=(site/'cinematic.js').read_text().replace('./cinematic-native.js','./'+leaf_target)
+(site/'cinematic.js').write_text(cinematic)
 # Fingerprint actual bytes so a refreshed HTML document selects matching assets.
 html=(site/'index.html').read_text()
-for name in ['app.css','app.js','bridge/studio-toolbar-layout.css','bridge/studio-toolbar-layout.js']:
+for name in ['app.css','app.js','bridge/studio-toolbar-layout.css','bridge/studio-toolbar-layout.js','cinematic.css','cinematic.js']:
     digest=hashlib.sha256((site/name).read_bytes()).hexdigest()[:12]
     target=Path(name).stem+'.'+digest+Path(name).suffix
     (site/name).rename(site/target)

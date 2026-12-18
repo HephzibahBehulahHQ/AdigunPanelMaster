@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "product": "AdigunPanelMaster",
+  "instruction": "Root-reviewed candidate only; no copied release exception or backend certification.",
+  "gates": [
+    {
+      "id": "cinematic-clean",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "educational-product-truth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "native-learning",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "functional-controls",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "native-studio-data",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "four-languages-themes",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "standalone-files-build",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "backend-ownership",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "privacy-auth",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "licensed-media",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "responsive-accessibility-motion",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "free-services",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    },
+    {
+      "id": "interactive-owner-review",
+      "status": "pending",
+      "verification": "mixed",
+      "note": "PanelMaster-specific evidence and remaining manual/release checks are recorded in development/cinematic-preview.md.",
+      "evidence": [
+        "development/cinematic-preview.md"
+      ]
+    }
+  ],
+  "postRelease": {
+    "status": "pending",
+    "requiredEvidence": "Exact deployed source revision, existing publisher result and actual public route/core behavior; record only after release."
+  }
+}

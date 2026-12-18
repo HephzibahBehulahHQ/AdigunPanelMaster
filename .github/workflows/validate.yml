@@ -36,6 +36,11 @@ jobs:
           node-version: '22'
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+      - name: Verify product-specific delegated frontend release scope
+        run: |
+          node tests/panelmaster_reviewed_frontend_release.mjs
+          node tests/cinematic_entrypoints.mjs
+          node scripts/panelmaster-reviewed-frontend-release.mjs
       - run: python scripts/build_qet_symbols.py
       - run: node tests/qet_schematic.cjs && node tests/qet_project_package.cjs
       - name: Verify explicit native and schematic identity associations
@@ -118,7 +123,7 @@ jobs:
             .work/native-menu-ocr.txt
           retention-days: 3
       - name: Save synthetic upstream baseline evidence on the work branch
-        if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]'
+        if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]' && github.ref != 'refs/heads/feat/cinematic-native-preview'
         env:
           SOURCE_SHA: ${{ github.sha }}
           WORK_BRANCH: ${{ github.ref_name }}
@@ -196,6 +201,15 @@ jobs:
         env:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
+      - name: Verify local cinematic mandatory evidence records
+        run: node scripts/product-release-gate.mjs
+      - name: Verify cinematic layout and actual native learning round trip
+        run: |
+          node tests/cinematic_landing.cjs
+          node tests/cinematic_motion.cjs
+          node tests/cinematic_native_roundtrip.cjs
+        env:
+          CINEMATIC_BASE_URL: http://127.0.0.1:8765/frontend/
       - run: python scripts/package_site.py
       - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/site > /tmp/panelmaster-package-http.log 2>&1 &
       - run: node tests/browser.cjs
@@ -231,7 +245,7 @@ jobs:
       - run: python scripts/check_native_bindings.py
       - run: python scripts/check_persistent_bindings.py
       - name: Preserve browser test evidence
-        if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]'
+        if: always() && github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') && github.actor != 'github-actions[bot]' && github.ref != 'refs/heads/feat/cinematic-native-preview'
         env:
           SOURCE_SHA: ${{ github.sha }}
           WORK_BRANCH: ${{ github.ref_name }}
@@ -413,6 +427,11 @@ jobs:
         with:
           name: panelmaster-browser-candidate
           path: .work/release-artifact
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact delegated frontend release without clearing canonical gates
+        run: node scripts/panelmaster-reviewed-frontend-release.mjs
       - run: python scripts/publish_preview.py
         env:
           SOURCE_SHA: ${{ github.sha }}

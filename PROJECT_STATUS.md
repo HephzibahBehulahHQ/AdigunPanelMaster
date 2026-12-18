@@ -1,3 +1,19 @@
+## Reviewed cinematic source checkpoint — added open cabinet
+
+Root approved the clean desktop/phone frame, original real control-panel film and additional real opened-cabinet inspection scene. Same owner-private website now serves the extra choice; actual remote movie switching/original restoration, native20/15mm+90°transform, original ZIP roundtrip, four written locales and separate unchanged Studio passed. Existing accounts/trials/AI remain unavailable. Source-flat native entry compatibility is verified with the actual native engine. Common landing acceptance is updated to the relocated real controls, preserves sizing/native-preview assertions and passes20Chromium viewport/locale cases; WebKit remains for requiredCI. Scene changes now preserve pause/reduced motion. Production remains unmerged while final exact-source CI/review record is refreshed. Whole multi-panel workshop-wide footage remains unfinished research; no close-up is mislabeled as complete workshop coverage.
+
+## Cinematic rollout checkpoint — native lesson verified
+
+Local frontend candidate: isolated actual C/WASM sample breaker transforms passed (+20/+15 mm,90°, stableUUID). Original native ZIP201002bytes saves and reopens in a fresh editor with exact geometry/UUID registry; lesson close/open retains work. Original Studio/account/trial/AI state unchanged. Source and evidence in frontend/cinematic*.js and development/. Media/private preview/root review/requiredCI/release remain pending. No production deployment claimed.
+
+## Cinematic native-panel learning rollout — work in progress
+
+The owner authorizes the clean SPs-style entrance for this independent Elektroniker electrical cabinet/panel CAD product. Existing native Studio, source geometry/units/hierarchy, original ZIP formats, four locales/themes/search and own films must remain intact. Accounts, server trials and AI remain unavailable; no activation or certification is inferred.
+
+Purpose/native preflight: current own compiled manifest is b24178c0965b71ed6149dd26ea4335571e94e062. Actual C/WASM starts, returns the mm geometry contract and an empty native document with no page errors. A new product-local adapter targets only a separate learning iframe and the real native create/place/property/ZIP controls; integration and save/reopen browser acceptance are pending. The original Studio frame cannot be targeted by this adapter.
+
+Media plan: record clean actual native cabinet viewport pixels with smooth native camera motion, retaining cadence/unique-frame evidence; no generic robot or city primary and no editor chrome. No new media or production release is claimed yet. The existing films/source assets are preserved. Root reviews real desktop/phone/interactive native evidence before the scoped normal release.
+
 ## Rocker actual native editing and source-preserving reopening pass both engines
 
 Compiled sourcee1bb0414433e05a1e80d670863f9a5006c1c910f passes the complete micro-rocker native task in Chromium and WebKit: real Operators catalogue placement,20×15mm pointer drag, editable native properties, actual3D triangle picking, same UUID,30degree rotation/8mm authored height, four exact category labels, two themes, fixed page bounds and source-preserving native ZIP/fresh reopen. Evidence is in docs/evidence/rocker-native-e1bb0414. Five source/geometry/reproduction checks, both isolated renderers and source staging/export/offline/forgery-rejection checks pass. Application runtime inputs match the compiled candidate exactly; only status/evidence follows. This is ready for full PR validation, held behind relay PR74’s actual production/public proof; no live rocker claim. Whole cabinet/category completion remains pending.
