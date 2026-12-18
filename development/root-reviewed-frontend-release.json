@@ -10844,8 +10844,9 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "4a16ac4ce57d2aeeba5a32975692178f9fcf80ad4122fb4dbe0a89cf022c028a",
+  "sourceDigest": "d956615f033f88717d5425a2bbea3f1212315e0cf213f0fa0bec30322e87b03c",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
-  "boundedFunctionalFollowup": "Preserve existing native preview link on demand, pause/reduced-motion state across scene selection, current real control selectors and byte-versioned module imports. No Studio/backend/account/service change."
+  "boundedFunctionalFollowup": "Preserve existing native preview link on demand, pause/reduced-motion state across scene selection, current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
+  "evidencePolicy": "Only refs/heads/feat/cinematic-native-preview skips docs-autopush evidence steps. Existing artifact uploads, all native/browser checks, main and unrelated branch policies/publisher retained."
 }
