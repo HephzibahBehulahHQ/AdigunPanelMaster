@@ -196,6 +196,14 @@ jobs:
         env:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
+      - name: Verify local cinematic mandatory evidence records
+        run: node scripts/product-release-gate.mjs
+      - name: Verify cinematic layout and actual native learning round trip
+        run: |
+          node tests/cinematic_landing.cjs
+          node tests/cinematic_native_roundtrip.cjs
+        env:
+          CINEMATIC_BASE_URL: http://127.0.0.1:8765/frontend/
       - run: python scripts/package_site.py
       - run: python -m http.server 8766 --bind 127.0.0.1 --directory .work/site > /tmp/panelmaster-package-http.log 2>&1 &
       - run: node tests/browser.cjs

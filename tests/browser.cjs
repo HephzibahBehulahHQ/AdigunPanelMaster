@@ -24,16 +24,17 @@ try{
 for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667,height:375},{width:320,height:640}]){
  console.log('Checking interface viewport',viewport);
  await page.setViewportSize(viewport);await page.goto(base);
- await page.locator('#brands a').last().waitFor();
- assert.equal(await page.locator('#brands a').count(),5);
- await page.locator('a[href="#lesson"]').click();
+ await page.locator('#cinema .cinema-brands a').last().waitFor();
+ assert.equal(await page.locator('#cinema .cinema-brands a').count(),5);
+ await page.locator('#cinema [data-action=info]').click();
+ await page.locator('#cinema-panel a[href="#lesson"]').click();
  await page.locator('body.in-lesson').waitFor();
  assert.equal(await page.locator('#current').textContent(),'6.368 A');
  await page.locator('#power').fill('3000');assert.equal(await page.locator('#current').textContent(),'12.736 A');assert.equal(await page.locator('#breaker').textContent(),'16 A');
  for(const lang of ['de','yo','pcm','en']){await page.locator('#language').click();await page.locator(`#languages [data-value="${lang}"]`).click();assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('#languages').isVisible(),false);}
  await page.locator('#theme').click();await page.locator('#themes [data-value="light"]').click();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
  await page.locator('#theme').click();await page.locator('#themes [data-value="dark"]').click();
- const resultBounds=await page.locator('.results').boundingBox(),footerBounds=await page.locator('footer').boundingBox();
+ const resultBounds=await page.locator('.results').boundingBox(),footerBounds=await page.locator('#shell > footer').boundingBox();
  assert.ok(resultBounds.y+resultBounds.height<=footerBounds.y,`Lesson result bottom ${resultBounds.y+resultBounds.height} must remain above footer ${footerBounds.y}`);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'No horizontal overflow');
  await page.screenshot({path:`.work/browser-lesson-${viewport.width}x${viewport.height}.png`});
@@ -50,7 +51,7 @@ for(const viewport of [{width:1280,height:800},{width:390,height:844},{width:667
  await page.locator('#account').click();await page.locator('#trial').click();assert.equal(await page.locator('#account-menu').isVisible(),false);
  await page.mouse.move(1,viewport.height-2);await page.waitForTimeout(300);assert.equal(await page.locator('#trial-menu').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),true,'Studio document cannot scroll');
- await page.locator('#contacts summary').click();const footer=await page.locator('footer').boundingBox();const work=await page.locator('.workspace').boundingBox();assert.ok(work.y+work.height<=footer.y+1,'Footer does not overlap workspace');
+ await page.locator('#contacts summary').click();const footer=await page.locator('#shell > footer').boundingBox();const work=await page.locator('.workspace').boundingBox();assert.ok(work.y+work.height<=footer.y+1,'Footer does not overlap workspace');
  const lastLink=page.locator('#footer-links a').last();await lastLink.scrollIntoViewIfNeeded();
  assert.equal(await lastLink.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('a')===e;}),true,'Final footer link remains visibly reachable');
  await page.locator('#contacts summary').click();
@@ -144,7 +145,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  const [download]=await Promise.all([page.waitForEvent('download'),nativeAction(frame,'snapshot')]);
  const saved=await download.path();assert.deepEqual(JSON.parse(fs.readFileSync(saved,'utf8')),native);
  await page.locator('.studio-status a[href="#home"]').click();
- await page.locator('#home').waitFor();await page.locator('.intro .actions a[href="#studio"]').click();await page.locator('#studio').waitFor();
+ await page.locator('#cinema').waitFor();await page.locator('#cinema .cinema-entry').click();await page.locator('#studio').waitFor();
  const retained=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
  assert.deepEqual(retained,native,'Landing/Studio navigation must preserve mounted native work');
  report.native_example_geometry=native.trees.map(t=>({width_mm:t.width_mm,height_mm:t.height_mm,surfaces:t.surfaces.length}));
