@@ -1,3 +1,7 @@
+## Cinematic rollout checkpoint — native lesson verified
+
+Local frontend candidate: isolated actual C/WASM sample breaker transforms passed (+20/+15 mm,90°, stableUUID). Original native ZIP201002bytes saves and reopens in a fresh editor with exact geometry/UUID registry; lesson close/open retains work. Original Studio/account/trial/AI state unchanged. Source and evidence in frontend/cinematic*.js and development/. Media/private preview/root review/requiredCI/release remain pending. No production deployment claimed.
+
 ## Cinematic native-panel learning rollout — work in progress
 
 The owner authorizes the clean SPs-style entrance for this independent Elektroniker electrical cabinet/panel CAD product. Existing native Studio, source geometry/units/hierarchy, original ZIP formats, four locales/themes/search and own films must remain intact. Accounts, server trials and AI remain unavailable; no activation or certification is inferred.
