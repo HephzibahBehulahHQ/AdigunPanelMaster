@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "base": "https://adigunpanelmaster.hephzibahbehulah.com/",
+  "scope": "Actual public product website; no authentication, session or product flags injected. Chromium ignoreHTTPSErrors solely environment proxy CA.",
+  "reducedMotionAndPauseRetained": true,
+  "translatedPausedActionCorrect": true,
+  "originalGuideImageFitsDesktopPhone": true,
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 30
+  },
+  "addedScene": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 8,
+    "source": "https://adigunpanelmaster.hephzibahbehulah.com/assets/media/open-cabinet-inspection.webm"
+  },
+  "originalSceneRestored": true,
+  "corporateLinks": 5,
+  "existingFooterLinks": 9,
+  "realNativeTransform": true,
+  "realOriginalZIPRoundtrip": true,
+  "fourWrittenLocales": true,
+  "lessonRetainsWork": true,
+  "originalStudioSeparateEmpty": true,
+  "unavailableAccountButtons": 2,
+  "errors": [],
+  "unexpectedExternalRuntimeRequests": []
+}

@@ -1,0 +1,195 @@
+{
+  "product": "AdigunPanelMaster",
+  "purpose": "Elektroniker electrical cabinet/panel CAD, actual native C/WASM",
+  "state": "COMPLETE: approved PanelMaster landing merged, published, public byte/native verification and all required CI passed",
+  "repository": "HephzibahBehulahHQ/AdigunPanelMaster",
+  "branch": "feat/cinematic-native-preview",
+  "pullRequest": 77,
+  "sourceHead": "8c48af6793851fbac9669e073695f7e7aa6b5b6c",
+  "sourceDigest": "f81f94b934bd82d7af18aa8c6ffda2f2b79966853e2a8ebebcf1435632322ce0",
+  "privateURL": "https://adigunpanelmaster-cinematic-review.balancedgnat256.chatgpt.site",
+  "siteProjectId": "appgprj_6b24824d6e2c8191adb2c056cf84b7bd",
+  "privatePackageCommit": "a2de67d18b1afeba40ca0fcf80aea24001337460",
+  "privateDeploymentId": "appgdep_6b2490ad31cc8191abe00b9d7e9d6585",
+  "privateArchiveSHA256": "1fc49330e1a109845ae7356d3001350696e2abcf409742f02ce1db5350e3d069",
+  "nativeSnapshotSourceCommit": "b24178c0965b71ed6149dd26ea4335571e94e062",
+  "privateAccess": {
+    "users": 1,
+    "editors": 0,
+    "groups": 0,
+    "externalVisitors": 0
+  },
+  "exactHeadCI": {
+    "pullRequestRun": 50203723579,
+    "pushRun": 50203717945,
+    "observed": "core/source-geometry/upstream-native-build succeeded; browser-cad running; native-3d follows"
+  },
+  "actualPrivateVerification": {
+    "status": "passed",
+    "base": "https://adigunpanelmaster-cinematic-review.balancedgnat256.chatgpt.site",
+    "scope": "Actual owner-private Site, supported Site authorization only; no product session/auth bypass. Chromium ignoreHTTPSErrors solely environment proxy CA.",
+    "reducedMotionAndPauseRetained": true,
+    "translatedPausedActionCorrect": true,
+    "originalGuideImageFitsDesktopPhone": true,
+    "media": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 16
+    },
+    "addedScene": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 8,
+      "source": "https://adigunpanelmaster-cinematic-review.balancedgnat256.chatgpt.site/assets/media/open-cabinet-inspection.webm"
+    },
+    "originalSceneRestored": true,
+    "corporateLinks": 5,
+    "existingFooterLinks": 9,
+    "realNativeTransform": true,
+    "realOriginalZIPRoundtrip": true,
+    "fourWrittenLocales": true,
+    "lessonRetainsWork": true,
+    "originalStudioSeparateEmpty": true,
+    "unavailableAccountButtons": 2,
+    "errors": [],
+    "unexpectedExternalRuntimeRequests": []
+  },
+  "originalDefaultAndFilmsPreserved": true,
+  "canonicalGateStatuses": "All13 remain pending; exact product-local delegated frontend record only, no fake certifications.",
+  "remainingScope": [
+    "Whole multi-panel electrical workshop-wide film not yet found; opened-cabinet inspection is not claimed to be a door-opening sequence or whole-workshop scene.",
+    "Accounts/server trials/AI remain unavailable as existing source; no live-account/privacy/native-speaker/manufacturing certification."
+  ],
+  "evidencePaths": [
+    "/tmp/panelmaster-private-frozen-phone.png",
+    "/tmp/panelmaster-private-added-film-desktop.png",
+    "/tmp/panelmaster-engineering-focused-trace.zip"
+  ],
+  "next": "Keep source frozen. Required exact-head CI green \u2192 ready/expected-head normal merge \u2192 existing main publisher/full required CI \u2192 actual normal-CA public byte/native checks. No further owner question: root delegated authority granted.",
+  "mergeCommit": "1a7ec1bbc227438268bac6a6cf3c49a236692b21",
+  "featureCI": {
+    "pullRequestRun": 50203723579,
+    "pushRun": 50203717945,
+    "conclusion": "success"
+  },
+  "mainRun": 50207108081,
+  "mainInfrastructureFailure": {
+    "job": 154842213241,
+    "cause": "GLFW65550 X11 failed to open display :99; platform init failed, unbranded upstream windowNULL assertion. Compilation succeeded.",
+    "sourceDifference": "Zero diff in vendor/panelmaster, smoke_native.py, build_native.py and pinned raylib SDK lock between tested8c48 and merged1a7ec.",
+    "artifactId": 17187831650,
+    "artifactSHA256": "3d00182e0391e2f0e9bc7fd723fdde351cc6f2a303928f5078856fc40ed2d5f5",
+    "normalJobRerun": {
+      "submitted": true,
+      "run": 50207108081,
+      "attempt": 2,
+      "job": 154851315789,
+      "source": "1a7ec1bbc227438268bac6a6cf3c49a236692b21",
+      "scope": "Only upstream-native-build rerun; all other successes preserved; no source/assertion/SDK/config changes.",
+      "result": "SUCCESS; original pinned native desktop smoke passed unchanged"
+    }
+  },
+  "productionURL": "https://adigunpanelmaster.hephzibahbehulah.com/",
+  "publisher": {
+    "run": 50207108081,
+    "attempt": 2,
+    "result": "success"
+  },
+  "publicBytes": {
+    "url": "https://adigunpanelmaster.hephzibahbehulah.com/",
+    "source_commit": "1a7ec1bbc227438268bac6a6cf3c49a236692b21",
+    "verified_files": 141,
+    "failed_files": [],
+    "tls": "Default certificate validation; no bypass",
+    "scope": "Live package bytes; browser task verification is a separate step"
+  },
+  "publicNativeUI": {
+    "status": "passed",
+    "base": "https://adigunpanelmaster.hephzibahbehulah.com/",
+    "scope": "Actual public product website; no authentication, session or product flags injected. Chromium ignoreHTTPSErrors solely environment proxy CA.",
+    "reducedMotionAndPauseRetained": true,
+    "translatedPausedActionCorrect": true,
+    "originalGuideImageFitsDesktopPhone": true,
+    "media": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 30
+    },
+    "addedScene": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 8,
+      "source": "https://adigunpanelmaster.hephzibahbehulah.com/assets/media/open-cabinet-inspection.webm"
+    },
+    "originalSceneRestored": true,
+    "corporateLinks": 5,
+    "existingFooterLinks": 9,
+    "realNativeTransform": true,
+    "realOriginalZIPRoundtrip": true,
+    "fourWrittenLocales": true,
+    "lessonRetainsWork": true,
+    "originalStudioSeparateEmpty": true,
+    "unavailableAccountButtons": 2,
+    "errors": [],
+    "unexpectedExternalRuntimeRequests": []
+  },
+  "publicVerificationNotes": [
+    "One initial visibility timeout was preserved as nonpassing; fresh public200 had correctDOM/zeroerrors; instrumented complete real UI run subsequently passed with no product changes.",
+    "Browser ignoreHTTPSErrors solely environment proxyCA; separate141file byte verifier uses normal certificate verification.",
+    "CI public same-instance3D + scoped menu unit +all8mainjobs SUCCESS; no account/backend/privacy certification."
+  ],
+  "completedAt": "2026-12-18T02:41:49.778443+00:00",
+  "mainConclusion": "success",
+  "mainAttempt": 2,
+  "allMainJobs": {
+    "upstream-native-build": "success",
+    "source-geometry": "success",
+    "native-3d (webkit)": "success",
+    "native-3d (chromium)": "success",
+    "deterministic-core": "success",
+    "browser-cad": "success",
+    "publish-development-preview": "success",
+    "verify-live-preview": "success"
+  },
+  "independentPublicProof": {
+    "checkedAt": "2026-12-18T02:32:46.130709+00:00",
+    "files": [
+      {
+        "path": "frontend/cinematic.js",
+        "sha256": "8a3f4e6a220e6eae464ae7db1a1caf1f66832cc9aefd35d49212aa645e61daab",
+        "matches": true
+      },
+      {
+        "path": "frontend/cinematic.css",
+        "sha256": "dc7840f982616b2c5930a56069b0a4640278cdc21adf129dfc6ed3b9df6e7f38",
+        "matches": true
+      },
+      {
+        "path": "assets/media/cabinet-cinema.webm",
+        "sha256": "f56285cf0caeb0ebd133482e3ca56bbc7c508df28969aa40d4e37c5234f9d50d",
+        "matches": true
+      },
+      {
+        "path": "assets/media/cabinet-cinema.provenance.json",
+        "sha256": "36ae830e9854e58980f055f1fafd08735295b7c9f05eaeb76f9580a511dfbbf4",
+        "matches": true
+      },
+      {
+        "path": "assets/media/open-cabinet-inspection.webm",
+        "sha256": "9fb6eec0b13286f3841581a1b0102b7bf240d30a2109fb29093845da8029e55d",
+        "matches": true
+      },
+      {
+        "path": "assets/media/open-cabinet-inspection.provenance.json",
+        "sha256": "b5ab83d4814d4dcf5776cc0af9e7b82bcb53bd0b1b7a4599f7b48ed864d86526",
+        "matches": true
+      },
+      {
+        "path": "assets/media/Pixabay-license-reference.txt",
+        "sha256": "a4604bc287ec1ebd210bab78d40d620e624925ca4a30ed4ad91c289d9caf1c6d",
+        "matches": true
+      }
+    ]
+  },
+  "canonicalGateScope": "13 canonical gates remain pending; source-scoped delegated frontend approval is not blanket certification."
+}

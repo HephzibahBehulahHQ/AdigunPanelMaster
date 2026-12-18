@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-18T02:32:46.130709+00:00",
+  "files": [
+    {
+      "path": "frontend/cinematic.js",
+      "sha256": "8a3f4e6a220e6eae464ae7db1a1caf1f66832cc9aefd35d49212aa645e61daab",
+      "matches": true
+    },
+    {
+      "path": "frontend/cinematic.css",
+      "sha256": "dc7840f982616b2c5930a56069b0a4640278cdc21adf129dfc6ed3b9df6e7f38",
+      "matches": true
+    },
+    {
+      "path": "assets/media/cabinet-cinema.webm",
+      "sha256": "f56285cf0caeb0ebd133482e3ca56bbc7c508df28969aa40d4e37c5234f9d50d",
+      "matches": true
+    },
+    {
+      "path": "assets/media/cabinet-cinema.provenance.json",
+      "sha256": "36ae830e9854e58980f055f1fafd08735295b7c9f05eaeb76f9580a511dfbbf4",
+      "matches": true
+    },
+    {
+      "path": "assets/media/open-cabinet-inspection.webm",
+      "sha256": "9fb6eec0b13286f3841581a1b0102b7bf240d30a2109fb29093845da8029e55d",
+      "matches": true
+    },
+    {
+      "path": "assets/media/open-cabinet-inspection.provenance.json",
+      "sha256": "b5ab83d4814d4dcf5776cc0af9e7b82bcb53bd0b1b7a4599f7b48ed864d86526",
+      "matches": true
+    },
+    {
+      "path": "assets/media/Pixabay-license-reference.txt",
+      "sha256": "a4604bc287ec1ebd210bab78d40d620e624925ca4a30ed4ad91c289d9caf1c6d",
+      "matches": true
+    }
+  ]
+}
