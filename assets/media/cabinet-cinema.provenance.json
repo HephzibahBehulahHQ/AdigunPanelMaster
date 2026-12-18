@@ -1,0 +1,61 @@
+{
+  "title": "Technician Operating Electrical Control Panel",
+  "sourcePage": "https://www.pexels.com/video/technician-operating-electrical-control-panel-28886877/",
+  "creator": "ranjeet .",
+  "creatorPage": "https://www.pexels.com/@ranjeet-860714737/",
+  "license": "Pexels License",
+  "licenseURL": "https://www.pexels.com/license/",
+  "sourceURL": "https://videos.pexels.com/video-files/28886877/12504681_1920_1080_30fps.mp4",
+  "originalSha256": "7dd36b8a81c6574a78260bb38457bca746e4eb6aac849adb2548868c39c9bc98",
+  "originalDimensions": [
+    1920,
+    1080
+  ],
+  "originalFrameRate": 30,
+  "derivative": "Silent excerpt0.4\u201310.4seconds. WebMVP9 and MP4H264,1920\u00d71080. Poster from0.4seconds. No upscaling or generated pixels.",
+  "scope": "Illustrative electrical control-panel footage; no endorsement by depicted person/brands or claim this CAD controls the filmed equipment.",
+  "files": {
+    "cabinet-cinema.webm": {
+      "bytes": 1106161,
+      "sha256": "f56285cf0caeb0ebd133482e3ca56bbc7c508df28969aa40d4e37c5234f9d50d",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "vp9",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1"
+          }
+        ],
+        "format": {
+          "duration": "10.000000"
+        }
+      }
+    },
+    "cabinet-cinema.mp4": {
+      "bytes": 2866192,
+      "sha256": "359673b99d37cdf19d4c9d4bb60a1aae2fd12a59013a917a84b30e827db0591d",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1920,
+            "height": 1080,
+            "r_frame_rate": "30/1"
+          }
+        ],
+        "format": {
+          "duration": "10.000000"
+        }
+      }
+    },
+    "cabinet-cinema.jpg": {
+      "bytes": 105937,
+      "sha256": "9f3da3718ad3f4a827e42b165b65cf7f8fa599a3e41d9378f135fd5b07bd5fba"
+    }
+  }
+}
