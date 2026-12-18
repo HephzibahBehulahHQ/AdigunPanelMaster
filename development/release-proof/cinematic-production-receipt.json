@@ -22,7 +22,7 @@
   "exactHeadCI": {
     "pullRequestRun": 50203723579,
     "pushRun": 50203717945,
-    "observed": "core/source-geometry/upstream-native-build succeeded; browser-cad running; native-3d follows"
+    "observed": "BOTH final feature runs SUCCESS including all original/new native/browser tests and both3Dengines. Merged-main50207108081 attempt2 ALL8jobsSUCCESS incl publisher and actual public3D/menu smoke."
   },
   "actualPrivateVerification": {
     "status": "passed",
@@ -65,7 +65,7 @@
     "/tmp/panelmaster-private-added-film-desktop.png",
     "/tmp/panelmaster-engineering-focused-trace.zip"
   ],
-  "next": "Keep source frozen. Required exact-head CI green \u2192 ready/expected-head normal merge \u2192 existing main publisher/full required CI \u2192 actual normal-CA public byte/native checks. No further owner question: root delegated authority granted.",
+  "next": "Landing release complete/frozen. Whole multi-panel workshop-wide additional film remains backlog; source only suitable real licensed footage separately. No further release operation pending.",
   "mergeCommit": "1a7ec1bbc227438268bac6a6cf3c49a236692b21",
   "featureCI": {
     "pullRequestRun": 50203723579,
