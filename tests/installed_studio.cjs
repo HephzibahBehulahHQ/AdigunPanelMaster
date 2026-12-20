@@ -5,8 +5,8 @@ const nativeReady=require('./native_ready.cjs');
 (async()=>{
  const base=new URL('/',process.env.PANELMASTER_BASE_URL || 'http://127.0.0.1:4538/').href;
  const ctx=await chromium.launchPersistentContext('',{
-  executablePath:process.env.CHROMIUM || '/usr/bin/chromium',viewport:null,
-  args:['--no-sandbox','--enable-unsafe-swiftshader','--window-size=1440,960']
+  executablePath:process.env.CHROMIUM || '/usr/bin/chromium',viewport:null,headless:false,
+  args:['--ozone-platform=headless','--no-sandbox','--enable-unsafe-swiftshader','--window-size=1440,960']
  });
  try{
   const page=await ctx.newPage();
@@ -19,6 +19,8 @@ const nativeReady=require('./native_ready.cjs');
   assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors,[]);
   const control=await ctx.browser().newBrowserCDPSession();
   await control.send('PWA.install',{manifestId:base,installUrlOrBundleUrl:base});
+  await control.send('PWA.changeAppUserSettings',{manifestId:base,displayMode:'standalone'});
+
   for(const offline of [false,true]){
    await ctx.setOffline(offline);
    const opened=ctx.waitForEvent('page');
@@ -27,7 +29,7 @@ const nativeReady=require('./native_ready.cjs');
    const frame=app.frameLocator('#cad');
    await nativeReady(frame);
    assert.equal(app.url(),base+'#studio');
-   console.log('Launched',offline?'offline':'online',await app.evaluate(()=>matchMedia('(display-mode: standalone)').matches));
+   assert(await app.evaluate(()=>matchMedia('(display-mode: standalone)').matches));
    await app.locator('#search').click();
    const field=app.locator('#native-search-query');
    assert.equal(await field.inputValue(),'');
