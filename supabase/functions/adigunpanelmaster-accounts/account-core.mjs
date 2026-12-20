@@ -380,5 +380,9 @@ async function workspace({operation,payload},request,env) {
   const result=await env.WORKSPACE(session.id,operation,payload);
   if (!result) return reply(401,{error:'session-ended'});
   if (result.conflict) return reply(409,{error:'project-conflict'});
+  if (operation==='list'||operation==='profile') {
+    // Purpose-specific local vault material is delivered only after verified ticket lookup.
+    result.vault=await mac(env,'browser-vault-v1',result.owner);
+  }
   return reply(200,{step:'workspace',result});
 }

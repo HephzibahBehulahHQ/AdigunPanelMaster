@@ -52,7 +52,7 @@ action('example',()=>status(call('pm_load_example')?'Native cabinet loaded · mm
 action('add-breaker',()=>status(call('pm_add_breaker')?'Native sample breaker placed · physical geometry only, no vendor rating':'Open a native panel before placing the sample breaker'));
 action('snapshot',()=>download(call('pm_snapshot','string'),'application/json','adigunpanelmaster-geometry.json'));
 action('instance-ids',()=>download(call('pm_instance_ids','string'),'application/json','adigunpanelmaster-instance-ids.json'));
-action('save-project',async()=>{
+async function nativeBytes(){
  const directory=call('pm_save_project','string');if(!directory)throw Error('Panel-only ZIP requires an open panel without attached drawings, title blocks or images');
  const files=new Map();for(const name of Module.FS.readdir(directory)){if(name==='.'||name==='..')continue;files.set(name,Module.FS.readFile(directory+'/'+name));}
  const schematic=globalThis.AdigunSchematicWorkspace?.exportBytes();if(schematic)files.set(AdigunNativePackage.SCHEMATIC_FILE,schematic);
@@ -70,12 +70,19 @@ action('save-project',async()=>{
  const assemblySettings=AdigunAssemblyStorage.exportBytes(registry);if(assemblySettings)files.set(AdigunAssemblyStorage.FILE,assemblySettings);
  const modelSources=await globalThis.AdigunModelSourceWorkspace?.exportBytes(files);if(modelSources)files.set(AdigunNativePackage.MODEL_SOURCE_FILE,modelSources);
  const sealed=await AdigunNativePackage.sealIdentities(files,registry);const bytes=AdigunNativePackage.pack(sealed);
- download(bytes,'application/zip','adigunpanelmaster-project.zip');status('Native panel package prepared: .mwa + source files'+(report?' + binding report':'')+(design?' + electrical design':''));
+ return bytes;
+}
+action('save-project',async()=>{
+ if(parent!==window && parent.PanelAccountStudio)return parent.PanelAccountStudio.save();
+ download(await nativeBytes(),'application/zip','adigunpanelmaster-project.zip');
+ status('Native panel package prepared: .mwa + source files');
 });
 action('open-project',()=>{if(call('pm_has_work'))throw Error('Current drawing retained. Open the saved ZIP in a fresh Studio tab.');$('open-file').click();});
 $('open-file').addEventListener('change',async()=>{
  const file=$('open-file').files[0];if(!file)return;
- try{
+ try{await restoreNative(file)}catch(e){status(e.message);}finally{$('open-file').value='';}
+});
+async function restoreNative(file){
   if(file.size>AdigunNativePackage.MAX_ZIP_BYTES)throw Error('Native package exceeds 16 MiB');
   if(call('pm_has_work'))throw Error('Current drawing retained. Use a fresh Studio tab.');
   const validated=await AdigunNativePackage.verify(AdigunNativePackage.unpack(await file.arrayBuffer()));
@@ -104,7 +111,12 @@ $('open-file').addEventListener('change',async()=>{
   await AdigunElectricalProject.restoreBytes(validated.files.get(AdigunNativePackage.DESIGN_FILE)||null);
   AdigunBindingInspection.restoreBytes(validated.files.get(AdigunNativePackage.REPORT_FILE)||null);
   status('Native assembly reopened · editable geometry in mm'+(validated.report?' · binding report restored':'')+(validated.design?' · electrical design restored':''));
- }catch(e){status(e.message);}finally{$('open-file').value='';}
+}
+globalThis.PanelNativeFiles = Object.freeze({
+ bytes:nativeBytes,
+ hasWork:()=>!!call('pm_has_work'),
+ restore:bytes=>restoreNative(new Blob([bytes],{type:'application/zip'})),
+ validate:async bytes=>AdigunNativePackage.verify(AdigunNativePackage.unpack(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)))
 });
 action('fit',()=>{call('pm_fit_view');status('Native project fitted to the available canvas');});
 action('fit-menu',()=>$('fit').click());
