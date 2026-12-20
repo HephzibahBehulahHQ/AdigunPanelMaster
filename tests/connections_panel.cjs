@@ -26,7 +26,11 @@ module.exports={
   await page.setViewportSize({width:1280,height:900});await frame.locator('#connections-title').press('Escape');assert.equal(await frame.locator('#project-menu').evaluate(node=>node===document.activeElement),true);
   execFileSync('python',['scripts/make_connections_page_fixture.py'],{timeout:30000});
   const[chooser]=await Promise.all([page.waitForEvent('filechooser'),action('import-design')]);await chooser.setFiles('.work/connections-pages.json');await frame.locator('#action-status').filter({hasText:'Electrical design loaded'}).waitFor();await action('connections-menu');await frame.locator('#connections-panel[aria-busy="false"]').waitFor();assert.equal(await frame.locator('#connections-graphic [data-wire-id]').count(),24);await frame.locator('#connections-next').click();assert.equal(await frame.locator('#connections-graphic [data-wire-id]').count(),3);await frame.locator('#connections-previous').click();assert.equal(await frame.locator('#connections-graphic [data-wire-id]').count(),24);await frame.locator('#connections-close').click();
-  const[restore]=await Promise.all([page.waitForEvent('filechooser'),action('import-design')]);await restore.setFiles('.work/topology-authored.json');await frame.locator('#action-status').filter({hasText:'Electrical design loaded'}).waitFor();
+  const[restore]=await Promise.all([page.waitForEvent('filechooser'),action('import-design')]);await restore.setFiles('.work/topology-authored.json');
+  // The pagination fixture and restored project have the same success prefix.
+  // Wait for this file's async read, validation and commit before comparing bytes.
+  await page.waitForFunction(()=>document.querySelector('#cad').contentWindow.AdigunElectricalProject.getDesign()?.graph.project==='My authored control circuit');
+  await frame.locator('#action-status').filter({hasText:'Electrical design loaded'}).waitFor();
   const after=await frame.locator('body').evaluate(()=>({bytes:Array.from(AdigunElectricalProject.exportBytes()),geometry:JSON.parse(Module.ccall('pm_snapshot','string',[],[]))}));assert.deepEqual(after,before,'Inspection and exports preserve authored and native data');
  }
 };

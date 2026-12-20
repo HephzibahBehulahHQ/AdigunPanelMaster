@@ -1,3 +1,7 @@
+## Browser restore synchronization
+
+Production validation caught a stale success message from the pagination fixture before the authored file finished importing. Wait for the intended project and still compare every byte and native geometry. Scroll the schematic command into view and require its drawing to appear on both opens. No runtime change or relaxed assertion. Full CI pending.
+
 ## Replacement placement and door validation
 
 Chromium passed the rail-mounted replacement and a 22 mm Start-to-pilot replacement, checking position, rotation, size, designator, new identity, mirrored openings and fresh project ZIP reopen. The inspector checks physical terminal references and verifies the new parent and pose before retiring the prior device.

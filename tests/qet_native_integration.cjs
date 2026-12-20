@@ -2,11 +2,17 @@
 const assert=require('node:assert/strict');
 module.exports=async({context,base,errors=[],artifactDirectory=null})=>{
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:1280,height:800});await page.goto(base+'#studio');const frame=page.frameLocator('#cad');await frame.locator('#status').waitFor({state:'hidden',timeout:90000});
- const command=async id=>{await frame.locator('#project-menu').click();await frame.locator('#'+id).click();};
+ const command=async id=>{
+  await frame.locator('#project-menu').click();
+  const item=frame.locator('#'+id);
+  await item.scrollIntoViewIfNeeded();
+  await item.click();
+  if(id==='schematic-menu')await frame.locator('#qet-drawing').waitFor({state:'visible'});
+ };
  await command('new-project');await frame.locator('#starter-metal').click();
  const native=()=>frame.locator('body').evaluate(()=>({geometry:JSON.parse(Module.ccall('pm_snapshot','string',[],[])),ids:JSON.parse(Module.ccall('pm_instance_ids','string',[],[]))}));
  const original=await native(),canvasBefore=await frame.locator('#canvas').boundingBox();
- await command('schematic-menu');await frame.locator('#qet-drawing').waitFor();
+ await command('schematic-menu');
  await frame.locator('#qet-palette').click();await frame.locator('#qet-search').fill('ABL8RPS24100');await frame.locator('.qet-part').click();
  const bounds=await frame.locator('#qet-stage').boundingBox();await page.mouse.click(bounds.x+bounds.width*.4,bounds.y+bounds.height*.45);
  const before=await frame.locator('body').evaluate(()=>AdigunSchematicWorkspace.snapshot());assert.equal(before.instances.length,1);
