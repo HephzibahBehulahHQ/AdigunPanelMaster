@@ -12,6 +12,12 @@ const geometry=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_sn
 const original=await state();
 const camera=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_layout_point','string',['number','number','number'],[100,100,0])));
 const origin=await camera();
+for(const expected of [1,0]){
+ await click('native-view-menu');
+ await click('native-view-guides');
+ assert.equal(await f.locator('body').evaluate(()=>Module.ccall('pm_anchor_guides','number',['number'],[-1])),expected);
+ assert.deepEqual(await state(),original);
+}
 await click('cabinet-panels');
 assert(await f.locator('#native-icon-row').isHidden());
 await click('cabinet-panels');

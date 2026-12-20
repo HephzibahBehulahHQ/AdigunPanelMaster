@@ -115,6 +115,11 @@ EMSCRIPTEN_KEEPALIVE const char *pm_side_panel_state(void) {
 EMSCRIPTEN_KEEPALIVE void pm_close_panels(void) {
     OG_CloseViewportByName("Workspace_SidePanel");OG_CloseViewportByName("Workspace_TreeView");
 }
+/* The guide layer is a display preference. Keep all constraints intact. */
+EMSCRIPTEN_KEEPALIVE int pm_anchor_guides(int enabled){
+    if(enabled>=0)inspectorSettings.enableAnchors=!!enabled;
+    return !!inspectorSettings.enableAnchors;
+}
 EMSCRIPTEN_KEEPALIVE void pm_toggle_grid(void){inspectorSettings.enableGrid=!inspectorSettings.enableGrid;}
 EMSCRIPTEN_KEEPALIVE int pm_rotate_selected(void){
     if(!activeTree || !activeTree->surfaceSelection[0])return 0;

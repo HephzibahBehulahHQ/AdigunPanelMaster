@@ -43,6 +43,7 @@ function insert(kind,w,h,kit,rows){
  fs.writeFile(path+'Cabinet.mwa',JSON.stringify({version:1,template,title_blocks:[],main_document:{width:420,height:297,pages:[]},surface_trees:surfaces.map(({name})=>({name,anchors:[],anchors_constraints:[],annotations:[],surfaces:[]}))}));
  if(!run('pm_open_project','Cabinet.mwa'))return false;
  localTemplate=template;
+ if(Module._pm_anchor_guides)run('pm_anchor_guides',0);
  if(!run('pm_activate_cabinet_view',0))return false;
  if(kit[1])for(const x of [20-pw/2,pw/2-20])if(!run('pm_add_extensible',1,x,15-ph/2,x,ph/2-15))return false;
  if(kit[0]||kit[2]){
@@ -207,10 +208,17 @@ function build(container){
  for(let i=1;i<=3;i++)rows.add(new Option(i+' × '+t[8],i));
  rows.onchange=()=>{checks[0].checked=true};
  form.querySelector('fieldset').append(rows);
- const paths=['M9 10h2','M5 22v-2m10 2v-2','M10 3v17M7 11h6','M0 3L10 0l10 3M5 16h10','M5 6h1m8 0h1M5 17h1m8 0h1','M5 5h10v13H5Z'];
+ const silhouettes=[
+  '<rect x="11" y="6" width="30" height="38" rx="1"/><path d="M11 10h30m-5 12v7M9 13v6m0 12v6"/>',
+  '<rect x="13" y="3" width="26" height="43"/><path d="M13 7h26M13 42h26M16 46v3m20-3v3M35 21v8"/>',
+  '<rect x="6" y="4" width="40" height="42" rx="1"/><path d="M6 8h40M26 8v38M22 22v8m8-8v8"/>',
+  '<path d="M4 10L26 3l22 7zM10 10v36h32V10M37 20v7M17 33h18m-18 4h18m-18 4h18"/>',
+  '<rect x="7" y="7" width="38" height="38" rx="4"/><path stroke-width="3" d="M13 13h.1M39 13h.1M13 39h.1M39 39h.1"/>',
+  '<path d="M12 5h28l4 4v34l-4 4H12l-4-4V9Z"/><path d="M13 10h26v32H13z"/>'
+ ];
  sizes.forEach((size,i)=>{
   const b=document.createElement('button');b.type='button';
-  b.innerHTML='<svg width="26" height="26" viewBox="0 0 20 23" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="3" width="16" height="17" rx="1"/><path d="'+paths[i]+'"/></svg>';
+  b.innerHTML='<svg width="40" height="40" viewBox="0 0 52 52" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+silhouettes[i]+'</svg>';
   b.append(t[i]);form.querySelector('.presets').append(b);
   b.onclick=()=>{kind=i;fields.forEach((field,j)=>field.value=size[j]);checks[3].disabled=i===5;if(i===5)checks[3].checked=false;form.querySelectorAll('.presets button').forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))};
  });
@@ -348,7 +356,10 @@ window.addEventListener('DOMContentLoaded',()=>{
   function dimension(px,py,length,label,rotation){
    return '<g transform="translate('+px+' '+py+') rotate('+rotation+')"><path d="M0 0H'+length+'" stroke="#46617a" marker-start="url(#tip)" marker-end="url(#tip)"/><text x="'+length/2+'" y="-5" text-anchor="middle" fill="currentColor" font-weight="600">'+label+' mm</text></g>';
   }
-  content+=dimension(x,y-17,w,width,0)+dimension(x+w+17,y,h,height,90);
+  const top=Math.max(y-17,document.getElementById('native-icon-row').getBoundingClientRect().bottom+24);
+  const leftDoor=doors.length===2?doors[0].width_mm*scale*.42+5:0;
+  const vertical=doors.length===2||document.body.dataset.hinge==='right'?x-leftDoor-14:x+w+17;
+  content+=dimension(x,top,w,width,0)+dimension(vertical,y,h,height,90);
   if(doors.length){
    const rim=Math.max(2,Math.min(10,(start.x-x)*.8));
    content+='<rect x="'+(x+rim/2)+'" y="'+(y+rim/2)+'" width="'+(w-rim)+'" height="'+(h-rim)+'" fill="none" stroke="url(#steel)" stroke-width="'+rim+'"/>';
@@ -360,6 +371,11 @@ window.addEventListener('DOMContentLoaded',()=>{
     if(dw<18)return;
     const slope=right?-.16:.16;
     content+='<g data-face="'+door.tree_index+'" transform="translate('+dx+' '+(y-slope*dw/2)+') skewY('+(slope*57)+')"><rect width="'+dw+'" height="'+h+'" rx="3" fill="url(#steel)" stroke="#596572" stroke-width="2"/><rect x="5" y="5" width="'+(dw-10)+'" height="'+(h-10)+'" fill="url(#door-skin)" stroke="#242832" stroke-width="4"/>';
+    // A visual latch on the free edge identifies the opening direction.
+    if(dw>=40&&h>=150){
+     const handle=right?dw-21:13;
+     content+='<g transform="translate('+handle+' '+(h*.55)+')"><rect width="10" height="46" rx="3" fill="url(#steel)" stroke="#4a5057"/><path d="M5 10v28" stroke="#313943" stroke-width="4"/><circle cx="5" cy="5" r="2" fill="#222b32"/></g>';
+    }
     const pivot=right?-10:dw-5;
     for(const position of [.14,.86]){
      content+='<rect x="'+pivot+'" y="'+(position*h-10)+'" width="15" height="20" rx="2" fill="url(#steel)" stroke="#55616b"/>';
