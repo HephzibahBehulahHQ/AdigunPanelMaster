@@ -63,6 +63,7 @@ export function createPanelAccount({fetcher = fetch, storage} = {}) {
       if (Object.hasOwn(updates, 'session')) rememberSession(updates.session);
       if (body.step === 'guest' && result.step === 'guest' && session) rememberSession(null);
       if (body.step === 'guest' && body.allowStart === true) return {step: result.step, remainingMs: result.remainingMs};
+      if (result.step === 'workspace') return result.result;
       return result.step === 'signed-in'
         ? {step: result.step, expiresAt: result.expiresAt}
         : {step: result.step};
@@ -93,6 +94,11 @@ export function createPanelAccount({fetcher = fetch, storage} = {}) {
     async verify(code) {
       if (!challenge) throw new Error('invalid-email-code');
       return request({step: 'verify', code}, {challenge}, ['signed-in', 'registered', 'password-reset']);
+    },
+    forget() {challenge=null;rememberSession(null);},
+    workspace(operation,payload={}) {
+      if(!session) throw new Error('session-ended');
+      return request({step:'workspace',operation,payload},{session},['workspace']);
     },
     signOut() {
       return request({step: 'sign-out'}, session ? {session} : {}, ['signed-out']);

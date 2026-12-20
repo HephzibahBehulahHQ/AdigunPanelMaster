@@ -1,6 +1,6 @@
 // Server-only adapter; no credential is returned in a browser response.
 const PROVIDER = 'https://fqcbfnktdvqojyezxeis.supabase.co';
-const ALLOWED = new Set(['adigunpanelmaster_guest_trial_status','adigunpanelmaster_account_rate_limit','adigunpanelmaster_account_ticket']);
+const ALLOWED = new Set(['adigunpanelmaster_workspace','adigunpanelmaster_guest_trial_status','adigunpanelmaster_account_rate_limit','adigunpanelmaster_account_ticket']);
 export function productServerEnvironment({providerURL, publicKey, accountSecret, workerProof, fetcher=fetch}) {
   if (providerURL !== PROVIDER || typeof publicKey !== 'string' || !publicKey ||
     !/^[a-f0-9]{72}$/.test(accountSecret || '') || !/^[a-f0-9]{72}$/.test(workerProof || ''))
@@ -18,6 +18,7 @@ export function productServerEnvironment({providerURL, publicKey, accountSecret,
     ACCOUNT_LIMITER:{async limit({key}){return {success:(await rpc('adigunpanelmaster_account_rate_limit',{bucket_name:key}))===true};}},
     GUEST_TRIALS:{read:key=>rpc('adigunpanelmaster_guest_trial_status',{installation_key:key,allow_start:false}),
       claim:key=>rpc('adigunpanelmaster_guest_trial_status',{installation_key:key,allow_start:true})},
+    WORKSPACE:(ticket_id,operation,payload)=>rpc('adigunpanelmaster_workspace',{ticket_id,operation,payload}),
     PRODUCT_SESSIONS:{
       issue:(id,expiresAt,accessToken)=>rpc('adigunpanelmaster_account_ticket',{operation:'issue',ticket_id:id,deadline_ms:expiresAt},accessToken),
       active:id=>rpc('adigunpanelmaster_account_ticket',{operation:'check',ticket_id:id,deadline_ms:null}),

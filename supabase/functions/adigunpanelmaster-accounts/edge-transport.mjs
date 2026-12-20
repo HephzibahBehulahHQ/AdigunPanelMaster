@@ -4,7 +4,7 @@ export const PROVIDER_ORIGIN = 'https://fqcbfnktdvqojyezxeis.supabase.co';
 const SLUG = 'adigunpanelmaster-accounts';
 const COOKIE_PREFIX = '__Host-adigunpanelmaster-';
 const TICKETS = Object.freeze({challenge:'account', trial:'trial', session:'session'});
-const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets']);
+const FIELDS = new Set(['step','mode','email','password','code','allowStart','installationId','tickets','operation','payload']);
 const SEALED = /^[0-9a-f]{24}\.(?:[0-9a-f]{2}){17,1024}$/;
 const MAX = 16384;
 async function readJSON(request) {
@@ -13,12 +13,13 @@ async function readJSON(request) {
   try {
     for (;;) {
       const {done,value} = await reader.read(); if (done) break;
-      length += value.byteLength; if (length > MAX) throw Error('body'); chunks.push(value);
+      length += value.byteLength; if (length > 23 * 1024 * 1024) throw Error('body'); chunks.push(value);
     }
   } finally { await reader.cancel().catch(() => {}); }
   const bytes = new Uint8Array(length); let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk,offset); offset += chunk.byteLength; }
   const value = JSON.parse(new TextDecoder().decode(bytes));
+  if (length > MAX && value?.step !== "workspace") throw Error("body");
   if (!value || Array.isArray(value) || typeof value !== 'object' || Object.keys(value).some(k => !FIELDS.has(k))) throw Error('body');
   return value;
 }

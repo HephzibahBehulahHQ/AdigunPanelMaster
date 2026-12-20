@@ -40,6 +40,7 @@ async function handleRequest(request, env, origin) {
     const bucket = body?.step === "guest" ? "guest:" : "ip:";
     if (!(await env.ACCOUNT_LIMITER.limit({ key: bucket + ip })).success)
       return reply(429, { error: "wait-and-retry" });
+    if (body?.step === "workspace") return await workspace(body,request,env);
     if (body?.step === "guest") return await guestTrial(body, request, env);
     if (body?.step === "sign-out") return await signOut(request, env);
     if (body?.step === "begin") {
@@ -356,4 +357,28 @@ async function open(env, value) {
   } catch {
     return null;
   }
+}
+
+async function workspace({operation,payload},request,env) {
+  const session=await readProductSession(request,env);
+  if (!session) return reply(401,{error:'session-ended'});
+  const invalid=()=>reply(400,{error:'invalid-request'});
+  if (!['list','profile','save','rename','open'].includes(operation) ||
+      !payload || Array.isArray(payload) || typeof payload!=='object') return invalid();
+  const allowed={list:[],profile:['displayName','avatar'],open:['id'],
+    save:['id','revision','archive','name'],rename:['id','revision','name']}[operation];
+  if (Object.keys(payload).length!==allowed.length || allowed.some(k=>!Object.hasOwn(payload,k))) return invalid();
+  if (allowed.includes('id') && (typeof payload.id!=='string' ||
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(payload.id))) return invalid();
+  if (allowed.includes('name') && (typeof payload.name!=='string'||!payload.name.trim()||payload.name.length>100||
+      !Number.isSafeInteger(payload.revision)||payload.revision<0||payload.revision>=2147483647)) return invalid();
+  if (operation==='profile' && (typeof payload.displayName!=='string'||payload.displayName.length>80||
+      typeof payload.avatar!=='string'||payload.avatar.length>180000||
+      (payload.avatar && !/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(payload.avatar)))) return invalid();
+  if (operation==='save' && (typeof payload.archive!=='string'||payload.archive.length>22746484||
+      payload.archive.length<32||!payload.archive.startsWith('UEsD')||/[^A-Za-z0-9+/=]/.test(payload.archive))) return invalid();
+  const result=await env.WORKSPACE(session.id,operation,payload);
+  if (!result) return reply(401,{error:'session-ended'});
+  if (result.conflict) return reply(409,{error:'project-conflict'});
+  return reply(200,{step:'workspace',result});
 }
