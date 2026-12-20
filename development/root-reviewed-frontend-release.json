@@ -10516,6 +10516,7 @@
     "frontend/bridge/contact-panel.js",
     "frontend/bridge/control-ac.js",
     "frontend/bridge/control-circuit.js",
+    "frontend/bridge/control-drive.js",
     "frontend/bridge/control-studio.css",
     "frontend/bridge/control-studio.js",
     "frontend/bridge/detailed-models-renderer.js",
@@ -10529,8 +10530,14 @@
     "frontend/bridge/engineering-workflow.js",
     "frontend/bridge/faces/breaker.webp",
     "frontend/bridge/faces/controller.webp",
+    "frontend/bridge/faces/din.webp",
+    "frontend/bridge/faces/door.webp",
+    "frontend/bridge/faces/duct.webp",
+    "frontend/bridge/faces/earth.webp",
     "frontend/bridge/faces/meter.webp",
+    "frontend/bridge/faces/neutral.webp",
     "frontend/bridge/faces/pilot.webp",
+    "frontend/bridge/faces/plate.webp",
     "frontend/bridge/faces/relay.webp",
     "frontend/bridge/faces/reset.webp",
     "frontend/bridge/faces/selector.webp",
@@ -10538,6 +10545,7 @@
     "frontend/bridge/faces/start.webp",
     "frontend/bridge/faces/stop.webp",
     "frontend/bridge/faces/supply.webp",
+    "frontend/bridge/faces/terminal.webp",
     "frontend/bridge/floating-editor.js",
     "frontend/bridge/frame.css",
     "frontend/bridge/frame.js",
@@ -10880,7 +10888,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "9dca821832d046173204a6c92b557e78adc73a567acf1180652264c8d768e0b6",
+  "sourceDigest": "e14839bcb726c15b48c6aa96e272a01d4f35d47b32456d27f4a14a0a5ddf7837",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10930,6 +10938,7 @@
     "Components and cabinet workflow": "Bottom Components opens the 2D wiring workspace. Chromium exercised a wired starter, terminal-block insertion, wire editing, ZIP reopen, a 24 V measurement and relay controls. A separate local run inserted a resized wall cabinet and returned to the native library. Ten presets share six cabinet styles. Terminal numbers and the single-source DC model are instructional. No physical pinout, production safety or protection certification is implied.",
     "Compact cabinet shortcuts": "The first browser check measured 89.28% clear canvas. A single-row desktop layout cleared 90% locally before an additional padding reduction. An empty 2D cabinet test placed and moved the supply, selector and pilot, wired three connections, and switched the lamp on and off.",
     "Wait for local catalogue readiness": "Browser automation waits for template rendering after asynchronous catalogue loading before counting the ten cabinet presets and for the 2D workspace to reopen before counting wires.",
-    "AC measurements and original device elevations": "Local Chromium passed DC, 230 V single-phase and 400 V three-phase controls, saved frequency and load edits, 33 routed connections, three load relays and individual branch switching. Eleven original Blender device faces are included. The supported AC model is single-source sinusoidal steady state. No transient, motor, thermal protection, universal component, exact visual parity or production acceptance claim."
+    "AC measurements and original device elevations": "Local Chromium passed DC, 230 V single-phase and 400 V three-phase controls, saved frequency and load edits, 33 routed connections, three load relays and individual branch switching. Eleven original Blender device faces are included. The supported AC model is single-source sinusoidal steady state. No transient, motor, thermal protection, universal component, exact visual parity or production acceptance claim.",
+    "Motor and loop study": "Chromium verified starter acceleration, line currents, a two-probe loop estimate, locked-shaft trip, blocked restart, cooling and manual reset. AC model references round-trip with ZIP files. Original rendered cabinet, duct, DIN and terminal surfaces added. This remains an educational balanced induction motor and thermal model with user-specified fault-loop impedance. No certification, universal vendor coverage or exact visual match is claimed."
   }
 }

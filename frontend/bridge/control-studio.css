@@ -102,3 +102,13 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-studio :is(#ac-config,#dc-inspect fieldset) input{width:100%;min-height:33px;box-sizing:border-box}
 #dc-studio #dc-inspect fieldset{width:100%}
 #dc-studio output{font-weight:bold;font-variant-numeric:tabular-nums}
+#dc-studio #drive-panel{border-block:1px solid #7996af77}
+#drive-panel summary{font-weight:bold}
+#drive-panel label{display:flex;align-items:center;gap:6px;margin-block:5px}
+#drive-panel :is(input,select){min-width:0;flex:1}
+#drive-panel :is(progress,output){display:block;width:100%;margin:7px 0;white-space:pre-line}
+#drive-panel button{margin:2px}
+#drive-panel p{font-size:13px;margin:6px 0}
+#motor-interlock{width:100%;min-width:0}
+#dc-studio .ac-reference,#ac-reuse{width:100%;min-width:0;box-sizing:border-box;font-size:12px}
+#drive-results{overflow-wrap:anywhere}

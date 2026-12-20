@@ -8,7 +8,7 @@ const read=name=>JSON.parse(Module.ccall(name,'string',[],[]));
 let bank=[],wires=[],selected='',active=-1,from='',sim=false,zoom=1,coils=new Set(),pressed=new Set();
 let devices=[],width,height,door,history=[],future=[],solution={},pins=new Map();
 const catalog=['breaker','relay','selector','controller','start','stop','reset','pilot'];
-const initial=()=>({mode:'dc',voltage:230,hz:50,values:new Map()});
+const initial=()=>({mode:'dc',voltage:230,hz:50,values:new Map(),drive:PanelDrive.defaults(),state:PanelDrive.reset()});
 let power=initial();
 const ac=()=>power.mode!=='dc';
 const fmt=n=>n==null?'—':String(+n.toFixed(3));
@@ -85,6 +85,7 @@ function starter(){
   join(k,'A2',x2,1,black),join(x2,2,q,4,black),join(k,14,x1,1),join(x1,2,lamp,'X1'),
   join(lamp,'X2',x2,1,black)];
  const separate=power.mode==='three';
+ if(separate)power.drive.interlock=stop;
  const phases=['+','L2','L3'],colors=['#70442a','#1c2532','#748394'];
  for(let i=0;i<3;i++){
   const breaker=place('single',-240+i*35,rows[1].y);
@@ -93,6 +94,7 @@ function starter(){
    // Three independent load relays with coils parallel to the holding relay.
    const load=place('pilot',-100+i*100,200,1);
    const block=place('terminal',-40+i*40,rows[2].y);
+   power.drive.pins[i]=pin(block,2);
    wires.push(join(supply,phases[i],breaker,1,colors[i]),join(breaker,2,contact,11,colors[i]),
     join(k,14,contact,'A1'),join(x2,2,contact,'A2'),join(contact,14,block,1,colors[i]),
     join(block,2,load,'X1',colors[i]),join(load,'X2',x2,2));
@@ -139,19 +141,17 @@ function paint(g,d){
  }
  if(k==='terminal'){
   const finish=d.source?.source_record.finish||'';
-  const fill=/green|yellow/.test(finish)?'#f2cf28':/blue/.test(finish)?'#189be9':/orange/.test(finish)?'#fc9226':'#ced8de';
-  rect(g,l,t,w,h,fill,.5);
-  for(const yy of [-h*.28,h*.28])dot(g,0,yy,Math.min(w*.31,2.4),'#162330');
-  rect(g,l,-h*.07,w,h*.14,selected===id?'#00edf7':fill==='#f2cf28'?'#078242':'#fafafa',0);
+  const face=/green|yellow/.test(finish)?'earth':/blue/.test(finish)?'neutral':'terminal';
+  svg('image',{href:'face-'+face+'.webp',x:l,y:t,width:w,height:h,preserveAspectRatio:'none'},g);
+  if(selected===id)rect(g,l,-h*.07,w,h*.14,'#00edf7',0);
   return;
  }
  if(k==='rail'||k==='duct'){
-  rect(g,l,t,w,h,'url(#dc-metal)');
   const vertical=h>w;
-  for(let i=9;i<Math.max(w,h)-4;i+=k==='rail'?26:12){
-   if(vertical)rect(g,l+4,t+i,w-8,3,'#334356');
-   else rect(g,l+i,t+5,k==='rail'?12:3,k==='rail'?5:h-10,'#334356');
-  }
+  const body=svg('g',{transform:vertical?'rotate(90)':'rotate(0)'},g);
+  const span=Math.max(w,h),depth=Math.min(w,h);
+  rect(body,-span/2,-depth/2,span,depth,k==='rail'?'url(#dc-din)':'url(#dc-duct)');
+  if(k==='rail')for(let x=10;x<span-8;x+=26)rect(body,x-span/2,-3,13,6,'#253342',2);
   return;
  }
  rect(g,l,t,w,h,'url(#dc-shell)');
@@ -165,6 +165,11 @@ function draw(){
  stage.setAttribute('viewBox',[left-48,-height/2-110,width/2-left+140,height+174].join(' '));
  stage.style.width=stage.style.height=zoom*100+'%';
  const defs=svg('defs',{},stage);
+ for(const [key,pitch] of [['din',26],['duct',12]]){
+  const pattern=svg('pattern',{id:'dc-'+key,width:pitch,height:1,patternUnits:'userSpaceOnUse',viewBox:'0 0 '+pitch+' 1',preserveAspectRatio:'none'},defs);
+  pattern.setAttribute('height',key==='din'?35:40);
+  svg('image',{href:'face-'+key+'.webp',width:pitch,height:1,preserveAspectRatio:'none'},pattern);
+ }
  for(const [id,colors] of [['dc-metal',['#677482','#f1f3f5','#9daab6','#f4f4f5','#788692']],['dc-shell',['#d2dbe4','#ffffff','#ccd5df']]]){
   const gradient=svg('linearGradient',{id,x2:'0%',y2:'100%'},defs);
   colors.forEach((c,i)=>svg('stop',{offset:i/(colors.length-1),'stop-color':c},gradient));
@@ -173,7 +178,7 @@ function draw(){
   if(!w)continue;
   rect(stage,x-17,-height/2-17,w+34,height+34,'url(#dc-metal)');
   rect(stage,x-8,-height/2-8,w+16,height+16,'#3c4855');
-  rect(stage,x,-height/2,w,height,'url(#dc-shell)');
+  svg('image',{href:'face-'+(x===left&&door?'door':'plate')+'.webp',x,y:-height/2,width:w,height,preserveAspectRatio:'none'},stage);
   for(const a of [x+12,x+w-12])for(const b of [height/2-12,12-height/2])dot(stage,a,b,4,'#546274');
  }
  const dimensions=door?width+40:width;
@@ -206,6 +211,8 @@ function draw(){
   if(support)continue;
   boxes.push({l:x-w/2-3,r:x+w/2+3,t:y-h/2-3,b:y+h/2+3});
   const terminals=C.ports(d,power.mode);
+  const lead=power.mode==='three'?power.drive.pins.findIndex(key=>key.startsWith(id+':')):-1;
+  if(lead!==-1)text(g,0,h/2+30,'UVW'[lead],17,'#063964');
   terminals.forEach((p,i)=>{
    const sign=i<terminals.length/2?-1:1;
    const split=Math.ceil(terminals.length/2),n=sign<0?split:terminals.length-split;
@@ -236,7 +243,7 @@ function record(next){
  const checked=C.validate({version:1,wires:next},devices,power.mode);
  history.push(wires);if(history.length>60)history.shift();future=[];wires=checked;from='';
 }
-function stop(){probe=[];sim=false;pressed.clear();coils.clear();solution={}}
+function stop(){power.state=PanelDrive.reset();probe=[];sim=false;pressed.clear();coils.clear();solution={}}
 function button(parent,str,fn,id){
  const b=document.createElement('button');b.type='button';b.textContent=str;
  if(id)b.id=id;b.onclick=()=>guard(fn);parent.append(b);return b;
@@ -269,7 +276,93 @@ function reposition(d,x,y,snap){
  if(rail)call('pm_attach_selected',rail.id);
  refresh();
 }
+function modelRef(parent,value,id){
+ const input=document.createElement('input');
+ input.type='text';input.id=id;input.maxLength=100;input.value=value||'';
+ input.placeholder=translate('Make · model · data sheet','Hersteller · Typ · Datenblatt','Olùṣe · irú · ìwé','Maker · model · data sheet');
+ input.ariaLabel=input.placeholder;input.className='ac-reference';parent.append(input);
+ return input;
+}
+function drivePanel(t){
+ const panel=$('drive-panel');
+ panel.hidden=!ac()||!call('pm_has_work');
+ if(panel.hidden)return;
+ const three=power.mode==='three',d=power.drive,s=power.state;
+ panel.replaceChildren();
+ const summary=document.createElement('summary');
+ summary.textContent=three?t('Motor & fault study','Motor und Fehlerstrom','Mọ́tò àti àṣìṣe','Motor and fault study'):t('Fault study','Fehlerstrom','Àṣìṣe','Fault study');
+ panel.append(summary);
+ if(sim){
+  if(solution.fault)return;
+  const out=document.createElement('output');out.id='drive-results';panel.append(out);
+  const m=solution.motor;
+  if(m){
+   const state=s.tripped?t('Tripped','Ausgelöst','Ti já','Trip')+' · '+fmt(s.tripTime)+' s':
+    !m.sequence?t('No three-phase feed','Keine drei Phasen','Kò sí fáàsì mẹ́ta','No three-phase supply'):
+    s.locked?t('Locked','Blockiert','Títì','Locked'):m.sequence===1?'U V W':'W V U';
+   out.textContent=(d.reference?d.reference+'\n':'')+state+' · '+fmt(s.time)+' s\n'+fmt(s.speed*30/Math.PI)+' rpm · '+fmt(m.torque)+' N·m\n'+fmt(m.amps)+' A · I²t '+fmt(100*s.heat/1.44)+' %';
+   const heat=document.createElement('progress');heat.max=1.44;heat.value=s.heat;panel.append(heat);
+   for(const seconds of [.1,1,10]){
+    button(panel,'+'+seconds+' s',()=>{
+     PanelDrive.advance(d,s,power.hz,power.voltage/Math.sqrt(3),m.sequence,seconds);render();
+    },'drive-'+Math.round(seconds*10));
+   }
+   button(panel,s.locked?t('Unlock','Lösen','Tú','Unlock'):t('Lock shaft','Welle blockieren','Ti ọ̀pá','Lock shaft'),()=>{
+    s.locked=!s.locked;if(s.locked)s.speed=0;render();
+   },'drive-lock');
+   if(s.tripped)button(panel,t('Reset below 50%','Rücksetzen unter 50%','Tún un ṣe ní ìsàlẹ̀ 50%','Reset below 50%'),()=>{
+    if(s.heat<.72&&!m.sequence&&!s.locked){s.tripped=false;render()}
+   },'drive-reset').disabled=s.heat>=.72||!!m.sequence||s.locked;
+  }
+  const fault=document.createElement('p');fault.id='drive-fault';
+  fault.textContent='Ik · '+(probe.length===2?fmt(solution.prospective(...probe))+' A RMS':
+   t('Probe two supply nodes','Zwei Versorgungspunkte messen','Yan ibùdó méjì','Pick two supply nodes'));
+  panel.append(fault);
+  return;
+ }
+ const note=document.createElement('p');
+ note.textContent=t('Example values. Enter total fault-loop impedance.','Beispielwerte. Gesamte Schleifenimpedanz eingeben.','Àpẹẹrẹ. Tẹ iye àyíká sí i.','Sample values. Enter total loop impedance.');
+ panel.append(note);
+ const ref=three?modelRef(panel,d.reference,'drive-reference'):null;
+ const selects=[],contact=document.createElement('select');
+ if(three){
+  const blocks=devices.filter(item=>item.kind==='terminal'&&item.face<=1);
+  for(const [i,name] of ['U','V','W'].entries()){
+   const row=document.createElement('label'),select=document.createElement('select');
+   select.id='motor-'+name;
+   select.add(new Option('—',''));
+   for(const block of blocks)for(const p of C.ports(block)){
+    const key=pin(block.id,p);
+    select.add(new Option(block.name+' · '+p,key,false,key===d.pins[i]));
+   }
+   selects.push(select);row.append(name,select);panel.append(row);
+  }
+  contact.id='motor-interlock';contact.ariaLabel='NC 21–22';
+  contact.add(new Option('NC 21–22 · —',''));
+  for(const stop of devices.filter(d=>d.kind==='stop'))contact.add(new Option('NC 21–22 · '+stop.name,stop.id,false,d.interlock===stop.id));
+  panel.append(contact);
+  button(panel,t('Disconnect motor','Motor trennen','Yọ mọ́tò','Disconnect motor'),()=>{d.pins=[];d.interlock='';render()});
+ }
+ const inputs=[];
+ for(const [key,[unit,,min,max]] of Object.entries(PanelDrive.fields)){
+  if(!three&&!['resistance','reactance'].includes(key))continue;
+  const field=numberField(panel,key,unit,d[key],min,max);
+  field.ariaLabel=unit;
+  inputs.push([key,field]);
+ }
+ button(panel,t('Apply','Übernehmen','Lò ó','Apply'),()=>{
+  const next={...d};
+  for(const [k,input] of inputs){
+   if(!input.reportValidity())return;
+   next[k]=input.valueAsNumber;
+  }
+  if(three){next.reference=ref.value;next.pins=selects.map(el=>el.value).filter(Boolean);next.interlock=next.pins.length?contact.value:''}
+  power.drive=PanelDrive.validate(next,devices);render();
+ },'drive-apply');
+}
 function render(){
+ if(!get(power.drive.interlock))power.drive.interlock='';
+ if(power.drive.pins.some(key=>!get(key.split(':')[0])))power.drive.pins=[];
  if(sim){
   solution=C.solve(devices,wires,pressed,coils,power);
   coils=solution.coils||new Set();
@@ -316,13 +409,18 @@ function render(){
   const reading=solution.readings?.get(part.id);
   if(reading){
    const out=document.createElement('output');
-   out.textContent=fmt(reading.v)+' V RMS'+(reading.amps==null?'':' · '+fmt(reading.amps*1000)+' mA · '+fmt(reading.p)+' W · '+fmt(reading.q)+' var');
+   const ref=power.values.get(part.id)?.reference;
+   out.textContent=(ref?ref+' · ':'')+fmt(reading.v)+' V RMS'+(reading.amps==null?'':' · '+fmt(reading.amps*1000)+' mA · '+fmt(reading.p)+' W · '+fmt(reading.q)+' var');
    inspect.append(out);
   }
   if(part.source){
    const {order_code,source_record:r,topology}=part.source;
    const facts=document.createElement('p');
    facts.textContent='WAGO '+order_code+' · '+r.finish+' · '+r.connectionTechnology+' · '+r.nominalCrossSectionMm2+' mm² · '+topology+' · '+r.levelCount+' × '+r.clampCount/r.levelCount;
+   if(r.ratedCurrent!=null)facts.textContent+=' · '+r.ratedCurrent+' A';
+   if(r.nominalVoltage!=null)facts.textContent+=' · '+r.nominalVoltage+' V';
+   if(r.ratingStandard)facts.textContent+=' · '+r.ratingStandard;
+   if(r.ratingPage)facts.textContent+=' · p. '+r.ratingPage;
    inspect.append(facts);
   }
   for(const p of C.ports(part,power.mode)){
@@ -334,11 +432,25 @@ function render(){
     const model=power.values.get(part.id)||PanelAC.defaults(part.kind);
     const group=document.createElement('fieldset');
     const legend=document.createElement('legend');legend.textContent='AC · RLC';group.append(legend);
+    const ref=modelRef(group,model.reference,'load-reference');
     const fields=[['r','Ω',.01,1e7],['l','mH',0,1e5],['c','µF',0,1e5]];
     if(part.kind==='relay')fields.push(['pickup','V min',.01,1000]);
     const inputs=fields.map(([name,unit,min,max])=>numberField(group,name,unit,model[name],min,max));
+    const matching=devices.filter(item=>item.kind===part.kind&&item.id!==part.id&&power.values.get(item.id)?.reference);
+    if(matching.length){
+     const reuse=document.createElement('select');reuse.id='ac-reuse';
+     reuse.add(new Option(t('Copy model','Modell kopieren','Da àwòṣe kọ','Copy model'),''));
+     for(const item of matching)reuse.add(new Option(power.values.get(item.id).reference,item.id));
+     reuse.onchange=()=>{
+      const saved=power.values.get(reuse.value);
+      if(!saved)return;
+      ref.value=saved.reference;
+      inputs.forEach((v,i)=>v.value=saved[fields[i][0]]);
+     };
+     group.append(reuse);
+    }
     button(group,t('Apply','Übernehmen','Lò ó','Apply'),()=>{
-     const next={...model};
+     const next={...model,reference:PanelDrive.reference(ref.value)};
      inputs.forEach((v,i)=>{if(!v.reportValidity())throw Error();next[fields[i][0]]=v.valueAsNumber});
      power.values.set(part.id,next);render();
     },'ac-apply');
@@ -379,6 +491,7 @@ function render(){
   meter.textContent=probe.map(key=>get(key.split(':')[0]).name+' · '+terminalName(key)).join(' ↔ ')+
    (probe.length===2?' = '+(a==null||b==null?'—':fmt(ac()?solution.difference(...probe):a-b)+' V'):' · '+t('Pick two terminals','Zwei Klemmen wählen','Yan ibùdó méjì','Pick two terminals'));
  }
+ drivePanel(t);
  const list=$('dc-wires');list.replaceChildren();
  for(const [i,w] of wires.entries()){
   const describe=p=>get(p.split(':')[0])?.name+' '+terminalName(p);
@@ -562,7 +675,8 @@ function supplyControls(header,t){
   field.onchange=()=>{if(field.reportValidity()){power[key]=field.valueAsNumber;draw()}else field.value=power[key]};
  }
  const out=document.createElement('output');out.id='ac-summary';group.append(out);
- $('dc-inspect').before(group);
+ const drive=document.createElement('details');drive.id='drive-panel';
+ $('dc-inspect').before(group,drive);
 }
 function layout(){
  const t=translate;
@@ -699,8 +813,15 @@ globalThis.PanelCircuitStudio={open,
  exportBytes(registry){
   const ids=new Set(registry.instances.map(r=>r.uuid));
   const live=wires.filter(w=>[w.a,w.b].every(p=>ids.has(p.split(':')[0])));
-  const config={...power,values:[...power.values].filter(([id])=>ids.has(id))};
-  return live.length||ac()||config.values.length?new TextEncoder().encode(JSON.stringify({version:1,wires:live,power:config})):null;
+  const {state,...saved}=power;
+  const drive={...power.drive};
+  if(!ids.has(drive.interlock))drive.interlock='';
+  if(drive.pins.some(key=>!ids.has(key.split(':')[0])))drive.pins=[];
+  const config={...saved,drive,values:[...power.values].filter(([id])=>ids.has(id))};
+  if(!live.length&&!ac()&&!config.values.length&&!drive.pins.length)return null;
+  const bytes=new TextEncoder().encode(JSON.stringify({version:1,wires:live,power:config}));
+  if(bytes.length>262144)throw Error('Control circuit exceeds 256 KiB');
+  return bytes;
  }
 };
 })();

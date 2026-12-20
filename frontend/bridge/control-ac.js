@@ -2,6 +2,7 @@
    Branches are series RLC equivalents, with C=0 meaning no capacitor. */
 (function(root){
 'use strict';
+const drive=typeof module!=='undefined'&&module.exports?require('./control-drive.js'):root.PanelDrive;
 const add=([a,b],[c,d])=>[a+c,b+d],sub=([a,b],[c,d])=>[a-c,b-d];
 const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c];
 const div=([a,b],[c,d])=>[(a*c+b*d)/(c*c+d*d),(b*c-a*d)/(c*c+d*d)];
@@ -16,12 +17,12 @@ function settings(input,devices){
  if(!['dc','ac','three'].includes(mode)||!valid(voltage,1,1000)||!valid(hz,1,400)||
   !Array.isArray(values)||values.length>1024)throw Error('AC settings');
  const result=new Map();
- for(const [id,{r,l,c,pickup}] of values){
+ for(const [id,{r,l,c,pickup,reference}] of values){
   if(result.has(id)||!devices.some(d=>d.id===id&&loads.includes(d.kind))||
    !valid(r,.01,1e7)||!valid(l,0,1e5)||!valid(c,0,1e5)||!valid(pickup,.01,1000))throw Error('Load parameters');
-  result.set(id,{r,l,c,pickup});
+  result.set(id,{r,l,c,pickup,reference:drive.reference(reference)});
  }
- return {mode,voltage,hz,values:result};
+ return {mode,voltage,hz,values:result,drive:drive.validate(input.drive,devices)};
 }
 // Partial pivoting on the unknown node voltages. Disconnected islands are
 // excluded before assembly so an open probe stays undefined.
@@ -57,6 +58,9 @@ function analyse(config,devices,first,find){
   const z=[r,omega*l/1000-(c?1e6/(omega*c):0)];
   edges.push({id,kind,pickup,a:find(id+':'+u),b:find(id+':'+v),y:div([1,0],z)});
  }
+ // Retain source identities before solving for nodes behind impedances.
+ const phases=['+','L2','L3'].map(k=>find(first+':'+k));
+ const sourceNodes=new Set(fixed.keys());
  const nodes=new Set(fixed.keys());
  let old;
  do{
@@ -92,6 +96,16 @@ function analyse(config,devices,first,find){
   readings.set(id,{v:abs(v),amps:abs(i),p,q});
   watts+=p;vars+=q;
  }
+ let motor=null;
+ if(three&&config.drive?.pins.length===3){
+  const outputs=config.drive.pins.map(find),order=outputs.map(o=>phases.indexOf(o));
+  const sequence=order.includes(-1)||new Set(order).size!==3?0:(order[1]-order[0]+3)%3===1?1:-1;
+  motor=drive.model(config.drive,config.state||drive.reset(),config.hz,phase,sequence);
+  if(sequence){
+   for(const node of outputs)inject(node,mul(fixed.get(node),[motor.g,motor.b]));
+   watts+=3*phase*phase*motor.g;vars-=3*phase*phase*motor.b;
+  }
+ }
  const at=key=>fixed.get(find(key));
  const difference=(a,b)=>at(a)&&at(b)?abs(sub(at(a),at(b))):null;
  for(const d of devices)if(d.kind==='meter'){
@@ -99,7 +113,9 @@ function analyse(config,devices,first,find){
   if(v!=null){readings.set(d.id,{v});if(v>1e-6)on.add(d.id)}
  }
  const lines=(three?['+','L2','L3','0']:['+','0']).map(pin=>abs(currents.get(find(first+':'+pin))||zero));
- return {on,coils,lines,volts:key=>at(key)?abs(at(key)):null,difference,watts,vars,readings};
+ const prospective=(a,b)=>sourceNodes.has(find(a))&&sourceNodes.has(find(b))&&find(a)!==find(b)
+  ?drive.fault(difference(a,b),config.drive.resistance,config.drive.reactance):null;
+ return {on,coils,lines,motor,prospective,volts:key=>at(key)?abs(at(key)):null,difference,watts,vars,readings};
 }
 const api={settings,defaults,loads,analyse};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;

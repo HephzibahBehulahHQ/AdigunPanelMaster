@@ -1,3 +1,7 @@
+## Motor and loop study
+
+Chromium verified starter acceleration, line currents, a two-probe loop estimate, locked-shaft trip, blocked restart, cooling and manual reset. AC model references round-trip with ZIP files. Original rendered cabinet, duct, DIN and terminal surfaces added. This remains an educational balanced induction motor and thermal model with user-specified fault-loop impedance. No certification, universal vendor coverage or exact visual match is claimed.
+
 ## AC measurements and original device elevations
 
 Local Chromium passed DC, 230 V single-phase and 400 V three-phase controls, saved frequency and load edits, 33 routed connections, three load relays and individual branch switching. Eleven original Blender device faces are included. The supported AC model is single-source sinusoidal steady state. No transient, motor, thermal protection, universal component, exact visual parity or production acceptance claim.
