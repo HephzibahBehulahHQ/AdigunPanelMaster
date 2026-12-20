@@ -1,3 +1,7 @@
+## Equipment selector
+
+Choose breakers and relays per DIN rail, protective earth terminals on the bottom rail, cable tray and individual door equipment. Chromium verified an 18-item interior with real rail parents using the previous native build. The combined 23-item assembly and door reopen test requires the new native build.
+
 ## Front door station
 
 The new-project menu defaults to a controller, pilot lamp and three operator layout profiles. Empty and single-selector options remain available. Existing empty generated doors can take the same set from Properties. New original drawings use nominal 22 mm holes and 30 mm faces, without inferred contact positions or rated behaviour. Combined native insertion, mirrored geometry and archive testing pending.

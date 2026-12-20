@@ -37,14 +37,14 @@ const doorWords={
  pcm:['Front door','Controller, light + Start / Stop / Reset','Empty door','Add door controls','Door don full. Check am.','Layout only · Ø22 mm · check hole size first']
 };
 const doorText=()=>doorWords[document.documentElement.lang]||doorWords.en;
-function addStation(index){
+function addStation(index,include){
  const tree=read('pm_snapshot').trees[index];
  if(!tree?.surfaces[0].name.startsWith('DoorFrontView_'))return false;
  const spread=Math.min(90,Math.floor((tree.width_mm/2-20)/5)*5);
  const offset=Math.min(150,Math.floor((tree.height_mm/2-55)/5)*5);
  if(spread<35||offset<65)return false;
  const places=[[3,0,-offset,48],[7,0,offset>110?-45:5,15],
-  [4,-spread,65,15],[5,0,65,15],[6,spread,65,15]];
+  [4,-spread,65,15],[5,0,65,15],[6,spread,65,15]].filter((_,i)=>!include||include[i]);
  for(const [,x,y,r] of places){
   if(tree.surfaces.slice(1).some(p=>{
    const a=p.rotation_deg*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));
@@ -64,10 +64,14 @@ function addStation(index){
  }
  return true;
 }
-function insert(kind,w,h,kit,rows){
+function insert(kind,w,h,kit,rows,custom){
+ const [breakers,relays,earth,tray,...front]=custom;
+ const railParts=breakers+relays;
+ const clearance=tray?70:0;
  if(run('pm_has_work')||![w,h].every(n=>Number.isInteger(n)&&n>=250&&n<=3000))return false;
  const inset=kind===5?0:40, pw=w-inset,ph=h-inset;
- if(rows>1&&kit[0]&&ph<rows*150)return false;
+ if(kit[0]&&ph-clearance<rows*150)return false;
+ if(railParts*45+earth*6>pw-80)return false;
  const specs=[kind,w,h,kind===5?50:300,0,0];
  const surfaces=geometry(kind,w,h);
  const fs=Module.FS,path='/panelmaster/import/';
@@ -80,10 +84,11 @@ function insert(kind,w,h,kit,rows){
  if(Module._pm_anchor_guides)run('pm_anchor_guides',0);
  if(!run('pm_activate_cabinet_view',0))return false;
  if(kit[1])for(const x of [20-pw/2,pw/2-20])if(!run('pm_add_extensible',1,x,15-ph/2,x,ph/2-15))return false;
+ if(tray&&!run('pm_add_extensible',2,-pw/2+40,ph/2-35,pw/2-40,ph/2-35))return false;
  if(kit[0]||kit[2]){
   const span=pw/2-40;
   for(let row=0;row<rows;row++){
-   const y=(row-(rows-1)/2)*Math.floor(ph/rows);
+   const y=(row-(rows-1)/2)*Math.floor((ph-clearance)/rows)-clearance/2;
    if(!run('pm_add_extensible',0,-span,y,span,y))return false;
    const rail=read('pm_layout_state').selected_uuid;
    const count=rows===1?2:Math.min(12,Math.floor(span*2/50));
@@ -91,13 +96,26 @@ function insert(kind,w,h,kit,rows){
     const x=(i-(count-1)/2)*50;
     if(!run('pm_select_instance',rail)||!run('pm_place_catalog',i<count/2?0:1)||!run('pm_move_selected',x,y,0))return false;
    }
+   const pe=row===rows-1?earth:0;
+   const left=-(railParts*45+pe*6)/2;
+   for(let i=0;i<railParts;i++){
+    const x=left+(i+.5)*45;
+    if(!run('pm_select_instance',rail)||!run('pm_place_catalog',i<breakers?0:1)||!run('pm_move_selected',x,y,0))return false;
+   }
+   for(let i=0;i<pe;i++){
+    // The local source catalogue checks the index and exact WAGO 2000-2207 ID.
+    if(!run('pm_place_source_part',5,'APM_WAGO_55f09f132c011ff27584e9fb27e6b5e6c4c691c6')||
+       !run('pm_move_selected',left+railParts*45+(i+.5)*6,y,0)||!run('pm_attach_selected',rail))return false;
+   }
    if(kit[1]&&row<rows-1){
-    const channel=y+Math.floor(ph/rows/2);
+    const channel=y+Math.floor((ph-clearance)/rows/2);
     if(!run('pm_add_extensible',1,-span,channel,span,channel))return false;
    }
   }
  }
- if(kit[3]===2&&kind!==5){
+ if(kit[3]===3&&kind!==5){
+  if(!addStation(1,front))return false;
+ }else if(kit[3]===2&&kind!==5){
   if(!addStation(1))return false;
  }else if(kit[3]===1&&kind!==5){
   if(!run('pm_activate_cabinet_view',1)||!run('pm_place_catalog',2))return false;
@@ -233,6 +251,39 @@ new MutationObserver(records=>{
 }).observe(document.body,{attributes:true,attributeOldValue:true,attributeFilter:['class']});
 new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 document.addEventListener('click',e=>{if(e.target.closest('[id^=cabinet-view-]'))refresh()});
+const setupLabels={
+ en:'Choose equipment|Breakers per rail|Relays per rail|PE terminals · bottom rail|Cable tray · 50 mm|Controller|Pilot light|Start|Stop|Reset|Equipment exceeds available space. Reduce quantities or enlarge the cabinet.|Custom door|Back to presets',
+ de:'Geräte auswählen|Schutzschalter pro Schiene|Relais pro Schiene|PE-Klemmen · untere Schiene|Kabelrinne · 50 mm|Regler|Meldeleuchte|Start|Stopp|Reset|Zu wenig Platz. Anzahl reduzieren oder Schrank vergrößern.|Tür bestücken|Zurück zur Auswahl',
+ yo:'Yan ohun èlò|Àwọn olùjá lórí ọ̀pá|Ìfàsẹ́yìn lórí ọ̀pá|Àwọn ebute PE · ọ̀pá ìsàlẹ̀|Àwo okùn · 50 mm|Olùdarí|Àtùpà|Bẹ̀rẹ̀|Dúró|Tún ṣe|Àyè kò tó. Dín iye kù tàbí mú àpótí tóbi.|Yan fún ilẹ̀kùn|Padà',
+ pcm:'Choose equipment|Breakers per rail|Relays per rail|PE terminals · bottom rail|Cable tray · 50 mm|Controller|Pilot light|Start|Stop|Reset|Space no reach. Reduce quantity or make cabinet bigger.|Choose door equipment|Back to presets'
+};
+function equipment(form,checks,station){
+ const text=(setupLabels[document.documentElement.lang]||setupLabels.en).split('|');
+ const box=document.createElement('details'),title=document.createElement('summary');
+ box.id='equipment';title.textContent=text[0];box.append(title);
+ form.querySelector('fieldset').append(box);
+ const fields=[];
+ for(const [i,key] of ['breakers','relays','earth','tray','controller','pilot','start','stop','reset'].entries()){
+  const label=document.createElement('label'),field=document.createElement('input');
+  field.id='kit-'+key;
+  if(i<3){
+   field.type='number';field.min='0';field.max='24';field.step='1';field.value='0';field.required=true;
+   field.oninput=()=>{if(+field.value)checks[0].checked=true;checks[2].checked=false};
+  }else field.type='checkbox';
+  if(i>=4){field.checked=true;label.className='door-option';field.onchange=()=>station.value='3'}
+  label.append(field,text[i+1]);box.append(label);fields.push(field);
+ }
+ station.add(new Option(text[11],3));
+ station.onchange=()=>{if(station.value==='3')box.open=true};
+ checks[2].addEventListener('change',()=>{if(checks[2].checked)fields[0].value=fields[1].value=fields[2].value='0'});
+ checks[0].addEventListener('change',()=>{if(!checks[0].checked)fields[0].value=fields[1].value=fields[2].value='0'});
+ box.ontoggle=()=>{
+  form.querySelector('.presets').hidden=box.open;
+  title.textContent=box.open?text[12]:text[0];
+ };
+ const error=document.createElement('output');error.setAttribute('role','status');form.querySelector('fieldset').append(error);
+ return {box,error,warning:text[10],values:()=>fields.map((f,i)=>i<3?f.valueAsNumber:f.checked)};
+}
 let kind=1;
 function build(container){
  const t=words(),form=document.createElement('form');form.id='cabinet-builder';
@@ -260,6 +311,7 @@ function build(container){
  station.value='2';
  const label=document.createElement('label');
  label.append(dt[0],station);form.querySelector('fieldset').append(label);
+ const setup=equipment(form,checks,station);
  const silhouettes=[
   '<rect x="11" y="6" width="30" height="38" rx="1"/><path d="M11 10h30m-5 12v7M9 13v6m0 12v6"/>',
   '<rect x="13" y="3" width="26" height="43"/><path d="M13 7h26M13 42h26M16 46v3m20-3v3M35 21v8"/>',
@@ -272,13 +324,13 @@ function build(container){
   const b=document.createElement('button');b.type='button';
   b.innerHTML='<svg width="40" height="40" viewBox="0 0 52 52" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+silhouettes[i]+'</svg>';
   b.append(t[i]);form.querySelector('.presets').append(b);
-  b.onclick=()=>{kind=i;fields.forEach((field,j)=>field.value=size[j]);station.disabled=i===5;label.hidden=i===5;form.querySelectorAll('.presets button').forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))};
+  b.onclick=()=>{kind=i;fields.forEach((field,j)=>field.value=size[j]);setup.box.classList.toggle('plate-only',i===5);station.disabled=i===5;label.hidden=i===5;form.querySelectorAll('.presets button').forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i))};
  });
  form.querySelectorAll('.presets button')[kind].click();
  form.onsubmit=e=>{
   e.preventDefault();
   try{
-   if(!insert(kind,...fields.map(f=>f.valueAsNumber),[...checks.map(c=>c.checked),Number(station.value)],Number(rows.value)))throw Error();
+   if(!insert(kind,...fields.map(f=>f.valueAsNumber),[...checks.map(c=>c.checked),Number(station.value)],Number(rows.value),setup.values())){setup.error.textContent=run('pm_has_work')?t[16]:setup.warning;return}
    globalThis.AdigunStarter.close(false);refresh();if(innerWidth>=1200&&innerHeight>=580)globalThis.AdigunProperties?.open();byId('canvas').focus();
   }catch{byId('starter-result').textContent=t[16];refresh()}
  };

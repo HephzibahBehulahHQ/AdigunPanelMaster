@@ -113,3 +113,9 @@ body.canvas-clear #cabinet-panels{display:flex;width:auto;align-items:center;gap
 #door-kit{display:block;width:100%;margin-top:4px;padding:5px;border:1px solid #7990a2;border-radius:6px;color:inherit;background:var(--review-card,#112b41);font-size:12px}
 html[data-theme=light] #door-kit{color:#09233d;background:white}
 #cabinet-settings #door-controls{grid-column:1/-1;background:#00e2ed;color:#042038;font-weight:650}
+#cabinet-builder .presets[hidden],#equipment.plate-only .door-option{display:none!important}
+#equipment summary{cursor:pointer;padding:7px 0;font-weight:650}
+#equipment label{display:flex;align-items:center;gap:8px;min-height:26px}
+#equipment input[type=number]{width:64px;margin:2px 0}
+#cabinet-builder output{white-space:normal;font-size:12px}
+#cabinet-builder button[type=submit]{position:sticky;bottom:0;z-index:1}

@@ -5,7 +5,7 @@ try{
 const ctx=await browser.newContext({viewport:{width:1440,height:960}});
 async function open(){const p=await ctx.newPage();p.on('pageerror',e=>console.log(e.message));p.setDefaultTimeout(12000);await p.goto((process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/')+'#studio',{waitUntil:'domcontentloaded'});const f=p.frameLocator('#cad');await require('./native_ready.cjs')(f);return [p,f]}
 let [p,f]=await open();const click=id=>f.locator('#'+id).click(),state=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_layout_state','string',[],[])));
-await click('start-new');await f.locator('.presets button').nth(2).click();for(const c of await f.locator('#cabinet-builder input[type=checkbox]').all())await c.check();await f.locator('#door-kit').selectOption('1');await p.screenshot({path:'.work/chooser.png'});await f.locator('#cabinet-builder button[type=submit]').click();
+await click('start-new');await f.locator('.presets button').nth(2).click();for(const c of await f.locator('#cabinet-builder fieldset > label > input[type=checkbox]').all())await c.check();await f.locator('#door-kit').selectOption('1');await p.screenshot({path:'.work/chooser.png'});await f.locator('#cabinet-builder button[type=submit]').click();
 await p.screenshot({path:'.work/newdoor.png'});
 assert.equal(await f.locator('#cabinet-face option').count(),5);
 const geometry=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])).trees);
@@ -120,10 +120,18 @@ await p.close();
 await click('start-new');
 await f.locator('.presets button').nth(1).click();
 assert.equal(await f.locator('#door-kit').inputValue(),'2');
+await f.locator('#cabinet-rows').selectOption('2');
+await f.locator('#equipment summary').click();
+for(const [id,n] of [['breakers',3],['relays',2],['earth',5]])await f.locator('#kit-'+id).fill(String(n));
+await f.locator('#kit-tray').check();
 await f.locator('#cabinet-builder button[type=submit]').click();
 await f.locator('#cabinet-face').selectOption('1');
 const controls=await state();
-assert.deepEqual(controls.instances.map(i=>i.catalog_id).sort(),['Controller_96x96mm','PM_Pilot_22','PM_Reset_22','PM_Start_22','PM_Stop_22']);
+assert.equal(controls.instances.length,23);
+const kitRails=controls.instances.filter(i=>i.catalog_id==='DinRiel').map(i=>i.uuid);
+assert.equal(kitRails.length,2);
+assert.equal(controls.instances.filter(i=>i.catalog_id.startsWith('APM_WAGO')&&i.parent_uuid===kitRails[1]).length,5);
+assert.deepEqual(controls.instances.filter(i=>i.tree_index===1).map(i=>i.catalog_id).sort(),['Controller_96x96mm','PM_Pilot_22','PM_Reset_22','PM_Start_22','PM_Stop_22']);
 assert.equal((await profile()).length,5);
 await f.locator('#cabinet-face').selectOption('2');
 const mirrored=await profile();
