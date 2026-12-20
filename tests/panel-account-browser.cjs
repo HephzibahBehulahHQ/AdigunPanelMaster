@@ -1,0 +1,108 @@
+/* Local-only integration test. Real WASM editor and ZIP. No external email or database. */
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs/promises');
+const base='http://127.0.0.1:4876/';
+const resolve=file=>path.resolve('frontend',file);
+(async()=>{
+ const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+ try{
+  const ctx=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'block'});
+  const projects=new Map();
+  const ticket='aa'.repeat(12)+'.'+'bb'.repeat(32);
+  let mode,email;
+  await ctx.route('**/*',async r=>{
+    const url=r.request().url();
+    if(url===base){
+      const html=(await fs.readFile('index.html','utf8')).replace('</body>','<link rel="stylesheet" href="frontend/panel-account.css"><script type="module" src="frontend/panel-account.mjs"></script></body>');
+      return r.fulfill({contentType:'text/html',body:html});
+    }
+    if(url.endsWith('/frame.js'))return r.fulfill({path:resolve('bridge/frame.js')});
+    if(url.startsWith(base))return r.continue();
+    if(!url.endsWith('functions/v1/adigunpanelmaster-accounts'))return r.abort();
+    const headers={'access-control-allow-origin':new URL(base).origin,'access-control-allow-headers':'content-type'};
+    if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
+    const {step,tickets,operation,payload,...body}=r.request().postDataJSON();
+    const reply=(result)=>r.fulfill({json:result,headers});
+    const signed={step:'signed-in',expiresAt:Date.now()+1800000,remainingMs:1800000};
+    if(step==='guest')return reply(tickets.session?signed:{step:'guest',remainingMs:240000});
+    if(step==='begin'){mode=body.mode;email=body.email;return reply({step:'verify',ticketUpdates:{challenge:ticket}})}
+    if(step==='verify')return reply(mode==='sign-in'?{...signed,ticketUpdates:{challenge:null,session:ticket}}:
+      {step:mode==='register'?'registered':'password-reset',ticketUpdates:{challenge:null}});
+    if(step==='sign-out')return reply({step:'signed-out',ticketUpdates:{session:null}});
+    assert.equal(step,'workspace');assert.equal(tickets.session,ticket);
+    if(!projects.has(email))projects.set(email,{owner:email,email,vault:(email[0]==='a'?'ab':'cd').repeat(32),projects:[]});
+    const data=projects.get(email);
+    if(operation==='profile')Object.assign(data,payload);
+    if(operation==='save')data.projects.push({...payload,revision:1});
+    const item=data.projects.find(x=>x.id===payload.id);
+    if(operation==='rename')Object.assign(item,{name:payload.name,revision:item.revision+1});
+    return reply({step:'workspace',result:item||data});
+  });
+  const errors=[];
+  const open=async()=>{
+    const page=await ctx.newPage();page.on('pageerror',err=>errors.push(err.message));
+    await page.goto(base+'#studio',{waitUntil:'domcontentloaded'});
+    await page.locator('#studio:not([inert]) #account[data-member]').waitFor();
+    return page;
+  };
+  const page=await open(),frame=page.frameLocator('#cad');
+  const dialog=page.locator('#pm-account');
+  const account=()=>page.locator('#account').click();
+  const click=name=>dialog.getByRole('button',{name,exact:true}).click();
+  const input=(type,value)=>dialog.locator('input[type='+type+']').fill(value);
+  async function auth(action,email){
+    if(action!=='Sign in')await click(action);
+    await input('email',email);await input('password','synthetic password');
+    await dialog.locator('form button[type=submit]').click();
+    await input('text','123456');
+    await click('Verify code');
+    if(action==='Sign in')await page.locator('#account[data-member=true]').waitFor({timeout:30000});
+    else await dialog.locator('[type=email]').waitFor();
+  }
+  await account();
+  assert(await dialog.evaluate(e=>e.scrollHeight<=e.clientHeight));
+  await page.screenshot({path:'.work/pm-account-login.png'});
+  await auth('Create account','a@example.test');
+  await auth('Forgot password?','a@example.test');
+  await auth('Sign in','a@example.test');
+  await require('./native_ready.cjs')(frame);
+  await account();await click('Profile');await input('text','Panel builder');await click('Save');
+  await dialog.getByText('Panel builder').waitFor();
+  await click('Close');
+  await frame.locator('#start-wired').click();await frame.locator('#dc-kit').click();
+  assert.equal(await frame.locator('[data-wire]').count(),12);
+  await frame.locator('#dc-save').click();
+  await input('text','Owner panel');
+  for(const key of ['This browser','Private cloud']){
+    await click(key);await dialog.getByText('Saved and checked · '+key).waitFor();
+  }
+  await click('Back');await click('My projects');
+  await click('Rename');await input('text','Local panel');await click('Rename');
+  await dialog.getByText('Local panel').waitFor();
+  page.on('dialog',d=>d.accept());
+  await click('Open');
+  await dialog.waitFor({state:'hidden',timeout:60000});
+  await frame.locator('#quick-library').click();await frame.locator('#dc-studio').waitFor();
+  assert.equal(await frame.locator('[data-wire]').count(),12);
+  await account();await click('My projects');await click('Private cloud');await click('Open');
+  await dialog.waitFor({state:'hidden',timeout:60000});
+  await frame.locator('#quick-library').click();await frame.locator('#dc-studio').waitFor();
+  assert.equal(await frame.locator('[data-wire]').count(),12);
+  const second=await open();await second.locator('#account').click();
+  const other=second.locator('#pm-account');
+  await other.locator('input[type=email]').fill('a@example.test');
+  await other.locator('input[type=password]').fill('synthetic password');
+  await other.locator('button[type=submit]').click();await other.locator('input[type=text]').fill('123456');await other.locator('button[type=submit]').click();
+  await second.locator('#account[data-member=true]').waitFor();
+  await account();await click('Sign out');
+  for(const p of [page,second])await p.locator('#studio:not([inert]) #account[data-member=false]').waitFor();
+  await second.close();
+  await account();await auth('Sign in','b@example.test');await account();await click('My projects');
+  await dialog.getByText('No saved projects here.').waitFor();
+  await click('Private cloud');await dialog.getByText('No saved projects here.').waitFor();
+  assert.deepEqual(errors,[]);
+  console.log('PASS isolated account UI, browser + cloud ZIP reopen with 12 wires, rename, two tabs and two owners');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

@@ -234,3 +234,58 @@ function save(){
   form.onsubmit=e=>e.preventDefault();
   if(member)action(body,w.back,home);
 }
+function installation(){
+  let id=localStorage.getItem(leaseKey);
+  if(!id){id=crypto.randomUUID();localStorage.setItem(leaseKey,id)}
+  return id;
+}
+let generation=0;
+async function access(){
+  const rev=++generation;
+  clearTimeout(timer);
+  if(!inStudio()){
+    dialog.close();body.replaceChildren();return;
+  }
+  locked=true;studio.inert=true;
+  const startTime=performance.now();
+  try{
+    const id=navigator.locks?await navigator.locks.request(leaseKey,installation):installation();
+    const status=await client.startTrial(id);
+    if(rev!==generation||resetting)return;
+    if(status.step==='signed-in')await setProfile(await client.workspace('list'));
+    else if(member)return clearPrivate();
+    if(rev!==generation||resetting)return;
+    const remaining=status.remainingMs;
+    if(!Number.isFinite(remaining)||remaining<0||remaining>(member?28800000:240000))throw Error();
+    deadline=startTime+remaining;
+    if(deadline<=performance.now()){
+      if(member)return clearPrivate();
+      credentials('sign-in','',words().locked);return;
+    }
+    locked=false;studio.inert=false;indicator();
+    timer=setTimeout(()=>{if(member)clearPrivate();else access()},deadline-performance.now());
+  }catch{
+    if(rev!==generation||resetting)return;
+    if(member)return clearPrivate();
+    credentials('sign-in','',words().unavailable);
+    action(footer,words().retryAccess,async()=>{dialog.close();await access()});
+  }
+}
+function openAccount(e){
+  e.stopImmediatePropagation();e.preventDefault();
+  if(!busy){if(member)home();else credentials()}
+}
+account.addEventListener('click',openAccount,true);
+account.setAttribute('aria-haspopup','dialog');account.setAttribute('aria-controls',dialog.id);
+$('trial').addEventListener('click',e=>{
+  e.stopImmediatePropagation();start(words().title);
+  body.append(el('p',member?words().signedIn:words().trial+' · '+Math.max(0,Math.ceil((deadline-performance.now())/1000))+' s'));
+},true);
+addEventListener('hashchange',access);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&inStudio()&&!locked&&performance.now()>=deadline){
+    if(member)clearPrivate();else access();
+  }
+});
+window.PanelAccountStudio={save:()=>{if(inStudio()&&!locked&&!busy)save()}};
+indicator();void access();

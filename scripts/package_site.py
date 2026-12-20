@@ -62,6 +62,19 @@ cinematic=(site/'cinematic.js').read_text().replace('./cinematic-native.js','./'
 (site/'cinematic.js').write_text(cinematic)
 # Fingerprint actual bytes so a refreshed HTML document selects matching assets.
 html=(site/'index.html').read_text()
+accounts=json.loads((ROOT/'product.config.json').read_text())['features']['accounts']['enabled']
+if accounts:
+    account=(source/'panel-account.mjs').read_text()
+    for module in ['panel-account-client.mjs','panel-projects.mjs','panel-account-panel.mjs','panel-account.css']:
+        data=(source/module).read_bytes()
+        dest=Path(module).stem+'.'+hashlib.sha256(data).hexdigest()[:12]+Path(module).suffix
+        (site/dest).write_bytes(data)
+        account=account.replace('./'+module,'./'+dest)
+        if module.endswith('.css'):
+            html=html.replace('</head>',f'<link rel="stylesheet" href="./{dest}"></head>')
+    entry='panel-account.'+hashlib.sha256(account.encode()).hexdigest()[:12]+'.mjs'
+    (site/entry).write_text(account)
+    html=html.replace('</body>',f'<script type="module" src="./{entry}"></script></body>')
 for name in ['app.css','app.js','bridge/studio-toolbar-layout.css','bridge/studio-toolbar-layout.js','cinematic.css','cinematic.js']:
     digest=hashlib.sha256((site/name).read_bytes()).hexdigest()[:12]
     target=Path(name).stem+'.'+digest+Path(name).suffix
@@ -76,6 +89,6 @@ offline = [str(p.relative_to(site)) for p in sorted(site.rglob('*')) if p.is_fil
 worker = (source/'studio-worker.js').read_text().replace('/* STUDIO_RELEASE */ null',
     json.dumps({'id': revision, 'files': offline}))
 (site/'studio-worker.js').write_text(worker)
-receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
+receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':accounts,'trial':accounts,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
 (site/'release.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print('Packaged root landing and /#studio candidate:',site)
