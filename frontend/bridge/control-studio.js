@@ -97,6 +97,7 @@ function paint(g,d){
  }
  if(color){
   dot(g,0,0,w/2,'url(#dc-metal)');dot(g,0,0,w*.38,color);
+  if(k==='pilot'&&solution.on?.has(id))dot(g,0,0,w*.7,'#29fc7166');
   if(pressed.has(id))dot(g,0,0,w*.21,'white');
   text(g,0,h/2+21,label(k),12);
  }else{
@@ -137,9 +138,27 @@ function draw(){
   rect(stage,x,-height/2,w,height,'url(#dc-shell)');
   for(const a of [x+12,x+w-12])for(const b of [height/2-12,12-height/2])dot(stage,a,b,4,'#546274');
  }
- const dimensions=PanelCabinet.envelope(0)?.width_mm||width;
- text(stage,0,-height/2-48,dimensions+' mm',28);
- text(stage,width/2+51,0,height+' mm',24).setAttribute('transform','rotate(-90 '+(width/2+51)+' 0)');
+ const dimensions=door?width+40:width;
+ const outerH=door?height+40:height;
+ // Cabinet fittings and dimension extensions stay outside the mounting area.
+ if(door){
+  for(const y of [-height*.36,height*.36]){
+   rect(stage,-width/2-40,y-24,28,48,'url(#dc-metal)');
+   rect(stage,-width/2-30,y-29,9,58,'url(#dc-metal)');
+  }
+  rect(stage,left+20,-68,23,136,'url(#dc-metal)');
+  rect(stage,left+25,-54,12,95,'#223448');
+  for(const x of [-width/2+26,width/2-26]){
+   rect(stage,x-25,height/2+16,50,24,'url(#dc-metal)');
+   dot(stage,x,-height/2-29,13,'url(#dc-metal)');
+   dot(stage,x,-height/2-29,7,'#f3f5f7');
+  }
+  for(const y of [-height/2-17,height/2+9])rect(stage,-width/2-23,y,width+46,10,'url(#dc-metal)');
+ }
+ const edge=width/2+18,top=-height/2-40;
+ svg('path',{d:'M'+(-edge)+' '+(top+16)+'v-30m0 14h'+(edge*2)+'m0 -14v30 M'+(edge+9)+' '+(-height/2-18)+'h24m-12 0v'+(height+36)+'m-12 0h24',fill:'none',stroke:'#607992','stroke-width':2},stage);
+ text(stage,0,-height/2-48,dimensions+' mm',28,'var(--ink)');
+ text(stage,width/2+51,0,outerH+' mm',24,'var(--ink)').setAttribute('transform','rotate(-90 '+(width/2+51)+' 0)');
  const boxes=[],ducts=[],back=svg('g',{},stage),lines=svg('g',{},stage),front=svg('g',{},stage);
  for(const d of devices.filter(d=>d.face<=1)){
   const {kind:k,id,w,h,y}=d,x=xOf(d),support=['rail','duct'].includes(k);
@@ -208,7 +227,7 @@ function render(){
  }[solution.fault]||'24 V DC · '+t('Powered','Aktiv','Ń ṣiṣẹ́','On')+' '+solution.on.size):
  from?get(from.split(':')[0]).name+' · '+from.split(':')[1]+' → …':t('Pick two terminals','Zwei Klemmen wählen','Yan ibùdó méjì','Pick two terminals');
  for(const e of dialog.querySelectorAll('[data-edit]'))e.disabled=sim;
- $('dc-count').textContent=devices.length+' / '+wires.length;
+ $('dc-count').textContent=devices.length+t(' parts · ',' Teile · ',' ẹ̀yà · ',' parts · ')+wires.length+t(' wires',' Leiter',' okùn',' wires');
  $('dc-undo').disabled=sim||!history.length;$('dc-redo').disabled=sim||!future.length;
  draw();
  inspect.replaceChildren();
@@ -242,8 +261,8 @@ function render(){
   const b=button(list,describe(w.a)+' → '+describe(w.b),()=>{active=i;from=selected='';render()});
   b.style.borderLeft='5px solid '+w.color;b.classList.toggle('chosen',active===i);
  }
- const operators=$('dc-operators');operators.replaceChildren();
- for(const d of devices.filter(d=>['start','stop','reset','selector','rocker','breaker','single'].includes(d.kind))){
+ const operators=$('dc-operators');operators.replaceChildren();operators.hidden=!sim;
+ for(const d of devices.filter(d=>['start','stop','reset','selector','rocker','breaker','single'].includes(d.kind)).sort((a,b)=>a.face===b.face?0:b.face-a.face)){
   const b=button(operators,label(d.kind)+' · '+d.name,()=>toggle(d));
   b.dataset.control=d.kind;b.disabled=!sim;b.classList.toggle('chosen',pressed.has(d.id));
  }
@@ -267,7 +286,7 @@ function gestures(){
  const svg=$('dc-svg');let drag;
  svg.onpointerdown=e=>guard(()=>{
   const {pin,wire}=e.target.dataset;
-  if(pin)return selectPin(pin);
+  if(pin)return sim?toggle(get(pin.split(':')[0])):selectPin(pin);
   if(wire!=null){active=Number(wire);from=selected='';render();return}
   const d=get(e.target.closest('[data-id]')?.dataset.id);
   if(!d){from=selected='';active=-1;render();return}
@@ -327,6 +346,11 @@ function layout(){
    }
    throw Error();
   },'dc-add-'+k);b.dataset.edit='';
+  const icon=svg('svg',{viewBox:'-52 -49 104 98',width:48,height:40,'aria-hidden':true},b);
+  const w=k==='supply'?90:k==='breaker'?38:k==='rail'||k==='duct'?90:k==='controller'?65:32;
+  const h=['breaker','relay','single'].includes(k)?86:k==='controller'?65:k==='supply'?55:30;
+  paint(icon,{kind:k,w,h,id:'icon'});icon.querySelectorAll('text').forEach(e=>e.remove());b.prepend(icon);
+
  }
  button(header,'−',()=>{zoom=Math.max(1,zoom/1.35);draw()});
  button(header,'+',()=>{zoom=Math.min(8,zoom*1.35);draw()});
@@ -347,11 +371,17 @@ function layout(){
 async function open(){
  await load();
  stop();active=-1;from=selected='';zoom=1;
- if(call('pm_has_work'))refresh();
+ if(call('pm_has_work')){
+  refresh();
+  const valid=w=>[w.a,w.b].every(p=>get(p.split(':')[0]));
+  if(!wires.every(valid)){wires=wires.filter(valid);history=[];future=[]}
+ }
  else {devices=[];width=760;height=1160;door=800}
  AdigunStarter.close(false);
- layout();dialog.showModal();render();
+ layout();dialog.showModal();bounds();render();
 }
+function bounds(){if(dialog.open)dialog.style.setProperty('--dc-top',Math.max(4,parent.document.querySelector('.studio-toolbar').getBoundingClientRect().bottom-frameElement.getBoundingClientRect().top+6)+'px')}
+window.addEventListener('resize',bounds);
 dialog.onclose=()=>{stop();PanelCabinet.refresh();$('canvas').focus()};
 globalThis.PanelCircuitStudio={open,
  async verify(value,registry){await load();return C.validate(value,registry.instances.map(identify))},

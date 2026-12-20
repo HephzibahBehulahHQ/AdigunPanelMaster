@@ -33,3 +33,12 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
  #dc-studio #dc-status{white-space:normal}
  #dc-studio footer{white-space:normal}
 }
+#dc-studio{inset:var(--dc-top,76px) 0 54px;margin:auto;height:calc(100dvh - var(--dc-top,76px) - 54px)}
+#dc-studio::backdrop{background:transparent}
+#dc-studio header{min-height:40px}
+#dc-studio header button{flex:none}
+#dc-parts button svg{display:block;margin:auto}
+#dc-studio section button:hover{border-color:#00b6d2}
+#dc-svg [data-id]{filter:drop-shadow(1px 3px 2px #09253944)}
+#dc-svg [data-pin]:hover{stroke:#00bada;stroke-width:4}
+#dc-studio #dc-parts section{padding:9px}
