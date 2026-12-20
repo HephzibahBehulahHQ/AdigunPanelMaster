@@ -1,3 +1,7 @@
+## Open enclosure and catalogue comparison
+
+Local Chromium passed angled and flat projection switching, WAGO evidence, terminal picking, 12 DC and 33 three-phase routes and ZIP roundtrip. Verified 762 distinct product identifiers against WAGO metadata. 206 depth conflicts, four unmatched codes and incomplete dimension data remain visible. Original renderings and training models carry no manufacturer certification.
+
 ## Motor and loop study
 
 Chromium verified starter acceleration, line currents, a two-probe loop estimate, locked-shaft trip, blocked restart, cooling and manual reset. AC model references round-trip with ZIP files. Original rendered cabinet, duct, DIN and terminal surfaces added. This remains an educational balanced induction motor and thermal model with user-specified fault-loop impedance. No certification, universal vendor coverage or exact visual match is claimed.

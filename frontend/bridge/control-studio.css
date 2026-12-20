@@ -115,3 +115,7 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-studio #dc-angle[aria-pressed=true]{color:#052942;background:#9af4ff}
 #dc-svg [data-wire]{filter:drop-shadow(1px 2px 1px #03204355)}
 #dc-svg [data-id]{filter:drop-shadow(2px 4px 2.5px #06182877)}
+#dc-studio #dc-evidence,.source-check{grid-column:1/-1;width:100%;font-size:13px;overflow-wrap:anywhere;line-height:1.45}
+#dc-evidence summary{cursor:pointer}
+.source-check{padding:6px;border-inline-start:3px solid #009ba9;box-sizing:border-box}
+.source-check[data-comparison=different]{border-color:#e48a1a}

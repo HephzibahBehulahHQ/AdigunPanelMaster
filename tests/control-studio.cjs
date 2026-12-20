@@ -25,6 +25,11 @@ const assert=require('node:assert/strict');
   }
   await click('#start-wired');await f.locator('#dc-cabinet-types').waitFor();assert.equal(await f.locator('#dc-cabinet-types button').count(),10);await click('#dc-kit');
   await verify();
+  for(const pressed of ['false','true']){
+   await click('#dc-angle');
+   assert.equal(await f.locator('#dc-angle').getAttribute('aria-pressed'),pressed);
+   assert.equal(await f.locator('[data-wire]').count(),12);
+  }
   const view=f.locator('#dc-svg');
   const box=await view.boundingBox();
   await f.locator('#dc-add-selector').dragTo(view,{targetPosition:{x:Math.floor(box.width*.29),y:Math.floor(box.height*.28)}});
@@ -41,8 +46,11 @@ const assert=require('node:assert/strict');
   if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT});
   assert.equal(await f.locator('#dc-wago option').count(),766);
   await f.locator('#dc-filter').fill('2000-1209');
+  await click('#dc-evidence summary');
+  assert.match(await f.locator('#dc-evidence').innerText(),/4055143913133/);
   await click('#dc-add-wago');
   await f.locator('#dc-inspect p').filter({hasText:'2000-1209'}).waitFor({timeout:4000});
+  assert.match(await f.locator('#dc-inspect [data-comparison=different]').innerText(),/39\.5[\s\S]*32\.9/);
   await click('#dc-inspect button');
   await click('[data-pin$=":+"]');
   assert.equal(await f.locator('[data-wire]').count(),13);

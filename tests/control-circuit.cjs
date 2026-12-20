@@ -89,3 +89,27 @@ feed.pop();assert.equal(motor().motor.sequence,0);
 assert.throws(()=>Drive.validate({...data,poles:3},motorParts));
 assert.throws(()=>Drive.validate({...data,pins:['U:1','U:2','V:1']},motorParts));
 console.log('PASS induction motor acceleration, sequence, phase loss, overload trip, loop fault estimate');
+
+// A product identifier verifies catalogue identity only. Keep conflicting depths visible.
+{
+ const rows=require('../catalogue/sources/wago-mapped-terminals.json');
+ const evidence=require('../frontend/bridge/wago-evidence.json');
+ const gtins=new Set();
+ const missing=[],different=[];
+ for(const row of rows){
+  const item=evidence[row.orderCode];
+  if(!item){missing.push(row.orderCode);continue}
+  assert.match(item.checked,/^\d{4}-\d{2}-\d{2}$/);
+  assert.match(item.gtin,/^\d{13}$/);
+  assert.equal([...item.gtin].reduce((sum,d,i)=>sum+Number(d)*(i%2?3:1),0)%10,0);
+  assert(!gtins.has(item.gtin));gtins.add(item.gtin);
+  if(!item.mm)continue;
+  assert.equal(item.mm.length,3);
+  assert.deepEqual(item.mm.slice(0,2),[row.widthMm,row.heightMm]);
+  if(item.mm[2]!==row.depthMm)different.push(row.orderCode);
+ }
+ assert.equal(gtins.size,Object.keys(evidence).length);
+ assert.deepEqual(missing,['2001-1501/000-001','2006-1301/984-000','2201-1501/000-001','2002-2457']);
+ assert.equal(different.length,206);
+ console.log('PASS',gtins.size,'distinct WAGO GTINs,',different.length,'depth discrepancies');
+}

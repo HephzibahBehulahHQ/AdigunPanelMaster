@@ -101,8 +101,12 @@ function starter(){
   }
  }
  if(!separate)place('single',-135,rows[1].y);
- const accents=['blue','green-yellow'].map(color=>blocks.find(b=>b.source_record.finish===color&&b.width_mm<=8&&b.source_record.clampCount===2));
- for(let i=0;i<30;i++)place('terminal',(i<15?-212+i*8:100+(i-15)*8),rows[2].y,0,i>=26?accents[1]:i>=20?accents[0]:null);
+ // Use dimensioned two-clamp spares at an 8 mm pitch on the bottom DIN rail.
+ const strip=['2106-1201','2106-1204','2052-307'].map(code=>blocks.find(b=>b.order_code===code));
+ for(let i=0;i<30;i++){
+  const source=strip[i>=26?2:i>=20?1:0];
+  place('terminal',i<15?-212+i*8:100+(i-15)*8,rows[2].y,0,source);
+ }
  call('pm_activate_cabinet_view',0);
 }
 const dialog=document.createElement('dialog');
@@ -241,7 +245,7 @@ function draw(){
   terminals.forEach((p,i)=>{
    const sign=i<terminals.length/2?-1:1;
    const split=Math.ceil(terminals.length/2),n=sign<0?split:terminals.length-split;
-   pins.set(pin(id,p),{x:x+((i%split+.5)/n-.5)*w*(angled&&d.face?.72:1),y:y+sign*h/2,sign,p,id});
+   pins.set(pin(id,p),{x:x+((i%split+.5)/n-.5)*w*(angled && d.face ? .72 : 1),y:y+sign*h/2,sign,p,id});
   });
  }
  let skipped=0;
@@ -446,7 +450,9 @@ function render(){
    if(r.nominalVoltage!=null)facts.textContent+=' · '+r.nominalVoltage+' V';
    if(r.ratingStandard)facts.textContent+=' · '+r.ratingStandard;
    if(r.ratingPage)facts.textContent+=' · p. '+r.ratingPage;
-   inspect.append(facts);
+   inspect.append(facts,AdigunSourceCatalogue.sourceCheck(part.source));
+  }else if(!['rail','duct'].includes(part.kind)){
+   const note=document.createElement('small');inspect.append(note);note.textContent=t('Illustrative model · no manufacturer validation','Beispielmodell · keine Herstellerprüfung','Àpẹẹrẹ · kò sí ìmúdájú láti ọ̀dọ̀ ilé iṣẹ́','Example model · maker never verify am');
   }
   for(const p of C.ports(part,power.mode)){
    const key=pin(selected,p),v=solution.volts?.(key);
@@ -722,7 +728,14 @@ function layout(){
  const filter=document.createElement('input'),options=document.createElement('select');
  filter.id='dc-filter';filter.type='search';filter.placeholder=t('Search parts or WAGO code','Teil oder WAGO-Nr.','Ṣàwárí ẹ̀yà tàbí WAGO','Search part or WAGO code');
  options.id='dc-wago';options.ariaLabel='WAGO';
- palette.append(filter,options);
+ const check=document.createElement('details'),caption=document.createElement('summary');
+ caption.textContent=t('Check dimensions','Maße prüfen','Ṣàyẹ̀wò ìwọ̀n','Check dimensions');
+ options.onchange=()=>{
+  check.hidden=!options.length;
+  if(options.length)check.replaceChildren(caption,AdigunSourceCatalogue.sourceCheck(blocks[options.value]));
+ };
+ check.id='dc-evidence';
+ palette.append(filter,options,check);
  const search=()=>{
   const q=filter.value.trim().toLowerCase();
   options.replaceChildren();
@@ -730,7 +743,7 @@ function layout(){
    if((v.manufacturer+' '+v.order_code+' '+v.source_record.finish+' '+v.topology).toLowerCase().includes(q))
     options.add(new Option(v.order_code+' · '+v.source_record.clampCount+' × '+v.width_mm+' mm',i));
   });
-  options.hidden=!options.length;
+  options.hidden=!options.length;options.onchange();
   for(const b of palette.querySelectorAll('button'))b.hidden=b.id==='dc-add-wago'?!options.length:!b.textContent.toLowerCase().includes(q);
  };
  filter.oninput=search;search();
