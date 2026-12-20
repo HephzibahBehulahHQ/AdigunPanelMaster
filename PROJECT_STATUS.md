@@ -1,3 +1,7 @@
+## Compact cabinet shortcuts
+
+The first browser check measured 89.28% clear canvas. A single-row desktop layout cleared 90% locally before an additional padding reduction. An empty 2D cabinet test placed and moved the supply, selector and pilot, wired three connections, and switched the lamp on and off.
+
 ## Components and cabinet workflow
 
 Bottom Components opens the 2D wiring workspace. Chromium exercised a wired starter, terminal-block insertion, wire editing, ZIP reopen, a 24 V measurement and relay controls. A separate local run inserted a resized wall cabinet and returned to the native library. Ten presets share six cabinet styles. Terminal numbers and the single-source DC model are instructional. No physical pinout, production safety or protection certification is implied.

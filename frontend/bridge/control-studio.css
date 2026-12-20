@@ -92,3 +92,7 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 @media(min-height:750px) and (min-width:1000px){
  #dc-cabinet-types{max-height:clamp(170px,calc(100dvh - 663px),540px);overflow-y:auto;scrollbar-width:thin}
 }
+@media(min-width:1000px){
+ body.start-empty #start-card{width:max-content;padding:3px;gap:3px}
+ body.start-empty #start-card button{flex:none;min-width:0;padding:4px 5px;font-size:12px;min-height:34px}
+}
