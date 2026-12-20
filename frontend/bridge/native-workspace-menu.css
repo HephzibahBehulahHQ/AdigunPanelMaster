@@ -100,3 +100,13 @@ html[data-theme=light] :is(#cabinet-settings select,#cabinet-rows,#cabinet-build
 #cabinet-settings output:empty{display:none}
 #propertyFields:has(fieldset:not([hidden])) #cabinet-settings{display:none}
 #cabinet-dimensions text{font-size:18px}
+.native-dock .cabinet-action{display:none}
+@media(min-width:1180px) and (min-height:570px){
+ .native-dock .cabinet-action{display:flex;width:auto;gap:7px;align-items:center;padding:0 12px;white-space:nowrap;font-size:14px}
+ .native-dock .cabinet-action:hover{background:#087fa444}
+ #cabinet-panels:before{content:"";width:34px;height:20px;border-radius:20px;background:radial-gradient(circle at 10px 10px,white 7px,transparent 8px),#8596a6}
+ #cabinet-panels[aria-checked=true]:before{background:radial-gradient(circle at 24px 10px,white 7px,transparent 8px),#00c4df}
+}
+body.canvas-clear :is(#native-icon-row,.native-pill,#showProperties,#propertyPanel,#cabinet-dimensions,.native-dock button:not(#cabinet-panels)){display:none!important}
+body.canvas-clear #cabinet-panels{display:flex;width:auto;align-items:center;gap:6px;white-space:nowrap}
+#starter-panel[data-mode=components] #starter-hint{font-size:12px;line-height:1.35}

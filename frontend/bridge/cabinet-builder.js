@@ -303,7 +303,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   paint();
  }
  function paint(){
-  if(!drawing||document.hidden||document.body.matches('.live-assembly-active,.qet-active'))return;
+  if(!drawing||document.hidden||!canvas.clientWidth||document.body.matches('.live-assembly-active,.qet-active'))return;
   const {current,doors}=drawing;
   const start=read('pm_layout_point',-current.width_mm/2,-current.height_mm/2,0);
   const end=read('pm_layout_point',current.width_mm/2,current.height_mm/2,0);
@@ -316,7 +316,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   const height=doors[0]?.height_mm||current.height_mm;
   const w=width*scale,h=height*scale,x=(start.x+end.x-w)/2,y=(start.y+end.y-h)/2;
   if(w<55||h<60||w>innerWidth||h>innerHeight){layer.replaceChildren();return}
-  let content='<defs><linearGradient id="steel"><stop stop-color="#7c8793"/><stop offset=".14" stop-color="#fafafa"/><stop offset=".8" stop-color="#cad0d6"/><stop offset="1" stop-color="#78838e"/></linearGradient><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#46617a"/></marker></defs>';
+  let content='<defs><linearGradient id="door-skin" x2="1" y2="1"><stop stop-color="#969fab"/><stop offset=".18" stop-color="#d8dce2"/><stop offset=".46" stop-color="#f4f4f5"/><stop offset="1" stop-color="#a8afb7"/></linearGradient><linearGradient id="steel"><stop stop-color="#7c8793"/><stop offset=".14" stop-color="#fafafa"/><stop offset=".8" stop-color="#cad0d6"/><stop offset="1" stop-color="#78838e"/></linearGradient><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#46617a"/></marker></defs>';
   function dimension(px,py,length,label,rotation){
    return '<g transform="translate('+px+' '+py+') rotate('+rotation+')"><path d="M0 0H'+length+'" stroke="#46617a" marker-start="url(#tip)" marker-end="url(#tip)"/><text x="'+length/2+'" y="-5" text-anchor="middle" fill="currentColor" font-weight="600">'+label+' mm</text></g>';
   }
@@ -329,8 +329,13 @@ window.addEventListener('DOMContentLoaded',()=>{
     const right=i||doors.length===1&&document.body.dataset.hinge==="right";
     const dx=right?x+w+5:x-dw-5;
     if(dx<60||dx+dw>innerWidth-60)return;
-    const slope=right?-.10:.10;
-    content+='<g data-face="'+door.tree_index+'" transform="translate('+dx+' '+(y-slope*dw/2)+') skewY('+(slope*57)+')"><rect width="'+dw+'" height="'+h+'" rx="3" fill="url(#steel)" stroke="#596572" stroke-width="2"/><rect x="5" y="5" width="'+(dw-10)+'" height="'+(h-10)+'" fill="#dae0e6" stroke="#424c57" stroke-width="2"/>';
+    if(dw<18)return;
+    const slope=right?-.16:.16;
+    content+='<g data-face="'+door.tree_index+'" transform="translate('+dx+' '+(y-slope*dw/2)+') skewY('+(slope*57)+')"><rect width="'+dw+'" height="'+h+'" rx="3" fill="url(#steel)" stroke="#596572" stroke-width="2"/><rect x="5" y="5" width="'+(dw-10)+'" height="'+(h-10)+'" fill="url(#door-skin)" stroke="#242832" stroke-width="4"/>';
+    const pivot=right?-10:dw-5;
+    for(const position of [.14,.86]){
+     content+='<rect x="'+pivot+'" y="'+(position*h-10)+'" width="15" height="20" rx="2" fill="url(#steel)" stroke="#55616b"/>';
+    }
     for(const part of door.surfaces.slice(1)){
      const cx=dw/2+part.x_mm*scale*.42,cy=h/2+part.y_mm*scale;
      content+='<g transform="translate('+cx+' '+cy+') scale(.42 1) rotate('+part.rotation_deg+')">';
@@ -350,4 +355,55 @@ window.addEventListener('DOMContentLoaded',()=>{
  new MutationObserver(sync).observe(face,{childList:true});
  window.addEventListener('resize',()=>requestAnimationFrame(paint));
  setInterval(paint,100);
+});
+
+window.addEventListener('DOMContentLoaded',()=>{
+ const get=id=>document.getElementById(id);
+ const dock=document.querySelector('.native-dock');
+ const labels={
+  en:['Rails','Cable ducts','Wiring','Canvas panels'],
+  de:['Schienen','Kabelkanäle','Verdrahtung','Zeichenbereiche'],
+  yo:['Ọ̀pá DIN','Ọ̀nà okùn','Ìsopọ̀','Àwọn pánẹ́lì'],
+  pcm:['Rails','Wire ducts','Wiring','Canvas panels']
+ };
+ const controls=['rail','duct','wire','panels'].map((key,i)=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='cabinet-action';button.id='cabinet-'+key;
+  const paths=['M2 5h20v14H2zM2 9h20M2 15h20','M2 5h20v14H2zM6 9v6M10 9v6M14 9v6M18 9v6','M7 12l10-6M7 12l10 6M2 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M17 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M17 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0'];
+  if(i<3)button.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
+  button.append(document.createTextNode(' '));dock.append(button);return button;
+ });
+ function translate(){
+  const words=labels[document.documentElement.lang]||labels.en;
+  controls.forEach((b,i)=>b.lastChild.data=words[i]);
+ }
+ translate();
+ new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ for(const key of ['rail','duct'])get('cabinet-'+key).onclick=()=>{
+  get('layout-menu').click();
+  get('layout-operation').value=key;
+  get('layout-operation').dispatchEvent(new Event('change'));
+  get('layout-draw').focus();
+ };
+ get('cabinet-wire').onclick=()=>get('connections-menu').click();
+ const toggle=get('cabinet-panels');
+ toggle.setAttribute('role','switch');
+ toggle.setAttribute('aria-checked','true');
+ let library=false,inspector=false;
+ toggle.onclick=()=>{
+  const hiding=toggle.getAttribute('aria-checked')==='true';
+  if(hiding){
+   library=!get('starter-panel').hidden&&get('starter-panel').dataset.mode==='components';
+   inspector=!get('propertyPanel').hidden;
+   globalThis.AdigunPanelCoordinator.activate(null);
+   globalThis.AdigunProperties.close();
+   Module.ccall('pm_close_panels',null,[],[]);
+  }else{
+   if(library)get('quick-library').click();
+   if(inspector)globalThis.AdigunProperties.open();
+  }
+  toggle.setAttribute('aria-checked',String(!hiding));
+  document.body.classList.toggle('canvas-clear',hiding);
+  get('canvas').focus();
+ };
 });

@@ -1,3 +1,7 @@
+## Draft Studio control check
+
+[Current desktop capture](docs/design/panelmaster-studio-progress.png) and [design target](docs/design/panelmaster-studio-proposal.png). Chromium used the published engine with local bridge overrides. Canvas panels hid and restored the controls, the two layout modes and connection panel opened, and the clickable door switched surfaces. Cabinet Apply is disabled on this older engine. CI is building native resize. Exact-source release review remains outstanding. This is a draft, not a deployment.
+
 ## Three-row kits and cabinet inspector
 
 Local Chromium verified 44 native instances and front-door navigation for the 800 × 1200 three-row kit. The inspector previews width, height, depth, material and hinge. Native resize and reopen checks require the rebuilt engine. Depth and material are specifications only. No deployment.

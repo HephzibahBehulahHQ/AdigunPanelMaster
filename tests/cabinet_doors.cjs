@@ -10,6 +10,22 @@ await p.screenshot({path:'.work/newdoor.png'});
 assert.equal(await f.locator('#cabinet-face option').count(),5);
 const geometry=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])).trees);
 const original=await state();
+const camera=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_layout_point','string',['number','number','number'],[100,100,0])));
+const origin=await camera();
+await click('cabinet-panels');
+assert(await f.locator('#native-icon-row').isHidden());
+await click('cabinet-panels');
+assert(await f.locator('#propertyPanel').isVisible());
+for(const tool of ['rail','duct']){
+ await click('cabinet-'+tool);
+ assert.equal(await f.locator('#layout-operation').inputValue(),tool);
+ await click('layout-close');
+}
+await click('cabinet-wire');
+await f.locator('#connections-panel').waitFor();
+await click('connections-close');
+assert.deepEqual(await camera(),origin);
+if(await f.locator('#propertyPanel').isHidden())await click('showProperties');
 await f.locator('#cabinet-setting-1').fill('300');
 await click('cabinet-apply');
 assert.equal((await geometry())[0].width_mm,1160,'Cannot trim across the rail');
