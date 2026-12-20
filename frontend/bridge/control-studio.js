@@ -172,3 +172,194 @@ function draw(){
  }
  $('dc-missing').textContent=skipped?skipped+translate(' unrouted',' ohne Weg',' láìsí ọ̀nà',' no route'):'';
 }
+function record(next){
+ const checked=C.validate({version:1,wires:next},devices);
+ history.push(wires);if(history.length>60)history.shift();future=[];wires=checked;from='';
+}
+function stop(){sim=false;pressed.clear();coils.clear();solution={}}
+function button(parent,str,fn,id){
+ const b=document.createElement('button');b.type='button';b.textContent=str;
+ if(id)b.id=id;b.onclick=()=>guard(fn);parent.append(b);return b;
+}
+function guard(fn){
+ try{fn()}catch(e){$('dc-status').textContent=translate('Check part, pair or available space','Bauteil, Verbindung oder Platz prüfen','Ṣàyẹ̀wò ohun èlò àti àyè','Check part, wire or space')}
+}
+function selectPin(key){
+ if(sim)return;
+ active=-1;selected=key.split(':')[0];
+ if(!from||key===from)from=from?'':key;
+ else{
+  const w={a:from,b:key,color:$('dc-color').value,area:Number($('dc-area').value)};
+  record([...wires,w]);active=wires.length-1;
+ }
+ render();
+}
+function render(){
+ if(sim){
+  solution=C.solve(devices,wires,pressed,coils);
+  coils=solution.coils||new Set();
+ }
+ const t=translate,part=get(selected),inspect=$('dc-inspect'),w=wires[active];
+ $('dc-run').textContent=sim?'■ '+t('End','Ende','Parí','End'):'▶ '+t('Run','Start','Ṣiṣẹ́','Run');
+ $('dc-status').textContent=sim?({
+  source:t('Use one DC supply','Ein Netzteil einsetzen','Lo orísun kan','Use one supply'),
+  short:t('Short circuit','Kurzschluss','Ìsopọ̀ kúkúrú','Short circuit'),
+  unstable:t('Unstable loop','Instabile Schleife','Àyípo àìdúró','Unstable loop')
+ }[solution.fault]||'24 V DC · '+t('Powered','Aktiv','Ń ṣiṣẹ́','On')+' '+solution.on.size):
+ from?get(from.split(':')[0]).name+' · '+from.split(':')[1]+' → …':t('Pick two terminals','Zwei Klemmen wählen','Yan ibùdó méjì','Pick two terminals');
+ for(const e of dialog.querySelectorAll('[data-edit]'))e.disabled=sim;
+ $('dc-count').textContent=devices.length+' / '+wires.length;
+ $('dc-undo').disabled=sim||!history.length;$('dc-redo').disabled=sim||!future.length;
+ draw();
+ inspect.replaceChildren();
+ const caption=document.createElement('strong');inspect.append(caption);
+ const remove=t('Delete','Löschen','Pa rẹ́','Remove');
+ if(w){
+  const describe=k=>get(k.split(':')[0])?.name+' · '+k.split(':')[1];
+  caption.textContent=describe(w.a)+' → '+describe(w.b);
+  $('dc-color').value=w.color;$('dc-area').value=w.area;
+  if(!sim){
+   button(inspect,t('Apply','Übernehmen','Lò ó','Apply'),()=>{record(wires.map(x=>x===w?{...w,color:$('dc-color').value,area:Number($('dc-area').value)}:x));render()});
+   button(inspect,remove,()=>{record(wires.filter(x=>x!==w));active=-1;render()});
+  }
+ }else if(part){
+  caption.textContent=part.name+' · '+Math.round(part.w*10)/10+' × '+Math.round(part.h*10)/10+' mm';
+  for(const p of C.terminals[part.kind]||[]){
+   const key=pin(selected,p),v=solution.volts?.(key);
+   const b=button(inspect,p+(sim?' · '+(v==null?'—':v+' V'):''),()=>selectPin(key));b.disabled=sim;
+  }
+  if(!sim){
+   button(inspect,remove,()=>{
+    const keep=wires.filter(x=>![x.a,x.b].some(k=>k.startsWith(selected+':')));
+    if(!call('pm_activate_cabinet_view',part.face)||!call('pm_select_instance',selected)||!call('pm_delete_selected'))throw Error();
+    wires=keep;history=[];future=[];from=selected='';refresh();render();
+   });
+  }
+ }
+ const list=$('dc-wires');list.replaceChildren();
+ for(const [i,w] of wires.entries()){
+  const describe=p=>get(p.split(':')[0])?.name+' '+p.split(':')[1];
+  const b=button(list,describe(w.a)+' → '+describe(w.b),()=>{active=i;from=selected='';render()});
+  b.style.borderLeft='5px solid '+w.color;b.classList.toggle('chosen',active===i);
+ }
+ const operators=$('dc-operators');operators.replaceChildren();
+ for(const d of devices.filter(d=>['start','stop','reset','selector','rocker','breaker','single'].includes(d.kind))){
+  const b=button(operators,label(d.kind)+' · '+d.name,()=>toggle(d));
+  b.dataset.control=d.kind;b.disabled=!sim;b.classList.toggle('chosen',pressed.has(d.id));
+ }
+}
+function toggle(d){
+ selected=d.id;active=-1;
+ if(sim){
+  if(pressed.has(d.id))pressed.delete(d.id);else pressed.add(d.id);
+  if(['start','stop','reset'].includes(d.kind)){
+   const result=C.solve(devices,wires,pressed,coils);
+   coils=result.coils||new Set();pressed.delete(d.id);
+  }
+ }
+ render();
+}
+function point(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('dc-svg').getScreenCTM().inverse());
+ return [p.x,p.y];
+}
+function gestures(){
+ const svg=$('dc-svg');let drag;
+ svg.onpointerdown=e=>guard(()=>{
+  const {pin,wire}=e.target.dataset;
+  if(pin)return selectPin(pin);
+  if(wire!=null){active=Number(wire);from=selected='';render();return}
+  const d=get(e.target.closest('[data-id]')?.dataset.id);
+  if(!d){from=selected='';active=-1;render();return}
+  if(sim)return toggle(d);
+  svg.setPointerCapture(e.pointerId);drag={d,pos:point(e)};
+ });
+ svg.onpointermove=e=>{
+  if(!drag)return;
+  const [x,y]=point(e),g=svg.querySelector('[data-id="'+drag.d.id+'"]');
+  g?.setAttribute('transform','translate('+(xOf(drag.d)+x-drag.pos[0])+' '+(drag.d.y+y-drag.pos[1])+')');
+ };
+ svg.onpointercancel=()=>{drag=null;render()};
+ svg.onpointerup=e=>guard(()=>{
+  if(!drag)return;
+  const {d,pos}=drag;drag=null;selected=d.id;active=-1;from='';
+  const [x,y]=point(e),snap=v=>Math.round(v/5)*5;
+  if(Math.hypot(x-pos[0],y-pos[1])>4){
+   const u=snap(d.x+x-pos[0]),v=snap(d.y+y-pos[1]);
+   if(Math.abs(u)+d.w/2<=(d.face?door:width)/2&&Math.abs(v)+d.h/2<=height/2&&
+    call('pm_activate_cabinet_view',d.face)&&call('pm_select_instance',d.id)){
+    const rail=devices.find(r=>r.kind==='rail'&&r.face===d.face&&Math.abs(r.y-v)<20&&Math.abs(r.x-u)<r.w/2);
+    if(rail&&['breaker','relay','single','terminal'].includes(d.kind))call('pm_attach_selected',rail.id);
+    call('pm_move_selected',u,v,d.angle);refresh();
+   }
+  }
+  render();
+ });
+}
+function layout(){
+ const t=translate;
+ dialog.innerHTML='<header><b>24 V DC</b><span id="dc-status" role="status"></span><span id="dc-missing"></span></header><main><svg id="dc-svg" xmlns="http://www.w3.org/2000/svg"></svg></main><aside id="dc-parts"></aside><aside id="dc-right"><h3></h3><section id="dc-inspect"></section><section><input id="dc-color" type="color" value="#0279d3"><select id="dc-area"></select></section><section id="dc-operators"></section><details><summary></summary><section id="dc-wires"></section></details></aside><footer><span id="dc-count"></span><span></span></footer>';
+ const header=dialog.querySelector('header'),left=$('dc-parts'),footer=dialog.querySelector('footer');
+ $('dc-right').querySelector('h3').textContent=t('Properties','Eigenschaften','Àwọn ànímọ́','Properties');
+ dialog.querySelector('summary').textContent=t('Connections','Verbindungen','Àwọn ìsopọ̀','Connections');
+ $('dc-color').ariaLabel=t('Colour','Farbe','Àwọ̀','Colour');
+ $('dc-area').ariaLabel='mm²';
+ for(const value of [.5,.75,1,1.5,2.5,4,6])$('dc-area').add(new Option(value+' mm²',value,false,value===1.5));
+ const title=document.createElement('h3');title.textContent=t('Cabinets & parts','Schränke und Teile','Àpótí àti ẹ̀yà','Cabinet & parts');left.append(title);
+ const kit=button(left,t('Insert wired cabinet','Verdrahteten Schrank einsetzen','Fi àpótí oníwaya sí i','Insert wired cabinet'),()=>{
+  starter();activate();render()
+ },'dc-kit');
+ const palette=document.createElement('section');left.append(palette);
+ for(const k of ['supply','breaker','single','relay','terminal','selector','start','stop','reset','pilot','controller','meter','rocker','diode','rail','duct']){
+  const b=button(palette,label(k),()=>{
+   const face=door&&['pilot','start','stop','reset','controller','selector'].includes(k)?1:0;
+   const near=get(selected),row=near?.kind==='rail'&&face===0?near:null;
+   const span=face?door:width;
+   const wide=['rail','duct'].includes(k);
+   const detail=bank[C.detailed.indexOf(k)];
+   const w=wide?span-90:detail?.native_width_mm||(k==='controller'?96:36);
+   const h=wide?35:detail?.native_height_mm||(face&&k!=='controller'?32:97);
+   for(let y=row?.y??(-height/2+h/2+40);y<=(row?.y??(height/2-h/2));y+=25){
+    for(let x=wide?0:-span/2+55+w/2;x<=span/2-w/2;x+=wide?span:10){
+     if(devices.some(d=>d.face===face&&d.kind!=='rail'&&Math.abs(d.x-x)<(w+d.w)/2+4&&Math.abs(d.y-y)<(h+d.h)/2+5))continue;
+     selected=place(k,x,y,face);active=-1;from='';render();return;
+    }
+   }
+   throw Error();
+  },'dc-add-'+k);b.dataset.edit='';
+ }
+ button(header,'−',()=>{zoom=Math.max(1,zoom/1.35);draw()});
+ button(header,'+',()=>{zoom=Math.min(8,zoom*1.35);draw()});
+ button(header,t('Fit','Einpassen','Bá a mu','Fit'),()=>{zoom=1;draw()});
+ button(header,'↶',()=>{future.push(wires);wires=history.pop();active=-1;render()},'dc-undo');
+ button(header,'↷',()=>{history.push(wires);wires=future.pop();active=-1;render()},'dc-redo');
+ button(header,'ZIP ↓',()=>$('save-project').click(),'dc-save');
+ button(header,'▶',()=>{if(sim)stop();else sim=true;from='';render()},'dc-run');
+ button(header,'×',()=>dialog.close(),'dc-close');
+ footer.lastChild.textContent=t('Ideal DC · functional pins · no ratings or protection checks','Ideal DC · Funktionspins · keine Schutzprüfung','DC àpẹẹrẹ · kò sí àyẹ̀wò ààbò','Ideal DC · no protection check');
+ function activate(){
+  const ready=!!call('pm_has_work');
+  kit.hidden=ready;palette.hidden=!ready;
+  for(const id of ['dc-run','dc-save'])$(id).disabled=!ready;
+ }
+ activate();gestures();
+}
+async function open(){
+ await load();
+ stop();active=-1;from=selected='';zoom=1;
+ if(call('pm_has_work'))refresh();
+ else {devices=[];width=760;height=1160;door=800}
+ AdigunStarter.close(false);
+ layout();dialog.showModal();render();
+}
+dialog.onclose=()=>{stop();PanelCabinet.refresh();$('canvas').focus()};
+globalThis.PanelCircuitStudio={open,
+ async verify(value,registry){await load();return C.validate(value,registry.instances.map(identify))},
+ restore(data){wires=data||[];history=[];future=[];stop()},
+ exportBytes(registry){
+  const ids=new Set(registry.instances.map(r=>r.uuid));
+  const live=wires.filter(w=>[w.a,w.b].every(p=>ids.has(p.split(':')[0])));
+  return live.length?new TextEncoder().encode(JSON.stringify({version:1,wires:live})):null;
+ }
+};
+})();
