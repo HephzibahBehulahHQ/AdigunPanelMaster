@@ -148,6 +148,9 @@ const actual=document.createElement('button');actual.type='button';actual.id='ac
   if(!before)return;
   const after=capture();
   if(!after||after.uuid!==before.uuid||before.parent!==after.parent||same(before,after))return;
+  remember(before,after);
+ }
+ function remember(before,after){
   const pair=stacks.get(before.tree)||[[],[]];
   pair[0].push([before,after]);
   if(pair[0].length>100)pair[0].shift();
@@ -166,7 +169,9 @@ const actual=document.createElement('button');actual.type='button';actual.id='ac
   const layout=read('pm_layout_state');
   if(layout.active_tree!==expected.tree)return;
   let ok=false;
-  if(layout.instances.some(r=>r.uuid===expected.uuid&&r.tree_index===expected.tree)&&call('pm_select_instance',expected.uuid)&&same(expected,capture())){
+  if(expected.dimensions){
+   ok=globalThis.PanelCabinet.restoreSize(expected.dimensions,target.dimensions);
+  }else if(layout.instances.some(r=>r.uuid===expected.uuid&&r.tree_index===expected.tree)&&call('pm_select_instance',expected.uuid)&&same(expected,capture())){
    ok=restore(target)&&same(target,capture());
    if(!ok)restore(expected);
   }
@@ -187,5 +192,5 @@ const actual=document.createElement('button');actual.type='button';actual.id='ac
   e.preventDefault();e.stopImmediatePropagation();
   replay(Number(key==='y'||e.shiftKey));
  },true);
- globalThis.PanelPartHistory={capture,record};
+ globalThis.PanelPartHistory={capture,record,remember};
 })();

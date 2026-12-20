@@ -1,3 +1,7 @@
+## Cabinet size history
+
+The size inspector now records the template dimensions, hinge and material on the initiating surface. Undo and redo call the same native resize and fit guards as Apply. Local Chromium using the 2D candidate engine with the updated bridge passed 1160 to 1260 mm mounting width, undo and redo with identical native instance and mount records. Creation, deletion and reparenting are still outside this history.
+
 ## Native reference drawings in the cabinet view
 
 The optional 3D view projects available native part linework on its reference planes when no source mesh is displayed. The projections have no physical Z or terminals. A local Chromium run with the published engine and updated bridge showed 37 drawings on a 44-instance 300 mm deep cabinet. Opening and closing its door preserved the depth and returned zero WebGL errors. Source geometry, device ratings and production files are unchanged.

@@ -83,6 +83,18 @@ function fits(trees,surfaces){
   });
  });
 }
+function resize(next){
+ const surfaces=geometry(...next);
+ if(!fits(read('pm_snapshot').trees,surfaces))return false;
+ Module.FS.writeFile('/panelmaster/import/'+fileName(next),JSON.stringify({version:0,surfaces}));
+ if(!run('pm_resize_cabinet',...next))return false;
+ refresh();
+ return true;
+}
+function restoreSize(expected,next){
+ const file=Module.ccall('pm_cabinet_file','string',[],[]);
+ return file===fileName(expected)&&expected[0]===next[0]&&resize(next);
+}
 function renderInspector(model){
  const file=Module._pm_cabinet_file?Module.ccall('pm_cabinet_file','string',[],[]):localTemplate;
  const parsed=/^PanelMaster_([0-5])_(\d+)x(\d+)(?:x(\d+)_([012])_([01]))?\.mwt$/.exec(file);
@@ -123,11 +135,13 @@ function renderInspector(model){
    if(!input.value||!input.reportValidity())return;
    next[Number(input.id.split('-').pop())]=Number(input.value);
   }
-  const surfaces=geometry(...next);
-  if(!fits(read('pm_snapshot').trees,surfaces)){output.textContent=a[10];return}
-  Module.FS.writeFile('/panelmaster/import/'+fileName(next),JSON.stringify({version:0,surfaces}));
-  if(!run('pm_resize_cabinet',...next)){output.textContent=t[16];return}
-  refresh();byId('cabinet-settings').querySelector('output').textContent=a[11];
+  if(!resize(next)){output.textContent=a[10];return}
+  if(fileName(spec)!==fileName(next)){
+   const tree=Number(picker.value);
+   const item=dimensions=>({dimensions,tree,name:a[0]});
+   globalThis.PanelPartHistory.remember(item(spec),item(next));
+  }
+  byId('cabinet-settings').querySelector('output').textContent=a[11];
  };
  box.append(apply,output);
 }
@@ -224,7 +238,7 @@ function envelope(angle,instances=[]){
  }
  return globalThis.PanelCabinetEnvelope(read('pm_snapshot').trees,file,angle,drawings);
 }
-globalThis.PanelCabinet={build,refresh,envelope};
+globalThis.PanelCabinet={build,refresh,envelope,restoreSize};
 })();
 
 /* Only accept a drag started by this document's own enabled library control.
