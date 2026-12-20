@@ -1,0 +1,23 @@
+#pm-account{width:min(440px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:clamp(14px,3vw,24px);box-sizing:border-box;border:1px solid #375c77;border-radius:14px;background:#0b1322;color:#f2f6ff;font:15px/1.35 system-ui,sans-serif;color-scheme:dark;box-shadow:0 20px 70px #0005}
+#pm-account::backdrop{background:#030d18da}
+#pm-account :is(h2,p,form,footer,section,label){margin:0 0 12px}
+#pm-account h2{font-size:22px}
+#pm-account :is(button,input,select){color:inherit;background:#132236;border:1px solid #496983;min-height:38px;border-radius:6px;max-width:100%;font:inherit;padding:7px 10px;box-sizing:border-box}
+#pm-account :is(input,select,label){display:block;width:100%;margin-top:5px}
+#pm-account button{font-size:13px;font-weight:600;cursor:pointer;margin:3px 6px 3px 0}
+#pm-account button:disabled{opacity:.52}
+#pm-account button.primary{color:#151004;background:#d6ae35;border-color:#ffc747}
+#pm-account button:hover{border-color:#86e5ff}
+#pm-account img{width:64px;height:64px;border-radius:50%}
+#pm-account small{display:block;color:#b9c9d9;margin:6px 0}
+#pm-account output{display:block;color:#ffe29e;margin:4px 0;overflow-wrap:anywhere}
+#pm-account footer{display:block;margin:10px 0 0}
+#pm-account .project-list{max-height:31dvh;overflow:auto;overflow-wrap:anywhere}
+#pm-account .project-list div{border-top:1px solid #415971;padding:8px 0}
+#pm-account .project-list span{display:block}
+#account[data-member]{position:relative}
+#account[data-member]::after{content:'';position:absolute;bottom:2px;right:2px;width:9px;height:9px;background:#8993a0;border-radius:50%}
+#account[data-member=true]::after{background:#16cb76}
+@media(max-height:600px){#pm-account{padding:10px 16px;font-size:13px}#pm-account :is(h2,p,form,footer,section,label){margin-bottom:5px}#pm-account :is(input,button){min-height:32px;padding:4px 8px}}
+#pm-account footer{color:inherit;max-height:none;min-height:0;border:0;padding:0;background:transparent}
+#pm-account [inert]{opacity:.66}
