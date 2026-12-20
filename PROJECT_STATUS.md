@@ -1,3 +1,7 @@
+## Front door station
+
+The new-project menu defaults to a controller, pilot lamp and three operator layout profiles. Empty and single-selector options remain available. Existing empty generated doors can take the same set from Properties. New original drawings use nominal 22 mm holes and 30 mm faces, without inferred contact positions or rated behaviour. Combined native insertion, mirrored geometry and archive testing pending.
+
 ## Drag response
 
 During a pointer drag, project the selected device linework at its native snapped position and redraw the whole cabinet on release. Software Chromium with the compiled frame budget and updated bridge moved one relay 40 mm in eight steps in 664 ms versus 2204 ms in one baseline run. Mount UUID, device UUID, undo and redo passed. Timing is local, not a hardware guarantee.

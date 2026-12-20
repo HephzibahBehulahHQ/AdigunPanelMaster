@@ -5,7 +5,7 @@ try{
 const ctx=await browser.newContext({viewport:{width:1440,height:960}});
 async function open(){const p=await ctx.newPage();p.on('pageerror',e=>console.log(e.message));p.setDefaultTimeout(12000);await p.goto((process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8765/frontend/')+'#studio',{waitUntil:'domcontentloaded'});const f=p.frameLocator('#cad');await require('./native_ready.cjs')(f);return [p,f]}
 let [p,f]=await open();const click=id=>f.locator('#'+id).click(),state=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_layout_state','string',[],[])));
-await click('start-new');await f.locator('.presets button').nth(2).click();for(const c of await f.locator('#cabinet-builder input[type=checkbox]').all())await c.check();await p.screenshot({path:'.work/chooser.png'});await f.locator('#cabinet-builder button[type=submit]').click();
+await click('start-new');await f.locator('.presets button').nth(2).click();for(const c of await f.locator('#cabinet-builder input[type=checkbox]').all())await c.check();await f.locator('#door-kit').selectOption('1');await p.screenshot({path:'.work/chooser.png'});await f.locator('#cabinet-builder button[type=submit]').click();
 await p.screenshot({path:'.work/newdoor.png'});
 assert.equal(await f.locator('#cabinet-face option').count(),5);
 const geometry=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])).trees);
@@ -115,4 +115,28 @@ assert(await f.locator('body').evaluate(()=>AdigunLiveAssemblyView.getInstance()
 await f.locator('[data-label=back]').click();
 assert.deepEqual((await state()).instances,initial.instances);
 console.log('PASS 3D cabinet door cycle preserves native identities');
+await p.close();
+[p,f]=await open();
+await click('start-new');
+await f.locator('.presets button').nth(1).click();
+assert.equal(await f.locator('#door-kit').inputValue(),'2');
+await f.locator('#cabinet-builder button[type=submit]').click();
+await f.locator('#cabinet-face').selectOption('1');
+const controls=await state();
+assert.deepEqual(controls.instances.map(i=>i.catalog_id).sort(),['Controller_96x96mm','PM_Pilot_22','PM_Reset_22','PM_Start_22','PM_Stop_22']);
+assert.equal((await profile()).length,5);
+await f.locator('#cabinet-face').selectOption('2');
+const mirrored=await profile();
+assert.equal(mirrored.length,5);
+assert(mirrored.every(c=>c.mirrored));
+await click('project-menu');
+const [zip]=await Promise.all([p.waitForEvent('download'),click('save-project')]);
+await zip.saveAs('.work/operators.zip');await p.close();
+[p,f]=await open();await click('project-menu');
+const [file]=await Promise.all([p.waitForEvent('filechooser'),click('open-project')]);
+await file.setFiles('.work/operators.zip');
+await f.locator('#cabinet-face').selectOption('2');
+assert.deepEqual((await state()).instances,controls.instances);
+assert.deepEqual(await profile(),mirrored);
+console.log('PASS five native door controls, mirrored openings and ZIP identity');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

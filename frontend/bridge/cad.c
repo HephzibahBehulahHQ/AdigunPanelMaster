@@ -28,10 +28,11 @@ EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
 }
 
 EMSCRIPTEN_KEEPALIVE int pm_place_catalog(int choice) {
-    const char *parts[]={"Breaker2P.mwc","Relay.mwc","GreenSelectorWCollar_22mm.mwc","Controller_96x96mm.mwc"};
-    if (!activeTree || choice < 0 || choice > 3 || !ChangeDirectory("/panelmaster/components/dist")) return 0;
+    const char *parts[]={"Breaker2P.mwc","Relay.mwc","GreenSelectorWCollar_22mm.mwc","Controller_96x96mm.mwc",
+        "PM_Start_22.mwc","PM_Stop_22.mwc","PM_Reset_22.mwc","PM_Pilot_22.mwc"};
+    if (!activeTree || choice < 0 || choice >= (int)(sizeof(parts)/sizeof(parts[0])) || !ChangeDirectory("/panelmaster/components/dist")) return 0;
     Surface *parent=activeTree->surfaceSelection[0];
-    if(!parent||parent->type!=SURFACE_EXTENSIBLE||strcmp(parent->id,"DinRiel")!=0)parent=&activeTree->baseSurface;
+    if(choice>=4||!parent||parent->type!=SURFACE_EXTENSIBLE||strcmp(parent->id,"DinRiel")!=0)parent=&activeTree->baseSurface;
     SelectSurface(parent, false, false);
     if (!LoadSurface((char *)parts[choice], NULL)) return 0;
     Surface *part=activeTree->lastInsertedSurface;

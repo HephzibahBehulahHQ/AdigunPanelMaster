@@ -110,3 +110,6 @@ html[data-theme=light] :is(#cabinet-settings select,#cabinet-rows,#cabinet-build
 body.canvas-clear :is(#native-icon-row,.native-pill,#showProperties,#propertyPanel,#cabinet-dimensions,.native-dock button:not(#cabinet-panels)){display:none!important}
 body.canvas-clear #cabinet-panels{display:flex;width:auto;align-items:center;gap:6px;white-space:nowrap}
 #starter-panel[data-mode=components] #starter-hint{font-size:12px;line-height:1.35}
+#door-kit{display:block;width:100%;margin-top:4px;padding:5px;border:1px solid #7990a2;border-radius:6px;color:inherit;background:var(--review-card,#112b41);font-size:12px}
+html[data-theme=light] #door-kit{color:#09233d;background:white}
+#cabinet-settings #door-controls{grid-column:1/-1;background:#00e2ed;color:#042038;font-weight:650}
