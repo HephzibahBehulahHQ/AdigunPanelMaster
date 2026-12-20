@@ -84,9 +84,62 @@ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();clo
 new MutationObserver(prefs).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});window.addEventListener('resize',clamp);globalThis.AdigunProperties={open,close,refresh};prefs();setInterval(()=>{refresh();document.body.classList.toggle('inspector-open',!panel.hidden);},150);
 let dragStart=null,partDrag=false,spaceHeld=false;canvas.addEventListener('keydown',e=>{if(e.code==='Space'){spaceHeld=true;e.preventDefault();}});window.addEventListener('keyup',e=>{if(e.code==='Space')spaceHeld=false;});window.addEventListener('blur',()=>spaceHeld=false);
 function canvasPoint(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0||e.ctrlKey||e.shiftKey||spaceHeld||document.body.classList.contains('layout-drawing')||!Module?.cadReady)return;const [x,y]=canvasPoint(e);if(call('pm_begin_part_drag','number',['number','number'],[x,y])){dragStart=globalThis.PanelPartHistory.capture();partDrag=true;canvas.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation();canvas.focus();}},true);
-canvas.addEventListener('pointermove',e=>{if(!partDrag)return;call('pm_drag_part_to','number',['number','number'],canvasPoint(e));e.preventDefault();e.stopImmediatePropagation();},true);
-for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(!partDrag)return;partDrag=false;call('pm_end_part_drag',null);globalThis.PanelPartHistory.record(dragStart);dragStart=null;refresh(true);e.preventDefault();e.stopImmediatePropagation();},true);
+// Keep the full drawing as a background during a drag. A single native
+// line drawing follows the solver's snapped position until the final redraw.
+let pointerId=null;
+function beginElevation(){
+ const current=read();
+ if(!current||!Module.shouldDrawCad)return;
+ const data=call('pm_assembly_definition','string',['string'],[current.uuid]);
+ if(!data)return;
+ const def=JSON.parse(data),lod=def.lods.at(-1);
+ if(!lod?.lines.length||!def.original_width_mm||!def.original_height_mm)return;
+ const points=def.points.map(([x,y])=>[x*def.width_mm/def.original_width_mm-def.origin_x_mm,
+  -y*def.height_mm/def.original_height_mm-def.origin_y_mm].join(','));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.id='moving-device';svg.setAttribute('aria-hidden','true');
+ svg.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
+ const line=document.createElementNS(svg.namespaceURI,'path');
+ line.setAttribute('d',lod.lines.map(([a,b])=>'M'+points[a]+'L'+points[b]).join(''));
+ line.setAttribute('fill','none');line.setAttribute('stroke','#009bbc');
+ line.setAttribute('stroke-width','1.5');line.setAttribute('vector-effect','non-scaling-stroke');
+ svg.append(line);canvas.after(svg);
+ Module.dragElevation=svg;
+ updateElevation();
+}
+function updateElevation(){
+ const svg=Module.dragElevation;
+ if(!svg)return;
+ const pose=read();
+ if(!pose||pose.uuid!==dragStart?.uuid){endElevation();return;}
+ const point=JSON.parse(call('pm_layout_point','string',['number','number','number'],[pose.x,pose.y,0]));
+ const view=JSON.parse(call('pm_view_json','string'));
+ const box=canvas.getBoundingClientRect();
+ svg.firstChild.setAttribute('transform','translate('+(box.left+point.x)+' '+(box.top+point.y)+') scale('+view.pixels_per_mm+') rotate('+pose.rotation+')');
+}
+function endElevation(){Module.dragElevation?.remove();Module.dragElevation=null;}
+canvas.addEventListener('pointerdown',e=>{
+ if(partDrag||e.button!==0||e.ctrlKey||e.shiftKey||spaceHeld||document.body.classList.contains('layout-drawing')||!Module?.cadReady)return;
+ if(!call('pm_begin_part_drag','number',['number','number'],canvasPoint(e)))return;
+ dragStart=globalThis.PanelPartHistory.capture();partDrag=true;pointerId=e.pointerId;
+ canvas.setPointerCapture(pointerId);
+ e.preventDefault();e.stopImmediatePropagation();canvas.focus();
+ beginElevation();
+},true);
+canvas.addEventListener('pointermove',e=>{
+ if(!partDrag||e.pointerId!==pointerId)return;
+ call('pm_drag_part_to','number',['number','number'],canvasPoint(e));
+ updateElevation();
+ e.preventDefault();e.stopImmediatePropagation();
+},true);
+function finishDrag(e){
+ if(!partDrag||(e&&e.pointerId!==pointerId))return;
+ partDrag=false;pointerId=null;endElevation();
+ call('pm_end_part_drag',null);globalThis.PanelPartHistory.record(dragStart);dragStart=null;refresh(true);
+ e?.preventDefault();e?.stopImmediatePropagation();
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,finishDrag,true);
+window.addEventListener('blur',()=>finishDrag());
 // Return to a consistent 100% without altering physical component dimensions.
 const actual=document.createElement('button');actual.type='button';actual.id='actual-size';actual.textContent='100%';actual.title='100% · 96 CSS pixels per inch';actual.setAttribute('aria-label',actual.title);actual.onclick=()=>{if(Module?.cadReady)call('pm_actual_size_view');canvas.focus();};const bottomDock=document.querySelector('.native-dock');bottomDock.append(actual);new ResizeObserver(()=>document.body.style.setProperty('--native-dock-width',bottomDock.offsetWidth+'px')).observe(bottomDock);
 

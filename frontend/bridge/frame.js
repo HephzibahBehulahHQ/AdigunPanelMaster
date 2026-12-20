@@ -24,6 +24,7 @@ var Module={
  }
  target.addEventListener('blur',wake);
  host.shouldDrawCad=()=>{
+  if(host.dragElevation)return false;
   const now=clock.now();
   if(!pending&&!keys.size&&!pointers.size&&now-last<500)return false;
   last=now;

@@ -22,6 +22,36 @@ const count=(await state()).instances.length;
 assert.equal(count,44);
 console.log({idleBrowserFrameIntervalsMs:profile,count});
 fs.writeFileSync('.work/cabinet-performance.json',JSON.stringify({idleBrowserFrameIntervalsMs:profile,count}));
+const body=f.locator('body');
+async function snapshot(){
+ return body.evaluate(()=>{
+  const read=(name,...a)=>JSON.parse(Module.ccall(name,'string',a.map(()=>'number'),a));
+  const parts=read('pm_snapshot').trees[0].surfaces;
+  const item=parts.find(v=>v.id==='Relay'&&v.x_mm>260&&Math.abs(v.y_mm)<1);
+  const instance=read('pm_layout_state').instances.find(i=>i.name===item.name);
+  return {item,instance,from:read('pm_layout_point',item.x_mm,item.y_mm,0),to:read('pm_layout_point',315,0,0)};
+ });
+}
+const start=await snapshot(),box=await f.locator('#canvas').boundingBox();
+await p.mouse.move(box.x+start.from.x,box.y+start.from.y);
+await p.mouse.down();
+const begin=Date.now();
+await p.mouse.move(box.x+start.to.x,box.y+start.to.y,{steps:8});
+assert.equal(await f.locator("#moving-device path").count(),1);
+await p.mouse.up();
+const elapsed=Date.now()-begin;
+assert.equal(await f.locator('#moving-device').count(),0);
+fs.writeFileSync('.work/cabinet-drag.json',JSON.stringify({count,steps:8,elapsed,travel_mm:40}));
+const after=await snapshot();
+console.log({elapsed,x:after.item.x_mm,y:after.item.y_mm});
+assert.equal(after.item.x_mm,315);
+assert.equal(after.item.y_mm,0);
+assert.deepEqual(after.instance,start.instance);
+await click('cad-undo');
+assert.deepEqual(await snapshot(),start);
+await click('cad-redo');
+assert.deepEqual(await snapshot(),after);
+console.log('PASS 44 items, drag 40 mm, native rail and device UUID, undo and redo');
 await click('quick-library');
 await p.screenshot({path:'.work/cabinet-performance.png'});
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

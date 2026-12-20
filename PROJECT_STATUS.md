@@ -1,3 +1,7 @@
+## Drag response
+
+During a pointer drag, project the selected device linework at its native snapped position and redraw the whole cabinet on release. Software Chromium with the compiled frame budget and updated bridge moved one relay 40 mm in eight steps in 664 ms versus 2204 ms in one baseline run. Mount UUID, device UUID, undo and redo passed. Timing is local, not a hardware guarantee.
+
 ## Guide display and size history
 
 Local Chromium passed explicit 3D refresh, unsaved coordinate and archive checks with the tray engine. The revised rail inspector workflow passed on the performance candidate. The 44-instance idle median was 16.7 ms and p95 was 400 ms in one software browser run. This is not a drag-speed benchmark. New cabinets hide construction guides by default and View restores them. Guide visibility and combined build remain subject to exact native CI.
