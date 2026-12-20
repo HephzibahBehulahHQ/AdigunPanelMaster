@@ -62,20 +62,44 @@ cinematic=(site/'cinematic.js').read_text().replace('./cinematic-native.js','./'
 (site/'cinematic.js').write_text(cinematic)
 # Fingerprint actual bytes so a refreshed HTML document selects matching assets.
 html=(site/'index.html').read_text()
+services=json.loads((ROOT/'product.config.json').read_text())['features']
+if services['accounts']['enabled'] or services['accounts']['guestAccess']['enabled'] or services['projects']['cloudSaving']:
+    raise SystemExit('This package is only reviewed for an opt-in staging page')
 for name in ['app.css','app.js','bridge/studio-toolbar-layout.css','bridge/studio-toolbar-layout.js','cinematic.css','cinematic.js']:
     digest=hashlib.sha256((site/name).read_bytes()).hexdigest()[:12]
     target=Path(name).stem+'.'+digest+Path(name).suffix
     (site/name).rename(site/target)
     html=html.replace('./'+name,'./'+target)
 (site/'index.html').write_text(html.replace('<head>', '<head><meta name="studio-package" content="1">'))
+# Keep the normal entry and installed app unchanged. Only the dedicated
+# opt-in page loads the staging client. Never package production credentials.
+preview=html.replace('<head>', '<head><meta name="robots" content="noindex,nofollow">')
+account=(source/'panel-account.mjs').read_text()
+preview_files={'account-preview.html'}
+for module in ['panel-account-client.mjs','panel-projects.mjs','panel-account-panel.mjs','panel-account.css']:
+    data=(source/module).read_bytes()
+    if module=='panel-account-client.mjs':
+        endpoint=b'/functions/v1/adigunpanelmaster-accounts'
+        if data.count(endpoint)!=1: raise SystemExit('Unexpected account client')
+        data=data.replace(endpoint,endpoint+b'-stage')
+    dest=Path(module).stem+'.'+hashlib.sha256(data).hexdigest()[:12]+Path(module).suffix
+    preview_files.add(dest)
+    (site/dest).write_bytes(data)
+    account=account.replace('./'+module,'./'+dest)
+    if module.endswith('.css'):
+        preview=preview.replace('</head>',f'<link rel="stylesheet" href="./{dest}"></head>')
+entry='panel-account.'+hashlib.sha256(account.encode()).hexdigest()[:12]+'.mjs'
+preview_files.add(entry)
+(site/entry).write_text(account)
+(site/'account-preview.html').write_text(preview.replace('</body>',f'<script type="module" src="./{entry}"></script></body>'))
 revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 # Only immutable application resources, never runtime URLs or user content.
 offline = [str(p.relative_to(site)) for p in sorted(site.rglob('*')) if p.is_file()
            and (p.parent == site or p.is_relative_to(native) or p.is_relative_to(site/'assets/brand'))
-           and p.name not in {'.nojekyll', 'CNAME'}]
+           and p.name not in preview_files and p.name not in {'.nojekyll', 'CNAME'}]
 worker = (source/'studio-worker.js').read_text().replace('/* STUDIO_RELEASE */ null',
     json.dumps({'id': revision, 'files': offline}))
 (site/'studio-worker.js').write_text(worker)
-receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
+receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'opt_in_account_preview':{'path':'account-preview.html#studio','provider':'adigunpanelmaster-accounts-stage','real_email_verified':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
 (site/'release.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print('Packaged root landing and /#studio candidate:',site)

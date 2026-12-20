@@ -1,3 +1,17 @@
+## Opt-in PanelMaster account test
+
+Reviewed by /root for the separate account-preview.html#studio page and staging endpoint. Default Studio, installed app and production account service remain unchanged. Real email, recovery, two-account privacy and live cloud testing remain pending.
+
+## PanelMaster private account rehearsal · draft PR 94
+
+The static loopback launcher opens the account dialog directly. Chromium verified the dialog and a separate read-only browser check reached the staging function with a real CORS preflight. Staging accepts the loopback origin only. Account submissions go directly from the browser to the staging function. The public website and production function remain unchanged.
+
+With simulated accounts in a separate test context, Chromium verified a 160px avatar after reload and return sign-in, a 12-wire cabinet re-exported byte-for-byte after browser, cloud and device reopen, local and cloud rename, and sign-out clearing both tabs with populated native canvases and visible profile details. The second account saw no avatar or projects. Real mailbox and hosted personal-data checks remain with the owner. See [rehearsal instructions](docs/PANEL_ACCOUNT_VERIFICATION.md).
+
+## PanelMaster accounts · draft PR 94
+
+The private workspace migration is staged with RLS and the separate PanelMaster staging function responded to a guest status request. The public account function and site are unchanged. Sixteen local provider and transport tests passed. The isolated PostgreSQL test checked owner separation, optimistic revision conflicts, expiry and profile handling. Local Chromium used the real native editor and simulated provider, including a 12-wire cabinet reopened from browser and simulated cloud storage, device download byte equality, rename, two tabs and two accounts. Four locale forms fit the tested desktop view. Real emails, hosted two-account writes, avatar persistence, final release authorization and publishing are pending. The delegated frontend release check is blocked as expected on changed sources. See [private verification](docs/PANEL_ACCOUNT_VERIFICATION.md).
+
 ## Accessible wired terminals
 
 Local Chromium passed selection via Properties, wiring 2000-1209 terminal 1 to DC positive, ZIP reopen, and measuring 24 V on terminal 2 relative to return. Native starter paths use dimensioned 2106-1201 terminal records. Unit tests exercised 6526 individual clamp inputs. Exercise labels and continuity remain model-based.

@@ -1,0 +1,10 @@
+import {PGlite} from '@electric-sql/pglite';
+import {readFileSync} from 'node:fs';
+const db=new PGlite();
+await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.sessions(id uuid primary key);create table auth.users(id uuid primary key);grant usage on schema public to anon;`);
+const original=readFileSync('supabase/migrations/DRAFT_adigunpanelmaster_product_accounts.sql','utf8');
+await db.exec(original.slice(original.indexOf('create schema'),original.indexOf('create index adigunpanelmaster_verified_sessions_user_id')));
+await db.exec(original.slice(original.indexOf('create table adigunpanelmaster_private.account_tickets'),original.indexOf('create index adigunpanelmaster_account_tickets_expiry')));
+await db.exec("grant usage on schema adigunpanelmaster_private to anon;create function adigunpanelmaster_private.worker_is_authorized(worker_proof text) returns boolean language sql as $$select worker_proof='fixture'$$;");
+await db.exec(readFileSync('supabase/migrations/20261220214500_panelmaster_workspace.sql','utf8'));
+await db.exec(readFileSync('tests/panel-workspace.sql','utf8'));console.log('PASS PostgreSQL owner isolation, profile, revisions and expiry');await db.close();

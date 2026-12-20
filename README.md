@@ -4,6 +4,10 @@
 
 AdigunPanelMaster is a browser-based electrical cabinet editor from HB Elektroniker. Design a cabinet, place parts on rails or doors, and inspect the assembly in 3D. The Studio uses the native PanelMaster CAD engine compiled to WebAssembly.
 
+## Account verification
+
+The [opt-in account test](https://adigunpanelmaster.hephzibahbehulah.com/account-preview.html#studio) uses real email and storage. Use test addresses and a sample project. [Verification instructions](docs/PANEL_ACCOUNT_VERIFICATION.md) cover saving, reopening and switching accounts. Real two-address checks remain pending. The main Studio retains its file workflow.
+
 ## Start a cabinet
 
 1. Open **Studio → New project**. Pick a cabinet and set its dimensions in millimetres.

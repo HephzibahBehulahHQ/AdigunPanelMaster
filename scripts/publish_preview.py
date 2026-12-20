@@ -14,6 +14,7 @@ site=ROOT/'.work/release-artifact/site'
 report=json.loads((ROOT/'.work/release-artifact/browser-report.json').read_text())
 receipt=json.loads((site/'release.json').read_text())
 source=os.environ['SOURCE_SHA']
+subprocess.run(['node','scripts/verify-panel-account-preview.mjs',str(site)],cwd=ROOT,check=True)
 if not report.get('passed') or not report.get('native_runtime_initialized'):
     raise SystemExit('No passing actual native browser acceptance report')
 if receipt['source_commit']!=source or receipt['native_build']['source_commit']!=source:
