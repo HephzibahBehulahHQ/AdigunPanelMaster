@@ -2,6 +2,7 @@
    are functional teaching labels, never inferred manufacturer pinouts. */
 (function(root){
 'use strict';
+const AC=typeof module!=='undefined'&&module.exports?require('./control-ac.js'):root.PanelAC;
 const terminals={
  supply:['+','0'],breaker:['1','3','2','4'],relay:['A1','11','A2','14'],
  start:['13','14'],stop:['21','22'],reset:['13','14'],selector:['13','14'],
@@ -15,13 +16,14 @@ function kind(id){
  return Object.hasOwn(kinds,id)?kinds[id]:id==='DinRiel'?'rail':id.startsWith('WireDuct')?'duct':
  id==='APM_WAGO_55f09f132c011ff27584e9fb27e6b5e6c4c691c6'?'terminal':null;
 }
-function ports(d){
+function ports(d,mode='dc'){
+ if(mode==='three'&&d.kind==='supply')return ['+','L2','L3','0'];
  if(!d.source)return terminals[d.kind]||[];
  return Array.from({length:d.source.source_record.clampCount},(_,i)=>String(i+1));
 }
-function validate(value,devices){
+function validate(value,devices,mode){
  const pins=new Set(),pairs=new Set();
- for(const d of devices)for(const p of ports(d))pins.add(d.id+':'+p);
+ for(const d of devices)for(const p of ports(d,mode))pins.add(d.id+':'+p);
  if(value?.version!==1||!Array.isArray(value.wires)||value.wires.length>512)throw Error('Invalid circuit');
  for(const {a,b,color,area} of value.wires){
   const pair=[a,b].sort().join('/');
@@ -30,7 +32,9 @@ function validate(value,devices){
  }
  return value.wires.map(({a,b,color,area})=>({a,b,color,area}));
 }
-function solve(devices,wires,operated=new Set(),coils=new Set()){
+function solve(devices,wires,operated=new Set(),coils=new Set(),config){
+ const ac=config&&config.mode!=='dc';
+ if(ac&&devices.some(d=>d.kind==='diode'&&wires.some(w=>[w.a,w.b].some(p=>p.startsWith(d.id+':')))))return {fault:'nonlinear'};
  const sources=devices.filter(d=>d.kind==='supply');
  if(sources.length!==1)return {fault:'source'};
  const first=sources[0].id,seen=new Set();
@@ -62,6 +66,11 @@ function solve(devices,wires,operated=new Set(),coils=new Set()){
    if(k==='stop'&&!closed)link(21,22);
    if(['start','selector','rocker','reset'].includes(k)&&closed)link(13,14);
    if(k==='relay'&&coils.has(id))link(11,14);
+  }
+  if(ac){
+   const result=AC.analyse(config,devices,first,find);
+   if(result.fault||[...result.coils].sort().join(',')===signature)return result;
+   coils=result.coils;continue;
   }
   const pos=find(first+':+'),neg=find(first+':0');
   if(pos===neg)return {fault:'short'};
