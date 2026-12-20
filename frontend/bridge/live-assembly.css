@@ -26,4 +26,4 @@
 
 /* Component and property editors float over the full native viewport.
    Opening an editor must not resize the renderer or reframe the assembly. */
-body.live-assembly-library-open #starter-panel[data-mode=components]{position:fixed;left:10px;right:auto;top:88px;bottom:48px;width:320px;max-width:calc(100% - 20px)}
+body.live-assembly-library-open #starter-panel[data-mode=components]{position:fixed;left:10px;right:auto;top:var(--assembly-library-top,168px);bottom:48px;width:320px;max-width:calc(100% - 20px)}

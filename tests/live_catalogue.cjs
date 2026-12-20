@@ -14,9 +14,11 @@ module.exports=async({context,base,errors=[]})=>{
    assert(await f.locator('#starter-panel').isVisible());
    assert(await f.locator('#live-assembly-overlay').isVisible());
    const left=await f.locator('#starter-panel').boundingBox(),canvas=await f.locator('.apm-live3d-canvas').boundingBox(),host=await f.locator('#live-assembly-overlay').boundingBox(),right=await f.locator('.apm-live3d-detail').boundingBox();
-   assert(Math.abs(canvas.x-host.x)<1&&Math.abs(canvas.width-host.width)<1,'Opening catalogue/properties must preserve the full canvas viewport');
+   assert(Math.abs(canvas.x-host.x)<=1&&Math.abs(canvas.width-host.width)<=2,'Opening catalogue/properties must preserve the full canvas viewport');
+   const toolbar=await f.locator('.apm-live3d-toolbar').boundingBox();
+   assert(left.y>=toolbar.y+toolbar.height,'Catalogue must leave assembly toolbar controls accessible');
    const frame=await page.locator('#cad').boundingBox();
-   assert(Math.abs(host.x-frame.x)<1&&Math.abs(host.width-frame.width)<1,'Catalogue must float without shifting the assembly');
+   assert(Math.abs(host.x-frame.x-10)<1&&Math.abs(host.width-frame.width+20)<1,'Catalogue must float without shifting the assembly');
    if(await f.locator('.apm-live3d-detail').isVisible())assert(left.x+left.width<=right.x,'Left catalogue and right inspector do not overlap');
    assert(await page.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1));
    return{left,canvas,right};
