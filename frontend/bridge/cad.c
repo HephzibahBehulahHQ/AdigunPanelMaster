@@ -149,6 +149,13 @@ EMSCRIPTEN_KEEPALIVE int pm_open_project(const char *filename) {
     if (!LoadAssembly((char *)filename, NULL)) return 0;
     Solver();
     OG_OpenViewportByName("Workspace");
-    pm_actual_size_view();
+    pm_fit_view();
     return treeListQ > 0;
+}
+
+/* A free palette drop must not inherit an earlier rail selection. */
+EMSCRIPTEN_KEEPALIVE int pm_select_plate(void) {
+    if(!activeTree)return 0;
+    SelectSurface(&activeTree->baseSurface,false,false);
+    return 1;
 }

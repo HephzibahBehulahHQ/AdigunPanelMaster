@@ -11,7 +11,7 @@ yo:{botControl:'BOT',assumptions:'Àròjinlẹ̀ àti ààlà',accountMenu:'Àk�
 pcm:{botControl:'BOT',assumptions:'Assumptions and limits',accountMenu:'Account',accountInfo:'Na here your product account go connect. Sign-in never ready.',signIn:'Sign in',register:'Create account',trialMenu:'Trial',trialInfo:'Server must approve the 240-second Studio trial. No trial dey run now.',startTrial:'Start trial',botInfo:'Engineering assistant service never connect. We no go send any prompt or project data.',askBot:'Ask BOT'}
 };
 for(const lang of Object.keys(text)){Object.assign(text[lang],services[lang]);text[lang].workspace='AdigunPanel Master';}
-let locale='en', theme='dark', cadState='loading', cadStarted=false;
+let locale='en', theme=location.hash==='#studio'?'light':'dark', cadState='loading', cadStarted=false;
 try {const l=localStorage.getItem('panelmaster.language'),t=localStorage.getItem('panelmaster.theme');if(Object.hasOwn(text,l))locale=l;if(['dark','light'].includes(t))theme=t;}catch{}
 const $=s=>document.querySelector(s);
 function persist(key,value){try{localStorage.setItem(`panelmaster.${key}`,value);}catch{}}
@@ -33,7 +33,14 @@ document.addEventListener('pointerdown',e=>{if(opened&&!opened.button.parentElem
 function calculate(){const form=$('#sizing');if(!form.checkValidity()){$('#current').textContent=text[locale].invalid;$('#breaker').textContent='—';return;}const p=+$('#power').value,u=+$('#voltage').value,eta=+$('#efficiency').value,pf=+$('#factor').value;const current=p/(Math.sqrt(3)*u*eta*pf),rating=[6,10,16,20,25,32,40,63].find(r=>r>=1.25*current);$('#current').textContent=`${current.toFixed(3)} A`;$('#breaker').textContent=rating?`${rating} A`:text[locale].noRating;}
 $('#sizing').addEventListener('input',calculate);$('#sizing').addEventListener('submit',e=>e.preventDefault());
 async function mountCAD(){if(cadStarted)return;cadStarted=true;try{const response=await fetch('./native/build.json',{cache:'no-store'});if(!response.ok)throw Error('Missing native build');const build=await response.json();if(build.kind!=='panelmaster-webassembly'||!build.source_commit)throw Error('Invalid build');const entry=build.entrypoint||'index.html';if(entry!=='index.html'&&entry!==`${build.source_commit}/index.html`)throw Error('Invalid native entrypoint');$('#cad').src='./native/'+entry;$('#cad').hidden=false;cadState='ready';}catch{cadState='buildPending';$('#cad-unavailable').hidden=false;}translate();}
-function route(){const studio=location.hash==='#studio';document.body.classList.toggle('in-studio',studio);document.body.classList.toggle('in-lesson',location.hash==='#lesson');$('#home').hidden=studio;$('#studio').hidden=!studio;closeMenu();if(studio)mountCAD();}window.addEventListener('hashchange',route);
+function route(){const studio=location.hash==='#studio';
+try{
+ if(!localStorage.getItem('panelmaster.theme')){
+  theme=studio?'light':'dark';
+  translate();
+ }
+}catch{}
+document.body.classList.toggle('in-studio',studio);document.body.classList.toggle('in-lesson',location.hash==='#lesson');$('#home').hidden=studio;$('#studio').hidden=!studio;closeMenu();if(studio)mountCAD();}window.addEventListener('hashchange',route);
 async function navigation(){try{const r=await fetch('../assets/brand/navigation.json');if(!r.ok)throw Error('Navigation unavailable');const nav=await r.json();for(const item of nav.brands){const a=document.createElement('a');a.textContent=`${item.icon} ${item.name}`;a.href=item.url;$('#brands').append(a);}for(const item of nav.footer){const a=document.createElement('a');a.textContent=item.name;a.href=item.url;$('#footer-links').append(a);}}catch(e){console.error(e);}}
 $('#year').textContent=new Date().getFullYear();translate();route();navigation();
 

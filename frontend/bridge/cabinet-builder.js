@@ -120,3 +120,141 @@ function build(container){
 }
 globalThis.PanelCabinet={build,refresh};
 })();
+
+/* Only accept a drag started by this document's own enabled library control.
+   Reuse its catalogue loader, then position the newly selected native UUID. */
+window.addEventListener('DOMContentLoaded',()=>{
+'use strict';
+const canvas=document.getElementById('canvas');
+const choices=document.getElementById('starter-choices');
+const read=(name,...args)=>JSON.parse(Module.ccall(name,'string',args.map(()=> 'number'),args));
+const call=(name,...args)=>Module.ccall(name,'number',args.map(a=>typeof a),args);
+let dragging=null;
+function setup(){
+ for(const button of choices.querySelectorAll('button.native-part-choice,.detailed-part-card>button')){
+  button.draggable=!button.disabled;
+ }
+}
+new MutationObserver(setup).observe(choices,{childList:true});
+choices.addEventListener('dragstart',e=>{
+ const button=e.target.closest('button[draggable=true]');
+ if(!button||document.body.classList.contains('live-assembly-active'))return;
+ dragging=button;
+ e.dataTransfer.effectAllowed='copy';
+ e.dataTransfer.setData('text/plain',button.id);
+});
+document.addEventListener('dragend',()=>dragging=null);
+canvas.addEventListener('dragover',e=>{
+ if(dragging){e.preventDefault();e.dataTransfer.dropEffect='copy'}
+});
+canvas.addEventListener('drop',e=>{
+ const button=dragging;
+ dragging=null;
+ if(!button?.isConnected||button.disabled)return;
+ e.preventDefault();
+ const bounds=canvas.getBoundingClientRect(),v=read('pm_view_json');
+ const point=read('pm_layout_point',(e.clientX-bounds.left)*v.width_px/bounds.width,(e.clientY-bounds.top)*v.height_px/bounds.height,1);
+ if(!point)return;
+ const step=e.altKey?0:v.grid_mm;
+ const snap=n=>step>0?Math.round(n/step)*step:n;
+ const x=snap(point.x),y=snap(point.y);
+ const before=read('pm_layout_state'),tree=read('pm_snapshot').trees[before.active_tree];
+ if(!tree)return;
+ const message=document.getElementById('action-status');
+ const fail=()=>{
+  message.textContent=({de:'Teil passt hier nicht.',yo:'Ẹ̀yà kò bá ibi yìí mu.',pcm:'Part no fit here.'})[document.documentElement.lang]||'Part does not fit here.';
+ };
+ if(Math.abs(x)>tree.width_mm/2||Math.abs(y)>tree.height_mm/2)return fail();
+ const mountable=['starter-breaker','starter-relay'].includes(button.id);
+ const rail=mountable&&before.instances.find(row=>{
+  if(row.tree_index!==before.active_tree||row.catalog_id!=='DinRiel'||row.anchors.length!==3)return false;
+  const [axis,start,end]=row.anchors;
+  return axis.type===0&&Math.abs(axis.value_mm-y)<=17.5&&x>=start.value_mm&&x<=end.value_mm;
+ });
+ if(before.instances.some(r=>r.uuid===before.selected_uuid&&r.catalog_id==='DinRiel')&&button.id.startsWith('starter-')){
+  if(Module._pm_select_plate)call('pm_select_plate');
+  else if(!rail)return fail();
+ }
+ button.click();
+ const part=read('pm_edit_selection');
+ if(!part||before.instances.some(row=>row.uuid===part.uuid))return;
+ const cy=rail?rail.anchors[0].value_mm:y;
+ if(Math.abs(x)+part.width/2>tree.width_mm/2||Math.abs(cy)+part.height/2>tree.height_mm/2||
+    (rail&&(x-part.width/2<rail.anchors[1].value_mm||x+part.width/2>rail.anchors[2].value_mm))||
+    !call('pm_move_selected',x,cy,0)||
+    (rail&&!call('pm_attach_selected',rail.uuid))){
+  call('pm_delete_selected');fail();
+ }
+ globalThis.AdigunProperties?.refresh(true);
+ canvas.focus();
+});
+});
+
+/* Canvas annotations follow the native camera. The open door is a foreshortened
+   navigation view of the actual front elevation, never part of the drawing file. */
+window.addEventListener('DOMContentLoaded',()=>{
+ const canvas=document.getElementById('canvas'),face=document.getElementById('cabinet-face');
+ const layer=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ layer.id='cabinet-dimensions';
+ canvas.after(layer);
+ const read=(name,...args)=>JSON.parse(Module.ccall(name,'string',args.map(()=> 'number'),args));
+ let drawing,previous='';
+ function sync(){
+  drawing=null;previous='';
+  if(face.hidden||!globalThis.Module?.cadReady)return;
+  const trees=read('pm_snapshot').trees;
+  const current=trees[Number(face.value)];
+  if(!current)return;
+  const doors=trees.filter(t=>/^DoorFrontView_/.test(t.surfaces[0]?.name));
+  const plate=current.surfaces[0]?.name==='MountingPanel_0';
+  drawing={current,doors:plate?doors:[]};
+  paint();
+ }
+ function paint(){
+  if(!drawing||document.hidden||document.body.matches('.live-assembly-active,.qet-active'))return;
+  const {current,doors}=drawing;
+  const start=read('pm_layout_point',-current.width_mm/2,-current.height_mm/2,0);
+  const end=read('pm_layout_point',current.width_mm/2,current.height_mm/2,0);
+  if(!start||!end)return;
+  const key=[start.x,start.y,end.x,end.y,innerWidth,innerHeight].join();
+  if(previous===key)return;
+  previous=key;
+  const scale=(end.x-start.x)/current.width_mm;
+  const width=doors.length?doors.reduce((n,d)=>n+d.width_mm,0):current.width_mm;
+  const height=doors[0]?.height_mm||current.height_mm;
+  const w=width*scale,h=height*scale,x=(start.x+end.x-w)/2,y=(start.y+end.y-h)/2;
+  if(w<55||h<60||w>innerWidth||h>innerHeight){layer.replaceChildren();return}
+  let content='<defs><linearGradient id="steel"><stop stop-color="#7c8793"/><stop offset=".14" stop-color="#fafafa"/><stop offset=".8" stop-color="#cad0d6"/><stop offset="1" stop-color="#78838e"/></linearGradient><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3L0 6Z" fill="#46617a"/></marker></defs>';
+  function dimension(px,py,length,label,rotation){
+   return '<g transform="translate('+px+' '+py+') rotate('+rotation+')"><path d="M0 0H'+length+'" stroke="#46617a" marker-start="url(#tip)" marker-end="url(#tip)"/><text x="'+length/2+'" y="-5" text-anchor="middle" fill="currentColor" font-weight="600">'+label+' mm</text></g>';
+  }
+  content+=dimension(x,y-17,w,width,0)+dimension(x+w+17,y,h,height,90);
+  if(doors.length){
+   const rim=Math.max(2,Math.min(10,(start.x-x)*.8));
+   content+='<rect x="'+(x+rim/2)+'" y="'+(y+rim/2)+'" width="'+(w-rim)+'" height="'+(h-rim)+'" fill="none" stroke="url(#steel)" stroke-width="'+rim+'"/>';
+   doors.forEach((door,i)=>{
+    const dw=door.width_mm*scale*.42;
+    const dx=i?x+w+5:x-dw-5;
+    if(dx<60||dx+dw>innerWidth-60)return;
+    const slope=i?-.10:.10;
+    content+='<g data-face="'+door.tree_index+'" transform="translate('+dx+' '+(y-slope*dw/2)+') skewY('+(slope*57)+')"><rect width="'+dw+'" height="'+h+'" rx="3" fill="url(#steel)" stroke="#596572" stroke-width="2"/><rect x="5" y="5" width="'+(dw-10)+'" height="'+(h-10)+'" fill="#dae0e6" stroke="#424c57" stroke-width="2"/>';
+    for(const part of door.surfaces.slice(1)){
+     const cx=dw/2+part.x_mm*scale*.42,cy=h/2+part.y_mm*scale;
+     content+='<g transform="translate('+cx+' '+cy+') scale(.42 1) rotate('+part.rotation_deg+')">';
+     if(part.id==='GreenSelectorWCollar_22mm')content+='<circle r="'+part.width_mm*scale/2+'" fill="#169457" stroke="#263441" stroke-width="2"/>';
+     else content+='<rect x="'+(-part.width_mm*scale/2)+'" y="'+(-part.height_mm*scale/2)+'" width="'+part.width_mm*scale+'" height="'+part.height_mm*scale+'" fill="#243949" stroke="#839baa"/>';
+     content+='</g>';
+    }
+    content+='</g>';
+   });
+  }
+  layer.innerHTML=content;
+ }
+ layer.addEventListener('click',e=>{
+  const door=e.target.closest('[data-face]');
+  if(door){face.value=door.dataset.face;face.dispatchEvent(new Event('change'))}
+ });
+ new MutationObserver(sync).observe(face,{childList:true});
+ window.addEventListener('resize',()=>requestAnimationFrame(paint));
+ setInterval(paint,100);
+});

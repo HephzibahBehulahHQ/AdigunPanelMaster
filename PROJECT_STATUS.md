@@ -1,3 +1,7 @@
+## Drafting desk and native library drag
+
+Local Chromium on the published engine with the source bridge passed a relay drag onto a rail and ZIP reopen with eight parts, and a separate click on the dimensioned door opened its front surface. The light desktop is in progress. Native plate deselection and fit on reopen need a new build. No production change.
+
 ## Active Studio rebuild · cabinet and door workflow
 
 Owner approved the visual direction and requested door editing. PR 78 resumed. Six configurable native template layouts are available alongside the two original stock templates. Each creates an editable mounting surface, with front and rear surfaces for each door where applicable. These are rectangular layout studies. Outdoor protection, enclosure construction and manufacturer ratings are unverified.

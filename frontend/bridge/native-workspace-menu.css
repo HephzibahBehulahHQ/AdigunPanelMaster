@@ -65,3 +65,29 @@ body.start-empty #showProperties{display:none}
 
 #door-outlines[hidden]{display:none}
 #door-outlines[aria-pressed=true]{color:#22deef;border-color:currentColor}
+
+/* Light drafting desk. Keep the WebGL framebuffer and all hit tests native. */
+html[data-theme=light] #canvas{filter:invert(1) hue-rotate(180deg) contrast(1.09)}
+html[data-theme=light] #studio-native-primary-backdrop{background:#062541!important;border-color:#153d61!important}
+html[data-theme=light] #studio-native-primary{background:transparent!important;color:white}
+html[data-theme=light] #studio-native-primary>.menu-shell>button{color:white;background:transparent;border-color:transparent}
+html[data-theme=light] #studio-native-primary>.menu-shell>button:is(:hover,[aria-expanded=true]){background:#125375}
+html[data-theme=light] :is(#native-icon-row,.native-dock,#view-pill,.native-rail,#showProperties){background:#fffffffa;color:#0b2947;border-color:#bed0e0;box-shadow:0 3px 10px #0b28441a}
+html[data-theme=light] :is(#native-icon-row,.native-dock,.native-rail) button{background:transparent;border-color:transparent;color:#0b2947}
+html[data-theme=light] :is(#native-icon-row,.native-dock,.native-rail) button:hover{background:#bcf7fc}
+html[data-theme=light] #cabinet-face{background:white;color:#0b2947;border-color:#a9c2d6}
+html[data-theme=light] :is(#starter-panel,#propertyPanel){background:#fffffffa;color:#07233f;border-color:#b1c6d9;box-shadow:0 6px 18px #12284126}
+html[data-theme=light] :is(#starter-panel,#propertyPanel)>header{background:linear-gradient(115deg,#051d36,#0c3655);color:white}
+html[data-theme=light] :is(#starter-panel,#propertyPanel)>header button{background:transparent;border:0;color:white;font-size:20px}
+html[data-theme=light] #cabinet-builder fieldset{background:#fffaf0;border-color:#ecdfc8}
+html[data-theme=light] #cabinet-builder .presets button{background:#fafcfe;border-color:#cddae5;color:#09243f;border-radius:8px;min-height:84px;font-size:13px}
+html[data-theme=light] #cabinet-builder .presets button[aria-pressed=true]{background:#e2fcff;box-shadow:inset 0 0 0 2px #00bbd1}
+html[data-theme=light] #cabinet-builder .presets svg{width:42px;height:42px}
+html[data-theme=light] #cabinet-builder button[type=submit],html[data-theme=light] #propertyApply{background:#00e2ed;border-color:#00cad7;color:#042038;font-weight:650}
+html[data-theme=light] #cabinet-builder input{accent-color:#0082db}
+html[data-theme=light] #starter-panel[data-mode=new] #starter-scope{display:none}
+#cabinet-dimensions{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#b5d7ee}
+#cabinet-dimensions [data-face]{pointer-events:visiblePainted;cursor:pointer}
+#cabinet-dimensions [data-face]:hover rect{stroke:#009eae}
+html[data-theme=light] #cabinet-dimensions{color:#09233d}
+body:is(.live-assembly-active,.qet-active,.layout-drawing) #cabinet-dimensions{display:none}
