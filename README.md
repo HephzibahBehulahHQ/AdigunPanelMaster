@@ -39,6 +39,14 @@ Create a fresh **3φ AC → Insert wired cabinet** project. In **Properties → 
 
 **Model limits.** The AC solver uses one ideal sinusoidal source, complex RMS node voltages, ideal wires, ideal switch contacts and a maximum of 128 unknown nodes. It detects shorts between source nodes and non-settling relay states. It excludes electromagnetic transients, network-wide short-circuit studies, certified protection curves, protective device coordination, nonlinear loads and ground-fault analysis. Device ratings, contact assignments and insulation requirements must be independently checked before any physical build. The rendered device faces are original illustrations made with `scripts/render_control_faces.py`. They represent the model type and do not identify a certified manufacturer part.
 
+### Open-door view and catalogue checks
+
+In **Cabinets & parts → Insert wired cabinet**, toggle **Angled door** to switch between the rendered 800 × 1200 mm enclosure and the flat editing view. The camera changes while the same editable parts and wires stay in the project. Other cabinet sizes use the flat view. The door, enclosure and part faces are original illustrations. Open **Components → Check dimensions** before adding a terminal, or select a placed terminal in Properties.
+
+The [local evidence snapshot](frontend/bridge/wago-evidence.json) compares each exact order code against WAGO's public product metadata, for example [2000-1209](https://www.wago.com/global/p/2000-1209). Of 766 records, 762 have a matching SKU and distinct GTIN. Four have no current match. Of the 762, 555 lack a comparable dimension triple in the extracted text. All 207 comparable widths and heights agree. One depth agrees and 206 differ. Check the mounting datum and the applicable drawing before relying on any clearance. The original CAD values remain unchanged.
+
+Run `python scripts/check_wago_sources.py` for a new comparison with an empty local cache in `.work/wago92`. Review changes against the source records and run `node tests/control-circuit.cjs`. Studio uses only bundled data. Identity and dimensional comparisons do not verify pin numbering, device behaviour, protective operation or installation suitability.
+
 ### Terminal blocks and measurements
 
 Search by WAGO order code or finish, choose a record, and click **+ WAGO**. Select a rail first for rail placement. The 766 local records are terminal-block variants. The exercise groups numbered clamps by catalogue topology, numbering consecutive clamps on each isolated level. Click a block to access even closely spaced terminals from Properties. Edit X and Y in millimetres and choose **Move**. In **Run**, select two terminals to measure their signed DC or RMS AC voltage difference. A dash means the voltage is undetermined.

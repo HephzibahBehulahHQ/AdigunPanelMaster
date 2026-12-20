@@ -101,8 +101,12 @@ function starter(){
   }
  }
  if(!separate)place('single',-135,rows[1].y);
- const accents=['blue','green-yellow'].map(color=>blocks.find(b=>b.source_record.finish===color&&b.width_mm<=8&&b.source_record.clampCount===2));
- for(let i=0;i<30;i++)place('terminal',(i<15?-212+i*8:100+(i-15)*8),rows[2].y,0,i>=26?accents[1]:i>=20?accents[0]:null);
+ // Use dimensioned two-clamp spares at an 8 mm pitch on the bottom DIN rail.
+ const strip=['2106-1201','2106-1204','2052-307'].map(code=>blocks.find(b=>b.order_code===code));
+ for(let i=0;i<30;i++){
+  const source=strip[i>=26?2:i>=20?1:0];
+  place('terminal',i<15?-212+i*8:100+(i-15)*8,rows[2].y,0,source);
+ }
  call('pm_activate_cabinet_view',0);
 }
 const dialog=document.createElement('dialog');
@@ -117,7 +121,25 @@ function svg(tag,attrs,parent,text){
 const rect=(g,x,y,width,height,fill,rx=2)=>svg('rect',{x,y,width,height,fill,rx,stroke:'#425267','stroke-width':.8},g);
 const dot=(g,cx,cy,r,fill)=>svg('circle',{cx,cy,r,fill,stroke:'#152b43','stroke-width':1},g);
 const text=(g,x,y,str,size=13,fill='#102540')=>svg('text',{x,y,'text-anchor':'middle','font-size':size,fill,'font-weight':700},g,str);
-const xOf=d=>d.x+(d.face?-(width+door)/2-55:0);
+// A reversible view transform only. All native edits stay in millimetres.
+let assembled=true;
+const perspective=()=>assembled&&door===800&&width===760&&height===1160;
+const hinge=()=>-width/2-55;
+const lens=.090,foreshortening=.423;
+function screenPosition(d){
+ if(!d.face)return [d.x,d.y];
+ const distance=door/2-d.x;
+ if(!perspective())return [hinge()-distance,d.y];
+ const scale=1/(1-lens*distance/door);
+ return [hinge()-distance*foreshortening*scale,d.y*scale];
+}
+function localPosition(face,x,y){
+ if(!face)return [x,y];
+ const offset=hinge()-x;
+ if(!perspective())return [door/2-offset,y];
+ const distance=offset/(foreshortening+lens*offset/door);
+ return [door/2-distance,y*(1-lens*distance/door)];
+}
 function paint(g,d){
  const {w,h,kind:k,id}=d,l=-w/2,t=-h/2;
  if(['start','stop','reset','pilot','selector','breaker','single','relay','supply','meter','controller'].includes(k)){
@@ -160,9 +182,11 @@ function paint(g,d){
  if(selected===id)svg('rect',{x:l-3,y:t-3,width:w+6,height:h+6,fill:'none',stroke:'#00c4d6','stroke-width':3},g);
 }
 function draw(){
- const stage=$('dc-svg'),left=-width/2-(door?door+55:0);
+ const stage=$('dc-svg'),angled=perspective(),left=angled?hinge()-380:-width/2-(door?door+55:0);
+ $('dc-angle').hidden=!(door===800&&width===760&&height===1160);
+ $('dc-angle').setAttribute('aria-pressed',String(!!angled));
  stage.replaceChildren();pins.clear();
- stage.setAttribute('viewBox',[left-48,-height/2-110,width/2-left+140,height+174].join(' '));
+ stage.setAttribute('viewBox',[left-48,-height/2-(angled?165:110),width/2-left+140,height+(angled?275:174)].join(' '));
  stage.style.width=stage.style.height=zoom*100+'%';
  const defs=svg('defs',{},stage);
  for(const [key,pitch] of [['din',26],['duct',12]]){
@@ -174,7 +198,10 @@ function draw(){
   const gradient=svg('linearGradient',{id,x2:'0%',y2:'100%'},defs);
   colors.forEach((c,i)=>svg('stop',{offset:i/(colors.length-1),'stop-color':c},gradient));
  }
- for(const [x,w] of [[-width/2,width],[left,door]]){
+ if(angled){
+  svg('image',{href:'face-enclosure.webp',x:-430,y:-670,width:860,height:1340},stage);
+  svg('image',{href:'face-open-door.webp',x:hinge()-390,y:-670,width:420,height:1340},stage);
+ }else for(const [x,w] of [[-width/2,width],[left,door]]){
   if(!w)continue;
   rect(stage,x-17,-height/2-17,w+34,height+34,'url(#dc-metal)');
   rect(stage,x-8,-height/2-8,w+16,height+16,'#3c4855');
@@ -184,7 +211,7 @@ function draw(){
  const dimensions=door?width+40:width;
  const outerH=door?height+40:height;
  // Cabinet fittings and dimension extensions stay outside the mounting area.
- if(door){
+ if(door&&!angled){
   for(const y of [-height*.36,height*.36]){
    rect(stage,-width/2-40,y-24,28,48,'url(#dc-metal)');
    rect(stage,-width/2-30,y-29,9,58,'url(#dc-metal)');
@@ -198,15 +225,17 @@ function draw(){
   }
   for(const y of [-height/2-17,height/2+9])rect(stage,-width/2-23,y,width+46,10,'url(#dc-metal)');
  }
- const edge=width/2+18,top=-height/2-40;
+ const edge=width/2+18,top=-height/2-(angled?104:40);
  svg('path',{d:'M'+(-edge)+' '+(top+16)+'v-30m0 14h'+(edge*2)+'m0 -14v30 M'+(edge+9)+' '+(-height/2-18)+'h24m-12 0v'+(height+36)+'m-12 0h24',fill:'none',stroke:'#607992','stroke-width':2},stage);
- text(stage,0,-height/2-48,dimensions+' mm',28,'var(--ink)');
+ text(stage,0,top-12,dimensions+' mm',34,'var(--ink)');
  text(stage,width/2+51,0,outerH+' mm',24,'var(--ink)').setAttribute('transform','rotate(-90 '+(width/2+51)+' 0)');
  const boxes=[],ducts=[],back=svg('g',{},stage),lines=svg('g',{},stage),front=svg('g',{},stage);
  for(const d of devices.filter(d=>d.face<=1)){
-  const {kind:k,id,w,h,y}=d,x=xOf(d),support=['rail','duct'].includes(k);
+  const {kind:k,id,w,h}=d,[x,y]=screenPosition(d),support=['rail','duct'].includes(k);
   const g=svg('g',{transform:'translate('+x+' '+y+')','data-id':id,cursor:'move'},support?back:front);
-  svg('title',{},g,d.name);paint(g,d);
+  svg('title',{},g,d.name);
+  const surface=angled&&d.face?svg('g',{transform:'scale(.72 1)'},g):g;
+  paint(surface,d);
   if(k==='duct')ducts.push({x,y,vertical:h>w,span:Math.max(w,h)});
   if(support)continue;
   boxes.push({l:x-w/2-3,r:x+w/2+3,t:y-h/2-3,b:y+h/2+3});
@@ -216,7 +245,7 @@ function draw(){
   terminals.forEach((p,i)=>{
    const sign=i<terminals.length/2?-1:1;
    const split=Math.ceil(terminals.length/2),n=sign<0?split:terminals.length-split;
-   pins.set(pin(id,p),{x:x+((i%split+.5)/n-.5)*w,y:y+sign*h/2,sign,p,id});
+   pins.set(pin(id,p),{x:x+((i%split+.5)/n-.5)*w*(angled && d.face ? .72 : 1),y:y+sign*h/2,sign,p,id});
   });
  }
  let skipped=0;
@@ -421,7 +450,9 @@ function render(){
    if(r.nominalVoltage!=null)facts.textContent+=' · '+r.nominalVoltage+' V';
    if(r.ratingStandard)facts.textContent+=' · '+r.ratingStandard;
    if(r.ratingPage)facts.textContent+=' · p. '+r.ratingPage;
-   inspect.append(facts);
+   inspect.append(facts,AdigunSourceCatalogue.sourceCheck(part.source));
+  }else if(!['rail','duct'].includes(part.kind)){
+   const note=document.createElement('small');inspect.append(note);note.textContent=t('Illustrative model · no manufacturer validation','Beispielmodell · keine Herstellerprüfung','Àpẹẹrẹ · kò sí ìmúdájú láti ọ̀dọ̀ ilé iṣẹ́','Example model · maker never verify am');
   }
   for(const p of C.ports(part,power.mode)){
    const key=pin(selected,p),v=solution.volts?.(key);
@@ -534,7 +565,8 @@ function gestures(){
  svg.onpointermove=e=>{
   if(!drag)return;
   const [x,y]=point(e),g=svg.querySelector('[data-id="'+drag.d.id+'"]');
-  g?.setAttribute('transform','translate('+(xOf(drag.d)+x-drag.pos[0])+' '+(drag.d.y+y-drag.pos[1])+')');
+  const [u,v]=screenPosition(drag.d);
+  g?.setAttribute('transform','translate('+(u+x-drag.pos[0])+' '+(v+y-drag.pos[1])+')');
  };
  svg.onpointercancel=()=>{drag=null;render()};
  svg.onpointerup=e=>guard(()=>{
@@ -542,7 +574,8 @@ function gestures(){
   const {d,pos}=drag;drag=null;selected=d.id;active=-1;from='';
   const [x,y]=point(e),snap=v=>Math.round(v/5)*5;
   if(Math.hypot(x-pos[0],y-pos[1])>4){
-   const u=snap(d.x+x-pos[0]),v=snap(d.y+y-pos[1]);
+   const [sx,sy]=screenPosition(d);
+   const [u,v]=localPosition(d.face,sx+x-pos[0],sy+y-pos[1]).map(snap);
    try{reposition(d,u,v,true)}catch(err){render();throw err}
   }
   render();
@@ -695,7 +728,14 @@ function layout(){
  const filter=document.createElement('input'),options=document.createElement('select');
  filter.id='dc-filter';filter.type='search';filter.placeholder=t('Search parts or WAGO code','Teil oder WAGO-Nr.','Ṣàwárí ẹ̀yà tàbí WAGO','Search part or WAGO code');
  options.id='dc-wago';options.ariaLabel='WAGO';
- palette.append(filter,options);
+ const check=document.createElement('details'),caption=document.createElement('summary');
+ caption.textContent=t('Check dimensions','Maße prüfen','Ṣàyẹ̀wò ìwọ̀n','Check dimensions');
+ options.onchange=()=>{
+  check.hidden=!options.length;
+  if(options.length)check.replaceChildren(caption,AdigunSourceCatalogue.sourceCheck(blocks[options.value]));
+ };
+ check.id='dc-evidence';
+ palette.append(filter,options,check);
  const search=()=>{
   const q=filter.value.trim().toLowerCase();
   options.replaceChildren();
@@ -703,7 +743,7 @@ function layout(){
    if((v.manufacturer+' '+v.order_code+' '+v.source_record.finish+' '+v.topology).toLowerCase().includes(q))
     options.add(new Option(v.order_code+' · '+v.source_record.clampCount+' × '+v.width_mm+' mm',i));
   });
-  options.hidden=!options.length;
+  options.hidden=!options.length;options.onchange();
   for(const b of palette.querySelectorAll('button'))b.hidden=b.id==='dc-add-wago'?!options.length:!b.textContent.toLowerCase().includes(q);
  };
  filter.oninput=search;search();
@@ -728,8 +768,9 @@ function layout(){
    const w=wide?span-90:source?.width_mm||detail?.native_width_mm||(k==='controller'?96:36);
    const h=wide?35:source?.height_mm||detail?.native_height_mm||(face&&k!=='controller'?32:97);
    if(drop){
-    const x=wide?0:Math.round((drop[0]+(face?(width+door)/2+55:0))/5)*5;
-    let y=Math.round(drop[1]/5)*5;
+    const [px,py]=localPosition(face,...drop);
+    const x=wide?0:Math.round(px/5)*5;
+    let y=Math.round(py/5)*5;
     if(face&&wide)throw Error();
     const rail=devices.find(d=>d.kind==='rail'&&d.face===face&&Math.abs(d.y-y)<20&&Math.abs(x-d.x)<d.w/2);
     if(rail&&['relay','single','breaker','terminal'].includes(k))y=rail.y;
@@ -754,6 +795,10 @@ function layout(){
   paint(icon,{kind:k,w,h,id:'icon'});icon.querySelectorAll('text').forEach(e=>e.remove());b.prepend(icon);
 
  }
+ const angle=button(header,t('Angled door','Türwinkel','Igun ilẹ̀kùn','Angled door'),()=>{
+  assembled=!assembled;routes.clear();zoom=1;draw();
+ },'dc-angle');
+ angle.title=t('Toggle angled or flat view','Winkel oder Ansicht von vorn','Yí ojú ilẹ̀kùn padà','Switch angled or flat view');
  button(header,'−',()=>{zoom=Math.max(1,zoom/1.35);draw()});
  button(header,'+',()=>{zoom=Math.min(8,zoom*1.35);draw()});
  button(header,t('Fit','Einpassen','Bá a mu','Fit'),()=>{zoom=1;draw()});

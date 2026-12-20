@@ -190,7 +190,7 @@ for source_name, target_name in [('cabinet-envelope.js','cabinet-envelope.js'),(
 
 for face in (ROOT/'frontend/bridge/faces').glob('*.webp'):
     (OUT/('face-'+face.name)).write_bytes(face.read_bytes())
-for name in ['control-drive.js','control-ac.js','control-circuit.js','control-studio.js','control-studio.css','qet-schematic.js','qet-workspace.js','qet-workspace.css','qet-project.js','native-schematic-links.js','native-schematic-link-workspace.js']:
+for name in ['wago-evidence.json','control-drive.js','control-ac.js','control-circuit.js','control-studio.js','control-studio.css','qet-schematic.js','qet-workspace.js','qet-workspace.css','qet-project.js','native-schematic-links.js','native-schematic-link-workspace.js']:
     (OUT/name).write_bytes((ROOT/'frontend/bridge'/name).read_bytes())
 (OUT/'qet-symbol-bank.json').write_bytes((schematic_assets/'qet-symbol-bank.json').read_bytes())
 for name in ['model-sources.js','model-source-workspace.js','detailed-models.js','detailed-models-renderer.js','native-inventory.js','live-assembly.js','assembly-storage.js','authored-plate.js','plate-storage.js','source-contact-models.js','source-contact-workspace.js','physical-terminals.js','physical-terminal-workspace.js','physical-wire-centrelines.js','physical-wire-workspace.js','surface-hit.js','live-assembly-renderer.js','live-assembly-panel.js','live-assembly-entry.js','live-assembly.css','floating-editor.js']:

@@ -71,81 +71,82 @@ def save(key,w,h):
         if obj.type=='MESH':
             bpy.data.objects.remove(obj,do_unlink=True)
 
-for k,n in [('single',1),('breaker',2),('relay',2)]:
-    w=18*n
-    h=84 if k!='relay' else 76
-    for i in range(n):
-        x=(i-(n-1)/2)*18
-        part(x,0,0,17.92,h,8,'white',1)
-        for sign in [-1,1]:
-            screw(x,sign*(h/2-8))
-            part(x,sign*(h/2-15),4.3,17.5,1.8,.65,'red' if k!='relay' else 'blue')
-        for j in range(4):
-            part(x,17-j*1.6,4.4,11-j,.6,.35,'grey')
-    part(0,-4,6,w-1,27,5,'grey')
-    part(0,-3,9,w-4,20,3,'black')
-    for i in range(n):
-        x=(i-(n-1)/2)*16
-        part(x,-1,12,13,12,4,'blue' if k=='relay' else 'black',1)
-        for j in range(3):
-            part(x,2-j*2,14,10,.7,.8,'steel' if k=='relay' else 'grey')
-    part(0,-20,4.8,w-5,3,1,'steel')
-    save(k,w,h)
-for k,c in [('pilot','green'),('start','green'),('reset','gold'),('stop','red'),('selector','black')]:
-    disk(0,0,0,30,4,'steel')
-    disk(0,0,2,27,3,'black')
-    disk(0,0,4,22,4,c)
-    if k=='selector':
-        part(0,0,7,7,23,4,'grey',1).rotation_euler.z=-.42
-    save(k,30,30)
-part(0,0,0,159,97,8,'steel',2)
-part(0,9,5,157,77,2,'white')
-for i in range(19):
-    for j in range(5):
-        disk(-72+i*8+(j%2)*3,8+8*j,6.3,6,.5,'black')
-part(0,-36,3,151,23,6,'black')
-for i in range(10):
-    x=-63+i*14
-    part(x,-36,6,12,19,3,'gold')
-    screw(x,-36)
-    disk(x,-36,8,7,1.2,'steel')
-    part(x,-36,8.7,6,1,.5,'grey').rotation_euler.z=.4
-save('supply',159,97)
-for key,w,h in [('controller',96,96),('meter',90,50)]:
-    part(0,0,0,w,h,7,'grey',2)
-    part(0,0,4,w-4,h-4,5,'black',1)
-    part(0,h*.12,7,w-12,h*.52,2,'glass')
-    for x in [-30,-10,10,30]:
-        disk(x,-h*.31,7,9,3,'steel' if x<30 else 'blue')
-    save(key,w,h)
-# Rail sections and control hardware. The studio tiles these at physical pitch.
-for key,finish in [('terminal','white'),('neutral','blue'),('earth','gold')]:
-    part(0,0,0,10,52,7,finish,1)
-    for sign in (-1,1):
-        part(0,sign*18,4,9,13,3,finish)
-        disk(0,sign*18,5.6,6,.5,'black')
-        disk(0,sign*18,6,4,.5,'steel')
-        part(0,sign*18,6.3,3,1,.4,'grey').rotation_euler.z=.5
-        part(0,sign*8,4,7,4,1,'green' if key=='earth' else 'grey')
-    part(0,0,4,8,7,2,'white')
-    save(key,10,52)
-part(0,0,0,26,35,3,'steel')
-for y in [-15,15]:
-    part(0,y,3,26,5,4,'steel')
-part(0,0,2,16,6,1,'grey',2)
-save('din',26,35)
-part(0,0,0,12,40,4,'white')
-part(0,0,2,4,28,2,'black',1)
-for x in [-4,4]:
-    part(x,0,3,3,33,2,'steel')
-save('duct',12,40)
-# Stamped steel mounting plate and recessed door lining.
-for key in ['plate','door']:
-    part(0,0,-1,96,144,2,'steel' if key=='plate' else 'white')
-    for s in [-1,1]:
-        part(s*46,0,1,3,144,4,'steel')
-        part(0,s*70,1,96,3,4,'steel')
-        if key=='door':
-            part(s*43,0,2,2,132,3,'black')
-            part(0,s*66,2,88,2,3,'black')
-    save(key,96,144)
+if __name__ == '__main__':
+    for k,n in [('single',1),('breaker',2),('relay',2)]:
+        w=18*n
+        h=84 if k!='relay' else 76
+        for i in range(n):
+            x=(i-(n-1)/2)*18
+            part(x,0,0,17.92,h,8,'white',1)
+            for sign in [-1,1]:
+                screw(x,sign*(h/2-8))
+                part(x,sign*(h/2-15),4.3,17.5,1.8,.65,'red' if k!='relay' else 'blue')
+            for j in range(4):
+                part(x,17-j*1.6,4.4,11-j,.6,.35,'grey')
+        part(0,-4,6,w-1,27,5,'grey')
+        part(0,-3,9,w-4,20,3,'black')
+        for i in range(n):
+            x=(i-(n-1)/2)*16
+            part(x,-1,12,13,12,4,'blue' if k=='relay' else 'black',1)
+            for j in range(3):
+                part(x,2-j*2,14,10,.7,.8,'steel' if k=='relay' else 'grey')
+        part(0,-20,4.8,w-5,3,1,'steel')
+        save(k,w,h)
+    for k,c in [('pilot','green'),('start','green'),('reset','gold'),('stop','red'),('selector','black')]:
+        disk(0,0,0,30,4,'steel')
+        disk(0,0,2,27,3,'black')
+        disk(0,0,4,22,4,c)
+        if k=='selector':
+            part(0,0,7,7,23,4,'grey',1).rotation_euler.z=-.42
+        save(k,30,30)
+    part(0,0,0,159,97,8,'steel',2)
+    part(0,9,5,157,77,2,'white')
+    for i in range(19):
+        for j in range(5):
+            disk(-72+i*8+(j%2)*3,8+8*j,6.3,6,.5,'black')
+    part(0,-36,3,151,23,6,'black')
+    for i in range(10):
+        x=-63+i*14
+        part(x,-36,6,12,19,3,'gold')
+        screw(x,-36)
+        disk(x,-36,8,7,1.2,'steel')
+        part(x,-36,8.7,6,1,.5,'grey').rotation_euler.z=.4
+    save('supply',159,97)
+    for key,w,h in [('controller',96,96),('meter',90,50)]:
+        part(0,0,0,w,h,7,'grey',2)
+        part(0,0,4,w-4,h-4,5,'black',1)
+        part(0,h*.12,7,w-12,h*.52,2,'glass')
+        for x in [-30,-10,10,30]:
+            disk(x,-h*.31,7,9,3,'steel' if x<30 else 'blue')
+        save(key,w,h)
+    # Rail sections and control hardware. The studio tiles these at physical pitch.
+    for key,finish in [('terminal','white'),('neutral','blue'),('earth','gold')]:
+        part(0,0,0,10,52,7,finish,1)
+        for sign in (-1,1):
+            part(0,sign*18,4,9,13,3,finish)
+            disk(0,sign*18,5.6,6,.5,'black')
+            disk(0,sign*18,6,4,.5,'steel')
+            part(0,sign*18,6.3,3,1,.4,'grey').rotation_euler.z=.5
+            part(0,sign*8,4,7,4,1,'green' if key=='earth' else 'grey')
+        part(0,0,4,8,7,2,'white')
+        save(key,10,52)
+    part(0,0,0,26,35,3,'steel')
+    for y in [-15,15]:
+        part(0,y,3,26,5,4,'steel')
+    part(0,0,2,16,6,1,'grey',2)
+    save('din',26,35)
+    part(0,0,0,12,40,4,'white')
+    part(0,0,2,4,28,2,'black',1)
+    for x in [-4,4]:
+        part(x,0,3,3,33,2,'steel')
+    save('duct',12,40)
+    # Stamped steel mounting plate and recessed door lining.
+    for key in ['plate','door']:
+        part(0,0,-1,96,144,2,'steel' if key=='plate' else 'white')
+        for s in [-1,1]:
+            part(s*46,0,1,3,144,4,'steel')
+            part(0,s*70,1,96,3,4,'steel')
+            if key=='door':
+                part(s*43,0,2,2,132,3,'black')
+                part(0,s*66,2,88,2,3,'black')
+        save(key,96,144)
