@@ -69,6 +69,7 @@ swap.onclick=()=>{
     (row.parent_uuid&&parent?.catalog_id!=='DinRiel')||
     globalThis.AdigunElectricalProject?.getDesign()?.bindings.bindings.some(b=>b.instance_uuid===old.uuid)||
     globalThis.AdigunNativeSchematicLinkWorkspace?.snapshot()?.links.some(b=>b.native_uuid===old.uuid)||
+    globalThis.AdigunPhysicalTerminalWorkspace?.snapshot()?.terminals?.some(t=>t.native_uuid===old.uuid)||
     globalThis.AdigunSourceContactWorkspace?.snapshot()?.models?.some(m=>m.native_uuid===old.uuid))return reject();
  const tree=json('pm_snapshot').trees[row.tree_index];
  if(parent&&!doNative('pm_select_instance',parent.uuid))return reject();
@@ -77,8 +78,13 @@ swap.onclick=()=>{
  if(!loaded||!fresh||layout.instances.some(i=>i.uuid===fresh.uuid)){
   doNative('pm_select_instance',old.uuid);return reject();
  }
+ const positioned=()=>{
+  const pose=read(),placed=json('pm_layout_state').instances.find(i=>i.uuid===fresh.uuid);
+  return pose?.uuid===fresh.uuid&&placed?.parent_uuid===row.parent_uuid&&placed.tree_index===row.tree_index&&
+   Math.abs(pose.x-old.x)<.001&&Math.abs(pose.y-old.y)<.001&&Math.abs((pose.rotation-old.rotation)%360)<.001;
+ };
  if(fresh.id!==models[index]||!fits({...fresh,x:old.x,y:old.y,rotation:old.rotation},tree,old,parent)||
-    !doNative('pm_move_selected',old.x,old.y,old.rotation)||
+    !doNative('pm_move_selected',old.x,old.y,old.rotation)||!positioned()||
     !doNative('pm_select_instance',old.uuid)||!doNative('pm_delete_selected')){
   if(doNative('pm_select_instance',fresh.uuid))doNative('pm_delete_selected');
   doNative('pm_select_instance',old.uuid);return reject();

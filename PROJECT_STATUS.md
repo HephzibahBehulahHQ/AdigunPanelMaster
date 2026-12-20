@@ -1,3 +1,7 @@
+## Replacement placement and door validation
+
+Chromium passed the rail-mounted replacement and a 22 mm Start-to-pilot replacement, checking position, rotation, size, designator, new identity, mirrored openings and fresh project ZIP reopen. The inspector checks physical terminal references and verifies the new parent and pose before retiring the prior device.
+
 ## Separate follow-up for device replacement
 
 Local Chromium placed a relay, replaced it with a breaker on its existing rail and preserved the designator with a new UUID through ZIP reopen. The replacement action rejects linked devices and checks fit. Separate from the approved cabinet preview.

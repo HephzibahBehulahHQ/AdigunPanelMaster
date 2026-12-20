@@ -10857,7 +10857,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "a518219910ce02f88a14d4f4d97ff744e5515b5fc48e19682203676425e4450a",
+  "sourceDigest": "549c6d9a7f4cbca1097ced0234d4d65854c6634d50427b3956e4b5b4cab6c0cf",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10897,6 +10897,7 @@
     "Equipment selector": "Choose breakers and relays per DIN rail, protective earth terminals on the bottom rail, cable tray and individual door equipment. Chromium verified an 18-item interior with real rail parents using the previous native build. The combined 23-item assembly and door reopen test requires the new native build.",
     "Logical wire properties": "Wire edits preview the endpoint, area and optional colour together under the same wire ID. Chromium authored a revised graph retaining its PLC tag. Updated capture assertions for the edited endpoint, with browser reopen and full suite checks pending. This applies to declared logical wires only.",
     "Door choices and wire capture": "Keep the equipment checkboxes consistent with empty or populated doors. Offer individual controls on existing cabinet doors. Project the operator faces and controller from actual placements. Chromium passed logical wire editing, SVG capture and native ZIP reopen with a retained PLC tag. New projection assertions await the compiled door build.",
-    "Separate follow-up for device replacement": "Local Chromium placed a relay, replaced it with a breaker on its existing rail and preserved the designator with a new UUID through ZIP reopen. The replacement action rejects linked devices and checks fit. Separate from the approved cabinet preview."
+    "Separate follow-up for device replacement": "Local Chromium placed a relay, replaced it with a breaker on its existing rail and preserved the designator with a new UUID through ZIP reopen. The replacement action rejects linked devices and checks fit. Separate from the approved cabinet preview.",
+    "Replacement placement and door validation": "Chromium passed the rail-mounted replacement and a 22 mm Start-to-pilot replacement, checking position, rotation, size, designator, new identity, mirrored openings and fresh project ZIP reopen. The inspector checks physical terminal references and verifies the new parent and pose before retiring the prior device."
   }
 }
