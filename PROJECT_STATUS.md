@@ -1,3 +1,9 @@
+## Active Studio rebuild · cabinet and door workflow
+
+Owner approved the visual direction and requested door editing. PR 78 resumed. Six configurable native template layouts are available alongside the two original stock templates. Each creates an editable mounting surface, with front and rear surfaces for each door where applicable. These are rectangular layout studies. Outdoor protection, enclosure construction and manufacturer ratings are unverified.
+
+Local Chromium with updated bridge files and the existing published native engine passed creation of a double-door project with two ducts, rail, breaker, relay and selector, adding a controller to the other door, saving a ZIP and reopening with the same seven instance records and parent identities. New C camera changes still require compilation. Remaining work includes enclosure depth, paired door cutouts, resize after creation, tray tools, placement and wiring workflows, visual polish, performance and release checks. No production change.
+
 ## Owner pause: review the Studio visual proposal before rebuilding further
 
 The owner clarified the cabinet, component resize/drag, additional presets, starter-kit and performance requirements and explicitly requested a plan and visual before continuing. Implementation and release are paused for this review. See docs/PANELMASTER_STUDIO_REBUILD_PLAN.md. PR78 remains draft; nothing from this new work is merged or deployed. Superseded/queued validation runs for this branch were cancelled to avoid running obsolete candidates during the pause.
