@@ -1,5 +1,3 @@
-import {createPanelAccount} from './panel-account-client.mjs?v=fdeaf378ecc27962';
-
 const translations = {
   en: {
     title: 'Account', signIn: 'Sign in', register: 'Create account', reset: 'Reset password',
@@ -47,122 +45,55 @@ const translations = {
   },
 };
 
-const labels = {'sign-in': 'signIn', register: 'register', 'reset-password': 'reset'};
-const errors = {
-  'invalid-email-or-password': 'credentials',
-  'invalid-product-credentials': 'credentials',
-  'invalid-email-code': 'invalidCode',
-  'invalid-or-expired-email-code': 'invalidCode',
-  'wait-and-retry': 'retry',
+const content={
+  hint:['Use your PanelMaster password and an email code to sign in.','Melde dich mit Passwort und E-Mail-Code an.','Lo ọ̀rọ̀ aṣínà àti kóòdù ímeèlì rẹ láti wọlé.','Use your PanelMaster password and email code sign in.'],
+  forgot:['Forgot password?','Passwort vergessen?','Ṣé o gbàgbé ọ̀rọ̀ aṣínà?','You forget password?'],
+  download:['Download guest project','Gastprojekt herunterladen','Ṣe àgbékalẹ̀ iṣẹ́ àlejò','Download guest project'],
+  guestNote:['Signing in starts a clean workspace. Download your guest project first.','Die Anmeldung öffnet einen leeren Arbeitsbereich. Lade dein Gastprojekt vorher herunter.','Ìwọlé á bẹ̀rẹ̀ iṣẹ́ tuntun. Fi iṣẹ́ àlejò pamọ́ sí ẹ̀rọ rẹ kọ́kọ́.','Sign-in go clear this workspace. Download guest work first.'],
+  home:['Back to product page','Zur Produktseite','Padà sí ojú ọja','Go back to product page'],
+  close:['Close','Schließen','Pa á','Close'],
+  profile:['Profile','Profil','Àwòrán ẹni','Profile'],
+  avatar:['Profile picture','Profilbild','Àwòrán ẹni','Profile picture'],
+  name:['Display name','Anzeigename','Orúkọ ìfihàn','Display name'],
+  projects:['My projects','Meine Projekte','Àwọn iṣẹ́ mi','My projects'],
+  save:['Save','Speichern','Fipamọ́','Save'],
+  titleField:['Project name','Projektname','Orúkọ iṣẹ́','Project name'],
+  local:['This browser','Dieser Browser','Ẹ̀rọ aṣàwákiri yìí','This browser'],
+  cloud:['Private cloud','Private Cloud','Àwọsánmà àdáni','Private cloud'],
+  file:['Device file','Gerätedatei','Fáìlì ẹ̀rọ','Device file'],
+  open:['Open','Öffnen','Ṣí','Open'],
+  rename:['Rename','Umbenennen','Yí orúkọ padà','Rename'],
+  saved:['Saved and checked','Gespeichert und geprüft','A ti fi pamọ́, a sì ti yẹ̀ ẹ́ wò','We save am and check am'],
+  downloaded:['Download requested. Check your Downloads folder.','Download angefordert. Bitte prüfe deine Downloads.','Wo àpò àwọn fáìlì tí o gbà sílẹ̀.','Check your Downloads folder.'],
+  conflict:['Project changed. Open My projects again.','Projekt geändert. Öffne Meine Projekte erneut.','Iṣẹ́ ti yí padà. Ṣí àwọn iṣẹ́ mi lẹ́ẹ̀kan sí i.','Project don change. Open My projects again.'],
+  empty:['No saved projects here.','Keine gespeicherten Projekte.','Kò sí iṣẹ́ níbí.','No saved project here.'],
+  replace:['Replace the open drawing? Save your changes first.','Zeichnung ersetzen? Änderungen vorher speichern.','Rọ́pò iṣẹ́ yìí? Fi àwọn àtúnṣe pamọ́ kọ́kọ́.','Replace this drawing? Save changes first.'],
+  noDrawing:['Open a supported panel project first.','Öffne zuerst ein unterstütztes Schaltschrankprojekt.','Ṣí iṣẹ́ pánẹ́ẹ̀lì tí a fọwọ́ sí kọ́kọ́.','Open panel project first.'],
+  locked:['Guest time ended. Sign in or download your project.','Gastzeit abgelaufen. Anmelden oder Projekt herunterladen.','Àkókò àlejò ti parí. Wọlé tàbí gba iṣẹ́ rẹ sílẹ̀.','Guest time don finish. Sign in or download work.'],
+  leave:['Sign out and clear work across all tabs? Save changes first.','Abmelden und alle Tabs leeren? Änderungen vorher speichern.','Jáde kí o sì pa gbogbo iṣẹ́ tó ṣí? Fipamọ́ kọ́kọ́.','Sign out and clear all tabs? Save changes first.'],
+  remove:['Remove photo','Foto entfernen','Yọ àwòrán','Remove picture'],
+  error:['Could not complete this action. Check the connection and try again.','Aktion fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.','Ṣàyẹ̀wò àsopọ̀ rẹ kí o tún gbìyànjú.','Check connection and try again.'],
+  retryAccess:['Retry','Erneut versuchen','Gbìyànjú lẹ́ẹ̀kan sí i','Try again'],
+  trial:['Guest time remaining','Verbleibende Gastzeit','Àkókò tó kù fún àlejò','Guest time wey remain'],
 };
-
-export function createPanelAccountPanel({
-  locale = 'en', account = createPanelAccount(), close, onSessionChange = () => {},
-} = {}) {
-  const words = translations[locale] ?? translations.en;
-  const panel = document.createElement('section');
-  const status = document.createElement('p');
-  status.setAttribute('role', 'status');
-  const content = document.createElement('div');
-  panel.append(status, content);
-
-  function button(label, action, type = 'button') {
-    const control = document.createElement('button');
-    control.type = type;
-    control.textContent = label;
-    if (action) control.addEventListener('click', action);
-    return control;
-  }
-
-  function field(form, label, options) {
-    const row = document.createElement('label');
-    row.className = 'property';
-    const caption = document.createElement('span');
-    caption.textContent = label;
-    const input = Object.assign(document.createElement('input'), {required: true}, options);
-    row.append(caption, input);
-    form.append(row);
-    return input;
-  }
-
-  async function run(container, action, onSuccess, onFailure) {
-    if (panel.getAttribute('aria-busy') === 'true') return;
-    panel.setAttribute('aria-busy', 'true');
-    const previousFocus = document.activeElement;
-    const controls = [...container.querySelectorAll('button, input')];
-    controls.forEach(control => { control.disabled = true; });
-    status.textContent = words.checking;
-    try {
-      onSuccess(await action());
-    } catch (error) {
-      onFailure?.();
-      status.textContent = words[errors[error.message]] ?? words.unavailable;
-    } finally {
-      panel.removeAttribute('aria-busy');
-      controls.forEach(control => { control.disabled = false; });
-      if (controls.includes(previousFocus) && content.contains(previousFocus)) previousFocus.focus();
-    }
-  }
-
-  function guest(message, focus = false) {
-    status.textContent = message;
-    const signIn = button(words.signIn, () => credentials('sign-in'));
-    content.replaceChildren(signIn, button(words.register, () => credentials('register')),
-      button(words.reset, () => credentials('reset-password')));
-    if (close) content.append(button(words.guest, close));
-    if (focus) signIn.focus();
-  }
-
-  function member() {
-    status.textContent = words.signedIn;
-    const signOut = button(words.signOut, () => {
-      run(content, () => account.signOut(), () => { guest(words.signedOut, true); onSessionChange(); });
-    });
-    content.replaceChildren(signOut);
-    signOut.focus();
-  }
-
-  function credentials(mode) {
-    status.textContent = '';
-    const form = document.createElement('form');
-    const email = field(form, words.email, {type: 'email', autocomplete: 'email', maxLength: 254});
-    const password = field(form, mode === 'sign-in' ? words.password : words.newPassword, {
-      type: 'password', autocomplete: mode === 'sign-in' ? 'current-password' : 'new-password',
-      minLength: 12, maxLength: 256,
-    });
-    form.append(button(words[labels[mode]], null, 'submit'), button(words.back, () => guest('', true)));
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      run(form, () => account.begin(mode, email.value, password.value), verification);
-    });
-    content.replaceChildren(form);
-    email.focus();
-  }
-
-  function verification() {
-    status.textContent = words.sent;
-    const form = document.createElement('form');
-    const code = field(form, words.code, {
-      type: 'text', inputMode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9]{6,10}', maxLength: 10,
-    });
-    form.append(button(words.verify, null, 'submit'), button(words.back, () => guest('', true)));
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      run(form, () => account.verify(code.value), ({step}) => {
-        if (step === 'signed-in') { member(); onSessionChange(); }
-        else guest(step === 'registered' ? words.registered : words.resetDone, true);
-      });
-    });
-    content.replaceChildren(form);
-    code.focus();
-  }
-
-  return {
-    title: words.title,
-    panel,
-    start: () => run(content, () => account.status(), ({step}) => {
-      if (step === 'signed-in') member();
-      else guest('', true);
-    }, () => guest('', true)),
-  };
+export function words(){
+  const lang=document.documentElement.lang;
+  const i=Math.max(0,['en','de','yo','pcm'].indexOf(lang));
+  return {...(translations[lang]??translations.en),...Object.fromEntries(Object.entries(content).map(([k,a])=>[k,a[i]]))};
+}
+export function el(tag,text='',props={}){
+  return Object.assign(document.createElement(tag),{textContent:text},props);
+}
+export function field(form,title,type,value='',maxLength=100){
+  const label=el('label',title);
+  const input=el('input','',{type,value,maxLength,required:true});
+  label.append(input);form.append(label);return input;
+}
+export async function thumbnail(file){
+  if(!['image/jpeg','image/webp','image/png'].includes(file.type)||file.size>5000000)throw Error('avatar');
+  const img=await createImageBitmap(file);
+  const c=el('canvas','',{width:160,height:160});
+  const size=Math.min(img.width,img.height);
+  c.getContext('2d').drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,160,160);
+  img.close();return c.toDataURL('image/jpeg',.84);
 }

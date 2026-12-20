@@ -1,159 +1,236 @@
-import {createPanelAccount} from './panel-account-client.mjs?v=fdeaf378ecc27962';
-import {createPanelAccountPanel} from './panel-account-panel.mjs?v=043a1111793dad9a';
+import {createPanelAccount} from './panel-account-client.mjs';
+import {words,el,field,thumbnail} from './panel-account-panel.mjs';
+import {browserProjects,deviceFile,compare,encode,decode} from './panel-projects.mjs';
 
-const studio = document.getElementById('studio');
-const profile = document.getElementById('account');
-const menu = document.getElementById('account-menu');
-const accountContent = document.getElementById('account-content');
-const trialInfo = document.getElementById('trial-info');
-const inStudio = () => location.hash === '#studio';
-const client = createPanelAccount();
-const trialKey = 'adigunpanelmaster.trial.installation.v1';
-const dialog = document.createElement('dialog');
-dialog.id = 'studio-account-access';
-dialog.setAttribute('aria-labelledby', 'studio-access-heading');
-const title = document.createElement('h2');
-title.id = 'studio-access-heading';
-const content = document.createElement('div');
-const retry = document.createElement('button');
-retry.type = 'button';
-const back = document.createElement('a');
-back.href = '#home';
-const dot = document.createElement('span');
-dot.setAttribute('aria-hidden', 'true');
-dot.className = 'account-status-dot';
-profile.append(dot);
-dialog.append(title, content, retry, back);
-document.body.append(dialog);
-
-const words = {
-  en: ['Checking studio access…', 'Your four-minute studio trial has ended.', 'Studio access could not be checked.', 'Retry', 'Back to Overview', 'Account · Signed in', 'Account · Signed out', 'Account · Offline'],
-  de: ['Studiozugang wird geprüft…', 'Dein vierminütiger Studio-Testzugang ist abgelaufen.', 'Der Studiozugang konnte nicht geprüft werden.', 'Erneut versuchen', 'Zur Übersicht', 'Konto · Angemeldet', 'Konto · Abgemeldet', 'Konto · Offline'],
-  yo: ['À ń ṣàyẹ̀wò ìráyè sí studio…', 'Àkókò ìdánwò ìṣẹ́jú mẹ́rin rẹ ti parí.', 'A kò lè ṣàyẹ̀wò ìráyè sí studio.', 'Gbìyànjú lẹ́ẹ̀kan sí i', 'Padà sí àkótán', 'Àkọọ́lẹ̀ · O ti wọlé', 'Àkọọ́lẹ̀ · O ti jáde', 'Àkọọ́lẹ̀ · Kò sí lórí ayélujára'],
-  pcm: ['We dey check studio access…', 'Your four-minute studio trial don end.', 'We no fit check studio access.', 'Try again', 'Go back to overview', 'Account · You don sign in', 'Account · You don sign out', 'Account · Offline'],
-};
-const locale = () => document.documentElement.lang;
-const label = index => (words[locale()] ?? words.en)[index];
-let deadline = 0;
-let timer;
-let signedIn = false;
-let checking = false;
-let heading = 0;
-let revision = 0;
-
-function showStatus() {
-  dot.classList.toggle('signed-in', signedIn && navigator.onLine);
-  profile.title = label(navigator.onLine ? signedIn ? 5 : 6 : 7);
-  profile.setAttribute('aria-label', profile.title);
-  title.textContent = label(heading);
-  retry.textContent = label(3);
-  back.textContent = label(4);
+const $=id=>document.getElementById(id);
+const client=createPanelAccount();
+const studio=$('studio'),account=$('account'),frame=$('cad');
+const dialog=el('dialog','',{id:'pm-account'});
+dialog.setAttribute('aria-labelledby','pm-heading');
+const title=el('h2','',{id:'pm-heading'}),body=el('section'),message=el('output'),footer=el('footer');
+dialog.append(title,body,message,footer);document.body.append(dialog);
+const leaseKey='adigunpanelmaster.trial.installation.v1';
+const epochKey='adigunpanelmaster.workspace.epoch';
+const channel=typeof BroadcastChannel==='function'?new BroadcastChannel(epochKey):null;
+const native=()=>frame.contentWindow?.PanelNativeFiles;
+let member,local,current,timer,deadline=0,locked=true,busy=false,resetting=false;
+const inStudio=()=>location.hash==='#studio';
+const ready=()=>!!frame.contentWindow?.Module?.cadReady;
+function destroy(){
+  if(resetting)return;
+  resetting=true;clearTimeout(timer);client.forget();
+  member=local=current=null;
+  dialog.replaceChildren();studio.inert=true;studio.hidden=true;
+  frame.remove();location.reload();
 }
-function getInstallation() {
-  let id = localStorage.getItem(trialKey);
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem(trialKey, id);
+function clearPrivate(){
+  channel?.postMessage('clear');
+  try{localStorage.setItem(epochKey,crypto.randomUUID())}catch{}
+  destroy();
+}
+function otherTab(){
+  if(member||sessionStorage.getItem('adigunpanelmaster.account.session.v1'))destroy();
+}
+channel?.addEventListener('message',otherTab);
+addEventListener('storage',e=>{if(e.key===epochKey)otherTab()});
+addEventListener('pageshow',e=>{if(e.persisted&&member)destroy()});
+function indicator(){account.dataset.member=String(Boolean(member&&navigator.onLine))}
+addEventListener('online',indicator);addEventListener('offline',indicator);
+function close(){
+  if(busy||locked)return;
+  dialog.close();body.replaceChildren();message.value='';
+}
+dialog.oncancel=e=>{e.preventDefault();close()};
+function error(e){
+  const w=words();
+  if(e.message==='session-ended')return clearPrivate();
+  message.value=({
+    'invalid-email-or-password':w.credentials,'invalid-product-credentials':w.credentials,
+    'invalid-email-code':w.invalidCode,'invalid-or-expired-email-code':w.invalidCode,
+    'wait-and-retry':w.retry,'project-conflict':w.conflict,'no-drawing':w.noDrawing,
+    'product-account-not-authorized':w.credentials
+  })[e.message]||w.error;
+}
+async function run(fn){
+  if(busy||resetting)return;
+  busy=true;body.inert=footer.inert=true;message.value=words().checking;
+  try{await fn();if(message.value===words().checking)message.value=''}
+  catch(e){if(e.name==='AbortError')message.value='';else error(e)}
+  finally{busy=false;body.inert=footer.inert=false}
+}
+function action(container,text,fn,primary=false){
+  const b=el('button',text,{type:'button',className:primary?'primary':''});
+  b.onclick=()=>run(fn);container.append(b);return b;
+}
+function submit(form,text,fn){
+  const b=el('button',text,{type:'submit',className:'primary'});
+  form.append(b);form.onsubmit=e=>{e.preventDefault();run(fn)};
+}
+function start(name){
+  const w=words();
+  title.textContent='PanelMaster · '+name;body.replaceChildren();message.value='';footer.replaceChildren();
+  if(!locked){
+    const b=el('button',w.close,{type:'button'});b.onclick=close;footer.append(b);
   }
-  return id;
+  action(footer,w.home,()=>{location.hash='#home';dialog.close()});
+  if(!dialog.open)dialog.showModal();
+  dialog.scrollTop=0;
 }
-function lock(index, showAccount = false) {
-  heading = index;
-  retry.hidden = index !== 2;
-  showStatus();
-  if (!dialog.open) dialog.showModal();
-  studio.inert = true;
-  if (showAccount && !content.childElementCount) {
-    const panel = createPanelAccountPanel({locale: locale(), onSessionChange: refresh});
-    content.append(panel.panel);
-    void panel.start();
-  }
+async function archive(){
+  if(!ready()||!native()?.hasWork())throw Error('no-drawing');
+  const bytes=await native().bytes();
+  await native().validate(bytes);return bytes;
 }
-async function refresh() {
-  if (!inStudio()) {
-    revision++;
-    clearTimeout(timer);
-    checking = false;
-    studio.inert = false;
-    dialog.close();
-    content.replaceChildren();
-    return;
-  }
-  if (checking) return;
-  checking = true;
-  const requestId = ++revision;
-  clearTimeout(timer);
-  lock(0);
-  const started = performance.now();
-  try {
-    const installationId = navigator.locks
-      ? await navigator.locks.request(trialKey, getInstallation)
-      : getInstallation();
-    const result = await client.startTrial(installationId);
-    if (requestId !== revision) return;
-    signedIn = result.step === 'signed-in';
-    const max = signedIn ? 28800000 : 240000;
-    if (!Number.isFinite(result.remainingMs) || result.remainingMs < 0 || result.remainingMs > max) {
-      throw new Error('Invalid account status');
-    }
-    const remaining = result.remainingMs - (performance.now() - started);
-    if (remaining > 0) {
-      deadline = performance.now() + remaining;
-      content.replaceChildren();
-      studio.inert = false;
-      dialog.close();
-      showStatus();
-      timer = setTimeout(refresh, remaining);
-    } else if (result.remainingMs > 0) {
-      timer = setTimeout(refresh, result.remainingMs);
-    } else lock(1, true);
-  } catch {
-    if (requestId === revision) {
-      signedIn = false;
-      lock(2, true);
-    }
-  } finally { if (requestId === revision) checking = false; }
-}
-
-dialog.addEventListener('cancel', event => event.preventDefault());
-for (const type of ['keydown', 'keyup']) dialog.addEventListener(type, event => event.stopPropagation());
-retry.onclick = refresh;
-new MutationObserver(showStatus).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
-addEventListener('online', showStatus);
-addEventListener('offline', showStatus);
-
-document.addEventListener('visibilitychange', () => {
-  if (location.origin === 'https://adigunpanelmaster.hephzibahbehulah.com' && !document.hidden && inStudio() && !dialog.open && performance.now() >= deadline) void refresh();
-});
-function updateTrialInfo() {
-  const remaining = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
-  const copy = {
-    en: ['Studio access is active for this account.', 'Guest trial: {seconds} seconds remaining.'],
-    de: ['Der Studiozugang für dieses Konto ist aktiv.', 'Gastzugang: noch {seconds} Sekunden.'],
-    yo: ['Ìráyè studio ń ṣiṣẹ́ fún àkọọ́lẹ̀ yìí.', 'Ìdánwò àlejò: ìṣẹ́jú-àáyá {seconds} tó kù.'],
-    pcm: ['Studio access dey active for this account.', 'Guest trial get {seconds} seconds left.'],
-  };
-  if (!inStudio() || document.getElementById('trial-menu').hidden) return;
-  trialInfo.textContent = (copy[locale()] ?? copy.en)[signedIn ? 0 : 1].replace('{seconds}', String(remaining));
-}
-if (location.origin === 'https://adigunpanelmaster.hephzibahbehulah.com') {
-  addEventListener('hashchange', refresh);
-  profile.removeAttribute('data-control-label');
-  new MutationObserver(() => {
-    if (menu.hidden) {
-      accountContent.replaceChildren();
-      return;
-    }
-    const panel = createPanelAccountPanel({
-      locale: locale(),
-      close: () => profile.click(),
-      onSessionChange: () => { if (!menu.hidden) profile.click(); void refresh(); },
+function credentials(mode='sign-in',email='',notice=''){
+  const w=words();
+  start(mode==='sign-in'?w.title:mode==='register'?w.register:w.reset);
+  body.append(el('p',mode==='sign-in'?w.hint:w.sent));
+  const form=el('form');body.append(form);
+  const address=field(form,w.email,'email',email,254);
+  address.autocomplete='email';
+  const password=field(form,mode==='sign-in'?w.password:w.newPassword,'password','',256);
+  password.minLength=12;password.autocomplete=mode==='sign-in'?'current-password':'new-password';
+  submit(form,mode==='sign-in'?w.signIn:mode==='register'?w.register:w.reset,async()=>{
+    await client.begin(mode,address.value,password.value);password.value='';
+    verify(address.value);
+  });
+  if(mode==='sign-in'){
+    action(form,w.register,()=>credentials('register',address.value));
+    action(form,w.forgot,()=>credentials('reset-password',address.value));
+    action(body,w.download,async()=>{
+      message.value=await deviceFile(await archive(),'PanelMaster')?w.saved:w.downloaded;
     });
-    accountContent.replaceChildren(panel.panel);
-    void panel.start();
-  }).observe(menu, {attributes: true, attributeFilter: ['hidden']});
-  new MutationObserver(updateTrialInfo).observe(document.getElementById('trial-menu'), {attributes: true, attributeFilter: ['hidden']});
-  setInterval(updateTrialInfo, 1000);
-  showStatus();
-  void refresh();
+    body.append(el('small',w.guestNote));
+  }else action(form,w.back,()=>credentials('sign-in',address.value));
+  message.value=notice;
+}
+function verify(email){
+  const w=words();start(w.verify);body.append(el('p',w.sent));
+  const form=el('form');body.append(form);
+  const code=field(form,w.code,'text','',10);
+  Object.assign(code,{autocomplete:'one-time-code',inputMode:'numeric',pattern:'[0-9]{6,10}'});
+  submit(form,w.verify,async()=>{
+    const result=await client.verify(code.value);
+    code.value='';
+    if(result.step!=='signed-in')return credentials('sign-in',email,result.step==='registered'?w.registered:w.resetDone);
+    // Drop the guest native heap before starting a member workspace.
+    resetting=true;studio.hidden=true;frame.remove();dialog.replaceChildren();location.reload();
+  });
+  action(form,w.back,()=>credentials('sign-in',email));
+}
+async function setProfile(data){
+  if(resetting)return;
+  local=await browserProjects(data);
+  delete data.vault;member=data;indicator();
+}
+function home(){
+  const w=words();start(w.title);
+  if(member.avatar)body.append(el('img','',{src:member.avatar,alt:w.avatar}));
+  body.append(el('p',member.displayName||member.email));
+  action(body,w.profile,profile);
+  action(body,w.projects,()=>projects('local'));
+  action(body,w.save,save,true);
+  action(body,w.signOut,async()=>{
+    if(!confirm(w.leave))return;
+    try{await client.signOut()}finally{clearPrivate()}
+  });
+}
+function profile(){
+  const w=words();start(w.profile);
+  const form=el('form');body.append(form);
+  const name=field(form,w.name,'text',member.displayName,80);name.required=false;
+  let avatar=member.avatar;
+  const image=el('img','',{alt:w.avatar,hidden:!avatar});
+  if(avatar)image.src=avatar;
+  form.append(image);
+  const file=field(form,w.avatar,'file');file.required=false;file.accept='image/jpeg,image/webp,image/png';
+  file.onchange=()=>run(async()=>{
+    if(!file.files[0])return;
+    avatar=await thumbnail(file.files[0]);image.src=avatar;image.hidden=false;
+  });
+  action(form,w.remove,()=>{avatar='';image.hidden=true;file.value=''});
+  submit(form,w.save,async()=>{
+    await setProfile(await client.workspace('profile',{displayName:name.value.trim(),avatar}));
+    home();message.value=w.saved;
+  });
+  action(form,w.back,home);
+}
+async function restore(bytes){
+  if(!ready())throw Error('no-drawing');
+  await native().validate(bytes);
+  if(native().hasWork()){
+    if(!confirm(words().replace))return;
+    await new Promise((resolve,reject)=>{
+      function done(e){
+        if(e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.kind!=='panelmaster-native-ready')return;
+        clearTimeout(timeout);removeEventListener('message',done);resolve();
+      }
+      const timeout=setTimeout(()=>{removeEventListener('message',done);reject(Error('timeout'))},30000);
+      addEventListener('message',done);
+      frame.src=frame.src;
+    });
+  }
+  if(!resetting)await native().restore(bytes);
+  dialog.close();body.replaceChildren();
+}
+async function projects(where){
+  const w=words();start(w.projects);
+  for(const key of ['local','cloud'])action(body,w[key],()=>projects(key),key===where);
+  const file=field(body,w.file,'file');file.accept='.zip';
+  file.onchange=()=>run(async()=>{
+    const selected=file.files[0];if(!selected)return;
+    if(selected.size>17059862)throw Error('package');
+    await restore(new Uint8Array(await selected.arrayBuffer()));current=null;
+  });
+  const list=el('div','',{className:'project-list'});body.append(list);
+  action(body,w.back,home);
+  const items=where==='local'?await local.list():(await client.workspace('list')).projects;
+  if(!items.length)list.append(el('p',w.empty));
+  for(const item of items){
+    const row=el('div');list.append(row);row.append(el('span',item.name));
+    action(row,w.open,async()=>{
+      const data=where==='local'?await local.read(item.id):await client.workspace('open',{id:item.id});
+      await restore(decode(data.archive));
+      if(!dialog.open)current={id:item.id,where,revision:data.revision,name:data.name};
+    });
+    action(row,w.rename,()=>{
+      start(w.rename);const form=el('form');body.append(form);
+      const name=field(form,w.titleField,'text',item.name);
+      submit(form,w.rename,async()=>{
+        const next=name.value.trim();if(!next)throw Error();
+        const result=where==='local'?await local.write({...await local.read(item.id),...item,name:next}):
+          await client.workspace('rename',{...item,name:next});
+        if(current?.id===item.id&&current.where===where&&current.revision===item.revision)
+          current={...current,name:next,revision:result.revision};
+        await projects(where);
+      });
+      action(form,w.back,()=>projects(where));
+    });
+  }
+}
+function save(){
+  const w=words();start(w.save);
+  const form=el('form');body.append(form);
+  const name=field(form,w.titleField,'text',current?.name||'');
+  for(const where of member?['local','file','cloud']:['file']){
+    action(form,w[where],async()=>{
+      const value=name.value.trim();
+      if(!form.reportValidity()||!value)return;
+      const bytes=await archive();
+      if(where==='file'){
+        message.value=await deviceFile(bytes,value)?w.saved:w.downloaded;return;
+      }
+      const existing=current?.where===where&&current.name===value;
+      const entry={id:existing?current.id:crypto.randomUUID(),revision:existing?current.revision:0,name:value,archive:encode(bytes)};
+      const result=where==='local'?await local.write(entry):await client.workspace('save',entry);
+      if(where==='cloud'){
+        const data=await client.workspace('open',{id:entry.id});
+        if(data.name!==value||data.revision!==result.revision)throw Error('project-conflict');
+        compare(bytes,decode(data.archive));
+      }
+      current={id:entry.id,revision:result.revision,name:value,where};message.value=w.saved+' · '+w[where];
+    },where==='local');
+  }
+  form.onsubmit=e=>e.preventDefault();
+  if(member)action(body,w.back,home);
 }
