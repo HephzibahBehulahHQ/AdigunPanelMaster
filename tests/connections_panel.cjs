@@ -11,7 +11,7 @@ module.exports={
  },
  async inspectAndExport({page,frame}){
   const row=frame.locator('#connections-graphic [data-wire-id="W1"]');await row.focus();await row.press('Enter');assert.equal(await row.getAttribute('aria-pressed'),'true');
-  const details=JSON.parse(await frame.locator('#connections-details').textContent());assert.equal(details.wire.source.component,'T1');assert.equal(details.wire.destination.terminal,'b');assert.equal(details.plc_tags[0].address,'X01');
+  const details=JSON.parse(await frame.locator('#connections-details').textContent());assert.equal(details.wire.source.component,'T1');assert.equal(details.wire.destination.terminal,'a');assert.equal(details.plc_tags[0].address,'X01');
   await frame.locator('#connections-terminals').click();assert.equal(await frame.locator('#connections-graphic tbody tr').count(),4);assert.equal(await frame.locator('#connections-graphic tbody tr').filter({hasText:'Unconnected'}).count(),2);await frame.locator('#connections-mode').click();
   const[download]=await Promise.all([page.waitForEvent('download'),frame.locator('#connections-export').click()]);await download.saveAs('.work/connections-live.svg');execFileSync('python',['scripts/check_connections_capture.py'],{timeout:30000});
   const graphic=frame.locator('#connections-graphic');await frame.locator('#connections-fit').click();const fit=await graphic.locator('svg').evaluate(node=>node.getBoundingClientRect().width);await frame.locator('#connections-zoom-in').click();assert.ok(await graphic.locator('svg').evaluate(node=>node.getBoundingClientRect().width)>fit);await frame.locator('#connections-fit').click();

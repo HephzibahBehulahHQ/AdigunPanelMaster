@@ -1,3 +1,7 @@
+## Logical wire properties
+
+Wire edits preview the endpoint, area and optional colour together under the same wire ID. Chromium authored a revised graph retaining its PLC tag. Updated capture assertions for the edited endpoint, with browser reopen and full suite checks pending. This applies to declared logical wires only.
+
 ## Equipment selector
 
 Choose breakers and relays per DIN rail, protective earth terminals on the bottom rail, cable tray and individual door equipment. Chromium verified an 18-item interior with real rail parents using the previous native build. The combined 23-item assembly and door reopen test requires the new native build.
