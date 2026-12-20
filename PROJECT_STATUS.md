@@ -1,3 +1,7 @@
+## Edit history checkpoint
+
+Rebuilt browser job 50606459492 passed cabinet_doors.cjs, including safe resizing and native ZIP reopen after changing depth. The broader suite and exact-source review remain separate. Local Chromium on the published engine with source adapters passed controller property undo and redo with buttons and shortcuts, then a fresh ZIP reopen. Per-surface history covers property edits, native dragging, rotation, nudges and rail or duct endpoint changes. Creation, deletion, cabinet dimensions and attachment changes are outside that history. No deployment.
+
 ## Draft Studio control check
 
 [Current desktop capture](docs/design/panelmaster-studio-progress.png) and [design target](docs/design/panelmaster-studio-proposal.png). Chromium used the published engine with local bridge overrides. Canvas panels hid and restored the controls, the two layout modes and connection panel opened, and the clickable door switched surfaces. Cabinet Apply is disabled on this older engine. CI is building native resize. Exact-source release review remains outstanding. This is a draft, not a deployment.

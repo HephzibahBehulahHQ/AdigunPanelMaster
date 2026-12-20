@@ -88,7 +88,7 @@ action('trees-menu',()=>$('trees').click());
 action('hierarchy-menu',()=>$('hierarchy').click());
 action('extensibles-menu',()=>$('extensibles').click());
 action('grid-menu',()=>call('pm_toggle_grid',null));
-action('rotate-menu',()=>status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first'));
+action('rotate-menu',()=>{const prior=globalThis.PanelPartHistory.capture();status(call('pm_rotate_selected')?'Selected native part rotated 90°':'Select a native part first');globalThis.PanelPartHistory.record(prior);});
 action('quick-breaker',()=>$('add-breaker').click());
 action('quick-library',()=>$('components').click());
 for(const id of ['import-design','export-design','edit-contact-menu','topology-menu','connections-menu','assignment-menu','layout-menu'])$(id).addEventListener('click',()=>close(true));

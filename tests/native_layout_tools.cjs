@@ -15,6 +15,14 @@ module.exports=async({context,base})=>{
  async function precise(values){for(const[id,v]of Object.entries(values))await frame.locator('#layout-'+id).fill(String(v));await frame.locator('#layout-apply').click();}
  await precise({x1:150,y1:-220,x2:150,y2:220});await frame.locator('#layout-status').filter({hasText:'Native geometry created'}).waitFor();const withDuct=await capture(),duct=withDuct.layout.instances.find(i=>i.catalog_id==='WireDuct_25mm'),ductSurface=withDuct.geometry.trees[0].surfaces.find(s=>s.name===duct.name);assert.equal(ductSurface.width_mm,440);assert.equal(ductSurface.height_mm,25);assert.equal(ductSurface.rotation_deg,90);assert.equal(ductSurface.x_mm,150);
  await frame.locator(`[data-instance-uuid="${rail.uuid}"]`).click();await frame.locator('#layout-operation').selectOption('resize');await frame.locator('#layout-refresh').click();await precise({x1:-180,y1:-40,x2:180,y2:-40});await frame.locator('#layout-status').filter({hasText:'anchor endpoints updated'}).waitFor();const resized=await capture();assert.equal(resized.geometry.trees[0].surfaces.find(s=>s.name===rail.name).width_mm,360);for(const id of [relay.uuid,breaker.uuid]){const row=resized.layout.instances.find(i=>i.uuid===id);assert.equal(row.parent_uuid,rail.uuid);assert.equal(resized.geometry.trees[0].surfaces.find(s=>s.name===row.name).y_mm,-40);}
+ await frame.locator('#cad-undo').click();
+ const restored=await capture();
+ assert.deepEqual(restored.geometry,withDuct.geometry,'Undo restores the rail and its mounted parts');
+ assert.deepEqual(restored.layout.instances,withDuct.layout.instances);
+ await frame.locator('#cad-redo').click();
+ const repeated=await capture();
+ assert.deepEqual(repeated.geometry,resized.geometry);
+ assert.deepEqual(repeated.layout.instances,resized.layout.instances);
  const beforeInvalid=await capture();assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_add_extensible','number',['number','number','number','number','number'],[0,0,0,10,5])),0);assert.equal(await frame.locator('body').evaluate(()=>Module.ccall('pm_resize_extensible','number',['number','number','number','number'],[0,-100,0,100])),0);assert.deepEqual((await capture()).geometry,beforeInvalid.geometry);assert.deepEqual((await capture()).ids,beforeInvalid.ids);
  // Existing free components can be explicitly attached to a chosen native rail.
  await frame.locator('#layout-close').click();await action('add-breaker');const free=(await capture()).layout;const freePart=free.instances.find(i=>i.uuid===free.selected_uuid);assert.equal(freePart.parent_uuid,null);await action('layout-menu');await frame.locator('#layout-parent').selectOption(rail.uuid);await frame.locator('#layout-attach').click();await frame.locator('#layout-status').filter({hasText:'Component attached'}).waitFor();const attached=await capture();assert.equal(attached.layout.instances.find(i=>i.uuid===freePart.uuid).parent_uuid,rail.uuid);
