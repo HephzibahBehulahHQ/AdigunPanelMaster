@@ -66,7 +66,45 @@ function solve(devices,wires,operated=new Set(),coils=new Set()){
  }
  return {fault:'unstable'};
 }
-const api={terminals,detailed,kind,validate,solve};
+// Orthogonal visibility grid. Expanded equipment footprints exclude the
+// interior of a device. Rail and duct centre lines remain traversable.
+function route(start,end,boxes,ducts=[]){
+ const xs=new Set([start.x,end.x]),ys=new Set([start.y,end.y]);
+ for(const b of boxes){xs.add(b.l);xs.add(b.r);ys.add(b.t);ys.add(b.b)}
+ for(const d of ducts)(d.vertical?xs:ys).add(d.vertical?d.x:d.y);
+ const X=[...xs].sort((a,b)=>a-b),Y=[...ys].sort((a,b)=>a-b);
+ if(X.length*Y.length>16000)return null;
+ const blocked=(x,y,u,v)=>boxes.some(b=>Math.min(x,u)<b.r&&Math.max(x,u)>b.l&&Math.min(y,v)<b.b&&Math.max(y,v)>b.t);
+ const queue=[],best=new Map();
+ function push(i,j,axis,cost,prev){
+  const key=(i*Y.length+j)*3+axis;
+  if((best.get(key)??Infinity)<=cost)return;
+  best.set(key,cost);
+  const x=X[i],y=Y[j],score=cost+.62*(Math.abs(x-end.x)+Math.abs(y-end.y));
+  let lo=0,hi=queue.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(queue[mid].score>score)lo=mid+1;else hi=mid}
+  queue.splice(lo,0,{i,j,axis,cost,prev,x,y,key,score});
+ }
+ push(X.indexOf(start.x),Y.indexOf(start.y),0,0,null);
+ while(queue.length){
+  const n=queue.pop();
+  if(best.get(n.key)!==n.cost)continue;
+  if(n.x===end.x&&n.y===end.y){
+   const path=[];
+   for(let p=n;p;p=p.prev)if(p===n||!p.prev||p.axis!==path.at(-1).axis)path.push({x:p.x,y:p.y,axis:p.axis});
+   return path.reverse();
+  }
+  for(const [di,dj] of [[0,1],[0,-1],[1,0],[-1,0]]){
+   const i=n.i+di,j=n.j+dj,x=X[i],y=Y[j],axis=di?1:2;
+   if(x===undefined||y===undefined||blocked(n.x,n.y,x,y))continue;
+   const guide=ducts.some(d=>di?(!d.vertical&&d.y===y&&Math.abs((x+n.x)/2-d.x)<=d.span/2):
+    (d.vertical&&d.x===x&&Math.abs((y+n.y)/2-d.y)<=d.span/2));
+   push(i,j,axis,n.cost+Math.abs(x-n.x+y-n.y)*(guide?.62:1)+(n.axis&&n.axis!==axis?20:0),n);
+  }
+ }
+ return null;
+}
+const api={route,terminals,detailed,kind,validate,solve};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.PanelControl=api;
 })(globalThis);
