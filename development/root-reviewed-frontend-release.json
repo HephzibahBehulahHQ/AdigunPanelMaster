@@ -10847,7 +10847,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "e5633cab13cf71142654a92cf5fdc30691021664791a5a76109b507cfce2cf15",
+  "sourceDigest": "36792f5017788b7ac9b5e9dc44e7e6e3808a91d11f7feb23975fd8378e7237fe",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10863,6 +10863,7 @@
       "Rebuilt cabinet and door browser checks on ed3bb3ab in run 50606459492",
       "Local published native engine with changed bridge passed controller history and native_layout_tools.cjs including ZIP reload and rail length restoration."
     ],
-    "limits": "Previous private site evidence applies only to the earlier cinematic release. This review is of the Studio source and local browser workflows. Exact head validation required before publication. No new service, compliance or hardware claims."
+    "limits": "Previous private site evidence applies only to the earlier cinematic release. This review is of the Studio source and local browser workflows. Exact head validation required before publication. No new service, compliance or hardware claims.",
+    "cameraTests": "Six drag tests use the current pixels per mm for the original 20 by 15 mm movement. All identity, coordinate and physical dimension expectations retained."
   }
 }
