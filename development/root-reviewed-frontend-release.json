@@ -10495,11 +10495,14 @@
     "frontend/app.css",
     "frontend/app.js",
     "frontend/attribution.html",
+    "frontend/bridge/CableTray_50mm.mwc",
     "frontend/bridge/assembly-definition.c",
     "frontend/bridge/assembly-storage.js",
     "frontend/bridge/assignment-editor.js",
     "frontend/bridge/assignment-panel.js",
     "frontend/bridge/authored-plate.js",
+    "frontend/bridge/cabinet-builder.js",
+    "frontend/bridge/cabinet-envelope.js",
     "frontend/bridge/cabinet-views.js",
     "frontend/bridge/cad.c",
     "frontend/bridge/catalogue.c",
@@ -10623,6 +10626,9 @@
     "tests/binding_inspector.cjs",
     "tests/browser.cjs",
     "tests/browser_verification.cjs",
+    "tests/cabinet_doors.cjs",
+    "tests/cabinet_envelope.cjs",
+    "tests/cabinet_startup.cjs",
     "tests/canonical_graph.cjs",
     "tests/cinematic_entrypoints.mjs",
     "tests/cinematic_landing.cjs",
@@ -10844,10 +10850,31 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "f81f94b934bd82d7af18aa8c6ffda2f2b79966853e2a8ebebcf1435632322ce0",
+  "sourceDigest": "6f68536abd448679d41e01c6144cb081f9731b5caeaf9bd7ce2bd8fe123e21f5",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
   "evidencePolicy": "Only refs/heads/feat/cinematic-native-preview skips docs-autopush evidence steps. Existing artifact uploads, all native/browser checks, main and unrelated branch policies/publisher retained.",
-  "confirmedTooltipFix": "Actual reduced-motion/German check reproduced incorrect Pause label while paused. State-aware relabeling now preserves Play semantics through language/theme changes; real video-state regression passed. No layout/native/backend change."
+  "confirmedTooltipFix": "Actual reduced-motion/German check reproduced incorrect Pause label while paused. State-aware relabeling now preserves Play semantics through language/theme changes; real video-state regression passed. No layout/native/backend change.",
+  "studioReview": {
+    "source": "29181bf26fafae36d9689e871cff4e7f6e52b952",
+    "reviewer": "/root",
+    "authority": "Owner requests incremental verified merges and deployments for PanelMaster Studio.",
+    "scope": "Fitted 2D cabinets, door faces, template inspector, component and rail workflow, hover and overlay layout, part history. No new 3D shell or wiring implementation.",
+    "evidence": [
+      "docs/design/panelmaster-studio-progress.png",
+      "Rebuilt cabinet and door browser checks on ed3bb3ab in run 50606459492",
+      "Local published native engine with changed bridge passed controller history and native_layout_tools.cjs including ZIP reload and rail length restoration."
+    ],
+    "limits": "Previous private site evidence applies only to the earlier cinematic release. This review is of the Studio source and local browser workflows. Exact head validation required before publication. No new service, compliance or hardware claims.",
+    "cameraTests": "Six drag tests use the current pixels per mm for the original 20 by 15 mm movement. All identity, coordinate and physical dimension expectations retained.",
+    "followup": {
+      "scope": "3D reference enclosure and hinge, 50 mm tray layout, idle render suppression, wire theme refresh. No invented vendor geometry or ratings.",
+      "evidence": [
+        "Run 50609125840 passed tests/cabinet_doors.cjs on f4f6e69d before the theme refresh change",
+        "Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed."
+      ],
+      "limits": "Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance."
+    }
+  }
 }

@@ -1,3 +1,7 @@
+## 3D cabinet and tray source review
+
+Run 50609125840 passed tests/cabinet_doors.cjs on f4f6e69d before the theme refresh change. Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed. Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance.
+
 ## Draft follow-up after the 2D release candidate
 
 PR 79 contains the independent 2D milestone and its exact review. PR 78 adds a separate 50 mm tray layout profile and 3D reference surfaces. Local Chromium opened a generated cabinet at 300 mm depth and toggled its door with no WebGL error. Concurrent software rendering was slow (44 items, median frame interval 200 ms, 36 samples). Performance target remains unmet. Native tray ZIP tests and hidden rendering changes require a rebuild. The idle renderer must continue refreshing logical terminal data even with an unchanged mesh. Browser wire test in progress.
