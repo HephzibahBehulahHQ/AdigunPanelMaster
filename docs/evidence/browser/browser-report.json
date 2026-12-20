@@ -22,8 +22,61 @@
       "passed": true
     }
   ],
-  "passed": true,
+  "passed": false,
+  "active_step": "native_layout_tools.cjs",
+  "completed_steps": [
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 1002
+    },
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 871
+    },
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 904
+    },
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 920
+    },
+    {
+      "name": "binding_inspector.cjs",
+      "elapsed_ms": 2764
+    },
+    {
+      "name": "contact_panel.cjs",
+      "elapsed_ms": 3650
+    },
+    {
+      "name": "assignment_panel.cjs",
+      "elapsed_ms": 4050
+    },
+    {
+      "name": "component_properties_panel.cjs",
+      "elapsed_ms": 3983
+    },
+    {
+      "name": "browser_verification.cjs",
+      "elapsed_ms": 242
+    },
+    {
+      "name": "topology_panel.cjs",
+      "elapsed_ms": 9014
+    }
+  ],
   "native_runtime_initialized": true,
+  "native_canvas_coverage": {
+    "viewport": {
+      "width": 2048,
+      "height": 1098
+    },
+    "painted_area_px": 202327.75,
+    "canvas_area_px": 2058240,
+    "unobstructed_fraction": 0.9016986600202115,
+    "measurement": "Union of every measured native HUD and parent bar rectangle; shared menu slot counted once"
+  },
   "visible_project_start": {
     "passed": true,
     "actual_placements": [
@@ -99,7 +152,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "ced46535-06d1-4a2a-a92c-7940a45c43f4"
+    "restored_uuid": "47ab8933-1564-4736-a7bf-87c208a9ea0b"
   },
   "native_instance_identity": {
     "passed": true,
@@ -107,7 +160,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "ced46535-06d1-4a2a-a92c-7940a45c43f4",
+        "uuid": "47ab8933-1564-4736-a7bf-87c208a9ea0b",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -154,37 +207,5 @@
     "python_browser_receipts_and_csv_equal": true,
     "source_replay": true,
     "authored_and_native_data_preserved": true
-  },
-  "source_catalogue": {
-    "source_count": 766,
-    "passed": true,
-    "native_dimensions_and_uuid_archive_preserved": true,
-    "scope": "Dimensioned front envelopes; no electrical model or manufacturer CAD claim"
-  },
-  "visible_engineering_workflow": {
-    "passed": true,
-    "computed_fail_correct_pass_undo": true,
-    "source_linked_exports": true,
-    "native_preservation": true
-  },
-  "native_layout": {
-    "passed": true,
-    "two_point_drawing_and_cancel": true,
-    "real_anchors_and_hierarchy": true,
-    "physical_dimensions_and_uuid_save_reopen": true
-  },
-  "synchronized_connection_view": {
-    "passed": true,
-    "approved_changes_and_undo": true,
-    "svg_and_terminal_inventory": true,
-    "inspection_preserves_data": true
-  },
-  "topology_authoring": {
-    "passed": true,
-    "blank_to_connected": true,
-    "explicit_removal_undo": true,
-    "compiled_connections_verified": true,
-    "zip_roundtrip": true,
-    "native_geometry_and_bytes_preserved": true
   }
 }
