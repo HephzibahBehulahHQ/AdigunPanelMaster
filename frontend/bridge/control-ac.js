@@ -77,11 +77,14 @@ function analyse(config,devices,first,find){
  for(const {a,b,y} of edges){stamp(a,b,y);stamp(b,a,y)}
  if(!eliminate(matrix))return {fault:'singular'};
  unknown.forEach((key,i)=>fixed.set(key,matrix[i][n]));
+ const currents=new Map();
+ function inject(node,value){currents.set(node,add(currents.get(node)||zero,value))}
  const on=new Set([first]),coils=new Set(),readings=new Map();
  let watts=0,vars=0;
  for(const {id,kind,pickup,a,b,y} of edges){
   if(!fixed.has(a))continue;
   const v=sub(fixed.get(a),fixed.get(b)),i=mul(v,y);
+  inject(a,i);inject(b,sub(zero,i));
   const [p,q]=mul(v,[i[0],-i[1]]);
   if(abs(v)>1e-6&&(kind!=='relay'||abs(v)>=pickup)){
    on.add(id);if(kind==='relay')coils.add(id);
@@ -95,7 +98,8 @@ function analyse(config,devices,first,find){
   const v=difference(d.id+':+',d.id+':0');
   if(v!=null){readings.set(d.id,{v});if(v>1e-6)on.add(d.id)}
  }
- return {on,coils,volts:key=>at(key)?abs(at(key)):null,difference,watts,vars,readings};
+ const lines=(three?['+','L2','L3','0']:['+','0']).map(pin=>abs(currents.get(find(first+':'+pin))||zero));
+ return {on,coils,lines,volts:key=>at(key)?abs(at(key)):null,difference,watts,vars,readings};
 }
 const api={settings,defaults,loads,analyse};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;

@@ -98,7 +98,22 @@ const assert=require('node:assert/strict');
    assert(area&&area.height>80&&area.width>100,'Control drawing must remain visible');
    await f.locator('#dc-run').click({trial:true,timeout:5000});
   }
+  await p.close();[p,f]=await open();
+  await click('#start-wired');await f.locator('#ac-mode').selectOption('three');
+  await click('#dc-kit');
+  assert.equal(await f.locator('#dc-missing').innerText(),'');
+  assert.equal(await f.locator('[data-wire]').count(),33);
+  await click('#dc-run');
+  for(const [key,n] of [['start',9],['single',8],['stop',1]]){
+   await click('[data-control='+key+']');
+   assert.match(await f.locator('#dc-status').innerText(),new RegExp('Powered '+n+'$'));
+   if(key==='start'){
+    assert.match(await f.locator('#ac-lines').innerText(),/L3 10.497 mA/);
+    if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT+'.three.png'});
+   }
+  }
+  assert.match(await f.locator('#ac-summary').innerText(),/^0 W/);
   assert.deepEqual(errors,[]);
-  console.log('PASS cabinet, native placement, terminal picks, 12 automatic routes, control logic and ZIP roundtrip');
+  console.log('PASS cabinet, native placement, terminal picks, 12 DC and 33 AC routes, relay logic, phase currents and ZIP roundtrip');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

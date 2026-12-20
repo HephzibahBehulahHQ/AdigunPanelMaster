@@ -84,8 +84,21 @@ function starter(){
   join(stop,22,start,13),join(start,14,k,'A1'),join(k,11,stop,22),join(k,14,k,'A1'),
   join(k,'A2',x2,1,black),join(x2,2,q,4,black),join(k,14,x1,1),join(x1,2,lamp,'X1'),
   join(lamp,'X2',x2,1,black)];
- for(let i=0;i<4;i++)place('single',-240+i*30,rows[1].y);
- for(let i=0;i<3;i++)place('relay',-50+i*65,rows[1].y);
+ const separate=power.mode==='three';
+ const phases=['+','L2','L3'],colors=['#70442a','#1c2532','#748394'];
+ for(let i=0;i<3;i++){
+  const breaker=place('single',-240+i*35,rows[1].y);
+  const contact=place('relay',-50+i*65,rows[1].y);
+  if(separate){
+   // Three independent load relays with coils parallel to the holding relay.
+   const load=place('pilot',-100+i*100,200,1);
+   const block=place('terminal',-40+i*40,rows[2].y);
+   wires.push(join(supply,phases[i],breaker,1,colors[i]),join(breaker,2,contact,11,colors[i]),
+    join(k,14,contact,'A1'),join(x2,2,contact,'A2'),join(contact,14,block,1,colors[i]),
+    join(block,2,load,'X1',colors[i]),join(load,'X2',x2,2));
+  }
+ }
+ if(!separate)place('single',-135,rows[1].y);
  const accents=['blue','green-yellow'].map(color=>blocks.find(b=>b.source_record.finish===color&&b.width_mm<=8&&b.source_record.clampCount===2));
  for(let i=0;i<30;i++)place('terminal',(i<15?-212+i*8:100+(i-15)*8),rows[2].y,0,i>=26?accents[1]:i>=20?accents[0]:null);
  call('pm_activate_cabinet_view',0);
@@ -353,6 +366,12 @@ function render(){
  $('ac-mode').disabled=sim;
  $('ac-config').hidden=!ac();
  $('ac-summary').textContent=solution.readings?fmt(solution.watts)+' W · '+fmt(solution.vars)+' var · PF '+fmt(Math.hypot(solution.watts,solution.vars)>1e-9?solution.watts/Math.hypot(solution.watts,solution.vars):null):'';
+ if(solution.lines){
+  const amps=document.createElement('div'),names=power.mode==='three'?['L1','L2','L3','N']:['L','N'];
+  amps.id='ac-lines';
+  amps.textContent=solution.lines.map((value,i)=>names[i]+' '+fmt(value*1000)+' mA').join(' · ');
+  $('ac-summary').append(amps);
+ }
  const meter=$('dc-probe');
  meter.hidden=!sim;
  if(sim){
@@ -510,6 +529,7 @@ function cabinetSetup(left,right,palette){
   starter();layout();render();
  },'dc-kit');
  kit.title='800 × 1200 mm · '+modeLabel();
+ if(power.mode==='three')kit.textContent+=' · 3φ';
  panel.prepend(kit);list.children[1].click();tab(true);
 }
 
@@ -538,7 +558,7 @@ function supplyControls(header,t){
  group.append(legend);
  const voltage=numberField(group,'voltage','V',power.voltage,1,1000),hz=numberField(group,'hz','Hz',power.hz,1,400);
  for(const [field,key] of [[voltage,'voltage'],[hz,'hz']]){
-  field.dataset.edit='';
+  if(call('pm_has_work'))field.dataset.edit='';
   field.onchange=()=>{if(field.reportValidity()){power[key]=field.valueAsNumber;draw()}else field.value=power[key]};
  }
  const out=document.createElement('output');out.id='ac-summary';group.append(out);
@@ -615,8 +635,8 @@ function layout(){
   b.ondragstart=e=>{if(sim){e.preventDefault();return}dragging=b;e.dataTransfer.setData('text/plain',label(k))};
   b.ondragend=()=>{dragging=drop=null};
   const icon=svg('svg',{viewBox:'-52 -49 104 98',width:48,height:40,'aria-hidden':true},b);
-  const w=k==='supply'?90:k==='breaker'?38:k==='rail'||k==='duct'?90:k==='controller'?65:32;
-  const h=['breaker','relay','single'].includes(k)?86:k==='controller'?65:k==='supply'?55:30;
+  const w=k==='supply'?90:k==='breaker'?38:k==='rail'||k==='duct'?90:k==='controller'?65:k==='single'?18:k==='meter'?80:k==='relay'?36:66;
+  const h=['breaker','relay','single'].includes(k)?86:k==='controller'?65:k==='supply'?55:k==='meter'?44:['pilot','start','stop','reset','selector'].includes(k)?66:30;
   paint(icon,{kind:k,w,h,id:'icon'});icon.querySelectorAll('text').forEach(e=>e.remove());b.prepend(icon);
 
  }

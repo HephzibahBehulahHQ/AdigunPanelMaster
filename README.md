@@ -19,11 +19,20 @@ AdigunPanelMaster is a browser-based electrical cabinet editor from HB Elektroni
 4. Choose a wire on the drawing or in **Connections**. Edit colour and conductor area and choose **Apply**. The arrows undo and redo wiring changes. Select a rail and add a supported device, or drag a device near a rail to mount it.
 5. Choose **ZIP ↓**. Reopen the ZIP in a fresh Studio, then reopen the 24 V view. Simulation restarts unpowered. The circuit is stored alongside the native CAD files and uses the same part IDs. Older editors may reject ZIPs containing circuit data.
 
+## Try single-phase and three-phase AC
+
+1. Open **Cabinets & parts** in an empty Studio. Set the top-left mode to **3φ AC** before choosing **Insert wired cabinet**. This creates a 400 V line-to-line, 50 Hz example with a holding relay and three independently switched phase-to-neutral lamps. For the simpler example, choose **1φ AC** for 230 V line-to-neutral. Changing mode on an existing design preserves its wiring. Disconnect L2 and L3 before returning to fewer phases.
+2. Select **Run → Start**. Read active power (W), reactive power (var), power factor and RMS phase and neutral currents in Properties. Open a one-pole breaker to disconnect one branch. Press **Stop** to release the holding relay. Probe L2 and L3 for 400 V, or any phase and N for approximately 231 V.
+3. Choose **End** to edit supply voltage and frequency. Select a relay, pilot lamp or controller. The AC exercise represents each as a series load. Edit resistance (Ω), inductance (mH), capacitance (µF, zero omits the capacitor) and relay pickup (V min). Click **Apply**. ZIP saving includes the source and per-device model settings. The 24 V DC exercise keeps its original switching model.
+4. The example impedances are editable teaching values. The controller represents its input load only. The meter is an ideal differential voltmeter. A wired DC LED blocks AC operation. A dash means an undefined reading. Orange identifies a node above neutral potential in the model, including nodes with no load current.
+
+**Model limits.** The AC solver uses one ideal sinusoidal source, complex RMS node voltages, ideal wires, ideal switch contacts and a maximum of 128 unknown nodes. It detects shorts between source nodes and non-settling relay states. It excludes motor dynamics, transients, fault currents, thermal trips, protective device coordination, nonlinear loads and ground-fault analysis. Device ratings, contact assignments and insulation requirements must be independently checked before any physical build. The rendered device faces are original illustrations made with `scripts/render_control_faces.py`. They represent the model type and do not identify a certified manufacturer part.
+
 ### Terminal blocks and measurements
 
 Search by WAGO order code or finish, choose a record, and click **+ WAGO**. Select a rail first for rail placement. The 766 local records are terminal-block variants. The exercise groups numbered clamps by catalogue topology, numbering consecutive clamps on each isolated level. Click a block to access even closely spaced terminals from Properties. Edit X and Y in millimetres and choose **Move**. In **Run**, select two terminals to measure their signed voltage difference. A dash means the voltage is undetermined.
 
-**Engineering scope.** This is an ideal, single-source DC switching exercise. It propagates positive and return continuity, evaluates relay contacts, and flags direct shorts. It does not calculate current, overload trips, component ratings or protection coordination. Terminal labels describe the exercise, not manufacturer pinouts. Colours and areas are drawing attributes. Routes are 2D suggestions without bend radius, duct fill, service loops or clearance certification. The example uses some spare devices. Its control graph is independent of the existing schematic and 3D mapping tools.
+**Engineering scope.** The 24 V DC mode is an ideal, single-source switching exercise. It propagates positive and return continuity, evaluates relay contacts, and flags direct shorts. It does not calculate current, overload trips, component ratings or protection coordination. Terminal labels describe the exercise, not manufacturer pinouts. Colours and areas are drawing attributes. Routes are 2D suggestions without bend radius, duct fill, service loops or clearance certification. The example uses some spare devices. Its control graph is independent of the existing schematic and 3D mapping tools.
 
 ## Components and wiring
 
@@ -34,7 +43,7 @@ If the component cards are grey, insert a cabinet or reopen a project first. In 
 | Cabinet layout | Some entries have a front profile only. A 3D body represents physical geometry and does not imply an electrical model. |
 | Schematic wiring | In the schematic, choose **Wire**, pick a source terminal, click to add bends and select the destination terminal. Symbols without terminals cannot be wired. |
 | Wiring in 3D | A connection needs a schematic association and mapped physical terminal locations on both parts. Placing two components on a rail does not connect them. |
-| Circuit simulation | Only the dedicated 24 V view runs ideal control logic for supported parts. The schematic, general 3D models and separate sizing lesson do not run a full electrical circuit simulation. |
+| Circuit simulation | The Components view supports ideal 24 V control logic and sinusoidal AC calculations for the devices described above. The schematic, general 3D models and separate sizing lesson do not run a full electrical circuit simulation. |
 
 ## Install in Chrome
 
