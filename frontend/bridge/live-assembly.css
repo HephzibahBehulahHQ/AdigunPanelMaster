@@ -24,11 +24,6 @@
 /* Native form widgets must follow the actual assembly theme in WebKit. */
 .apm-live3d{color-scheme:dark}.apm-live3d[data-theme=light]{color-scheme:light}
 
-/* A real left catalogue reserves width beside3D instead of covering the canvas. */
-body.live-assembly-library-open .apm-live3d{left:344px}
-body.live-assembly-library-open #starter-panel[data-mode=components]{position:fixed;left:10px;right:auto;top:88px;bottom:48px;width:320px;max-width:320px}
-
-body.live-assembly-library-open .apm-live3d-detail{max-width:calc(100% - 240px)}
-body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) .apm-live3d-canvas,
-body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-terminal-markers,
-body.live-assembly-library-open .apm-live3d:has(.apm-live3d-detail:not([hidden])) #physical-wire-lines{width:calc(100% - var(--assembly-inspector-space,350px))}
+/* Component and property editors float over the full native viewport.
+   Opening an editor must not resize the renderer or reframe the assembly. */
+body.live-assembly-library-open #starter-panel[data-mode=components]{position:fixed;left:10px;right:auto;top:var(--assembly-library-top,168px);bottom:48px;width:320px;max-width:calc(100% - 20px)}

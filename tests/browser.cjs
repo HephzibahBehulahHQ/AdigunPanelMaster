@@ -280,6 +280,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await phase('panel_coordination.cjs',()=>require('./panel_coordination.cjs')({context,base,errors}));
  await phase('source_catalogue_ui.cjs',()=>require('./source_catalogue_ui.cjs')({context,base,errors}));
  await phase('source_catalogue_native.cjs',()=>require('./source_catalogue_native.cjs')({context,base,errors}));
+ await phase('cabinet_startup.cjs',()=>require('./cabinet_startup.cjs')({context,base}));
  await phase('workspace_interaction.cjs',()=>require('./workspace_interaction.cjs')({context,base,errors}));
  await phase('qet_native_integration.cjs',()=>require('./qet_native_integration.cjs')({context,base,errors}));
  await phase('native_schematic_links_integration.cjs',()=>require('./native_schematic_links_integration.cjs')({context,base,errors}));

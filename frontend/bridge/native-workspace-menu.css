@@ -51,3 +51,62 @@ body.start-empty #showProperties{display:none}
 
 #propertyPanel #resizeProperties{position:absolute;right:0;bottom:0;z-index:2;display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;min-height:24px;padding:0;margin:0;border:0;border-radius:4px 0 8px 0;background:#163246;color:#b9e8f4;font-size:19px;cursor:nwse-resize;touch-action:none}
 #propertyFields{padding-bottom:30px}html[data-theme=light] #propertyPanel #resizeProperties{background:#d7e8f2;color:#102234}
+#starter-panel[data-mode=new]{left:12px;right:auto;width:min(332px,calc(100% - 24px));bottom:54px}
+#cabinet-builder,#cabinet-builder fieldset{display:grid;gap:6px;min-width:0}
+#cabinet-builder fieldset{border:1px solid var(--review-border);border-radius:8px;margin:0;padding:8px}
+#cabinet-builder .presets,#cabinet-builder .dimensions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#cabinet-builder .presets button{display:grid;justify-items:center;gap:4px;padding:5px;text-align:center;white-space:normal}
+#cabinet-builder [aria-pressed=true],#starter-choices #cabinet-builder button[type=submit]{background:#27daeb;color:#072032;text-align:center}
+#cabinet-builder input[type=number],#cabinet-face{box-sizing:border-box;min-width:0;background:var(--review-card,#112b41);color:inherit;border:1px solid #50738a;border-radius:6px;padding:6px;font:inherit}
+#cabinet-builder input[type=number]{width:100%;margin-top:4px}
+#cabinet-builder label{font-size:12px}
+#cabinet-face{flex:none;width:180px;height:36px;color:#effaff;font-size:12px}
+#cabinet-face[hidden]{display:none}
+
+#door-outlines[hidden]{display:none}
+#door-outlines[aria-pressed=true]{color:#22deef;border-color:currentColor}
+
+/* Light drafting desk. Keep the WebGL framebuffer and all hit tests native. */
+html[data-theme=light] #canvas{filter:invert(1) hue-rotate(180deg) contrast(1.09)}
+html[data-theme=light] #studio-native-primary-backdrop{background:#062541!important;border-color:#153d61!important}
+html[data-theme=light] #studio-native-primary{background:transparent!important;color:white}
+html[data-theme=light] #studio-native-primary>.menu-shell>button{color:white;background:transparent;border-color:transparent}
+html[data-theme=light] #studio-native-primary>.menu-shell>button:is(:hover,[aria-expanded=true]){background:#125375}
+html[data-theme=light] :is(#native-icon-row,.native-dock,#view-pill,.native-rail,#showProperties){background:#fffffffa;color:#0b2947;border-color:#bed0e0;box-shadow:0 3px 10px #0b28441a}
+html[data-theme=light] :is(#native-icon-row,.native-dock,.native-rail) button{background:transparent;border-color:transparent;color:#0b2947}
+html[data-theme=light] :is(#native-icon-row,.native-dock,.native-rail) button:hover{background:#bcf7fc}
+html[data-theme=light] #cabinet-face{background:white;color:#0b2947;border-color:#a9c2d6}
+html[data-theme=light] :is(#starter-panel,#propertyPanel){background:#fffffffa;color:#07233f;border-color:#b1c6d9;box-shadow:0 6px 18px #12284126}
+html[data-theme=light] :is(#starter-panel,#propertyPanel)>header{background:linear-gradient(115deg,#051d36,#0c3655);color:white}
+html[data-theme=light] :is(#starter-panel,#propertyPanel)>header button{background:transparent;border:0;color:white;font-size:20px}
+html[data-theme=light] #cabinet-builder fieldset{background:#fffaf0;border-color:#ecdfc8}
+html[data-theme=light] #cabinet-builder .presets button{background:#fafcfe;border-color:#cddae5;color:#09243f;border-radius:8px;min-height:84px;font-size:13px}
+html[data-theme=light] #cabinet-builder .presets button[aria-pressed=true]{background:#e2fcff;box-shadow:inset 0 0 0 2px #00bbd1}
+html[data-theme=light] #cabinet-builder .presets svg{width:42px;height:42px}
+html[data-theme=light] #cabinet-builder button[type=submit],html[data-theme=light] #propertyApply{background:#00e2ed;border-color:#00cad7;color:#042038;font-weight:650}
+html[data-theme=light] #cabinet-builder input{accent-color:#0082db}
+html[data-theme=light] #starter-panel[data-mode=new] #starter-scope{display:none}
+#cabinet-dimensions{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:#b5d7ee}
+#cabinet-dimensions [data-face]{pointer-events:visiblePainted;cursor:pointer}
+#cabinet-dimensions [data-face]:hover rect{stroke:#009eae}
+html[data-theme=light] #cabinet-dimensions{color:#09233d}
+body:is(.live-assembly-active,.qet-active,.layout-drawing) #cabinet-dimensions{display:none}
+#cabinet-settings{display:grid;gap:12px;padding:4px 0 10px;border-bottom:1px solid #8797ab66}
+#propertyFields #cabinet-settings label{display:grid;grid-template-columns:38% 1fr 22px;align-items:center;font-size:14px}
+#cabinet-settings select,#cabinet-rows{background:var(--review-card,#112b41);color:inherit;min-width:0;min-height:34px;border:1px solid #849bb0;border-radius:6px;padding:4px}
+#cabinet-settings select{grid-column:2/-1}
+html[data-theme=light] :is(#cabinet-settings select,#cabinet-rows,#cabinet-builder input){background:white;color:#09233d}
+#propertyFields #cabinet-apply{justify-self:end;width:auto;min-width:100px;background:#00e2ed;color:#062541;font-weight:650;margin:0}
+#cabinet-settings output:empty{display:none}
+#propertyFields:has(fieldset:not([hidden])) #cabinet-settings{display:none}
+#cabinet-dimensions text{font-size:18px}
+.native-dock .cabinet-action{display:none}
+@media(min-width:1180px) and (min-height:570px){
+ .native-dock .cabinet-action{display:flex;width:auto;gap:7px;align-items:center;padding:0 12px;white-space:nowrap;font-size:14px}
+ .native-dock .cabinet-action:hover{background:#087fa444}
+ #cabinet-panels:before{content:"";width:34px;height:20px;border-radius:20px;background:radial-gradient(circle at 10px 10px,white 7px,transparent 8px),#8596a6}
+ #cabinet-panels[aria-checked=true]:before{background:radial-gradient(circle at 24px 10px,white 7px,transparent 8px),#00c4df}
+}
+body.canvas-clear :is(#native-icon-row,.native-pill,#showProperties,#propertyPanel,#cabinet-dimensions,.native-dock button:not(#cabinet-panels)){display:none!important}
+body.canvas-clear #cabinet-panels{display:flex;width:auto;align-items:center;gap:6px;white-space:nowrap}
+#starter-panel[data-mode=components] #starter-hint{font-size:12px;line-height:1.35}

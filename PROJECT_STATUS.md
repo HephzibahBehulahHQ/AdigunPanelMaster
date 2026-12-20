@@ -1,3 +1,43 @@
+## Length editing and rail round trip
+
+Local Chromium over the published engine with current JS adapters passed native_layout_tools.cjs, including a vertical duct, three mounted devices, resizing, Undo and Redo, four locales, both themes, responsive panel checks and ZIP reopen. After reopening, the inspector rejected shortening the rail across devices, changed 360 mm to 400 mm and restored 360 mm with Undo. The source wire centreline unit test passed independently. Browser wiring acceptance and release review remain pending.
+
+## Edit history checkpoint
+
+Rebuilt browser job 50606459492 passed cabinet_doors.cjs, including safe resizing and native ZIP reopen after changing depth. The broader suite and exact-source review remain separate. Local Chromium on the published engine with source adapters passed controller property undo and redo with buttons and shortcuts, then a fresh ZIP reopen. Per-surface history covers property edits, native dragging, rotation, nudges and rail or duct endpoint changes. Creation, deletion, cabinet dimensions and attachment changes are outside that history. No deployment.
+
+## Draft Studio control check
+
+[Current desktop capture](docs/design/panelmaster-studio-progress.png) and [design target](docs/design/panelmaster-studio-proposal.png). Chromium used the published engine with local bridge overrides. Canvas panels hid and restored the controls, the two layout modes and connection panel opened, and the clickable door switched surfaces. Cabinet Apply is disabled on this older engine. CI is building native resize. Exact-source release review remains outstanding. This is a draft, not a deployment.
+
+## Three-row kits and cabinet inspector
+
+Local Chromium verified 44 native instances and front-door navigation for the 800 × 1200 three-row kit. The inspector previews width, height, depth, material and hinge. Native resize and reopen checks require the rebuilt engine. Depth and material are specifications only. No deployment.
+
+## Drafting desk and native library drag
+
+Local Chromium on the published engine with the source bridge passed a relay drag onto a rail and ZIP reopen with eight parts, and a separate click on the dimensioned door opened its front surface. The light desktop is in progress. Native plate deselection and fit on reopen need a new build. No production change.
+
+## Active Studio rebuild · cabinet and door workflow
+
+Owner approved the visual direction and requested door editing. PR 78 resumed. Six configurable native template layouts are available alongside the two original stock templates. Each creates an editable mounting surface, with front and rear surfaces for each door where applicable. These are rectangular layout studies. Outdoor protection, enclosure construction and manufacturer ratings are unverified.
+
+Local Chromium with updated bridge files and the existing published native engine passed creation of a double-door project with two ducts, rail, breaker, relay and selector, adding a controller to the other door, saving a ZIP and reopening with the same seven instance records and parent identities. New C camera changes still require compilation. Remaining work includes enclosure depth, paired door cutouts, resize after creation, tray tools, placement and wiring workflows, visual polish, performance and release checks. No production change.
+
+## Owner pause: review the Studio visual proposal before rebuilding further
+
+The owner clarified the cabinet, component resize/drag, additional presets, starter-kit and performance requirements and explicitly requested a plan and visual before continuing. Implementation and release are paused for this review. See docs/PANELMASTER_STUDIO_REBUILD_PLAN.md. PR78 remains draft; nothing from this new work is merged or deployed. Superseded/queued validation runs for this branch were cancelled to avoid running obsolete candidates during the pause.
+
+The local genuine compiled-runtime test with product-owned CSS/JS overrides passed component placement, property editing/draft preservation, panel dragging/resizing, four languages/themes, responsive transitions and fresh native ZIP reopen. This verifies the overlay correction only; the new C startup-fit change still needs recompilation and its new cabinet-startup tests. The exact-source frontend review gate is correctly pending for changed source. No full cabinet/simulation completion claim.
+
+## Current owner instruction: restore original PanelMaster workspace plan
+
+The owner has reactivated PanelMaster Studio work. The baseline is docs/OWNER_BUILD_PROMPT.md together with docs/VIDEO_REFERENCE_REVIEW.md and the HB fixed-canvas rules. Preserve the approved landing and actual native component/model/file functionality. Work remains local to this independent repository.
+
+The owner clarified that new Metal/Plastic templates open beyond the screen. Confirmed cause: pm_new_native forces the 96px/in physical baseline (a 600mm cabinet renders over 2200px tall). New templates now request Fit; the fit camera reserves actual HUD clearance and a margin on desktop, mobile and short viewports, without changing any cabinet or part dimensions. Native recompilation and startup geometry tests remain required. Actual-size remains an explicit command.
+
+First correction in progress: remove the 344px assembly displacement and inspector-driven renderer shrinking when the component library opens. The library and properties float above a fixed canvas. The real component-placement, property-draft and native ZIP reopen browser regression is being updated and must pass before any release claim. This change is not yet merged or deployed. Earlier release receipts below describe previous releases, not this new work.
+
 ## Reviewed cinematic source checkpoint — added open cabinet
 
 Root approved the clean desktop/phone frame, original real control-panel film and additional real opened-cabinet inspection scene. Same owner-private website now serves the extra choice; actual remote movie switching/original restoration, native20/15mm+90°transform, original ZIP roundtrip, four written locales and separate unchanged Studio passed. Existing accounts/trials/AI remain unavailable. Source-flat native entry compatibility is verified with the actual native engine. Common landing acceptance is updated to the relocated real controls, preserves sizing/native-preview assertions and passes20Chromium viewport/locale cases; WebKit remains for requiredCI. Scene changes now preserve pause/reduced motion. Production remains unmerged while final exact-source CI/review record is refreshed. Whole multi-panel workshop-wide footage remains unfinished research; no close-up is mislabeled as complete workshop coverage.
