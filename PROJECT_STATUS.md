@@ -1,3 +1,7 @@
+## PanelMaster accounts · draft PR 94
+
+The private workspace migration is staged with RLS and the separate PanelMaster staging function responded to a guest status request. The public account function and site are unchanged. Sixteen local provider and transport tests passed. The isolated PostgreSQL test checked owner separation, optimistic revision conflicts, expiry and profile handling. Local Chromium used the real native editor and simulated provider, including a 12-wire cabinet reopened from browser and simulated cloud storage, device download byte equality, rename, two tabs and two accounts. Four locale forms fit the tested desktop view. Real emails, hosted two-account writes, avatar persistence, final release authorization and publishing are pending. The delegated frontend release check is blocked as expected on changed sources. See [private verification](docs/PANEL_ACCOUNT_VERIFICATION.md).
+
 ## Accessible wired terminals
 
 Local Chromium passed selection via Properties, wiring 2000-1209 terminal 1 to DC positive, ZIP reopen, and measuring 24 V on terminal 2 relative to return. Native starter paths use dimensioned 2106-1201 terminal records. Unit tests exercised 6526 individual clamp inputs. Exercise labels and continuity remain model-based.

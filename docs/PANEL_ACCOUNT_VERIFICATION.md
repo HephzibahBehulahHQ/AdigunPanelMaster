@@ -1,0 +1,23 @@
+# PanelMaster private account verification
+
+Only the PanelMaster account namespace is in scope. The existing six private tables and v2 function predate this change. The historical DRAFT migration is a reference. Never reapply it to the existing database. The additive workspace migration adds private profiles and binary ZIP projects behind an active product ticket. The staging function uses the same PanelMaster namespace and existing provider configuration as v2, so testing creates real product accounts and records. Use dedicated test addresses. Staging varies only the deployed function suffix and corresponding internal URL check. Public accounts stay disabled pending review.
+
+## Owner email rehearsal
+
+On this branch with Node 24, Playwright and headed Chromium installed, run `node scripts/preview_panel_accounts.cjs`. Set `PANELMASTER_BROWSER_PATH` to an installed Chromium executable when needed. This starts an isolated temporary browser using the product URL as the allowed origin. The application and native editor files are served from this checkout inside that browser. Account requests go to the actual PanelMaster staging service. A regular visit to the public site still loads the published build. Closing the private browser clears its temporary local storage. Do not send anyone passwords or email codes.
+
+1. Open Studio. Try the four-minute guest workflow and save your example before sign-in. Choose the top account icon, create an account using address A and a password of at least 12 characters. Verify using your registration email code. Confirm the form returns to sign-in. Re-enter the credentials and use the fresh sign-in code. Provider cooldowns may delay the second email.
+2. Update the display name and picture. Insert a wired cabinet. Save it under a name to **This browser**, **Device file** and **Private cloud**. Check destination-specific confirmations. A plain download request is unconfirmed until the file is checked on disk. Reopen each copy and check the cabinet, parts, wire endpoints and dimensions. Rename the browser and cloud copies and reopen both.
+3. Open another tab in the same rehearsal browser and sign into A. Sign out from the first tab. Check both tabs have cleared their native drawing and account data. Register and sign into B and confirm there is no A project, recent item, drawing, recovery content or avatar. Sign out and check A can still reopen its own files. Files explicitly saved on the computer remain available to that computer's users.
+4. Reset the password with a new code. Sign back in with the updated password and a fresh sign-in code. Confirm profile and projects persist. Record only pass/fail, build revision and non-sensitive errors.
+
+## Automated checks
+
+- `node --test tests/product-account-*.mjs` runs the transport and provider contract tests.
+- `node tests/panel-workspace-postgres.mjs` uses an isolated PostgreSQL instance with `@electric-sql/pglite@0.6.3`. Install that package into an isolated test directory with the script and run from the project root. Fixtures create their own empty auth tables. Never run fixture SQL against hosted databases.
+- Start `python -m http.server 4876 --bind 127.0.0.1` from the checkout, then run `node tests/panel-account-browser.cjs` with Playwright and Chromium installed. This drives the actual compiled native editor with simulated email and remote storage.
+- `node scripts/preview_panel_accounts.cjs --check` runs the private rehearsal headlessly with read-only staging guest status, without starting a lease or sending an email.
+
+## Release boundary
+
+The normal frontend-only receipt cannot authorize account activation. Keep this PR in draft until real two-account evidence is recorded, the owner-scoped release review is complete and all required checks pass. Use the existing publisher only after promoting the reviewed server code, updating service declarations and verifying the enabled package. Preserve public lessons. Browser archives are encrypted with an account-specific key available after verified sign-in. Coordinate any server account-secret rotation with a vault migration. Only projects supported by the native ZIP exporter can be saved. Cloud archives must fit the native ZIP and provider limits. The client verifies stored bytes before reporting success.

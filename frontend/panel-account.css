@@ -19,3 +19,5 @@
 #account[data-member]::after{content:'';position:absolute;bottom:2px;right:2px;width:9px;height:9px;background:#8993a0;border-radius:50%}
 #account[data-member=true]::after{background:#16cb76}
 @media(max-height:600px){#pm-account{padding:10px 16px;font-size:13px}#pm-account :is(h2,p,form,footer,section,label){margin-bottom:5px}#pm-account :is(input,button){min-height:32px;padding:4px 8px}}
+#pm-account footer{color:inherit;max-height:none;min-height:0;border:0;padding:0;background:transparent}
+#pm-account [inert]{opacity:.66}

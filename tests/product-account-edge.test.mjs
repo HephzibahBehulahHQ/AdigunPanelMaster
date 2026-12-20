@@ -170,3 +170,33 @@ test('registration and recovery each require a separate sign-in challenge',async
   }
  }finally{transport.mock.restore()}
 });
+test('workspace requires a live product ticket and derives its owner only at the server',async()=>{
+ const f=fixture();
+ const transport=mock.method(globalThis,'fetch',async(url)=>{
+  if(url.pathname==='/auth/v1/otp')return Response.json({});
+  if(url.pathname==='/auth/v1/verify')return Response.json({access_token:'synthetic',refresh_token:'synthetic',user:{email:'test@example.test',email_confirmed_at:'2026-01-01'}});
+  return Response.json(true);
+ });
+ try{
+  const request={step:'workspace',operation:'list',payload:{}};
+  assert.equal((await f.post(request)).response.status,401);
+  const begin=await f.post({step:'begin',mode:'sign-in',email:'test@example.test',password:'Fictional test fixture'});
+  const signIn=await f.post({step:'verify',code:'123456',tickets:begin.data.ticketUpdates});
+  const tickets={session:signIn.data.ticketUpdates.session};
+  const archives=new Map();
+  f.env.WORKSPACE=async(id,operation,payload)=>{
+   if(!await f.env.PRODUCT_SESSIONS.active(id))return null;
+   if(operation==='list')return {owner:'fixture-owner',projects:[]};
+   if(operation==='save')archives.set(payload.id,payload);
+   return archives.get(payload.id);
+  };
+  assert.match((await f.post({...request,tickets})).data.result.vault,/^[a-f0-9]{64}$/);
+  assert.equal((await f.post({...request,tickets,payload:{owner:'different'}})).response.status,400);
+  const entry={id:crypto.randomUUID(),revision:0,name:'Panel',archive:'UEsD'+'A'.repeat(50000)};
+  const save=await f.post({...request,tickets,operation:'save',payload:entry});
+  assert.equal(save.response.status,200);
+  assert.deepEqual((await f.post({...request,tickets,operation:'open',payload:{id:entry.id}})).data.result,entry);
+  await f.post({step:'sign-out',tickets});
+  assert.equal((await f.post({...request,tickets})).response.status,401);
+ }finally{transport.mock.restore()}
+});

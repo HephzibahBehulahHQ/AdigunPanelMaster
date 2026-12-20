@@ -11,6 +11,7 @@ const title=el('h2','',{id:'pm-heading'}),body=el('section'),message=el('output'
 dialog.append(title,body,message,footer);document.body.append(dialog);
 const leaseKey='adigunpanelmaster.trial.installation.v1';
 const epochKey='adigunpanelmaster.workspace.epoch';
+const observedEpoch=localStorage.getItem(epochKey);
 const channel=typeof BroadcastChannel==='function'?new BroadcastChannel(epochKey):null;
 const native=()=>frame.contentWindow?.PanelNativeFiles;
 let member,local,current,timer,deadline=0,locked=true,busy=false,resetting=false;
@@ -30,6 +31,7 @@ function clearPrivate(){
 }
 function otherTab(){
   if(member||sessionStorage.getItem('adigunpanelmaster.account.session.v1'))destroy();
+  else if(dialog.open){body.replaceChildren();if(locked)credentials();else dialog.close()}
 }
 channel?.addEventListener('message',otherTab);
 addEventListener('storage',e=>{if(e.key===epochKey)otherTab()});
@@ -84,7 +86,7 @@ async function archive(){
 function credentials(mode='sign-in',email='',notice=''){
   const w=words();
   start(mode==='sign-in'?w.title:mode==='register'?w.register:w.reset);
-  body.append(el('p',mode==='sign-in'?w.hint:w.sent));
+  if(mode==='sign-in')body.append(el('p',w.hint));
   const form=el('form');body.append(form);
   const address=field(form,w.email,'email',email,254);
   address.autocomplete='email';
@@ -180,7 +182,7 @@ async function projects(where){
   file.onchange=()=>run(async()=>{
     const selected=file.files[0];if(!selected)return;
     if(selected.size>17059862)throw Error('package');
-    await restore(new Uint8Array(await selected.arrayBuffer()));current=null;
+    await restore(new Uint8Array(await selected.arrayBuffer()));if(!dialog.open)current=null;
   });
   const list=el('div','',{className:'project-list'});body.append(list);
   action(body,w.back,home);
@@ -283,6 +285,7 @@ $('trial').addEventListener('click',e=>{
 },true);
 addEventListener('hashchange',access);
 document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&member&&observedEpoch!==localStorage.getItem(epochKey))return destroy();
   if(!document.hidden&&inStudio()&&!locked&&performance.now()>=deadline){
     if(member)clearPrivate();else access();
   }

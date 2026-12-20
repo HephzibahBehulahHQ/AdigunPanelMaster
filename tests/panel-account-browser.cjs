@@ -64,6 +64,14 @@ const resolve=file=>path.resolve('frontend',file);
   await account();
   assert(await dialog.evaluate(e=>e.scrollHeight<=e.clientHeight));
   await page.screenshot({path:'.work/pm-account-login.png'});
+  for(const lang of ['en','de','yo','pcm']){
+    await page.evaluate(lang=>{document.documentElement.lang=lang},lang);
+    await page.keyboard.press('Escape');
+    await account();
+    assert(await dialog.evaluate(e=>e.scrollHeight<=e.clientHeight));
+  }
+  await page.evaluate(()=>{document.documentElement.lang='en'});
+  await page.keyboard.press('Escape');await account();
   await auth('Create account','a@example.test');
   await auth('Forgot password?','a@example.test');
   await auth('Sign in','a@example.test');
@@ -78,6 +86,11 @@ const resolve=file=>path.resolve('frontend',file);
   for(const key of ['This browser','Private cloud']){
     await click(key);await dialog.getByText('Saved and checked · '+key).waitFor();
   }
+  await page.evaluate(()=>{window.showSaveFilePicker=undefined});
+  const [download]=await Promise.all([page.waitForEvent('download'),click('Device file')]);
+  const archive=await fs.readFile(await download.path());
+  assert.equal(archive.toString('base64'),projects.get(email).projects[0].archive);
+  assert.match(await dialog.locator('output').innerText(),/Download requested/);
   await click('Back');await click('My projects');
   await click('Rename');await input('text','Local panel');await click('Rename');
   await dialog.getByText('Local panel').waitFor();
