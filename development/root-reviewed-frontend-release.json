@@ -10514,6 +10514,9 @@
     "frontend/bridge/connections.js",
     "frontend/bridge/contact-editor.js",
     "frontend/bridge/contact-panel.js",
+    "frontend/bridge/control-circuit.js",
+    "frontend/bridge/control-studio.css",
+    "frontend/bridge/control-studio.js",
     "frontend/bridge/detailed-models-renderer.js",
     "frontend/bridge/detailed-models.c",
     "frontend/bridge/detailed-models.js",
@@ -10652,6 +10655,8 @@
     "tests/connections_panel.cjs",
     "tests/contact_editor.cjs",
     "tests/contact_panel.cjs",
+    "tests/control-circuit.cjs",
+    "tests/control-studio.cjs",
     "tests/detailed_identity.cjs",
     "tests/detailed_renderer.cjs",
     "tests/documents.cjs",
@@ -10862,7 +10867,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "04a7d6a4f3a60f07a035f0eebbb0ea0990f57d0eb6e55d5a99a478c31dfce62c",
+  "sourceDigest": "8142476c93704c87ba3a459213d02e0e8461e685c73dfd4dfd693ae7f221a7be",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10906,6 +10911,7 @@
     "Replacement placement and door validation": "Chromium passed the rail-mounted replacement and a 22 mm Start-to-pilot replacement, checking position, rotation, size, designator, new identity, mirrored openings and fresh project ZIP reopen. The inspector checks physical terminal references and verifies the new parent and pose before retiring the prior device.",
     "Browser restore synchronization": "Production validation caught a stale success message from the pagination fixture before the authored file finished importing. Wait for the intended project and still compare every byte and native geometry. Scroll the schematic command into view and require its drawing to appear on both opens. No runtime change or relaxed assertion. Full CI pending.",
     "Installed Studio startup and private searches": "Added a standalone manifest, same-origin Studio asset cache and a network reconnect retry. Search text now stays in memory. Desktop Chromium 156 headless CDP installed the packaged candidate, launched it twice, created native cabinets online and offline and confirmed search isolation. The headless display media query returned false, so window-mode integration is still under review. Existing landing design and unavailable account services are unchanged.",
-    "Standalone window and verified output cleanup": "Chromium 156 desktop PWA install with open-as-window enabled launched into Studio online and reopened offline, with standalone display confirmed both times. Created real cabinets in both windows. Removed 51 obsolete generated engine directories and 12 versioned leaf assets after checking their digests, current and previous receipts and retained corresponding sources. No project data, source catalogue or licences removed from the current release. Native build, browser and release checks pending."
+    "Standalone window and verified output cleanup": "Chromium 156 desktop PWA install with open-as-window enabled launched into Studio online and reopened offline, with standalone display confirmed both times. Created real cabinets in both windows. Removed 51 obsolete generated engine directories and 12 versioned leaf assets after checking their digests, current and previous receipts and retained corresponding sources. No project data, source catalogue or licences removed from the current release. Native build, browser and release checks pending.",
+    "Native cabinet DC control view": "Verified locally in Chromium against the current native engine with the updated bridge. A real starter cabinet created twelve routed wires, the ideal relay held and released, the breaker opened, and the ZIP reopened in a new tab. Packaged checks pending. Limited to ideal DC controls and 2D route suggestions. No general circuit solver, rated protection, vendor terminal mapping, or manufacturing approval."
   }
 }

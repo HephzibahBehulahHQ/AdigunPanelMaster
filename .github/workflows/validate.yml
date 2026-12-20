@@ -220,6 +220,13 @@ jobs:
           PANELMASTER_BROWSER: bundled
           PANELMASTER_EXPECT_NATIVE: '1'
           PANELMASTER_BASE_URL: http://127.0.0.1:8766/
+      - name: Verify native DC controls, routing and ZIP recovery
+        run: |
+          node tests/control-circuit.cjs
+          node tests/control-studio.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
+          PANELMASTER_BASE_URL: http://127.0.0.1:8766/
       - name: Check four-language landing and actual native control visibility
         run: |
           node tests/common_landing_controls.cjs chromium

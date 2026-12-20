@@ -11,6 +11,16 @@ AdigunPanelMaster is a browser-based electrical cabinet editor from HB Elektroni
 3. Select a part to edit its properties. Use **Fit** to bring the cabinet back into view after zooming.
 4. Save the project as a ZIP. Keep the ZIP intact. Use **Open saved ZIP** to reopen it, including on another computer.
 
+## Try a working 24 V control circuit
+
+1. Open a fresh Studio and choose **New project → 24 V · Control circuit → Insert wired cabinet**. This creates a native 800 × 1200 mm cabinet with an editable example. For a different template, use **Choose template**, insert the cabinet and return through **Components → Native components → 24 V · Control circuit**.
+2. Select **Run**, press **Start** and release it. The relay holds itself on through its auxiliary contact, keeping the pilot lamp lit. Press **Stop** to interrupt the coil or open the two-pole breaker. Closing the breaker alone does not restart the circuit.
+3. Choose **End** to edit. Click a device to see terminal labels. Click two cyan terminals to connect them. The editor recalculates a right-angle path around supported part footprints and prefers duct centre lines. Check any unrouted connections. Use the wheel to zoom, or use **+**, **−** and **Fit**.
+4. Choose a wire on the drawing or in **Connections**. Edit colour and conductor area and choose **Apply**. The arrows undo and redo wiring changes. Select a rail and add a supported device, or drag a device near a rail to mount it.
+5. Choose **ZIP ↓**. Reopen the ZIP in a fresh Studio, then reopen the 24 V view. Simulation restarts unpowered. The circuit is stored alongside the native CAD files and uses the same part IDs. Older editors may reject ZIPs containing circuit data.
+
+**Engineering scope.** This is an ideal, single-source DC switching exercise. It propagates positive and return continuity, evaluates relay contacts, and flags direct shorts. It does not calculate current, overload trips, component ratings or protection coordination. Terminal labels describe the exercise, not manufacturer pinouts. Colours and areas are drawing attributes. Routes are 2D suggestions without bend radius, duct fill, service loops or clearance certification. The example uses some spare devices. Its control graph is independent of the existing schematic and 3D mapping tools.
+
 ## Components and wiring
 
 If the component cards are grey, insert a cabinet or reopen a project first. In **Place a component**, search by name or filter **All parts** by category. Choose a part to place it, drag it into position and double-click for properties. Try the 2-pole breaker, relay, selector or panel controller. Scroll within the list for more parts, including DIN rails and terminal blocks.
@@ -20,7 +30,7 @@ If the component cards are grey, insert a cabinet or reopen a project first. In 
 | Cabinet layout | Some entries have a front profile only. A 3D body represents physical geometry and does not imply an electrical model. |
 | Schematic wiring | In the schematic, choose **Wire**, pick a source terminal, click to add bends and select the destination terminal. Symbols without terminals cannot be wired. |
 | Wiring in 3D | A connection needs a schematic association and mapped physical terminal locations on both parts. Placing two components on a rail does not connect them. |
-| Circuit simulation | Studio cannot energize the assembled cabinet, simulate relay or breaker operation, or check a complete circuit. The sizing lesson and developer examples are separate calculations. |
+| Circuit simulation | Only the dedicated 24 V view runs ideal control logic for supported parts. The schematic, general 3D models and separate sizing lesson do not run a full electrical circuit simulation. |
 
 ## Install in Chrome
 
