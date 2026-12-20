@@ -37,7 +37,7 @@
   const plane=(x,y)=>[x,y,0];
   footprint(plate.surfaces[0],plane);
   for(const part of plate.surfaces.slice(1)){
-   if(part.id==='DinRiel'||part.id==='WireDuct_25mm')footprint(part,plane);
+   if(part.id==='DinRiel'||part.id==='WireDuct_25mm'||part.id==='CableTray_50mm')footprint(part,plane);
   }
   const r=angle*Math.PI/180;
   for(let i=0;i<count;i++){

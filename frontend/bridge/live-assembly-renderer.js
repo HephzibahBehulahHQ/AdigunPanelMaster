@@ -57,7 +57,13 @@ class LiveAssemblyRenderer extends root.AdigunDetailedMeshRenderer{
   if(!preserve&&this.envelope)this.fitAssembly();if(preserve){[this.yaw,this.pitch,this.zoom]=camera;this.centre=centre;this.radius=radius;}this.viewEstablished=true;this.referenceCount=0;const reference=[];for(const loop of assembly.authored_plate?.reference_contours||[]){const p=loop.world_points_mm;for(let i=0;i<p.length;i++)for(const point of [p[i],p[(i+1)%p.length]])reference.push(...point,0,0,1);}if(reference.length){this.gl.bindBuffer(this.gl.ARRAY_BUFFER,this.referenceBuffer);this.gl.bufferData(this.gl.ARRAY_BUFFER,new Float32Array(reference),this.gl.STATIC_DRAW);this.referenceCount=reference.length/6;}this.draw();
   this.canvas.dataset.instanceCount=String(assembly.instances.length);this.canvas.dataset.unavailableCount=String(assembly.unavailable.length);
  }
- fitAssembly(){if(!this.extent)return;const b=this.extent;this.centre=b.min.map((n,i)=>(n+b.max[i])/2);this.radius=Math.hypot(...b.min.map((n,i)=>b.max[i]-n))/2;this.reset();}
+ fitAssembly(){if(!this.extent)return;const b=this.extent;this.centre=b.min.map((n,i)=>(n+b.max[i])/2);this.radius=Math.hypot(...b.min.map((n,i)=>b.max[i]-n))/2;this.reset(false);
+ if(this.envelope){
+  this.yaw=document.body.dataset.hinge==='right'?.24:-.24;
+  this.pitch=-.12;
+  this.zoom=1.18;
+ }
+ this.draw();}
  select(uuid){if(this.selectedUUID===uuid)return;this.selectedUUID=uuid;this.draw();}
  draw(){super.draw();if(!this.visible||this.canvas.closest('[hidden]'))return;
   if(this.envelope)this.drawEnvelope();
@@ -88,17 +94,18 @@ class LiveAssemblyController{
  if(generation!==this.generation)return;
  // Check identity, current native geometry and the loaded definitions. Idle
  // polling must not repeatedly rebuild the same mesh or re-upload GPU buffers.
- const selection=this.callNative('pm_selected_instance_id','string',[],[]);
+
  const signature=JSON.stringify([this.treeIndex,inventory,this.settings,sources,plate,boundary]);
  if(signature===this.signature&&this.assembly){
-  if(selection!==this.selection){this.selection=selection;this.onRefresh?.(this.assembly);}
+  // Terminal authoring and schematic links can change without mesh changes.
+  this.onRefresh?.(this.assembly);
   return;
  }
  for(const [uuid,text] of sources)definitions.set(uuid,JSON.parse(text));
  let assembly=root.AdigunLiveAssembly.compile(inventory,definitions,this.bank,this.settings,this.treeIndex);
  if(plate)assembly=root.AdigunAuthoredPlate.append(assembly,root.AdigunAuthoredPlate.compile(boundary,plate));
  this.inventory=inventory;this.assembly=assembly;this.renderer.loadAssembly(assembly);
- this.signature=signature;this.selection=selection;
+ this.signature=signature;
  this.onRefresh?.(assembly);}catch(e){this.renderer.count=0;this.renderer.clear();this.onError?.(e);}finally{this.busy=false;}}
  async inspectBoundary(treeIndex=this.treeIndex){if(!root.AdigunAuthoredPlate)throw Error('Authored plate compiler unavailable');const text=this.callNative('pm_assembly_base_definition','string',['number'],[treeIndex]);if(!text)throw Error('Actual native boundary unavailable');const cached=this.boundaryCache.get(treeIndex);if(cached?.text===text)return cached.boundary;const boundary=await root.AdigunAuthoredPlate.inspect(JSON.parse(text));this.boundaryCache.set(treeIndex,{text,boundary});return boundary;}
  async authorPlate(setting){const boundary=await this.inspectBoundary(setting.tree_index);root.AdigunAuthoredPlate.compile(boundary,setting);const next=root.AdigunPlateStorage.get();next.plates=next.plates.filter(p=>p.tree_index!==setting.tree_index);next.plates.push(setting);root.AdigunPlateStorage.set(next);return this.refresh();}

@@ -1,3 +1,7 @@
+## Draft follow-up after the 2D release candidate
+
+PR 79 contains the independent 2D milestone and its exact review. PR 78 adds a separate 50 mm tray layout profile and 3D reference surfaces. Local Chromium opened a generated cabinet at 300 mm depth and toggled its door with no WebGL error. Concurrent software rendering was slow (44 items, median frame interval 200 ms, 36 samples). Performance target remains unmet. Native tray ZIP tests and hidden rendering changes require a rebuild. The idle renderer must continue refreshing logical terminal data even with an unchanged mesh. Browser wire test in progress.
+
 ## Enclosure reference surfaces and rendering
 
 Generated cabinets now have a separate 3D reference envelope from their template dimensions and hinge. The rear plane uses the project datum. No thickness, manufacturing geometry or safety clearance is inferred. Node tests/cabinet_envelope.cjs verified hinge coordinates, extent and stock exclusion. The first browser wire run timed out on moving a device during concurrent software rendering. A repeat with unchanged mesh upload suppression and the full cabinet browser check are pending. No production change.

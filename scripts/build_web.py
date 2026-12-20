@@ -44,7 +44,9 @@ loop = main[loop_start:loop_end]
 if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderFrame()) break;') != 1:
     raise SystemExit('Upstream frame adapter anchors changed')
 body = loop[loop.index('{')+1:loop.rindex('}')]
-body = body.replace('if (OG_UpdateFrame()) break;', 'if (!pm_assembly_mode_active()) { pm_wide_view_tick(); if (OG_UpdateFrame()) return; }').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+# 3D owns a separate WebGL canvas. Native edit commands run Solver directly.
+# Do not draw the hidden 2D viewport or recompute constraints on idle 3D frames.
+body = body.replace('if (OG_UpdateFrame()) break;', 'if (pm_assembly_mode_active()) { PollInputEvents(); return; } pm_wide_view_tick(); if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
 main = main.replace('int main(int argc, char **argv){', 'extern int pm_assembly_mode_active(void);\nextern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
@@ -174,6 +176,8 @@ for name in ['DinRiel.mwc','WireDuct_25mm.mwc']:
 command += ['--preload-file', f'{catalogue_assets}@/panelmaster/components/catalogue']
 command += ['--preload-file',f'{qet_assets}@/panelmaster/components/qet-cabinet']
 command += ['--preload-file',f'{detailed_assets}@/panelmaster/components/detailed']
+# Local 50 mm tray layout profile. No supplier or load rating is implied.
+command += ['--preload-file',f'{ROOT/"frontend/bridge/CableTray_50mm.mwc"}@/panelmaster/components/dist/CableTray_50mm.mwc']
 command += ['-o', str(OUT/'engine.js')]
 subprocess.run(command, cwd=VENDOR, check=True)
 # Own, reviewable native host files; original vendor UI remains the actual canvas.

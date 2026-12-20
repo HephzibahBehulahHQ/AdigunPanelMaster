@@ -24,8 +24,10 @@ static Anchor *anchor(const char *label,AnchorType type,float value) {
 }
 
 EMSCRIPTEN_KEEPALIVE int pm_add_extensible(int kind,double x1,double y1,double x2,double y2) {
-    if(!activeTree||kind<0||kind>1||!endpoints(x1,y1,x2,y2)||activeTree->surfacesQ>=10000||activeTree->anchorsQ>20000)return 0;
-    const char *path=kind==0?"/panelmaster/components/dist/DinRiel.mwc":"/panelmaster/components/dist/WireDuct_25mm.mwc";
+    if(!activeTree||kind<0||kind>2||!endpoints(x1,y1,x2,y2)||activeTree->surfacesQ>=10000||activeTree->anchorsQ>20000)return 0;
+    const char *profiles[]={"DinRiel.mwc","WireDuct_25mm.mwc","CableTray_50mm.mwc"};
+    char path[128];
+    snprintf(path,sizeof(path),"/panelmaster/components/dist/%s",profiles[kind]);
     if(!FileExists(path))return 0;
     Surface *savedSurfaces[SURFACE_SELECTION_BUF_LEN];Anchor *savedAnchors[ANCHOR_SELECTION_BUF_LEN];
     memcpy(savedSurfaces,activeTree->surfaceSelection,sizeof(savedSurfaces));memcpy(savedAnchors,activeTree->anchorSelection,sizeof(savedAnchors));
@@ -40,7 +42,7 @@ EMSCRIPTEN_KEEPALIVE int pm_add_extensible(int kind,double x1,double y1,double x
     /* LoadSurface records cwd + filename as its native source path. */
     char cwd[OG_PATH_MAX];snprintf(cwd,sizeof(cwd),"%s",GetWorkingDirectory());
     if(!ChangeDirectory("/panelmaster/components/dist"))goto failed;
-    int ok=LoadSurface(kind==0?"DinRiel.mwc":"WireDuct_25mm.mwc",NULL);
+    int ok=LoadSurface((char *)profiles[kind],NULL);
     ChangeDirectory(cwd);
     if(!ok||activeTree->surfacesQ!=count+1)goto failed;
     Solver();SelectSurface(activeTree->lastInsertedSurface,false,false);
