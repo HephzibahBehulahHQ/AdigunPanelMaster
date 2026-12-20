@@ -25,3 +25,11 @@ for(let i=1;i<points.length;i++){
  assert(!(Math.min(a.x,b.x)<60&&Math.max(a.x,b.x)>40&&Math.abs(a.y)<10&&Math.abs(b.y)<10));
 }
 console.log('PASS terminal validation, interlock, seal-in, short, open return and orthogonal routing');
+for(const topology of ['common','isolated','isolated-levels']){
+ const block={id:'X',kind:'terminal',source:{topology,source_record:{levelCount:2,clampCount:4}}};
+ const devices=[parts[0],block];
+ const powered=solve(devices,validate({version:1,wires:[link('supply:+','X:1')]},devices));
+ assert.equal(powered.volts('X:2'),24);
+ assert.equal(powered.volts('X:4'),topology==='common'?24:null);
+ assert.throws(()=>validate({version:1,wires:[link('X:5','X:2')]},devices));
+}

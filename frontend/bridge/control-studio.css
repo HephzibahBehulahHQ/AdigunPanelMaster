@@ -78,3 +78,10 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-spec summary,#dc-studio legend{font-weight:700}
 #dc-spec button{width:100%;margin-top:7px}
 #dc-studio #dc-parts,#dc-studio #dc-right{scrollbar-width:thin}
+#dc-filter,#dc-wago,#dc-studio #dc-add-wago{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box}
+#dc-studio #dc-add-wago,#dc-studio #dc-native{min-height:34px}
+#dc-studio #dc-add-wago svg{display:none}
+#dc-native{width:100%}
+#dc-probe{background:#092d47;color:#64ffff;font-variant-numeric:tabular-nums}
+#dc-inspect strong{width:100%}
+#dc-inspect select{max-width:100%}

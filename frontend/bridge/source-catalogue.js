@@ -31,5 +31,5 @@ for(const id of ['new-project','components','quick-library','properties','trees'
 window.addEventListener('keydown',e=>{if(panel.hidden)return;if(e.key==='Escape'){e.preventDefault();close();e.stopImmediatePropagation();}else if(panel.contains(document.activeElement))e.stopImmediatePropagation();},true);
 function preferences(){let root=document.documentElement;try{root=parent.document.documentElement;}catch{}locale=Object.hasOwn(words,root.lang)?root.lang:'en';panel.dataset.theme=root.dataset.theme==='light'?'light':'dark';if(!panel.hidden)render();else trigger.textContent=t().title;}
 try{new MutationObserver(preferences).observe(parent.document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});}catch{}
-globalThis.AdigunSourceCatalogue={open,close,label:code=>words[code]?.title||words.en.title};preferences();
+globalThis.AdigunSourceCatalogue={load,open,close,label:code=>words[code]?.title||words.en.title};preferences();
 })();
