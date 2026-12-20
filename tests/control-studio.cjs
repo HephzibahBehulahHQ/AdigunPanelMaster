@@ -1,0 +1,44 @@
+/* Exercise the native editor with the packaged HTML, real files and real inputs. */
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.PANELMASTER_BROWSER==='bundled'?undefined:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
+ try{
+  const ctx=await browser.newContext({viewport:{width:1600,height:980}});
+  const errors=[];
+  async function open(){
+   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));
+   await p.goto((process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:8766/')+'#studio',{waitUntil:'domcontentloaded'});
+   const f=p.frameLocator('#cad');await require('./native_ready.cjs')(f);return [p,f];
+  }
+  let [p,f]=await open();
+  const click=s=>f.locator(s).first().click();
+  async function verify(){
+   assert.equal(await f.locator('#dc-missing').innerText(),'');
+   assert.equal(await f.locator('[data-wire]').count(),12);
+   await click('#dc-run');
+   const power=async n=>assert.match(await f.locator('#dc-status').innerText(),new RegExp('Powered '+n+'$'));
+   await power(1);await click('[data-control=start]');await power(3);
+   await click('[data-control=stop]');await power(1);
+   await click('[data-control=start]');await click('[data-control=breaker]');await power(1);
+   await click('#dc-run');
+  }
+  await click('#start-new');await click('#open-circuit');await click('#dc-kit');
+  await verify();
+  await click('#dc-add-selector');
+  const pin=f.locator('[data-pin$=":13"]').last();
+  await pin.click();await f.locator('[data-pin$=":14"]').last().click();
+  assert.equal(await f.locator('[data-wire]').count(),13);
+  await click('#dc-undo');await click('#dc-redo');await click('#dc-undo');
+  if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT});
+  const [dl]=await Promise.all([p.waitForEvent('download'),click('#dc-save')]);
+  await dl.saveAs('.work/dc.zip');
+  await p.close();[p,f]=await open();
+  const [ch]=await Promise.all([p.waitForEvent('filechooser'),click('#start-open')]);
+  await ch.setFiles('.work/dc.zip');
+  await f.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
+  await click('#native-library-menu');await click('#native-library-components');await click('#open-circuit');
+  await verify();assert.deepEqual(errors,[]);
+  console.log('PASS cabinet, native placement, terminal picks, 12 automatic routes, control logic and ZIP roundtrip');
+ }finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exitCode=1});

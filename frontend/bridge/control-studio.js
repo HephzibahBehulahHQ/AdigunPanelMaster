@@ -85,6 +85,12 @@ const text=(g,x,y,str,size=13,fill='#102540')=>svg('text',{x,y,'text-anchor':'mi
 const xOf=d=>d.x+(d.face?-(width+door)/2-55:0);
 function paint(g,d){
  const {w,h,kind:k,id}=d,l=-w/2,t=-h/2;
+ if(k==='terminal'&&selected!==id){
+  rect(g,l,t,w,h,'#90afbc',.5);
+  for(const yy of [-h*.28,h*.28])dot(g,0,yy,Math.min(w*.31,2.4),'#162330');
+  rect(g,l,-1,w,2,'#fde795',0);
+  return;
+ }
  const color=({start:'#059963',stop:'#e33332',reset:'#ffb11b',pilot:solution.on?.has(id)?'#44ff76':'#20594d',selector:'#303e4d'})[k];
  if(k==='rail'||k==='duct'){
   rect(g,l,t,w,h,'url(#dc-metal)');
@@ -109,8 +115,15 @@ function paint(g,d){
    rect(g,l+6,t+8,w-12,h*.52,'#0d293e');
    text(g,0,-12,solution.on?.has(id)?'24 V':'—',15,'#58edfa');
    for(let i=-1;i<=1;i++)dot(g,i*20,24,5,'#527087');
+  }else if(k==='meter'){
+   rect(g,l+2,t+3,w-4,h-6,'#283646');
+   text(g,0,4,solution.on?.has(id)?'24.0 V':'—',13,'#35e9f9');
+  }else if(k==='rocker'){
+   rect(g,l+1,t+1,w-2,h-2,pressed.has(id)?'#07ad7d':'#2e3841');
   }else if(w>16&&h>30){
    const closed=k==='relay'?solution.on?.has(id):!pressed.has(id);
+   if(k==='breaker')rect(g,-.45,t,.9,h,'#485664',0);
+   rect(g,l+1,t+17,w-2,2,k==='relay'?'#0871d6':'#f3504c',0);
    rect(g,l+2,-13,w-4,26,'#1c344b');
    rect(g,l+3,closed?-11:1,w-6,10,closed?'#2185cd':'#ed553a');
    text(g,0,-17,k==='relay'?'K':'Q',9);
@@ -248,7 +261,9 @@ function render(){
    const b=button(inspect,p+(sim?' · '+(v==null?'—':v+' V'):''),()=>selectPin(key));b.disabled=sim;
   }
   if(!sim){
-   button(inspect,remove,()=>{
+   const links=wires.filter(x=>[x.a,x.b].some(k=>k.startsWith(selected+':')));
+   button(inspect,remove+(links.length?' ('+links.length+' ↔)':''),()=>{
+    if(links.length&&!confirm(t('Remove part and connected wires?','Teil und Leitungen löschen?','Pa ẹ̀yà àti okùn rẹ̀?','Remove part and wires?')))return;
     const keep=wires.filter(x=>![x.a,x.b].some(k=>k.startsWith(selected+':')));
     if(!call('pm_activate_cabinet_view',part.face)||!call('pm_select_instance',selected)||!call('pm_delete_selected'))throw Error();
     wires=keep;history=[];future=[];from=selected='';refresh();render();
@@ -263,7 +278,8 @@ function render(){
  }
  const operators=$('dc-operators');operators.replaceChildren();operators.hidden=!sim;
  for(const d of devices.filter(d=>['start','stop','reset','selector','rocker','breaker','single'].includes(d.kind)).sort((a,b)=>a.face===b.face?0:b.face-a.face)){
-  const b=button(operators,label(d.kind)+' · '+d.name,()=>toggle(d));
+  const b=button(operators,label(d.kind)+(d.kind==='single'?' · '+d.name:''),()=>toggle(d));
+  b.title=d.name;
   b.dataset.control=d.kind;b.disabled=!sim;b.classList.toggle('chosen',pressed.has(d.id));
  }
 }
@@ -328,11 +344,14 @@ function layout(){
  const kit=button(left,t('Insert wired cabinet','Verdrahteten Schrank einsetzen','Fi àpótí oníwaya sí i','Insert wired cabinet'),()=>{
   starter();activate();render()
  },'dc-kit');
+ const custom=button(left,t('Choose template','Vorlage wählen','Yan àwòṣe','Pick template'),()=>{
+  dialog.close();AdigunStarter.open('new');
+ },'dc-custom');
  const palette=document.createElement('section');left.append(palette);
  for(const k of ['supply','breaker','single','relay','terminal','selector','start','stop','reset','pilot','controller','meter','rocker','diode','rail','duct']){
   const b=button(palette,label(k),()=>{
    const face=door&&['pilot','start','stop','reset','controller','selector'].includes(k)?1:0;
-   const near=get(selected),row=near?.kind==='rail'&&face===0?near:null;
+   const near=get(selected),row=near?.kind==='rail'&&['relay','single','breaker','terminal'].includes(k)?near:null;
    const span=face?door:width;
    const wide=['rail','duct'].includes(k);
    const detail=bank[C.detailed.indexOf(k)];
@@ -363,10 +382,20 @@ function layout(){
  footer.lastChild.textContent=t('Ideal DC · functional pins · no ratings or protection checks','Ideal DC · Funktionspins · keine Schutzprüfung','DC àpẹẹrẹ · kò sí àyẹ̀wò ààbò','Ideal DC · no protection check');
  function activate(){
   const ready=!!call('pm_has_work');
-  kit.hidden=ready;palette.hidden=!ready;
+  kit.hidden=custom.hidden=ready;palette.hidden=!ready;
   for(const id of ['dc-run','dc-save'])$(id).disabled=!ready;
  }
  activate();gestures();
+ const scroller=dialog.querySelector('main');
+ scroller.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();
+  const box=scroller.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+  const before=zoom;zoom=Math.max(1,Math.min(8,zoom*(e.deltaY>0?.85:1.18)));
+  const u=(scroller.scrollLeft+x)*zoom/before,v=(scroller.scrollTop+y)*zoom/before;
+  $('dc-svg').style.width=$('dc-svg').style.height=zoom*100+'%';
+  scroller.scrollTo(u-x,v-y);
+ },{passive:false});
 }
 async function open(){
  await load();

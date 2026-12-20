@@ -42,3 +42,7 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-svg [data-id]{filter:drop-shadow(1px 3px 2px #09253944)}
 #dc-svg [data-pin]:hover{stroke:#00bada;stroke-width:4}
 #dc-studio #dc-parts section{padding:9px}
+#dc-custom{margin:0 10px 12px}
+#dc-studio header button:disabled{opacity:.6}
+#dc-studio button:focus-visible{outline:2px solid #fcbb28}
+#dc-studio #dc-operators button.chosen{background:#ffcb83;color:#092848}
