@@ -1,3 +1,7 @@
+## Explicit assembly refresh
+
+Both CI browsers timed out waiting for an idle mesh replacement. Refresh now requests a real rebuild even with identical inputs. The browser test clicks Refresh and retains the assembly identity and unsaved coordinate checks. The rail test uses View to open Properties regardless of automatic inspector timing. Local Chromium reached the archive tests and passed the rail test. Rebuilt checks pending.
+
 ## 3D cabinet and tray source review
 
 Run 50609125840 passed tests/cabinet_doors.cjs on f4f6e69d before the theme refresh change. Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed. Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance.

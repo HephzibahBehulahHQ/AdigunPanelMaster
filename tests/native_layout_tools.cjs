@@ -36,7 +36,10 @@ module.exports=async({context,base})=>{
  await rf.locator('#layout-menu').click();
  await rf.locator('[data-instance-uuid="'+rail.uuid+'"]').click();
  await rf.locator('#layout-close').click();
- if(await rf.locator('#showProperties').isVisible())await rf.locator('#showProperties').click();
+ // Selection may open the inspector between a visibility query and a click.
+ await rf.locator('#native-view-menu').click();
+ await rf.locator('#native-view-inspector').click();
+ await rf.locator('#propertyPanel').waitFor({state:'visible'});
  const length=rf.locator('#property-width');
  await length.fill('10');await rf.locator('#propertyApply').click();
  const span=()=>rf.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_edit_selection','string',[],[])).width);

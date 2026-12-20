@@ -10850,7 +10850,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "6f68536abd448679d41e01c6144cb081f9731b5caeaf9bd7ce2bd8fe123e21f5",
+  "sourceDigest": "53607a3d9942c828453266e31f94d2d0e5125292acfba4d082466c1475fe9823",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10875,6 +10875,7 @@
         "Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed."
       ],
       "limits": "Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance."
-    }
+    },
+    "Explicit assembly refresh": "Both CI browsers timed out waiting for an idle mesh replacement. Refresh now requests a real rebuild even with identical inputs. The browser test clicks Refresh and retains the assembly identity and unsaved coordinate checks. The rail test uses View to open Properties regardless of automatic inspector timing. Local Chromium reached the archive tests and passed the rail test. Rebuilt checks pending."
   }
 }
