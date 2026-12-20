@@ -94,10 +94,12 @@ const model=()=>f.locator('body').evaluate(()=>{
  return [r.envelope.depth,r.doorAngle,r.gl.getError()];
 });
 assert.deepEqual(await model(),[400,108,0]);
+assert(await f.locator('body').evaluate(()=>AdigunLiveAssemblyView.getInstance().controller.renderer.envelope.projected>=1),'Native device linework remains visible');
 await click('cabinet-door-angle');
 assert.deepEqual(await model(),[400,0,0]);
 await click('cabinet-door-angle');
 assert.deepEqual(await model(),[400,108,0]);
+assert(await f.locator('body').evaluate(()=>AdigunLiveAssemblyView.getInstance().controller.renderer.envelope.projected>=1),'Native device linework remains visible');
 await f.locator('[data-label=back]').click();
 assert.deepEqual((await state()).instances,initial.instances);
 console.log('PASS 3D cabinet door cycle preserves native identities');

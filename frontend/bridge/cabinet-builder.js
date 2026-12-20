@@ -210,9 +210,19 @@ function build(container){
  };
  container.prepend(form);
 }
-function envelope(angle){
+function envelope(angle,instances=[]){
  const file=Module._pm_cabinet_file?Module.ccall('pm_cabinet_file','string',[],[]):localTemplate;
- return file.startsWith('PanelMaster_')?globalThis.PanelCabinetEnvelope(read('pm_snapshot').trees,file,angle):null;
+ if(!file.startsWith('PanelMaster_'))return null;
+ const modeled=new Set(instances.map(part=>part.instance_uuid));
+ const drawings=[];
+ for(const item of read('pm_layout_state').instances){
+  if(item.type!==0||modeled.has(item.uuid)||drawings.length>=256)continue;
+  const text=Module.ccall('pm_assembly_definition','string',['string'],[item.uuid]);
+  if(!text)continue;
+  const part=JSON.parse(text);
+  if(part.uuid===item.uuid&&part.catalog_id===item.catalog_id&&part.tree_index===item.tree_index)drawings.push(part);
+ }
+ return globalThis.PanelCabinetEnvelope(read('pm_snapshot').trees,file,angle,drawings);
 }
 globalThis.PanelCabinet={build,refresh,envelope};
 })();

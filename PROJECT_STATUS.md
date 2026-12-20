@@ -1,3 +1,7 @@
+## Native reference drawings in the cabinet view
+
+The optional 3D view projects available native part linework on its reference planes when no source mesh is displayed. The projections have no physical Z or terminals. A local Chromium run with the published engine and updated bridge showed 37 drawings on a 44-instance 300 mm deep cabinet. Opening and closing its door preserved the depth and returned zero WebGL errors. Source geometry, device ratings and production files are unchanged.
+
 ## Cabinet interaction performance candidate
 
 A software-rendered Chromium baseline of 44 instances at 1672 px showed a 354 ms build and 200 ms median idle browser frame interval across 36 samples with the published engine and updated bridge. Grid off still measured 183 ms. An input-triggered frame budget and cheaper native grid points are under test. Node tests/cabinet_idle.cjs passed wake, cancellation and held input cases. Rebuilt performance and native browser interaction checks remain pending. No claim about interactive frame rate.

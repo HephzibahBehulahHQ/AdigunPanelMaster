@@ -4,9 +4,10 @@
 class LiveAssemblyRenderer extends root.AdigunDetailedMeshRenderer{
  constructor(canvas,onSelect,onError){super(canvas,onError);this.onSelect=onSelect;this.referenceBuffer=this.gl.createBuffer();this.shellBuffer=this.gl.createBuffer();this.doorAngle=108;let start=null;canvas.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];});canvas.addEventListener('pointerup',e=>{if(start&&Math.hypot(start[0]-e.clientX,start[1]-e.clientY)<4)this.pick(e.clientX,e.clientY);start=null;});}
  loadEnvelope(assembly){
-  this.envelope=assembly.tree_index===0?root.PanelCabinet?.envelope(this.doorAngle):null;
+  this.envelope=assembly.tree_index===0?root.PanelCabinet?.envelope(this.doorAngle,assembly.instances):null;
   this.extent=assembly.bounds_mm;
   this.canvas.dataset.cabinetDepth='';
+  this.canvas.dataset.projectedDrawings=String(this.envelope?.projected||0);
   if(!this.envelope)return;
   const {vertices,triangles,lines,depth}=this.envelope;
   const data=[];

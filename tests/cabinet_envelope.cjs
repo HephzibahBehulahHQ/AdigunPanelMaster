@@ -21,3 +21,14 @@ assert.equal(two.vertices.at(-3)[2],850);
 assert.equal(two.vertices.at(-8)[0],-400);
 assert.equal(two.vertices.at(-4)[0],400);
 console.log('PASS cabinet dimensions, single and double door pivots and stock exclusion');
+const drawing={kind:'adigun-loaded-native-definition',tree_index:0,x_mm:20,y_mm:30,rotation_deg:90,
+ width_mm:40,height_mm:80,original_width_mm:20,original_height_mm:80,origin_x_mm:2,origin_y_mm:3,
+ points:[[1,0],[4,2]],lods:[{lines:[[0,1]]}]};
+const reference=project(trees,file,0,[drawing]);
+assert.equal(reference.projected,1);
+assert.deepEqual(reference.lines.slice(closed.lines.length-8,closed.lines.length-6),[[23,-30,0],[25,-36,0]]);
+assert.equal(reference.triangles.length,closed.triangles.length);
+const operator=project(trees,file,90,[{...drawing,tree_index:1}]);
+assert.deepEqual(operator.lines.at(-1),[-400,-36,725]);
+assert.equal(project(trees,file,90,[{...drawing,original_width_mm:0}]).projected,0);
+console.log('PASS native drawing plane, scale, rotation, origin and door hinge without mesh substitution');
