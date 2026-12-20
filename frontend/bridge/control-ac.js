@@ -17,10 +17,10 @@ function settings(input,devices){
  if(!['dc','ac','three'].includes(mode)||!valid(voltage,1,1000)||!valid(hz,1,400)||
   !Array.isArray(values)||values.length>1024)throw Error('AC settings');
  const result=new Map();
- for(const [id,{r,l,c,pickup}] of values){
+ for(const [id,{r,l,c,pickup,reference}] of values){
   if(result.has(id)||!devices.some(d=>d.id===id&&loads.includes(d.kind))||
    !valid(r,.01,1e7)||!valid(l,0,1e5)||!valid(c,0,1e5)||!valid(pickup,.01,1000))throw Error('Load parameters');
-  result.set(id,{r,l,c,pickup});
+  result.set(id,{r,l,c,pickup,reference:drive.reference(reference)});
  }
  return {mode,voltage,hz,values:result,drive:drive.validate(input.drive,devices)};
 }

@@ -76,6 +76,7 @@ const assert=require('node:assert/strict');
   assert.match(await f.locator('#dc-status').innerText(),/400 V AC .*Powered 3$/);
   await click('#dc-run');
   await click('[data-pin$=":X1"]');await click('[data-pin$=":X1"]');
+  await f.locator('#load-reference').fill('Test lamp A');
   await f.locator('#ac-r').fill('11000');await click('#ac-apply');
   const [acFile]=await Promise.all([p.waitForEvent('download'),click('#dc-save')]);
   await acFile.saveAs('.work/control-ac.zip');
@@ -92,6 +93,7 @@ const assert=require('node:assert/strict');
   await click('#dc-run');
   await click('[data-pin$=":X1"]');
   assert.equal(await f.locator('#ac-r').inputValue(),'11000');
+  assert.equal(await f.locator('#load-reference').inputValue(),'Test lamp A');
   for(const [width,height] of [[667,375],[390,844],[1366,768]]){
    await p.setViewportSize({width,height});await p.waitForTimeout(300);
    const area=await f.locator('#dc-svg').boundingBox();

@@ -10,12 +10,16 @@ const fields={
  rated:['In A',6,.01,5000],tau:['τ s',30,1,7200],
  resistance:['R Ω',.08,0,1000],reactance:['X Ω',.04,0,1000]
 };
+function reference(value=''){
+ if(typeof value!=='string'||value.length>100||/[\u0000-\u001f]/.test(value))throw Error('Model reference');
+ return value.trim();
+}
 function defaults(){
- return {pins:[],interlock:'',...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[1]]))};
+ return {reference:'',pins:[],interlock:'',...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[1]]))};
 }
 function validate(value,devices){
  if(value===undefined)return defaults();
- const out=defaults();
+ const out=defaults();out.reference=reference(value.reference);
  for(const [k,[, ,min,max]] of Object.entries(fields)){
   if(!Number.isFinite(value[k])||value[k]<min||value[k]>max)throw Error('Drive value');
   out[k]=value[k];
@@ -69,7 +73,7 @@ function advance(params,state,hz,voltage,sequence,seconds){
   state.time+=dt;
  }
 }
-const api={fields,defaults,validate,reset,fault,model,advance};
+const api={reference,fields,defaults,validate,reset,fault,model,advance};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.PanelDrive=api;
 })(globalThis);

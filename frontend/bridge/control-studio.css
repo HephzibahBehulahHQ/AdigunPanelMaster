@@ -110,3 +110,5 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #drive-panel button{margin:2px}
 #drive-panel p{font-size:13px;margin:6px 0}
 #motor-interlock{width:100%;min-width:0}
+#dc-studio .ac-reference,#ac-reuse{width:100%;min-width:0;box-sizing:border-box;font-size:12px}
+#drive-results{overflow-wrap:anywhere}
