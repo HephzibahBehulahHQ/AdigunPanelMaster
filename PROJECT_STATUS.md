@@ -1,3 +1,7 @@
+## Cabinet interaction performance candidate
+
+A software-rendered Chromium baseline of 44 instances at 1672 px showed a 354 ms build and 200 ms median idle browser frame interval across 36 samples with the published engine and updated bridge. Grid off still measured 183 ms. An input-triggered frame budget and cheaper native grid points are under test. Node tests/cabinet_idle.cjs passed wake, cancellation and held input cases. Rebuilt performance and native browser interaction checks remain pending. No claim about interactive frame rate.
+
 ## 3D cabinet and tray source review
 
 Run 50609125840 passed tests/cabinet_doors.cjs on f4f6e69d before the theme refresh change. Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed. Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance.

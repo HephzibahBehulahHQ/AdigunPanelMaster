@@ -46,9 +46,9 @@ if loop.count('if (OG_UpdateFrame()) break;') != 1 or loop.count('if (OG_RenderF
 body = loop[loop.index('{')+1:loop.rindex('}')]
 # 3D owns a separate WebGL canvas. Native edit commands run Solver directly.
 # Do not draw the hidden 2D viewport or recompute constraints on idle 3D frames.
-body = body.replace('if (OG_UpdateFrame()) break;', 'if (pm_assembly_mode_active()) { PollInputEvents(); return; } pm_wide_view_tick(); if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
+body = body.replace('if (OG_UpdateFrame()) break;', 'if (pm_assembly_mode_active()) { PollInputEvents(); return; } if (!EM_ASM_INT({ return Module.shouldDrawCad() ? 1 : 0; })) return; pm_wide_view_tick(); if (OG_UpdateFrame()) return;').replace('if (OG_RenderFrame()) break;', 'if (OG_RenderFrame()) return;')
 main = main[:loop_start] + '    emscripten_set_main_loop(adigun_web_frame, 0, 1);\n\n' + main[loop_end:]
-main = main.replace('int main(int argc, char **argv){', 'extern int pm_assembly_mode_active(void);\nextern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
+main = main.replace('int main(int argc, char **argv){', '#include <emscripten/emscripten.h>\nextern int pm_assembly_mode_active(void);\nextern void pm_wide_view_tick(void);\nstatic void adigun_web_frame(void) {' + body + '}\n\nint main(int argc, char **argv){')
 adapter.write_text(main)
 include = ['include', 'statics', 'origami/include', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
 source_dirs = ['src', 'statics', 'origami/src', 'origami/statics', 'libs/cjson', 'libs/pdfgen', 'libs/ttf2mesh', 'libs/dxfout', 'libs/svg']
