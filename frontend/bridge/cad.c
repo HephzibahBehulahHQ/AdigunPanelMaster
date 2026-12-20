@@ -21,7 +21,9 @@ EMSCRIPTEN_KEEPALIVE int pm_new_native(int choice) {
     const char *templates[]={"components/dist/MetalCabinet_500x600.mwt", "components/dist/PlasticCabinet_400x500.mwt"};
     if (treeListQ != 0 || choice < 0 || choice > 1 || !ChangeDirectory("/panelmaster")) return 0;
     if (!LoadPanelTemplate((char *)templates[choice], NULL)) return 0;
-    Solver(); OG_OpenViewportByName("Workspace"); pm_actual_size_view();
+    /* Start with the entire cabinet visible; 100% remains an explicit view
+       command and never changes the model's physical millimetres. */
+    Solver(); OG_OpenViewportByName("Workspace"); pm_fit_view();
     return treeListQ > 0;
 }
 

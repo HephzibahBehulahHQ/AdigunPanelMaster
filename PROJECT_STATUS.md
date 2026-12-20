@@ -2,6 +2,8 @@
 
 The owner has reactivated PanelMaster Studio work. The baseline is docs/OWNER_BUILD_PROMPT.md together with docs/VIDEO_REFERENCE_REVIEW.md and the HB fixed-canvas rules. Preserve the approved landing and actual native component/model/file functionality. Work remains local to this independent repository.
 
+The owner clarified that new Metal/Plastic templates open beyond the screen. Confirmed cause: pm_new_native forces the 96px/in physical baseline (a 600mm cabinet renders over 2200px tall). New templates now request Fit; the fit camera reserves actual HUD clearance and a margin on desktop, mobile and short viewports, without changing any cabinet or part dimensions. Native recompilation and startup geometry tests remain required. Actual-size remains an explicit command.
+
 First correction in progress: remove the 344px assembly displacement and inspector-driven renderer shrinking when the component library opens. The library and properties float above a fixed canvas. The real component-placement, property-draft and native ZIP reopen browser regression is being updated and must pass before any release claim. This change is not yet merged or deployed. Earlier release receipts below describe previous releases, not this new work.
 
 ## Reviewed cinematic source checkpoint — added open cabinet
