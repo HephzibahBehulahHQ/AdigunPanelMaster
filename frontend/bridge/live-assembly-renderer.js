@@ -89,6 +89,11 @@ class LiveAssemblyRenderer extends root.AdigunDetailedMeshRenderer{
 }
 class LiveAssemblyController{
  constructor({renderer,bank,readInventory,callNative,onRefresh,onError}){this.renderer=renderer;this.bank=bank;this.readInventory=readInventory;this.callNative=callNative;this.onRefresh=onRefresh;this.onError=onError;this.settings=root.AdigunAssemblyStorage?.current()||root.AdigunLiveAssembly.emptySettings();this.active=false;this.busy=false;this.generation=0;this.treeIndex=0;this.boundaryCache=new Map();}
+ requestRefresh(){
+  // Preserve explicit requests even if an automatic refresh is in flight.
+  this.forceRefresh=true;
+  return this.refresh();
+ }
  async refresh(){if(this.busy||!this.active)return;this.busy=true;const generation=this.generation;try{const inventory=await this.readInventory();if(generation!==this.generation||!this.active)return;const registry=JSON.parse(this.callNative('pm_instance_ids','string',[],[])),captured=new Map(inventory.instances.map(r=>[r.instance_uuid,r]));if(registry.instances.length!==captured.size||registry.instances.some(r=>{const before=captured.get(r.uuid);return !before||before.catalog_id!==r.catalog_id||before.tree_index!==r.tree_index;}))return;const definitions=new Map(),sources=[];const settings=root.AdigunAssemblyStorage?.reconcile?.(registry)||this.settings;const alive=new Set(inventory.instances.map(r=>r.instance_uuid));this.settings=root.AdigunLiveAssembly.parseSettings({...settings,instances:settings.instances.filter(r=>alive.has(r.instance_uuid))},inventory,this.bank);for(const row of inventory.instances)if(row.tree_index===this.treeIndex&&this.bank.has(row.catalog_id)){const text=this.callNative('pm_assembly_definition','string',['string'],[row.instance_uuid]);if(text){sources.push([row.instance_uuid,text]);definitions.set(row.instance_uuid,text);}}if(generation!==this.generation)return;
  const plate=root.AdigunPlateStorage?.get().plates.find(p=>p.tree_index===this.treeIndex);
  const boundary=plate?await this.inspectBoundary(this.treeIndex):null;
@@ -97,17 +102,18 @@ class LiveAssemblyController{
  // polling must not repeatedly rebuild the same mesh or re-upload GPU buffers.
 
  const signature=JSON.stringify([this.treeIndex,inventory,this.settings,sources,plate,boundary]);
- if(signature===this.signature&&this.assembly){
+ if(!this.forceRefresh&&signature===this.signature&&this.assembly){
   // Terminal authoring and schematic links can change without mesh changes.
   this.onRefresh?.(this.assembly);
   return;
  }
+ this.forceRefresh=false;
  for(const [uuid,text] of sources)definitions.set(uuid,JSON.parse(text));
  let assembly=root.AdigunLiveAssembly.compile(inventory,definitions,this.bank,this.settings,this.treeIndex);
  if(plate)assembly=root.AdigunAuthoredPlate.append(assembly,root.AdigunAuthoredPlate.compile(boundary,plate));
  this.inventory=inventory;this.assembly=assembly;this.renderer.loadAssembly(assembly);
  this.signature=signature;
- this.onRefresh?.(assembly);}catch(e){this.renderer.count=0;this.renderer.clear();this.onError?.(e);}finally{this.busy=false;}}
+ this.onRefresh?.(assembly);}catch(e){this.signature=null;this.renderer.count=0;this.renderer.clear();this.onError?.(e);}finally{this.busy=false;}}
  async inspectBoundary(treeIndex=this.treeIndex){if(!root.AdigunAuthoredPlate)throw Error('Authored plate compiler unavailable');const text=this.callNative('pm_assembly_base_definition','string',['number'],[treeIndex]);if(!text)throw Error('Actual native boundary unavailable');const cached=this.boundaryCache.get(treeIndex);if(cached?.text===text)return cached.boundary;const boundary=await root.AdigunAuthoredPlate.inspect(JSON.parse(text));this.boundaryCache.set(treeIndex,{text,boundary});return boundary;}
  async authorPlate(setting){const boundary=await this.inspectBoundary(setting.tree_index);root.AdigunAuthoredPlate.compile(boundary,setting);const next=root.AdigunPlateStorage.get();next.plates=next.plates.filter(p=>p.tree_index!==setting.tree_index);next.plates.push(setting);root.AdigunPlateStorage.set(next);return this.refresh();}
  removePlate(treeIndex=this.treeIndex){const next=root.AdigunPlateStorage.get();next.plates=next.plates.filter(p=>p.tree_index!==treeIndex);root.AdigunPlateStorage.set(next);return this.refresh();}

@@ -1,3 +1,11 @@
+## Guide display and size history
+
+Local Chromium passed explicit 3D refresh, unsaved coordinate and archive checks with the tray engine. The revised rail inspector workflow passed on the performance candidate. The 44-instance idle median was 16.7 ms and p95 was 400 ms in one software browser run. This is not a drag-speed benchmark. New cabinets hide construction guides by default and View restores them. Guide visibility and combined build remain subject to exact native CI.
+
+## Explicit assembly refresh
+
+Both CI browsers timed out waiting for an idle mesh replacement. Refresh now requests a real rebuild even with identical inputs. The browser test clicks Refresh and retains the assembly identity and unsaved coordinate checks. The rail test uses View to open Properties regardless of automatic inspector timing. Local Chromium reached the archive tests and passed the rail test. Rebuilt checks pending.
+
 ## Cabinet size history
 
 The size inspector now records the template dimensions, hinge and material on the initiating surface. Undo and redo call the same native resize and fit guards as Apply. Local Chromium using the 2D candidate engine with the updated bridge passed 1160 to 1260 mm mounting width, undo and redo with identical native instance and mount records. Creation, deletion and reparenting are still outside this history.
