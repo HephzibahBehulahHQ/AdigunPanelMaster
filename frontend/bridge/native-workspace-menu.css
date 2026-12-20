@@ -120,3 +120,6 @@ html[data-theme=light] #door-kit{color:#09233d;background:white}
 #cabinet-builder output{white-space:normal;font-size:12px}
 #cabinet-builder button[type=submit]{position:sticky;bottom:0;z-index:1}
 #cabinet-settings #door-control-choice{grid-column:1/-1;width:100%}
+#propertyFields #replace-model{display:block;width:100%;margin:10px 0 5px;padding:6px;border-radius:6px;background:var(--review-card,#112b41);color:inherit;border:1px solid #7990a2}
+html[data-theme=light] #propertyFields #replace-model{background:white}
+#propertyFields #replace-model[hidden],#propertyFields #replace-part[hidden]{display:none}

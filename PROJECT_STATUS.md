@@ -1,3 +1,7 @@
+## Separate follow-up for device replacement
+
+Local Chromium placed a relay, replaced it with a breaker on its existing rail and preserved the designator with a new UUID through ZIP reopen. The replacement action rejects linked devices and checks fit. Separate from the approved cabinet preview.
+
 ## Door choices and wire capture
 
 Keep the equipment checkboxes consistent with empty or populated doors. Offer individual controls on existing cabinet doors. Project the operator faces and controller from actual placements. Chromium passed logical wire editing, SVG capture and native ZIP reopen with a retained PLC tag. New projection assertions await the compiled door build.
