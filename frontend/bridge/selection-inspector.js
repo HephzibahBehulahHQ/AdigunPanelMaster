@@ -19,7 +19,83 @@ function open(){document.body.classList.add('inspector-open');globalThis.AdigunP
 function close(focus=false){document.body.classList.remove('inspector-open');suppressed=true;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');if(focus)launcher.focus();}
 function refresh(force=false){if(!globalThis.Module?.cadReady)return;try{const next=read(),id=next?.uuid||'';if(id!==last){$('propertyFeedback').textContent='';last=id;dirty=false;if(id&&!suppressed&&innerWidth>=1000&&innerHeight>=500&&!document.body.classList.contains('menu-open')&&![...document.querySelectorAll('.graph-review:not([hidden])')].some(p=>!(p.id==='starter-panel'&&p.dataset.mode==='components'))){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');}force=true;}if(force)lengthFields(next);selected=next;$('propertyEmpty').hidden=!!next;panel.querySelector('fieldset').hidden=!next;$('propertyAdvanced').disabled=!call('pm_has_work');globalThis.AdigunNativeSchematicLinkWorkspace?.updateNative(next);if(!next)return;if(dirty&&!force)return;for(const key of ['name','x','y','rotation','width','height']){const input=panel.elements.namedItem(key),value=next[key];if(document.activeElement!==input||force)input.value=typeof value==='number'?String(Number(value.toFixed(5))):value;}$('propertySource').textContent=next.id;}catch{}}
 function prefs(){locale=Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'en';const t=words[locale];$('propertyPanelTitle').textContent=t.title;$('propertyEmpty').textContent=t.empty;$('propertyApply').textContent=t.apply;$('propertyAdvanced').textContent=t.advanced;$('propertyScope').textContent=t.scope;$('resizeProperties').title=t.resize;$('resizeProperties').setAttribute('aria-label',t.resize);$('collapseProperties').title=t.collapse;$('collapseProperties').setAttribute('aria-label',t.collapse);launcher.textContent=t.open;for(const span of panel.querySelectorAll('[data-label]'))span.textContent=t[span.dataset.label];panel.lang=locale;lengthFields(selected);}
+// A different catalogue item gets a fresh identity. Never transfer terminal
+// associations, change a supplier footprint or delete a device to test fit.
+const swaps={
+ en:['Replace device','Breaker · 2P','Relay','Start','Stop','Reset','Pilot light','Apply edits first, check clearance and remove any links.'],
+ de:['Gerät ersetzen','Schutzschalter · 2P','Relais','Start','Stopp','Reset','Leuchtmelder','Änderungen übernehmen, Platz prüfen und Verknüpfungen lösen.'],
+ yo:['Rọ́pò ẹ̀yà','Olùdá iná dúró · 2P','Rílè','Bẹ̀rẹ̀','Dúró','Tún bẹ̀rẹ̀','Atọ́ka iná','Fìdí àtúnṣe múlẹ̀, ṣàyẹ̀wò àyè kí o sì yọ ìbáṣepọ̀.'],
+ pcm:['Replace device','Breaker · 2P','Relay','Start','Stop','Reset','Pilot light','Apply changes first, check space and remove links.']
+};
+const models=['Breaker2P','Relay','PM_Start_22','PM_Stop_22','PM_Reset_22','PM_Pilot_22'];
+const replacements=document.createElement('select'),swap=document.createElement('button');
+swap.type='button';swap.id='replace-part';replacements.id='replace-model';
+$('propertyApply').after(replacements,swap);
+function swapOptions(part){
+ const current=models.indexOf(part?.id),text=swaps[locale];
+ swap.hidden=replacements.hidden=current<0;
+ swap.textContent=text[0];replacements.setAttribute('aria-label',text[0]);
+ replacements.replaceChildren();
+ if(current>=0)models.forEach((id,i)=>{
+  if(i!==current&&(i<2)===(current<2))replacements.add(new Option(text[i+1],i));
+ });
+}
+function extent(w,h,rotation){
+ const radians=rotation*Math.PI/180,c=Math.abs(Math.cos(radians)),s=Math.abs(Math.sin(radians));
+ return [(w*c+h*s)/2,(w*s+h*c)/2];
+}
+function fits(part,tree,prior,parent){
+ const [x,y]=extent(part.width,part.height,part.rotation);
+ if(Math.abs(part.x)+x>tree.width_mm/2||Math.abs(part.y)+y>tree.height_mm/2)return false;
+ if(parent){
+  const [axis,a,b]=parent.anchors;
+  if(!a||!b||axis.type!==0||part.x-x<a.value_mm||part.x+x>b.value_mm)return false;
+ }
+ return !tree.surfaces.slice(1).some(other=>{
+  if([prior.name,parent?.name].includes(other.name))return false;
+  const [w,h]=extent(other.width_mm,other.height_mm,other.rotation_deg);
+  return Math.abs(part.x-other.x_mm)<w+x-.001&&Math.abs(part.y-other.y_mm)<h+y-.001;
+ });
+}
+swap.onclick=()=>{
+ const doNative=(fn,...args)=>call(fn,'number',args.map(v=>typeof v),args);
+ const json=fn=>JSON.parse(call(fn,'string'));
+ const old=read(),layout=json('pm_layout_state'),index=Number(replacements.value);
+ const row=layout.instances.find(i=>i.uuid===old?.uuid);
+ const parent=layout.instances.find(i=>i.uuid===row?.parent_uuid);
+ const reject=()=>{$('propertyFeedback').textContent=swaps[locale][7]};
+ if(!row||old.uuid!==selected?.uuid||dirty||row.anchors.length||replacements.selectedIndex<0||
+    layout.instances.some(i=>i.parent_uuid===old.uuid)||
+    (row.parent_uuid&&parent?.catalog_id!=='DinRiel')||
+    globalThis.AdigunElectricalProject?.getDesign()?.bindings.bindings.some(b=>b.instance_uuid===old.uuid)||
+    globalThis.AdigunNativeSchematicLinkWorkspace?.snapshot()?.links.some(b=>b.native_uuid===old.uuid)||
+    globalThis.AdigunPhysicalTerminalWorkspace?.snapshot()?.terminals?.some(t=>t.native_uuid===old.uuid)||
+    globalThis.AdigunSourceContactWorkspace?.snapshot()?.models?.some(m=>m.native_uuid===old.uuid))return reject();
+ const tree=json('pm_snapshot').trees[row.tree_index];
+ if(parent&&!doNative('pm_select_instance',parent.uuid))return reject();
+ const loaded=doNative('pm_place_catalog',index<2?index:index+2);
+ const fresh=read();
+ if(!loaded||!fresh||layout.instances.some(i=>i.uuid===fresh.uuid)){
+  doNative('pm_select_instance',old.uuid);return reject();
+ }
+ const positioned=()=>{
+  const pose=read(),placed=json('pm_layout_state').instances.find(i=>i.uuid===fresh.uuid);
+  return pose?.uuid===fresh.uuid&&placed?.parent_uuid===row.parent_uuid&&placed.tree_index===row.tree_index&&
+   Math.abs(pose.x-old.x)<.001&&Math.abs(pose.y-old.y)<.001&&Math.abs((pose.rotation-old.rotation)%360)<.001;
+ };
+ if(fresh.id!==models[index]||!fits({...fresh,x:old.x,y:old.y,rotation:old.rotation},tree,old,parent)||
+    !doNative('pm_move_selected',old.x,old.y,old.rotation)||!positioned()||
+    !doNative('pm_select_instance',old.uuid)||!doNative('pm_delete_selected')){
+  if(doNative('pm_select_instance',fresh.uuid))doNative('pm_delete_selected');
+  doNative('pm_select_instance',old.uuid);return reject();
+ }
+ doNative('pm_select_instance',fresh.uuid);
+ doNative('pm_rename_selected',old.name);
+ globalThis.AdigunAssemblyStorage?.reconcile(json('pm_instance_ids'));
+ refresh(true);canvas.focus();
+};
 function lengthFields(next){
+ swapOptions(next);
  const editable=['DinRiel','WireDuct_25mm','CableTray_50mm'].includes(next?.id);
  $('property-width').readOnly=!editable;
  $('property-width').min=editable?'1':'0';
@@ -52,7 +128,7 @@ function editSpan(prior,name,x,y){
  }
  return true;
 }
-panel.addEventListener('input',()=>{dirty=true;});
+panel.addEventListener('input',e=>{if(e.target!==replacements)dirty=true;});
 panel.addEventListener('submit',e=>{
  e.preventDefault();
  if(!selected||!panel.reportValidity())return;
