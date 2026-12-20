@@ -112,3 +112,6 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #motor-interlock{width:100%;min-width:0}
 #dc-studio .ac-reference,#ac-reuse{width:100%;min-width:0;box-sizing:border-box;font-size:12px}
 #drive-results{overflow-wrap:anywhere}
+#dc-studio #dc-angle[aria-pressed=true]{color:#052942;background:#9af4ff}
+#dc-svg [data-wire]{filter:drop-shadow(1px 2px 1px #03204355)}
+#dc-svg [data-id]{filter:drop-shadow(2px 4px 2.5px #06182877)}
