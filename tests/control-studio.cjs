@@ -62,13 +62,58 @@ const assert=require('node:assert/strict');
   await f.locator('#dc-wires button').last().click();
   await f.locator('#dc-inspect button').filter({hasText:'Delete'}).click();
   await verify();
+  await f.locator('#ac-mode').selectOption('ac');
+  await click('#dc-run');
+  await click('[data-control=start]');
+  assert.match(await f.locator('#dc-status').innerText(),/230 V AC .*Powered 3$/);
+  await click('#dc-run');
+  await f.locator('#ac-mode').selectOption('three');
+  await f.locator('#ac-hz').fill('60');await f.locator('#ac-hz').blur();
+  await click('#dc-run');
+  await click('[data-pin$=":L2"]');await click('[data-pin$=":L3"]');
+  assert.match(await f.locator('#dc-probe').innerText(),/400 V$/);
+  await click('[data-control=start]');
+  assert.match(await f.locator('#dc-status').innerText(),/400 V AC .*Powered 3$/);
+  await click('#dc-run');
+  await click('[data-pin$=":X1"]');await click('[data-pin$=":X1"]');
+  await f.locator('#ac-r').fill('11000');await click('#ac-apply');
+  const [acFile]=await Promise.all([p.waitForEvent('download'),click('#dc-save')]);
+  await acFile.saveAs('.work/control-ac.zip');
+  await p.close();[p,f]=await open();
+  const [acPicker]=await Promise.all([p.waitForEvent('filechooser'),click('#start-open')]);
+  await acPicker.setFiles('.work/control-ac.zip');
+  await f.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
+  await click('#quick-library');await f.locator('#dc-studio').waitFor();
+  assert.equal(await f.locator('#ac-mode').inputValue(),'three');
+  assert.equal(await f.locator('#ac-hz').inputValue(),'60');
+  await click('#dc-run');await click('[data-control=start]');
+  assert.match(await f.locator('#dc-status').innerText(),/400 V AC .*Powered 3$/);
+  if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT+'.ac.png'});
+  await click('#dc-run');
+  await click('[data-pin$=":X1"]');
+  assert.equal(await f.locator('#ac-r').inputValue(),'11000');
   for(const [width,height] of [[667,375],[390,844],[1366,768]]){
    await p.setViewportSize({width,height});await p.waitForTimeout(300);
    const area=await f.locator('#dc-svg').boundingBox();
    assert(area&&area.height>80&&area.width>100,'Control drawing must remain visible');
    await f.locator('#dc-run').click({trial:true,timeout:5000});
   }
+  await p.close();[p,f]=await open();
+  await click('#start-wired');await f.locator('#ac-mode').selectOption('three');
+  await click('#dc-kit');
+  assert.equal(await f.locator('#dc-missing').innerText(),'');
+  assert.equal(await f.locator('[data-wire]').count(),33);
+  await click('#dc-run');
+  for(const [key,n] of [['start',9],['single',8],['stop',1]]){
+   await click('[data-control='+key+']');
+   assert.match(await f.locator('#dc-status').innerText(),new RegExp('Powered '+n+'$'));
+   if(key==='start'){
+    assert.match(await f.locator('#ac-lines').innerText(),/L3 10.497 mA/);
+    if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT+'.three.png'});
+   }
+  }
+  assert.match(await f.locator('#ac-summary').innerText(),/^0 W/);
   assert.deepEqual(errors,[]);
-  console.log('PASS cabinet, native placement, terminal picks, 12 automatic routes, control logic and ZIP roundtrip');
+  console.log('PASS cabinet, native placement, terminal picks, 12 DC and 33 AC routes, relay logic, phase currents and ZIP roundtrip');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

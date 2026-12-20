@@ -96,3 +96,9 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
  body.start-empty #start-card{width:max-content;padding:3px;gap:3px}
  body.start-empty #start-card button{flex:none;min-width:0;padding:4px 5px;font-size:12px;min-height:34px}
 }
+#dc-studio #ac-mode{flex:none;color:#082740;background:#82f6ff;font-weight:650}
+#dc-studio #ac-config{margin:8px}
+#dc-studio :is(#ac-config,#dc-inspect fieldset) label{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin:4px 0}
+#dc-studio :is(#ac-config,#dc-inspect fieldset) input{width:100%;min-height:33px;box-sizing:border-box}
+#dc-studio #dc-inspect fieldset{width:100%}
+#dc-studio output{font-weight:bold;font-variant-numeric:tabular-nums}

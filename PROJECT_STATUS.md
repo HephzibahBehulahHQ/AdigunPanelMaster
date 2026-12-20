@@ -1,3 +1,7 @@
+## AC measurements and original device elevations
+
+Local Chromium passed DC, 230 V single-phase and 400 V three-phase controls, saved frequency and load edits, 33 routed connections, three load relays and individual branch switching. Eleven original Blender device faces are included. The supported AC model is single-source sinusoidal steady state. No transient, motor, thermal protection, universal component, exact visual parity or production acceptance claim.
+
 ## Wait for local catalogue readiness
 
 Browser automation waits for template rendering after asynchronous catalogue loading before counting the ten cabinet presets and for the 2D workspace to reopen before counting wires.
