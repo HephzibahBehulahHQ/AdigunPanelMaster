@@ -63,7 +63,7 @@ function solve(devices,wires,operated=new Set(),coils=new Set(),config){
    const closed=operated.has(id),link=(a,b)=>join(id+':'+a,id+':'+b);
    if(k==='terminal'||(['breaker','single'].includes(k)&&!closed))link(1,2);
    if(k==='breaker'&&!closed)link(3,4);
-   if(k==='stop'&&!closed)link(21,22);
+   if(k==='stop'&&!closed&&!(config?.state?.tripped&&config.drive.interlock===id))link(21,22);
    if(['start','selector','rocker','reset'].includes(k)&&closed)link(13,14);
    if(k==='relay'&&coils.has(id))link(11,14);
   }

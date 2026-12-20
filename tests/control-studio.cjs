@@ -108,11 +108,29 @@ const assert=require('node:assert/strict');
    await click('[data-control='+key+']');
    assert.match(await f.locator('#dc-status').innerText(),new RegExp('Powered '+n+'$'));
    if(key==='start'){
-    assert.match(await f.locator('#ac-lines').innerText(),/L3 10.497 mA/);
+    await click('#drive-panel summary');
+    assert.match(await f.locator('#drive-results').innerText(),/32.831 A/);
+    await click('#drive-10');
+    assert.match(await f.locator('#drive-results').innerText(),/1476.232 rpm/);
+    assert.match(await f.locator('#ac-lines').innerText(),/L3 3924.513 mA/);
+    await click('[data-pin$=":L2"]');await click('[data-pin$=":L3"]');
+    assert.match(await f.locator('#drive-fault').innerText(),/4472.136 A RMS/);
     if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT+'.three.png'});
    }
   }
   assert.match(await f.locator('#ac-summary').innerText(),/^0 W/);
+  await click('[data-control=single]');await click('[data-control=start]');
+  await click('#drive-lock');await click('#drive-100');
+  assert.match(await f.locator('#drive-results').innerText(),/Tripped/);
+  assert.match(await f.locator('#dc-status').innerText(),/Powered 1$/);
+  await click('[data-control=start]');
+  assert.match(await f.locator('#dc-status').innerText(),/Powered 1$/);
+  await click('#drive-lock');
+  await click('#drive-100');await click('#drive-100');
+  await click('#drive-reset');
+  assert.match(await f.locator('#dc-status').innerText(),/Powered 1$/);
+  await click('[data-control=start]');
+  assert.match(await f.locator('#dc-status').innerText(),/Powered 9$/);
   assert.deepEqual(errors,[]);
   console.log('PASS cabinet, native placement, terminal picks, 12 DC and 33 AC routes, relay logic, phase currents and ZIP roundtrip');
  }finally{await browser.close()}

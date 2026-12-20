@@ -11,7 +11,7 @@ const fields={
  resistance:['R Ω',.08,0,1000],reactance:['X Ω',.04,0,1000]
 };
 function defaults(){
- return {pins:[],...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[1]]))};
+ return {pins:[],interlock:'',...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[1]]))};
 }
 function validate(value,devices){
  if(value===undefined)return defaults();
@@ -28,6 +28,10 @@ function validate(value,devices){
   return id;
  });
  if(new Set(ids).size!==ids.length)throw Error('Use distinct terminal blocks');
+ if(value.interlock){
+  if(!devices.some(d=>d.id===value.interlock&&d.kind==='stop'))throw Error('Missing stop contact');
+  out.interlock=value.interlock;
+ }
  out.pins=value.pins.slice();
  return out;
 }

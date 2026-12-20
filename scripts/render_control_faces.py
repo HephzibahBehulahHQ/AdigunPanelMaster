@@ -118,3 +118,34 @@ for key,w,h in [('controller',96,96),('meter',90,50)]:
     for x in [-30,-10,10,30]:
         disk(x,-h*.31,7,9,3,'steel' if x<30 else 'blue')
     save(key,w,h)
+# Rail sections and control hardware. The studio tiles these at physical pitch.
+for key,finish in [('terminal','white'),('neutral','blue'),('earth','gold')]:
+    part(0,0,0,10,52,7,finish,1)
+    for sign in (-1,1):
+        part(0,sign*18,4,9,13,3,finish)
+        disk(0,sign*18,5.6,6,.5,'black')
+        disk(0,sign*18,6,4,.5,'steel')
+        part(0,sign*18,6.3,3,1,.4,'grey').rotation_euler.z=.5
+        part(0,sign*8,4,7,4,1,'green' if key=='earth' else 'grey')
+    part(0,0,4,8,7,2,'white')
+    save(key,10,52)
+part(0,0,0,26,35,3,'steel')
+for y in [-15,15]:
+    part(0,y,3,26,5,4,'steel')
+part(0,0,2,16,6,1,'grey',2)
+save('din',26,35)
+part(0,0,0,12,40,4,'white')
+part(0,0,2,4,28,2,'black',1)
+for x in [-4,4]:
+    part(x,0,3,3,33,2,'steel')
+save('duct',12,40)
+# Stamped steel mounting plate and recessed door lining.
+for key in ['plate','door']:
+    part(0,0,-1,96,144,2,'steel' if key=='plate' else 'white')
+    for s in [-1,1]:
+        part(s*46,0,1,3,144,4,'steel')
+        part(0,s*70,1,96,3,4,'steel')
+        if key=='door':
+            part(s*43,0,2,2,132,3,'black')
+            part(0,s*66,2,88,2,3,'black')
+    save(key,96,144)
