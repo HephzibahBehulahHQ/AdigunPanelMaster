@@ -8,6 +8,16 @@ let [p,f]=await open();const click=id=>f.locator('#'+id).click(),state=()=>f.loc
 await click('start-new');await f.locator('.presets button').nth(2).click();for(const c of await f.locator('#cabinet-builder input[type=checkbox]').all())await c.check();await p.screenshot({path:'.work/chooser.png'});await f.locator('#cabinet-builder button[type=submit]').click();
 await p.screenshot({path:'.work/newdoor.png'});
 assert.equal(await f.locator('#cabinet-face option').count(),5);
+const geometry=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])).trees);
+const original=await state();
+await f.locator('#cabinet-setting-1').fill('300');
+await click('cabinet-apply');
+assert.equal((await geometry())[0].width_mm,1160,'Cannot trim across the rail');
+await f.locator('#cabinet-setting-1').fill('1300');
+await f.locator('#cabinet-setting-3').fill('400');
+await click('cabinet-apply');
+assert.deepEqual((await geometry()).map(t=>t.width_mm),[1260,650,650,650,650]);
+assert.deepEqual((await state()).instances,original.instances);
 await click('quick-library');
 const target=await f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_layout_point','string',['number','number','number'],[180,0,0])));
 await f.locator('#starter-relay').dragTo(f.locator('#canvas'),{targetPosition:target});
@@ -37,5 +47,5 @@ await f.locator('#cabinet-face').selectOption('2');
 assert((await profile())[0].points_mm.length>4,'Other door retains its selector opening');
 const initial=await state();assert.equal(initial.instances.length,8);
 await click('project-menu');const [d]=await Promise.all([p.waitForEvent('download'),click('save-project')]);await d.saveAs('.work/door.zip');await p.close();
-[p,f]=await open();await click('project-menu');const [chooser]=await Promise.all([p.waitForEvent('filechooser'),click('open-project')]);await chooser.setFiles('.work/door.zip');await f.locator('#cabinet-face').waitFor();assert.deepEqual((await state()).instances,initial.instances);await f.locator('#cabinet-face').selectOption('4');assert.deepEqual(await profile(),back);console.log('PASS door ZIP');
+[p,f]=await open();await click('project-menu');const [chooser]=await Promise.all([p.waitForEvent('filechooser'),click('open-project')]);await chooser.setFiles('.work/door.zip');await f.locator('#cabinet-face').waitFor();assert.deepEqual((await state()).instances,initial.instances);await f.locator('#cabinet-face').selectOption('4');assert.deepEqual(await profile(),back);assert.equal((await geometry())[0].width_mm,1260);assert.equal(await f.locator('#cabinet-setting-3').inputValue(),'400');console.log('PASS door ZIP');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1})

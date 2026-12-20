@@ -91,3 +91,12 @@ html[data-theme=light] #starter-panel[data-mode=new] #starter-scope{display:none
 #cabinet-dimensions [data-face]:hover rect{stroke:#009eae}
 html[data-theme=light] #cabinet-dimensions{color:#09233d}
 body:is(.live-assembly-active,.qet-active,.layout-drawing) #cabinet-dimensions{display:none}
+#cabinet-settings{display:grid;gap:12px;padding:4px 0 10px;border-bottom:1px solid #8797ab66}
+#propertyFields #cabinet-settings label{display:grid;grid-template-columns:38% 1fr 22px;align-items:center;font-size:14px}
+#cabinet-settings select,#cabinet-rows{background:var(--review-card,#112b41);color:inherit;min-width:0;min-height:34px;border:1px solid #849bb0;border-radius:6px;padding:4px}
+#cabinet-settings select{grid-column:2/-1}
+html[data-theme=light] :is(#cabinet-settings select,#cabinet-rows,#cabinet-builder input){background:white;color:#09233d}
+#propertyFields #cabinet-apply{justify-self:end;width:auto;min-width:100px;background:#00e2ed;color:#062541;font-weight:650;margin:0}
+#cabinet-settings output:empty{display:none}
+#propertyFields:has(fieldset:not([hidden])) #cabinet-settings{display:none}
+#cabinet-dimensions text{font-size:18px}

@@ -17,34 +17,119 @@ function surface(name,width,height){
  const x=width/2,y=height/2;
  return {name,width,height,anchors:[],skin:{points:[{x:-x,y:-y},{x,y:-y},{x,y},{x:-x,y}],LOD:[{zoom:0,lines:[0,1,2,3].map(A=>({A,B:(A+1)%4}))}]}};
 }
-function insert(kind,w,h,kit){
- if(run('pm_has_work')||![w,h].every(n=>Number.isInteger(n)&&n>=250&&n<=3000))return false;
- const inset=kind===5?0:40, pw=w-inset,ph=h-inset;
+let localTemplate='';
+function fileName([k,w,h,d,m,l]){
+ return 'PanelMaster_'+k+'_'+w+'x'+h+'x'+d+'_'+m+'_'+l+'.mwt';
+}
+function geometry(kind,w,h){
+ const inset=kind===5?0:40,pw=w-inset,ph=h-inset;
  const surfaces=[surface('MountingPanel_0',pw,ph)];
  if(kind!==5)for(let i=0;i<(kind===2?2:1);i++){
   const width=kind===2?w/2:w;
   surfaces.push(surface('DoorFrontView_'+i,width,h),surface('DoorBackView_'+i,width,h));
  }
+ return surfaces;
+}
+function insert(kind,w,h,kit,rows){
+ if(run('pm_has_work')||![w,h].every(n=>Number.isInteger(n)&&n>=250&&n<=3000))return false;
+ const inset=kind===5?0:40, pw=w-inset,ph=h-inset;
+ if(rows>1&&kit[0]&&ph<rows*150)return false;
+ const specs=[kind,w,h,kind===5?50:300,0,0];
+ const surfaces=geometry(kind,w,h);
  const fs=Module.FS,path='/panelmaster/import/';
  if(!fs.analyzePath('/panelmaster/import').exists)fs.mkdir('/panelmaster/import');
- const template='PanelMaster_'+kind+'_'+w+'x'+h+'.mwt';
+ const template=fileName(specs);
  fs.writeFile(path+template,JSON.stringify({version:0,surfaces}));
  fs.writeFile(path+'Cabinet.mwa',JSON.stringify({version:1,template,title_blocks:[],main_document:{width:420,height:297,pages:[]},surface_trees:surfaces.map(({name})=>({name,anchors:[],anchors_constraints:[],annotations:[],surfaces:[]}))}));
  if(!run('pm_open_project','Cabinet.mwa'))return false;
+ localTemplate=template;
  if(!run('pm_activate_cabinet_view',0))return false;
  if(kit[1])for(const x of [20-pw/2,pw/2-20])if(!run('pm_add_extensible',1,x,15-ph/2,x,ph/2-15))return false;
  if(kit[0]||kit[2]){
   const span=pw/2-40;
-  if(!run('pm_add_extensible',0,-span,0,span,0))return false;
-  const rail=read('pm_layout_state').selected_uuid;
-  if(kit[2])for(const i of [0,1]){
-   if(!run('pm_select_instance',rail)||!run('pm_place_catalog',i)||!run('pm_move_selected',i?25:-25,0,0))return false;
+  for(let row=0;row<rows;row++){
+   const y=(row-(rows-1)/2)*Math.floor(ph/rows);
+   if(!run('pm_add_extensible',0,-span,y,span,y))return false;
+   const rail=read('pm_layout_state').selected_uuid;
+   const count=rows===1?2:Math.min(12,Math.floor(span*2/50));
+   if(kit[2])for(let i=0;i<count;i++){
+    const x=(i-(count-1)/2)*50;
+    if(!run('pm_select_instance',rail)||!run('pm_place_catalog',i<count/2?0:1)||!run('pm_move_selected',x,y,0))return false;
+   }
+   if(kit[1]&&row<rows-1){
+    const channel=y+Math.floor(ph/rows/2);
+    if(!run('pm_add_extensible',1,-span,channel,span,channel))return false;
+   }
   }
  }
  if(kit[3]&&kind!==5){
   if(!run('pm_activate_cabinet_view',1)||!run('pm_place_catalog',2))return false;
  }
  return !!run('pm_activate_cabinet_view',0);
+}
+const labels={
+ en:'Cabinet properties|Depth|Material|Steel|Stainless steel|Plastic|Door|Left hinge|Right hinge|Apply|Parts extend outside these dimensions.|Dimensions updated|Double-door',
+ de:'Schrankeigenschaften|Tiefe|Material|Stahl|Edelstahl|Kunststoff|Tür|Anschlag links|Anschlag rechts|Übernehmen|Bauteile liegen außerhalb dieser Maße.|Maße aktualisiert|Doppeltür',
+ yo:'Ànímọ́ àpótí|Ìjìnlẹ̀|Ohun èlò|Irin|Irin aláìpata|Ṣíṣu|Ilẹ̀kùn|Mímú òsì|Mímú ọ̀tún|Lò ó|Ẹ̀yà kọjá ààlà yìí.|A ti yí ìwọ̀n padà|Ilẹ̀kùn méjì',
+ pcm:'Cabinet settings|Depth|Material|Steel|Stainless steel|Plastic|Door|Left hinge|Right hinge|Apply|Parts go pass dis size.|Size don change|Two doors'
+};
+function fits(trees,surfaces){
+ return trees.length===surfaces.length&&trees.every((tree,i)=>{
+  const box=surfaces[i];
+  return tree.surfaces[0].name===box.name&&tree.surfaces.slice(1).every(p=>{
+   const angle=p.rotation_deg*Math.PI/180,c=Math.abs(Math.cos(angle)),s=Math.abs(Math.sin(angle));
+   return 2*Math.abs(p.x_mm)+c*p.width_mm+s*p.height_mm<=box.width+.001&&
+          2*Math.abs(p.y_mm)+s*p.width_mm+c*p.height_mm<=box.height+.001;
+  });
+ });
+}
+function renderInspector(model){
+ const file=Module._pm_cabinet_file?Module.ccall('pm_cabinet_file','string',[],[]):localTemplate;
+ const parsed=/^PanelMaster_([0-5])_(\d+)x(\d+)(?:x(\d+)_([012])_([01]))?\.mwt$/.exec(file);
+ const host=byId('propertyFields');
+ if(!parsed||!host)return;
+ const [k,w,h,d,m,l]=parsed.slice(1).map(Number);
+ const spec=[k,w,h,d||300,m||0,l||0];
+ const t=words(),a=(labels[document.documentElement.lang]||labels.en).split('|');
+ const box=byId('cabinet-settings')||document.createElement('section');
+ box.id='cabinet-settings';box.replaceChildren();
+ host.prepend(box);
+ const title=document.createElement('strong');title.textContent=a[0];box.append(title);
+ document.body.dataset.hinge=l?'right':'left';
+ document.body.dataset.material=spec[4];
+ function field(index,name,options){
+  const label=document.createElement('label');
+  const input=document.createElement(options?'select':'input');
+  input.id='cabinet-setting-'+index;
+  if(options)options.forEach((v,i)=>input.add(new Option(v,i)));
+  else{input.type='number';input.min=index===3?50:250;input.max=index===3?1500:3000}
+  input.value=spec[index];
+  input.disabled=!Module._pm_resize_cabinet;
+  label.append(name,input,options?'':'mm');box.append(label);
+  return input;
+ }
+ const inputs=[field(1,t[6]),field(2,t[7])];
+ if(k!==5)inputs.push(field(3,a[1]));
+ inputs.push(field(4,a[2],a.slice(3,6)));
+ if(k!==2&&k!==5)inputs.push(field(5,a[6],a.slice(7,9)));
+ const output=document.createElement('output');
+ output.setAttribute('role','status');
+ const apply=document.createElement('button');
+ apply.type='button';apply.textContent=a[9];apply.id='cabinet-apply';
+ apply.disabled=!Module._pm_resize_cabinet;
+ apply.onclick=()=>{
+  const next=spec.slice();
+  for(const input of inputs){
+   if(!input.value||!input.reportValidity())return;
+   next[Number(input.id.split('-').pop())]=Number(input.value);
+  }
+  const surfaces=geometry(...next);
+  if(!fits(read('pm_snapshot').trees,surfaces)){output.textContent=a[10];return}
+  Module.FS.writeFile('/panelmaster/import/'+fileName(next),JSON.stringify({version:0,surfaces}));
+  if(!run('pm_resize_cabinet',...next)){output.textContent=t[16];return}
+  refresh();byId('cabinet-settings').querySelector('output').textContent=a[11];
+ };
+ box.append(apply,output);
 }
 const picker=document.createElement('select');
 picker.id='cabinet-face';picker.hidden=true;
@@ -62,6 +147,7 @@ byId('fit').before(picker,outlines);
 function refresh(){
  if(!globalThis.Module?.cadReady||!run('pm_has_work'))return;
  const t=words(),model=read('pm_snapshot'),layout=read('pm_layout_state');
+ renderInspector(model);
  picker.replaceChildren();picker.setAttribute('aria-label',t[15]);
  for(const tree of model.trees){
   const name=tree.surfaces[0]?.name||'',idx=name.startsWith('MountingPanel')?5:name.startsWith('DoorFront')?13:name.startsWith('DoorBack')?14:name.startsWith('Flange')?18:15;
@@ -101,6 +187,12 @@ function build(container){
  });
  checks[2].onchange=()=>{if(checks[2].checked)checks[0].checked=true};
  checks[0].onchange=()=>{if(!checks[0].checked)checks[2].checked=false};
+ const rows=document.createElement('select');
+ rows.id='cabinet-rows';
+ rows.setAttribute('aria-label',t[8]);
+ for(let i=1;i<=3;i++)rows.add(new Option(i+' × '+t[8],i));
+ rows.onchange=()=>{checks[0].checked=true};
+ form.querySelector('fieldset').append(rows);
  const paths=['M9 10h2','M5 22v-2m10 2v-2','M10 3v17M7 11h6','M0 3L10 0l10 3M5 16h10','M5 6h1m8 0h1M5 17h1m8 0h1','M5 5h10v13H5Z'];
  sizes.forEach((size,i)=>{
   const b=document.createElement('button');b.type='button';
@@ -112,8 +204,8 @@ function build(container){
  form.onsubmit=e=>{
   e.preventDefault();
   try{
-   if(!insert(kind,...fields.map(f=>f.valueAsNumber),checks.map(c=>c.checked)))throw Error();
-   globalThis.AdigunStarter.close(false);refresh();byId('canvas').focus();
+   if(!insert(kind,...fields.map(f=>f.valueAsNumber),checks.map(c=>c.checked),Number(rows.value)))throw Error();
+   globalThis.AdigunStarter.close(false);refresh();if(innerWidth>=1200&&innerHeight>=580)globalThis.AdigunProperties?.open();byId('canvas').focus();
   }catch{byId('starter-result').textContent=t[16];refresh()}
  };
  container.prepend(form);
@@ -234,9 +326,10 @@ window.addEventListener('DOMContentLoaded',()=>{
    content+='<rect x="'+(x+rim/2)+'" y="'+(y+rim/2)+'" width="'+(w-rim)+'" height="'+(h-rim)+'" fill="none" stroke="url(#steel)" stroke-width="'+rim+'"/>';
    doors.forEach((door,i)=>{
     const dw=door.width_mm*scale*.42;
-    const dx=i?x+w+5:x-dw-5;
+    const right=i||doors.length===1&&document.body.dataset.hinge==="right";
+    const dx=right?x+w+5:x-dw-5;
     if(dx<60||dx+dw>innerWidth-60)return;
-    const slope=i?-.10:.10;
+    const slope=right?-.10:.10;
     content+='<g data-face="'+door.tree_index+'" transform="translate('+dx+' '+(y-slope*dw/2)+') skewY('+(slope*57)+')"><rect width="'+dw+'" height="'+h+'" rx="3" fill="url(#steel)" stroke="#596572" stroke-width="2"/><rect x="5" y="5" width="'+(dw-10)+'" height="'+(h-10)+'" fill="#dae0e6" stroke="#424c57" stroke-width="2"/>';
     for(const part of door.surfaces.slice(1)){
      const cx=dw/2+part.x_mm*scale*.42,cy=h/2+part.y_mm*scale;

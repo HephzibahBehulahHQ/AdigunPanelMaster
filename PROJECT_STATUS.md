@@ -1,3 +1,7 @@
+## Three-row kits and cabinet inspector
+
+Local Chromium verified 44 native instances and front-door navigation for the 800 × 1200 three-row kit. The inspector previews width, height, depth, material and hinge. Native resize and reopen checks require the rebuilt engine. Depth and material are specifications only. No deployment.
+
 ## Drafting desk and native library drag
 
 Local Chromium on the published engine with the source bridge passed a relay drag onto a rail and ZIP reopen with eight parts, and a separate click on the dimensioned door opened its front surface. The light desktop is in progress. Native plate deselection and fit on reopen need a new build. No production change.

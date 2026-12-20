@@ -159,3 +159,34 @@ EMSCRIPTEN_KEEPALIVE int pm_select_plate(void) {
     SelectSurface(&activeTree->baseSurface,false,false);
     return 1;
 }
+
+/* Only generated cabinets use this naming and surface convention. Preserve
+   every existing tree and component when changing the template dimensions. */
+EMSCRIPTEN_KEEPALIVE const char *pm_cabinet_file(void) {
+    return treeListQ ? GetFileName(templateSourcePath) : "";
+}
+
+EMSCRIPTEN_KEEPALIVE int pm_resize_cabinet(int kind,int width,int height,int depth,int material,int hinge) {
+    if(kind<0 || kind>5 || width<250 || height<250 || width>3000 || height>3000 ||
+       depth<50 || depth>1500 || material<0 || material>2 || hinge<0 || hinge>1 ||
+       treeListQ!=(kind==5?1:kind==2?5:3))return 0;
+    char prefix[32],path[100];
+    snprintf(prefix,sizeof(prefix),"PanelMaster_%d_",kind);
+    if(strncmp(pm_cabinet_file(),prefix,strlen(prefix)))return 0;
+    const char *ids[]={"MountingPanel_0","DoorFrontView_0","DoorBackView_0","DoorFrontView_1","DoorBackView_1"};
+    for(int i=0;i<treeListQ;i++){
+        SurfaceTree *t=treeList[i];
+        if(!t || !t->baseSurface.id || strcmp(t->baseSurface.id,ids[i]) ||
+           !GetAnchorByName(t,"RightMost") || !GetAnchorByName(t,"BottomMost"))return 0;
+    }
+    snprintf(path,sizeof(path),"PanelMaster_%d_%dx%dx%d_%d_%d.mwt",kind,width,height,depth,material,hinge);
+    if(!ChangeDirectory("/panelmaster/import") || !ReloadPanelTemplate(path,NULL))return 0;
+    for(int i=0;i<treeListQ;i++){
+        SurfaceTree *t=treeList[i];
+        GetAnchorByName(t,"RightMost")->val=t->baseSurface.size.x;
+        GetAnchorByName(t,"BottomMost")->val=t->baseSurface.size.y;
+    }
+    Solver();
+    pm_fit_view();
+    return 1;
+}
