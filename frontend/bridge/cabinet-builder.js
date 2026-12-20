@@ -210,7 +210,11 @@ function build(container){
  };
  container.prepend(form);
 }
-globalThis.PanelCabinet={build,refresh};
+function envelope(angle){
+ const file=Module._pm_cabinet_file?Module.ccall('pm_cabinet_file','string',[],[]):localTemplate;
+ return file.startsWith('PanelMaster_')?globalThis.PanelCabinetEnvelope(read('pm_snapshot').trees,file,angle):null;
+}
+globalThis.PanelCabinet={build,refresh,envelope};
 })();
 
 /* Only accept a drag started by this document's own enabled library control.

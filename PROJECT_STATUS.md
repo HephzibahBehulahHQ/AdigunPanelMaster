@@ -1,3 +1,7 @@
+## Enclosure reference surfaces and rendering
+
+Generated cabinets now have a separate 3D reference envelope from their template dimensions and hinge. The rear plane uses the project datum. No thickness, manufacturing geometry or safety clearance is inferred. Node tests/cabinet_envelope.cjs verified hinge coordinates, extent and stock exclusion. The first browser wire run timed out on moving a device during concurrent software rendering. A repeat with unchanged mesh upload suppression and the full cabinet browser check are pending. No production change.
+
 ## Length editing and rail round trip
 
 Local Chromium over the published engine with current JS adapters passed native_layout_tools.cjs, including a vertical duct, three mounted devices, resizing, Undo and Redo, four locales, both themes, responsive panel checks and ZIP reopen. After reopening, the inspector rejected shortening the rail across devices, changed 360 mm to 400 mm and restored 360 mm with Undo. The source wire centreline unit test passed independently. Browser wiring acceptance and release review remain pending.
