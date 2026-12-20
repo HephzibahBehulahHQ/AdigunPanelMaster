@@ -20,7 +20,7 @@ function close(focus=false){document.body.classList.remove('inspector-open');sup
 function refresh(force=false){if(!globalThis.Module?.cadReady)return;try{const next=read(),id=next?.uuid||'';if(id!==last){$('propertyFeedback').textContent='';last=id;dirty=false;if(id&&!suppressed&&innerWidth>=1000&&innerHeight>=500&&!document.body.classList.contains('menu-open')&&![...document.querySelectorAll('.graph-review:not([hidden])')].some(p=>!(p.id==='starter-panel'&&p.dataset.mode==='components'))){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');}force=true;}if(force)lengthFields(next);selected=next;$('propertyEmpty').hidden=!!next;panel.querySelector('fieldset').hidden=!next;$('propertyAdvanced').disabled=!call('pm_has_work');globalThis.AdigunNativeSchematicLinkWorkspace?.updateNative(next);if(!next)return;if(dirty&&!force)return;for(const key of ['name','x','y','rotation','width','height']){const input=panel.elements.namedItem(key),value=next[key];if(document.activeElement!==input||force)input.value=typeof value==='number'?String(Number(value.toFixed(5))):value;}$('propertySource').textContent=next.id;}catch{}}
 function prefs(){locale=Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'en';const t=words[locale];$('propertyPanelTitle').textContent=t.title;$('propertyEmpty').textContent=t.empty;$('propertyApply').textContent=t.apply;$('propertyAdvanced').textContent=t.advanced;$('propertyScope').textContent=t.scope;$('resizeProperties').title=t.resize;$('resizeProperties').setAttribute('aria-label',t.resize);$('collapseProperties').title=t.collapse;$('collapseProperties').setAttribute('aria-label',t.collapse);launcher.textContent=t.open;for(const span of panel.querySelectorAll('[data-label]'))span.textContent=t[span.dataset.label];panel.lang=locale;lengthFields(selected);}
 function lengthFields(next){
- const editable=['DinRiel','WireDuct_25mm'].includes(next?.id);
+ const editable=['DinRiel','WireDuct_25mm','CableTray_50mm'].includes(next?.id);
  $('property-width').readOnly=!editable;
  $('property-width').min=editable?'1':'0';
  $('property-rotation').readOnly=editable;
@@ -84,9 +84,62 @@ panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();clo
 new MutationObserver(prefs).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});window.addEventListener('resize',clamp);globalThis.AdigunProperties={open,close,refresh};prefs();setInterval(()=>{refresh();document.body.classList.toggle('inspector-open',!panel.hidden);},150);
 let dragStart=null,partDrag=false,spaceHeld=false;canvas.addEventListener('keydown',e=>{if(e.code==='Space'){spaceHeld=true;e.preventDefault();}});window.addEventListener('keyup',e=>{if(e.code==='Space')spaceHeld=false;});window.addEventListener('blur',()=>spaceHeld=false);
 function canvasPoint(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0||e.ctrlKey||e.shiftKey||spaceHeld||document.body.classList.contains('layout-drawing')||!Module?.cadReady)return;const [x,y]=canvasPoint(e);if(call('pm_begin_part_drag','number',['number','number'],[x,y])){dragStart=globalThis.PanelPartHistory.capture();partDrag=true;canvas.setPointerCapture(e.pointerId);e.preventDefault();e.stopImmediatePropagation();canvas.focus();}},true);
-canvas.addEventListener('pointermove',e=>{if(!partDrag)return;call('pm_drag_part_to','number',['number','number'],canvasPoint(e));e.preventDefault();e.stopImmediatePropagation();},true);
-for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(!partDrag)return;partDrag=false;call('pm_end_part_drag',null);globalThis.PanelPartHistory.record(dragStart);dragStart=null;refresh(true);e.preventDefault();e.stopImmediatePropagation();},true);
+// Keep the full drawing as a background during a drag. A single native
+// line drawing follows the solver's snapped position until the final redraw.
+let pointerId=null;
+function beginElevation(){
+ const current=read();
+ if(!current||!Module.shouldDrawCad)return;
+ const data=call('pm_assembly_definition','string',['string'],[current.uuid]);
+ if(!data)return;
+ const def=JSON.parse(data),lod=def.lods.at(-1);
+ if(!lod?.lines.length||!def.original_width_mm||!def.original_height_mm)return;
+ const points=def.points.map(([x,y])=>[x*def.width_mm/def.original_width_mm-def.origin_x_mm,
+  -y*def.height_mm/def.original_height_mm-def.origin_y_mm].join(','));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.id='moving-device';svg.setAttribute('aria-hidden','true');
+ svg.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden';
+ const line=document.createElementNS(svg.namespaceURI,'path');
+ line.setAttribute('d',lod.lines.map(([a,b])=>'M'+points[a]+'L'+points[b]).join(''));
+ line.setAttribute('fill','none');line.setAttribute('stroke','#009bbc');
+ line.setAttribute('stroke-width','1.5');line.setAttribute('vector-effect','non-scaling-stroke');
+ svg.append(line);canvas.after(svg);
+ Module.dragElevation=svg;
+ updateElevation();
+}
+function updateElevation(){
+ const svg=Module.dragElevation;
+ if(!svg)return;
+ const pose=read();
+ if(!pose||pose.uuid!==dragStart?.uuid){endElevation();return;}
+ const point=JSON.parse(call('pm_layout_point','string',['number','number','number'],[pose.x,pose.y,0]));
+ const view=JSON.parse(call('pm_view_json','string'));
+ const box=canvas.getBoundingClientRect();
+ svg.firstChild.setAttribute('transform','translate('+(box.left+point.x)+' '+(box.top+point.y)+') scale('+view.pixels_per_mm+') rotate('+pose.rotation+')');
+}
+function endElevation(){Module.dragElevation?.remove();Module.dragElevation=null;}
+canvas.addEventListener('pointerdown',e=>{
+ if(partDrag||e.button!==0||e.ctrlKey||e.shiftKey||spaceHeld||document.body.classList.contains('layout-drawing')||!Module?.cadReady)return;
+ if(!call('pm_begin_part_drag','number',['number','number'],canvasPoint(e)))return;
+ dragStart=globalThis.PanelPartHistory.capture();partDrag=true;pointerId=e.pointerId;
+ canvas.setPointerCapture(pointerId);
+ e.preventDefault();e.stopImmediatePropagation();canvas.focus();
+ beginElevation();
+},true);
+canvas.addEventListener('pointermove',e=>{
+ if(!partDrag||e.pointerId!==pointerId)return;
+ call('pm_drag_part_to','number',['number','number'],canvasPoint(e));
+ updateElevation();
+ e.preventDefault();e.stopImmediatePropagation();
+},true);
+function finishDrag(e){
+ if(!partDrag||(e&&e.pointerId!==pointerId))return;
+ partDrag=false;pointerId=null;endElevation();
+ call('pm_end_part_drag',null);globalThis.PanelPartHistory.record(dragStart);dragStart=null;refresh(true);
+ e?.preventDefault();e?.stopImmediatePropagation();
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,finishDrag,true);
+window.addEventListener('blur',()=>finishDrag());
 // Return to a consistent 100% without altering physical component dimensions.
 const actual=document.createElement('button');actual.type='button';actual.id='actual-size';actual.textContent='100%';actual.title='100% · 96 CSS pixels per inch';actual.setAttribute('aria-label',actual.title);actual.onclick=()=>{if(Module?.cadReady)call('pm_actual_size_view');canvas.focus();};const bottomDock=document.querySelector('.native-dock');bottomDock.append(actual);new ResizeObserver(()=>document.body.style.setProperty('--native-dock-width',bottomDock.offsetWidth+'px')).observe(bottomDock);
 
@@ -148,6 +201,9 @@ const actual=document.createElement('button');actual.type='button';actual.id='ac
   if(!before)return;
   const after=capture();
   if(!after||after.uuid!==before.uuid||before.parent!==after.parent||same(before,after))return;
+  remember(before,after);
+ }
+ function remember(before,after){
   const pair=stacks.get(before.tree)||[[],[]];
   pair[0].push([before,after]);
   if(pair[0].length>100)pair[0].shift();
@@ -166,7 +222,9 @@ const actual=document.createElement('button');actual.type='button';actual.id='ac
   const layout=read('pm_layout_state');
   if(layout.active_tree!==expected.tree)return;
   let ok=false;
-  if(layout.instances.some(r=>r.uuid===expected.uuid&&r.tree_index===expected.tree)&&call('pm_select_instance',expected.uuid)&&same(expected,capture())){
+  if(expected.dimensions){
+   ok=globalThis.PanelCabinet.restoreSize(expected.dimensions,target.dimensions);
+  }else if(layout.instances.some(r=>r.uuid===expected.uuid&&r.tree_index===expected.tree)&&call('pm_select_instance',expected.uuid)&&same(expected,capture())){
    ok=restore(target)&&same(target,capture());
    if(!ok)restore(expected);
   }
@@ -187,5 +245,5 @@ const actual=document.createElement('button');actual.type='button';actual.id='ac
   e.preventDefault();e.stopImmediatePropagation();
   replay(Number(key==='y'||e.shiftKey));
  },true);
- globalThis.PanelPartHistory={capture,record};
+ globalThis.PanelPartHistory={capture,record,remember};
 })();

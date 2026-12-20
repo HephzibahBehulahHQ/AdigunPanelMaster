@@ -10495,12 +10495,14 @@
     "frontend/app.css",
     "frontend/app.js",
     "frontend/attribution.html",
+    "frontend/bridge/CableTray_50mm.mwc",
     "frontend/bridge/assembly-definition.c",
     "frontend/bridge/assembly-storage.js",
     "frontend/bridge/assignment-editor.js",
     "frontend/bridge/assignment-panel.js",
     "frontend/bridge/authored-plate.js",
     "frontend/bridge/cabinet-builder.js",
+    "frontend/bridge/cabinet-envelope.js",
     "frontend/bridge/cabinet-views.js",
     "frontend/bridge/cad.c",
     "frontend/bridge/catalogue.c",
@@ -10625,6 +10627,9 @@
     "tests/browser.cjs",
     "tests/browser_verification.cjs",
     "tests/cabinet_doors.cjs",
+    "tests/cabinet_envelope.cjs",
+    "tests/cabinet_idle.cjs",
+    "tests/cabinet_performance.cjs",
     "tests/cabinet_startup.cjs",
     "tests/canonical_graph.cjs",
     "tests/cinematic_entrypoints.mjs",
@@ -10847,7 +10852,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "36792f5017788b7ac9b5e9dc44e7e6e3808a91d11f7feb23975fd8378e7237fe",
+  "sourceDigest": "63ec65c0a92e98189e52c110a01fe634d274664bf1c2a9aa49b7df156f50a277",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10864,6 +10869,24 @@
       "Local published native engine with changed bridge passed controller history and native_layout_tools.cjs including ZIP reload and rail length restoration."
     ],
     "limits": "Previous private site evidence applies only to the earlier cinematic release. This review is of the Studio source and local browser workflows. Exact head validation required before publication. No new service, compliance or hardware claims.",
-    "cameraTests": "Six drag tests use the current pixels per mm for the original 20 by 15 mm movement. All identity, coordinate and physical dimension expectations retained."
+    "cameraTests": "Six drag tests use the current pixels per mm for the original 20 by 15 mm movement. All identity, coordinate and physical dimension expectations retained.",
+    "followup": {
+      "scope": "3D reference enclosure and hinge, 50 mm tray layout, idle render suppression, wire theme refresh. No invented vendor geometry or ratings.",
+      "evidence": [
+        "Run 50609125840 passed tests/cabinet_doors.cjs on f4f6e69d before the theme refresh change",
+        "Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed."
+      ],
+      "limits": "Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance."
+    },
+    "frameAndElevationReview": {
+      "scope": "CAD idle frame scheduler and grid primitives, device skin projections on cabinet datum and doors, no new mesh or ratings.",
+      "evidence": [
+        "Node idle wake and reference geometry tests passed. Local browser passed 37 projected drawings and door cycle with published engine."
+      ],
+      "limits": "Needs rebuilt CI, interaction and timing verification. No tested performance claim."
+    },
+    "Explicit assembly refresh": "Both CI browsers timed out waiting for an idle mesh replacement. Refresh now requests a real rebuild even with identical inputs. The browser test clicks Refresh and retains the assembly identity and unsaved coordinate checks. The rail test uses View to open Properties regardless of automatic inspector timing. Local Chromium reached the archive tests and passed the rail test. Rebuilt checks pending.",
+    "Guide display and size history": "Local Chromium passed explicit 3D refresh, unsaved coordinate and archive checks with the tray engine. The revised rail inspector workflow passed on the performance candidate. The 44-instance idle median was 16.7 ms and p95 was 400 ms in one software browser run. This is not a drag-speed benchmark. New cabinets hide construction guides by default and View restores them. Guide visibility and combined build remain subject to exact native CI.",
+    "Drag response": "During a pointer drag, project the selected device linework at its native snapped position and redraw the whole cabinet on release. Software Chromium with the compiled frame budget and updated bridge moved one relay 40 mm in eight steps in 664 ms versus 2204 ms in one baseline run. Mount UUID, device UUID, undo and redo passed. Timing is local, not a hardware guarantee."
   }
 }

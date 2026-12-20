@@ -1,3 +1,39 @@
+## Drag response
+
+During a pointer drag, project the selected device linework at its native snapped position and redraw the whole cabinet on release. Software Chromium with the compiled frame budget and updated bridge moved one relay 40 mm in eight steps in 664 ms versus 2204 ms in one baseline run. Mount UUID, device UUID, undo and redo passed. Timing is local, not a hardware guarantee.
+
+## Guide display and size history
+
+Local Chromium passed explicit 3D refresh, unsaved coordinate and archive checks with the tray engine. The revised rail inspector workflow passed on the performance candidate. The 44-instance idle median was 16.7 ms and p95 was 400 ms in one software browser run. This is not a drag-speed benchmark. New cabinets hide construction guides by default and View restores them. Guide visibility and combined build remain subject to exact native CI.
+
+## Explicit assembly refresh
+
+Both CI browsers timed out waiting for an idle mesh replacement. Refresh now requests a real rebuild even with identical inputs. The browser test clicks Refresh and retains the assembly identity and unsaved coordinate checks. The rail test uses View to open Properties regardless of automatic inspector timing. Local Chromium reached the archive tests and passed the rail test. Rebuilt checks pending.
+
+## Cabinet size history
+
+The size inspector now records the template dimensions, hinge and material on the initiating surface. Undo and redo call the same native resize and fit guards as Apply. Local Chromium using the 2D candidate engine with the updated bridge passed 1160 to 1260 mm mounting width, undo and redo with identical native instance and mount records. Creation, deletion and reparenting are still outside this history.
+
+## Native reference drawings in the cabinet view
+
+The optional 3D view projects available native part linework on its reference planes when no source mesh is displayed. The projections have no physical Z or terminals. A local Chromium run with the published engine and updated bridge showed 37 drawings on a 44-instance 300 mm deep cabinet. Opening and closing its door preserved the depth and returned zero WebGL errors. Source geometry, device ratings and production files are unchanged.
+
+## Cabinet interaction performance candidate
+
+A software-rendered Chromium baseline of 44 instances at 1672 px showed a 354 ms build and 200 ms median idle browser frame interval across 36 samples with the published engine and updated bridge. Grid off still measured 183 ms. An input-triggered frame budget and cheaper native grid points are under test. Node tests/cabinet_idle.cjs passed wake, cancellation and held input cases. Rebuilt performance and native browser interaction checks remain pending. No claim about interactive frame rate.
+
+## 3D cabinet and tray source review
+
+Run 50609125840 passed tests/cabinet_doors.cjs on f4f6e69d before the theme refresh change. Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed. Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance.
+
+## Draft follow-up after the 2D release candidate
+
+PR 79 contains the independent 2D milestone and its exact review. PR 78 adds a separate 50 mm tray layout profile and 3D reference surfaces. Local Chromium opened a generated cabinet at 300 mm depth and toggled its door with no WebGL error. Concurrent software rendering was slow (44 items, median frame interval 200 ms, 36 samples). Performance target remains unmet. Native tray ZIP tests and hidden rendering changes require a rebuild. The idle renderer must continue refreshing logical terminal data even with an unchanged mesh. Browser wire test in progress.
+
+## Enclosure reference surfaces and rendering
+
+Generated cabinets now have a separate 3D reference envelope from their template dimensions and hinge. The rear plane uses the project datum. No thickness, manufacturing geometry or safety clearance is inferred. Node tests/cabinet_envelope.cjs verified hinge coordinates, extent and stock exclusion. The first browser wire run timed out on moving a device during concurrent software rendering. A repeat with unchanged mesh upload suppression and the full cabinet browser check are pending. No production change.
+
 ## Length editing and rail round trip
 
 Local Chromium over the published engine with current JS adapters passed native_layout_tools.cjs, including a vertical duct, three mounted devices, resizing, Undo and Redo, four locales, both themes, responsive panel checks and ZIP reopen. After reopening, the inspector rejected shortening the rail across devices, changed 360 mm to 400 mm and restored 360 mm with Undo. The source wire centreline unit test passed independently. Browser wiring acceptance and release review remain pending.

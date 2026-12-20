@@ -9,6 +9,7 @@ const $=id=>document.getElementById(id),words={
 const extraKeys=['project','edit','library','tools','new','open','save','examples','export','rotate','remove','rails','connections','electrical','workflow','reference'];
 const extraWords={en:['Project ▾','Edit','Components','Tools','New project','Open project ZIP','Save project ZIP','Examples','Export geometry','Rotate selected part 90°','Delete selected part','Rail and duct layout','Connections and terminals','Electrical authoring','Engineering workflow','Size-reference data'],de:['Projekt ▾','Bearbeiten','Bauteile','Werkzeuge','Neues Projekt','Projekt-ZIP öffnen','Projekt-ZIP speichern','Beispiele','Geometrie exportieren','Gewähltes Bauteil um90° drehen','Gewähltes Bauteil löschen','Schienen und Kanäle anordnen','Verbindungen und Klemmen','Elektrischer Entwurf','Engineering-Ablauf','Maßreferenzdaten'],yo:['Iṣẹ́ ▾','Ṣàtúnṣe','Àwọn ẹ̀yà','Irinṣẹ́','Iṣẹ́ tuntun','Ṣí ZIP iṣẹ́','Fi ZIP iṣẹ́ pamọ́','Àwọn àpẹẹrẹ','Gbé ìwọ̀n jáde','Yí ẹ̀yà tí a yàn ní90°','Pa ẹ̀yà tí a yàn rẹ́','Ìṣètò DIN rail àti ọ̀nà okun','Ìsopọ̀ àti ebute','Ṣẹ̀dá iṣẹ́ iná','Ìlànà iṣẹ́ ẹ̀rọ','Ìtọ́kasí ìwọ̀n'],pcm:['Project ▾','Edit','Components','Tools','New project','Open project ZIP','Save project ZIP','Examples','Export geometry','Rotate selected part90°','Delete selected part','Arrange rails and ducts','Connections and terminals','Electrical design','Engineering workflow','Size reference data']};
 for(const lang of Object.keys(words))extraKeys.forEach((key,i)=>words[lang][key]=extraWords[lang][i]);
+for(const [lang,label] of Object.entries({en:'Anchor guides',de:'Ankerhilfslinien',yo:'Àwọn ìlà ìtọ́sọ́nà',pcm:'Anchor guide lines'}))words[lang].guides=label;
 let locale='en',opened=null,timer;const menus=[],labels=[];const t=()=>words[locale];
 function node(tag,id){const n=document.createElement(tag);if(id)n.id=id;return n;}
 function closeMenus(focus=false){clearTimeout(timer);if(opened){const old=opened;old.panel.hidden=true;old.button.setAttribute('aria-expanded','false');opened=null;if(focus)old.button.focus();}if($('project-actions').hidden)document.body.classList.remove('menu-open');}
@@ -25,6 +26,20 @@ item(library,'native-library-components','components',()=>globalThis.AdigunStart
 for(const[key,id]of [['rails','layout-menu'],['connections','connections-menu'],['electrical','topology-menu'],['workflow','workflow-menu']])item(tools,'native-tools-'+key,key,()=>$(id)?.click());
 for(const[key,kind]of [['inspector',0],['components',1],['extensibles',2],['trees',3],['anchors',4],['surfaces',5]])item(view,'native-view-'+key,key,()=>native(kind));
 for(const[key,id]of [['fit','fit'],['grid','grid-menu'],['close','close-panels']])item(view,'native-view-'+key,key,()=>$(id).click());
+const guides=item(view,'native-view-guides','guides',()=>{
+ const current=Module.ccall('pm_anchor_guides','number',['number'],[-1]);
+ Module.ccall('pm_anchor_guides','number',['number'],[1-current]);
+ syncGuides();
+});
+guides.setAttribute('role','menuitemcheckbox');
+function syncGuides(){
+ guides.hidden=!Module.cadReady||!Module._pm_anchor_guides;
+ if(guides.hidden)return;
+ const active=!!Module.ccall('pm_anchor_guides','number',['number'],[-1]);
+ const label=(active?'✓ ':'')+t().guides;
+ if(guides.textContent!==label)guides.textContent=label;
+ guides.setAttribute('aria-checked',String(active));
+}
 const documents=item(view,'native-view-drawings','drawings',()=>globalThis.AdigunDocuments?.open()),three=item(view,'native-view-three','three',()=>globalThis.AdigunLiveAssemblyView?.open());
 const guide=node('section','native-workspace-guide');guide.className='graph-review';guide.hidden=true;guide.setAttribute('role','region');guide.setAttribute('aria-labelledby','native-workspace-guide-title');const header=node('header'),title=node('h2','native-workspace-guide-title'),close=node('button','native-workspace-guide-close'),body=node('div'),steps=node('ol'),scope=node('p');title.tabIndex=-1;close.type='button';close.textContent='×';body.className='review-body';scope.className='review-scope';header.append(title,close);body.append(steps,scope);guide.append(header,body);document.body.append(guide);
 function closeGuide(focus=true){guide.hidden=true;document.body.classList.toggle('review-open',!!document.querySelector('.graph-review:not([hidden])'));if(focus)help.button.focus();}
@@ -47,7 +62,13 @@ function editAction(key){const w=editWords[locale];try{if(!Module.cadReady)throw
 for(const locale of Object.keys(words))Object.assign(words[locale],editWords[locale]);for(const key of ['copy','remove','left','right'])item(edit,'native-edit-menu-'+key,key,()=>editAction(key));
 for(const[key,path]of [['copy','M8 3h12v13H8z M4 8v13h12'],['remove','M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7'],['left','M20 12H4 M10 6l-6 6 6 6'],['right','M4 12h16 M14 6l6 6-6 6']]){const b=node('button','native-edit-tool-'+key);b.type='button';b.className='tool-icon';b.innerHTML='<svg class="tool" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';b.addEventListener('click',()=>editAction(key));quickBar.insertBefore(b,$('fit'));editButtons.push([b,key]);}
 function preferences(){const lang=document.documentElement.lang;locale=Object.hasOwn(words,lang)?lang:'en';$('project-menu').textContent=t().project;for(const[b,key]of editButtons){b.title=editWords[locale][key];b.setAttribute('aria-label',b.title);}for(const[n,key,attribute]of labels)if(attribute)n.setAttribute(attribute,t()[key]);else n.textContent=t()[key];title.textContent=t().guide;close.setAttribute('aria-label',t().close);guide.lang=locale;guide.dataset.theme=document.documentElement.dataset.theme==='light'?'light':'dark';steps.replaceChildren(...t().steps.map(text=>{const li=node('li');li.textContent=text;return li;}));scope.textContent=t().scope;documents.title=three.title=t().pending;}
-function ready(){const yes=!!Module.cadReady;for(const m of menus)m.button.disabled=!yes;anchors.disabled=!yes;documents.disabled=!yes||!globalThis.AdigunDocuments;three.disabled=!yes||!globalThis.AdigunLiveAssemblyView||!Module.ccall('pm_has_work','number',[],[]);documents.title=documents.disabled?t().pending:t().drawings;three.title=!globalThis.AdigunLiveAssemblyView?t().pending:three.disabled?t().new:t().three;}
+const assemblyShortcut=node('button','cabinet-3d');
+assemblyShortcut.type='button';
+assemblyShortcut.className='tool-icon';
+assemblyShortcut.textContent='3D';
+assemblyShortcut.onclick=()=>three.click();
+$('fit').after(assemblyShortcut);
+function ready(){syncGuides();const yes=!!Module.cadReady;for(const m of menus)m.button.disabled=!yes;anchors.disabled=!yes;documents.disabled=!yes||!globalThis.AdigunDocuments;three.disabled=!yes||!globalThis.AdigunLiveAssemblyView||!Module.ccall('pm_has_work','number',[],[]);documents.title=documents.disabled?t().pending:t().drawings;three.title=!globalThis.AdigunLiveAssemblyView?t().pending:three.disabled?t().new:t().three;assemblyShortcut.disabled=three.disabled;assemblyShortcut.title=three.title;assemblyShortcut.setAttribute('aria-label',three.title);}
 document.addEventListener('pointerdown',e=>{if(opened&&!opened.shell.contains(e.target))closeMenus();});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(opened){e.preventDefault();closeMenus(true);}else if(!guide.hidden){e.preventDefault();closeGuide();}}});window.addEventListener('resize',()=>{if(opened)fitMenu(opened);});new MutationObserver(preferences).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']});window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data?.kind==='panelmaster-preferences')preferences();});
 globalThis.AdigunNativeWorkspaceHelp={open:openGuide,close:closeGuide};globalThis.AdigunNativeWorkspaceMenus={close:closeMenus,showNative:native,getPrimaryShells:()=>[file.shell,edit.shell,view.shell,projectShell,library.shell,tools.shell,help.shell],getQuickTools:()=>[...quickBar.querySelectorAll('button.tool-icon')]};preferences();ready();setInterval(ready,250);
 })();

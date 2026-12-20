@@ -4,6 +4,34 @@ var Module={
  onRuntimeInitialized:function(){Module.cadReady=true;document.getElementById('status').hidden=true;document.getElementById('project-menu').disabled=false;document.getElementById('graph-review').disabled=false;window.parent.postMessage({kind:'panelmaster-native-ready'},location.origin);},
  onAbort:function(){const e=document.getElementById('status');e.hidden=false;e.textContent='Native CAD failed. Reload after keeping any downloaded project.';}
 };
+// Keep input responsive without solving and repainting static cabinets on
+// every animation frame. A periodic repaint catches asynchronous native edits.
+(function installCadFrameBudget(host, target, clock) {
+ let pending=4, last=-Infinity;
+ const keys=new Set(), pointers=new Set();
+ function wake(event){
+  pending=3;
+  switch(event.type){
+   case 'keydown':keys.add(event.code);break;
+   case 'keyup':keys.delete(event.code);break;
+   case 'pointerdown':pointers.add(event.pointerId);break;
+   case 'pointercancel':case 'pointerup':pointers.delete(event.pointerId);break;
+   case 'blur':keys.clear();pointers.clear();break;
+  }
+ }
+ for(const type of ['pointermove','pointerdown','pointerup','pointercancel','wheel','keydown','keyup','click','input','change','drop','resize','focus','pageshow','visibilitychange']){
+  target.addEventListener(type,wake,{capture:true,passive:true});
+ }
+ target.addEventListener('blur',wake);
+ host.shouldDrawCad=()=>{
+  if(host.dragElevation)return false;
+  const now=clock.now();
+  if(!pending&&!keys.size&&!pointers.size&&now-last<500)return false;
+  last=now;
+  if(pending)pending--;
+  return true;
+ };
+})(Module,window,performance);
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),button=$('project-menu'),panel=$('project-actions'),shell=button.parentElement;let timer;

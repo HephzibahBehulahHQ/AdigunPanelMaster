@@ -56,6 +56,7 @@ void pm_wide_view_tick(void) {
 void pm_draw_grid(OG_Viewport *v) {
     if(!inspectorSettings.enableGrid || v->camera.zoom<=0) return;
     float step=inspectorSettings.gridSpacing;
+    if(!isfinite(step) || step<=0 || !isfinite(v->camera.zoom))return;
     while(step*v->camera.zoom<16)step*=2;
     while(step*v->camera.zoom>40 && step>1)step/=2;
     float px=step*v->camera.zoom;
@@ -63,7 +64,7 @@ void pm_draw_grid(OG_Viewport *v) {
     float y0=fmodf(v->camera.offset.y-v->camera.target.y*v->camera.zoom,px);
     for(float x=x0;x<v->size.width;x+=px)
         for(float y=y0;y<-v->size.height;y+=px)
-            if(x>=0 && y>=0)DrawCircleV((Vector2){x,y},0.8f,(Color){37,75,103,230});
+            if(x>=0 && y>=0)DrawRectangleV((Vector2){x-.8f,y-.8f},(Vector2){1.6f,1.6f},(Color){37,75,103,230});
 }
 
 EMSCRIPTEN_KEEPALIVE int pm_show_panel(int kind) {
@@ -113,6 +114,11 @@ EMSCRIPTEN_KEEPALIVE const char *pm_side_panel_state(void) {
 }
 EMSCRIPTEN_KEEPALIVE void pm_close_panels(void) {
     OG_CloseViewportByName("Workspace_SidePanel");OG_CloseViewportByName("Workspace_TreeView");
+}
+/* The guide layer is a display preference. Keep all constraints intact. */
+EMSCRIPTEN_KEEPALIVE int pm_anchor_guides(int enabled){
+    if(enabled>=0)inspectorSettings.enableAnchors=!!enabled;
+    return !!inspectorSettings.enableAnchors;
 }
 EMSCRIPTEN_KEEPALIVE void pm_toggle_grid(void){inspectorSettings.enableGrid=!inspectorSettings.enableGrid;}
 EMSCRIPTEN_KEEPALIVE int pm_rotate_selected(void){
