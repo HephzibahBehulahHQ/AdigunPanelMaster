@@ -6,7 +6,7 @@ AdigunPanelMaster is a browser-based electrical cabinet editor from HB Elektroni
 
 ## Account verification
 
-The account workflow is in [private verification](docs/PANEL_ACCOUNT_VERIFICATION.md). Real two-address checks and release review are pending. The published Studio still uses its existing file workflow.
+The [opt-in account test](https://adigunpanelmaster.hephzibahbehulah.com/account-preview.html#studio) uses real email and storage. Use test addresses and a sample project. [Verification instructions](docs/PANEL_ACCOUNT_VERIFICATION.md) cover saving, reopening and switching accounts. Real two-address checks remain pending. The main Studio retains its file workflow.
 
 ## Start a cabinet
 

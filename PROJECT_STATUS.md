@@ -1,3 +1,7 @@
+## Opt-in PanelMaster account test
+
+Reviewed by /root for the separate account-preview.html#studio page and staging endpoint. Default Studio, installed app and production account service remain unchanged. Real email, recovery, two-account privacy and live cloud testing remain pending.
+
 ## PanelMaster private account rehearsal · draft PR 94
 
 The static loopback launcher opens the account dialog directly. Chromium verified the dialog and a separate read-only browser check reached the staging function with a real CORS preflight. Staging accepts the loopback origin only. Account submissions go directly from the browser to the staging function. The public website and production function remain unchanged.

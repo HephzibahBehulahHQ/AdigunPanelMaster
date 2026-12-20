@@ -1,0 +1,11 @@
+{
+  "product": "AdigunPanelMaster",
+  "reviewer": "/root",
+  "path": "account-preview.html#studio",
+  "backend": "adigunpanelmaster-accounts-stage",
+  "realEmailVerified": false,
+  "productionServiceChanges": false,
+  "rootApprovedOptInTestPage": true,
+  "frontendDigest": "8e735584dd76fe65e9900a2ccb03bd5a269c0e6c9448ef90f70eb284383ebb60",
+  "backendDigest": "09923166f93afac96e5292df6694c399984247de1be19e972e6a0ae458f7a06d"
+}
