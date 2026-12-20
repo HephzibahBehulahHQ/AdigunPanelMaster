@@ -1,18 +1,32 @@
-"""Loopback-only static files. The browser sends all account requests directly to staging."""
+"""Static-only rehearsal for loopback or one authenticated Cloud preview. The browser sends all account requests directly to staging."""
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import mimetypes
 from pathlib import Path
-import re,shutil
+import argparse,json,os,re,shutil
 from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 HOST='127.0.0.1'
 PORT=4877
+HOSTS={f'{HOST}:{PORT}'}
+preview_host=os.environ.get('CODEX_PREVIEW_HOST','')
+if preview_host:
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9.-]+[A-Za-z0-9]',preview_host):
+        raise SystemExit('Expected one exact HTTP preview hostname')
+    HOSTS.add(preview_host)
+FILES=set(json.loads((ROOT/'release.json').read_text())['files'])
+FILES.difference_update({'.nojekyll','CNAME','studio-worker.js'})
+FILES.update('frontend/'+name for name in (
+    'panel-account-client.mjs','panel-projects.mjs','panel-account-panel.mjs',
+    'panel-account.css','panel-account.mjs'))
+class StaticServer(ThreadingHTTPServer):
+    def handle_error(self,request,client_address): pass
+
 class Preview(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
-        if self.headers.get('Host')!=f'{HOST}:{PORT}':return self.send_error(403)
+        if self.headers.get('Host') not in HOSTS:return self.send_error(403)
         path=urlsplit(self.path).path.lstrip('/') or 'index.html'
-        if '..' in path or not re.fullmatch(r'(?:native/[a-zA-Z0-9._/-]+|assets/[a-zA-Z0-9._/-]+|frontend/panel-[a-z-]+\.(?:mjs|css)|[a-z0-9.-]+\.(?:js|css|html|webmanifest|png))',path):
+        if path not in FILES:
             return self.send_error(404)
         if path.endswith('/frame.js'):path='frontend/bridge/frame.js'
         file=(ROOT/path).resolve()
@@ -42,5 +56,7 @@ class Preview(BaseHTTPRequestHandler):
             with file.open('rb') as f:shutil.copyfileobj(f,self.wfile)
 
 if __name__=='__main__':
-    print(f'Open http://{HOST}:{PORT}/?account#studio for private verification.',flush=True)
-    ThreadingHTTPServer((HOST,PORT),Preview).serve_forever()
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--cloud',action='store_true')
+    bind='0.0.0.0' if parser.parse_args().cloud else HOST
+    StaticServer((bind,PORT),Preview).serve_forever()

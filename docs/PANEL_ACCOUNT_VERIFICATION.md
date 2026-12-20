@@ -1,6 +1,6 @@
 # PanelMaster private account verification
 
-Only the PanelMaster account namespace is in scope. The existing six private tables and v2 function predate this change. The historical DRAFT migration is a reference. Never reapply it to the existing database. The additive workspace migration adds private profiles and binary ZIP projects behind an active product ticket. The staging function uses the same PanelMaster namespace and existing provider configuration as v2, so testing creates real product accounts and records. Use dedicated test addresses. The staging function uses a separate function suffix and accepts only the exact loopback origin http://127.0.0.1:4877 for browser requests. Production origin checks remain unchanged. Public accounts stay disabled pending review.
+Only the PanelMaster account namespace is in scope. The existing six private tables and v2 function predate this change. The historical DRAFT migration is a reference. Never reapply it to the existing database. The additive workspace migration adds private profiles and binary ZIP projects behind an active product ticket. The staging function uses the same PanelMaster namespace and existing provider configuration as v2, so testing creates real product accounts and records. Use dedicated test addresses. The staging function uses a separate function suffix and an explicit browser-origin allowlist. It accepts the local origin http://127.0.0.1:4877. A personal Cloud preview also requires registering the exact authenticated HTTPS origin with the staging function. Production origin checks remain unchanged. Public accounts stay disabled pending review.
 
 ## Owner email rehearsal
 
@@ -12,6 +12,10 @@ To restart the static preview, run `python scripts/panel_account_preview.py` fro
 2. Update the display name and picture. Insert a wired cabinet. Save it under a name to **This browser**, **Device file** and **Private cloud**. Check destination-specific confirmations. A plain download request is unconfirmed until the file is checked on disk. Reopen each copy and check the cabinet, parts, wire endpoints and dimensions. Rename the browser and cloud copies and reopen both.
 3. Open another tab in the same rehearsal browser and sign into A. Sign out from the first tab. Check both tabs have cleared their native drawing and account data. Register and sign into B and confirm there is no A project, recent item, drawing, recovery content or avatar. Sign out and check A can still reopen its own files. Files explicitly saved on the computer remain available to that computer's users.
 4. Reset the password with a new code. Sign back in with the updated password and a fresh sign-in code. Confirm profile and projects persist. Record only pass/fail, build revision and non-sensitive errors.
+
+## Optional personal Cloud preview
+
+The Cloud runtime can start the static launcher using the restart-on-wake helper and `scripts/panel_account_preview.py --cloud`. The app serves only the published file manifest and five account assets. It rejects any host other than the local address and one explicitly configured preview host. The server receives no account submissions. Configure the environment's personal HTTP preview on port 4877, then use its exact hostname as `CODEX_PREVIEW_HOST` and register its HTTPS origin on the staging function before opening `/?account#studio`. Never use a wildcard or save a personal hostname in project files.
 
 ## Automated checks
 
