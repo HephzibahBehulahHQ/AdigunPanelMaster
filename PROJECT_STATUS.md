@@ -1,3 +1,15 @@
+## Wait for local catalogue readiness
+
+Browser automation waits for template rendering after asynchronous catalogue loading before counting the ten cabinet presets and for the 2D workspace to reopen before counting wires.
+
+## Compact cabinet shortcuts
+
+The first browser check measured 89.28% clear canvas. A single-row desktop layout cleared 90% locally before an additional padding reduction. An empty 2D cabinet test placed and moved the supply, selector and pilot, wired three connections, and switched the lamp on and off.
+
+## Components and cabinet workflow
+
+Bottom Components opens the 2D wiring workspace. Chromium exercised a wired starter, terminal-block insertion, wire editing, ZIP reopen, a 24 V measurement and relay controls. A separate local run inserted a resized wall cabinet and returned to the native library. Ten presets share six cabinet styles. Terminal numbers and the single-source DC model are instructional. No physical pinout, production safety or protection certification is implied.
+
 ## Control drawing and endpoint checks
 
 Local native Chromium test passed dragging a selector onto the door, connecting its two terminals, changing an endpoint, wiring undo/redo, operating and reopening a ZIP. Verified the drawing and Run button at 667 × 375, 390 × 844 and 1366 × 768. Separate blank cabinet test placed a supply, breaker and pilot and switched all three routed connections. Awaiting exact packaged checks.

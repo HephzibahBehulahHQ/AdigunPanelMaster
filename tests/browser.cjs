@@ -117,7 +117,7 @@ if(process.env.PANELMASTER_EXPECT_NATIVE==='1'){
  await frame.locator('#start-card').waitFor({state:'hidden'});
  const placements=[];
  for(const [key,catalog] of [['breaker','Breaker2P'],['relay','Relay'],['selector','GreenSelectorWCollar_22mm'],['controller','Controller_96x96mm']]){
-  await frame.locator('#quick-library').click();
+  await frame.locator('#quick-library').click();await frame.locator('#dc-native').click();
   await frame.locator('#starter-'+key).click();
   const snapshot=await frame.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_snapshot','string',[],[])));
   const part=snapshot.trees.flatMap(t=>t.surfaces).find(s=>s.id===catalog);

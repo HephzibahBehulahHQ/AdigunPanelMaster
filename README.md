@@ -7,17 +7,21 @@ AdigunPanelMaster is a browser-based electrical cabinet editor from HB Elektroni
 ## Start a cabinet
 
 1. Open **Studio → New project**. Pick a cabinet and set its dimensions in millimetres.
-2. Choose the starter parts and insert the cabinet. Open **Components → Native components** or choose **Components** on the bottom bar. Switch between the interior and door views to check placement.
+2. Choose the starter parts and insert the cabinet. Use the bottom **Components** button for wiring. For other native CAD tools and door faces, choose **Native CAD library**. In live 3D the bottom button opens that library directly. Switch between the interior and door views to check placement.
 3. Select a part to edit its properties. Use **Fit** to bring the cabinet back into view after zooming.
 4. Save the project as a ZIP. Keep the ZIP intact. Use **Open saved ZIP** to reopen it, including on another computer.
 
 ## Try a working 24 V control circuit
 
-1. Open a fresh Studio and choose **New project → 24 V · Control circuit → Insert wired cabinet**. This creates a native 800 × 1200 mm cabinet with an editable example. For a different template, use **Choose template**, insert the cabinet and return through **Components → Native components → 24 V · Control circuit**.
+1. In a fresh Studio, choose **Cabinets & parts → Insert wired cabinet** for the editable 800 × 1200 mm example. To start from scratch, select one of ten presets across six cabinet styles, set dimensions and starter options, then choose **Insert cabinet**. In an existing 2D project click **Components** on the bottom bar.
 2. Select **Run**, press **Start** and release it. The relay holds itself on through its auxiliary contact, keeping the pilot lamp lit. Press **Stop** to interrupt the coil or open the two-pole breaker. Closing the breaker alone does not restart the circuit.
 3. Choose **End** to edit. Click a device to see terminal labels. Click two cyan terminals to connect them. The editor recalculates a right-angle path around supported part footprints and prefers duct centre lines. Check any unrouted connections. Use the wheel to zoom, or use **+**, **−** and **Fit**.
 4. Choose a wire on the drawing or in **Connections**. Edit colour and conductor area and choose **Apply**. The arrows undo and redo wiring changes. Select a rail and add a supported device, or drag a device near a rail to mount it.
 5. Choose **ZIP ↓**. Reopen the ZIP in a fresh Studio, then reopen the 24 V view. Simulation restarts unpowered. The circuit is stored alongside the native CAD files and uses the same part IDs. Older editors may reject ZIPs containing circuit data.
+
+### Terminal blocks and measurements
+
+Search by WAGO order code or finish, choose a record, and click **+ WAGO**. Select a rail first for rail placement. The 766 local records are terminal-block variants. The exercise groups numbered clamps by catalogue topology, numbering consecutive clamps on each isolated level. Click a block to access even closely spaced terminals from Properties. Edit X and Y in millimetres and choose **Move**. In **Run**, select two terminals to measure their signed voltage difference. A dash means the voltage is undetermined.
 
 **Engineering scope.** This is an ideal, single-source DC switching exercise. It propagates positive and return continuity, evaluates relay contacts, and flags direct shorts. It does not calculate current, overload trips, component ratings or protection coordination. Terminal labels describe the exercise, not manufacturer pinouts. Colours and areas are drawing attributes. Routes are 2D suggestions without bend radius, duct fill, service loops or clearance certification. The example uses some spare devices. Its control graph is independent of the existing schematic and 3D mapping tools.
 

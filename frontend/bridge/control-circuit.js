@@ -15,9 +15,13 @@ function kind(id){
  return Object.hasOwn(kinds,id)?kinds[id]:id==='DinRiel'?'rail':id.startsWith('WireDuct')?'duct':
  id==='APM_WAGO_55f09f132c011ff27584e9fb27e6b5e6c4c691c6'?'terminal':null;
 }
+function ports(d){
+ if(!d.source)return terminals[d.kind]||[];
+ return Array.from({length:d.source.source_record.clampCount},(_,i)=>String(i+1));
+}
 function validate(value,devices){
  const pins=new Set(),pairs=new Set();
- for(const d of devices)for(const p of terminals[d.kind]||[])pins.add(d.id+':'+p);
+ for(const d of devices)for(const p of ports(d))pins.add(d.id+':'+p);
  if(value?.version!==1||!Array.isArray(value.wires)||value.wires.length>512)throw Error('Invalid circuit');
  for(const {a,b,color,area} of value.wires){
   const pair=[a,b].sort().join('/');
@@ -41,7 +45,17 @@ function solve(devices,wires,operated=new Set(),coils=new Set()){
   }
   function join(a,b){a=find(a);b=find(b);if(a!==b)links.set(a,b)}
   for(const w of wires)join(w.a,w.b);
-  for(const {id,kind:k} of devices){
+  for(const device of devices){
+   const {id,kind:k,source}=device;
+   if(source){
+    // Teaching numbers run consecutively within each insulated level.
+    const {levelCount,clampCount}=source.source_record;
+    const group=source.topology==='common'?clampCount:clampCount/levelCount;
+    for(let i=0;i<clampCount;i++){
+     if(i%group)join(id+':'+(i+1),id+':'+(i+1-i%group));
+    }
+    continue;
+   }
    const closed=operated.has(id),link=(a,b)=>join(id+':'+a,id+':'+b);
    if(k==='terminal'||(['breaker','single'].includes(k)&&!closed))link(1,2);
    if(k==='breaker'&&!closed)link(3,4);
@@ -104,7 +118,7 @@ function route(start,end,boxes,ducts=[]){
  }
  return null;
 }
-const api={route,terminals,detailed,kind,validate,solve};
+const api={ports,route,terminals,detailed,kind,validate,solve};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 else root.PanelControl=api;
 })(globalThis);
