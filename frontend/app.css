@@ -34,3 +34,6 @@ body:not(.in-studio):not(.in-lesson){overflow:hidden}body:not(.in-studio):not(.i
 .product-bar>.open-studio{margin-left:auto;gap:8px}.open-studio svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
 @media(max-width:400px){.product-bar>.open-studio{width:44px;min-width:44px;padding:10px}.product-bar>.open-studio>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}}
+
+/* Only the native control dialog owns input while a short window is active. */
+body.in-studio #studio.dc-compact :is(.studio-status,.studio-toolbar){visibility:hidden;pointer-events:none}

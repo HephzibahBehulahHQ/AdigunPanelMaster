@@ -61,6 +61,8 @@ action('save-project',async()=>{
  // Use the same guards before export and import, so an unsupported project is
  // never presented as a successfully restorable package.
  const registry=JSON.parse(call('pm_instance_ids','string'));
+ const control=globalThis.PanelCircuitStudio?.exportBytes(registry);
+ if(control)files.set(AdigunNativePackage.CIRCUIT_FILE,control);
  const schematicLinks=globalThis.AdigunNativeSchematicLinkWorkspace?.exportBytes(registry);if(schematicLinks)files.set(AdigunNativePackage.SCHEMATIC_LINK_FILE,schematicLinks);
  const physicalTerminals=await globalThis.AdigunPhysicalTerminalWorkspace?.exportBytes();if(physicalTerminals)files.set(AdigunNativePackage.PHYSICAL_TERMINAL_FILE,physicalTerminals);
  const contactModels=await globalThis.AdigunSourceContactWorkspace?.exportBytes();if(contactModels)files.set(AdigunNativePackage.CONTACT_MODEL_FILE,contactModels);
@@ -81,7 +83,7 @@ $('open-file').addEventListener('change',async()=>{
   if(validated.physicalTerminals&&!globalThis.AdigunPhysicalTerminalWorkspace)throw Error('Physical terminal editor unavailable; original project retained');
   if(validated.schematicLinks&&!globalThis.AdigunNativeSchematicLinkWorkspace)throw Error('Cabinet/schematic association editor unavailable; original project retained');
   try{Module.FS.mkdir('/panelmaster/import');}catch(e){if(!Module.FS.analyzePath('/panelmaster/import').exists)throw e;}
-  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.CONTACT_MODEL_FILE&&name!==AdigunNativePackage.PHYSICAL_TERMINAL_FILE&&name!==AdigunNativePackage.SCHEMATIC_LINK_FILE&&name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunNativePackage.MODEL_SOURCE_FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE&&name!==AdigunNativePackage.SCHEMATIC_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
+  for(const[name,bytes]of validated.files)if(name!==AdigunNativePackage.CIRCUIT_FILE&&name!==AdigunNativePackage.CONTACT_MODEL_FILE&&name!==AdigunNativePackage.PHYSICAL_TERMINAL_FILE&&name!==AdigunNativePackage.SCHEMATIC_LINK_FILE&&name!==AdigunPlateStorage.FILE&&name!==AdigunAssemblyStorage.FILE&&name!==AdigunNativePackage.MODEL_SOURCE_FILE&&name!==AdigunNativePackage.ID_FILE&&name!==AdigunNativePackage.REPORT_FILE&&name!==AdigunNativePackage.DESIGN_FILE&&name!==AdigunNativePackage.SCHEMATIC_FILE)Module.FS.writeFile('/panelmaster/import/'+name,bytes);
   if(!call('pm_open_project','number',['string'],[validated.assembly]))throw Error('Native engine could not open this assembly');
   if(validated.identities){
    const path='/panelmaster/.adigun-identities-restore.json',raw=new TextEncoder().encode(JSON.stringify(validated.identities));
@@ -92,6 +94,7 @@ $('open-file').addEventListener('change',async()=>{
    if(!restored)throw Error('Geometry opened but instance identities could not be restored; keep the original saved package');
   }
   await globalThis.AdigunModelSourceWorkspace?.restore(validated.modelSources);
+  globalThis.PanelCircuitStudio?.restore(validated.circuit);
   AdigunPlateStorage.restoreBytes(validated.files.get(AdigunPlateStorage.FILE)||null);
   AdigunAssemblyStorage.restoreBytes(validated.files.get(AdigunAssemblyStorage.FILE)||null,validated.identities);
   await globalThis.AdigunSchematicWorkspace?.restoreDocument(validated.schematic);
