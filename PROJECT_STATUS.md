@@ -1,3 +1,7 @@
+## Length editing and rail round trip
+
+Local Chromium over the published engine with current JS adapters passed native_layout_tools.cjs, including a vertical duct, three mounted devices, resizing, Undo and Redo, four locales, both themes, responsive panel checks and ZIP reopen. After reopening, the inspector rejected shortening the rail across devices, changed 360 mm to 400 mm and restored 360 mm with Undo. The source wire centreline unit test passed independently. Browser wiring acceptance and release review remain pending.
+
 ## Edit history checkpoint
 
 Rebuilt browser job 50606459492 passed cabinet_doors.cjs, including safe resizing and native ZIP reopen after changing depth. The broader suite and exact-source review remain separate. Local Chromium on the published engine with source adapters passed controller property undo and redo with buttons and shortcuts, then a fresh ZIP reopen. Per-surface history covers property edits, native dragging, rotation, nudges and rail or duct endpoint changes. Creation, deletion, cabinet dimensions and attachment changes are outside that history. No deployment.

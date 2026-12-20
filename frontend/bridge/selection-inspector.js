@@ -17,9 +17,54 @@ function read(){return JSON.parse(call('pm_edit_selection','string'));}
 function clamp(){if(panel.hidden)return;const box=panel.getBoundingClientRect();const top=innerHeight<420?74:168,bottom=innerHeight-100;panel.style.maxHeight=Math.max(100,bottom-top)+'px';panel.style.maxWidth=Math.max(180,innerWidth-24)+'px';if(panel.dataset.moved){panel.style.left=Math.max(8,Math.min(innerWidth-box.width-8,box.x))+'px';panel.style.top=Math.max(top,Math.min(bottom-Math.min(box.height,bottom-top),box.y))+'px';}}
 function open(){document.body.classList.add('inspector-open');globalThis.AdigunPanelCoordinator?.activate(null,{keepComponentLibrary:true});if(innerWidth<700)globalThis.AdigunStarter?.close(false);suppressed=false;panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');if(Module?.cadReady)call('pm_close_panels',null);refresh();clamp();}
 function close(focus=false){document.body.classList.remove('inspector-open');suppressed=true;panel.hidden=true;launcher.hidden=false;launcher.setAttribute('aria-expanded','false');if(focus)launcher.focus();}
-function refresh(force=false){if(!globalThis.Module?.cadReady)return;try{const next=read(),id=next?.uuid||'';if(id!==last){$('propertyFeedback').textContent='';last=id;dirty=false;if(id&&!suppressed&&innerWidth>=1000&&innerHeight>=500&&!document.body.classList.contains('menu-open')&&![...document.querySelectorAll('.graph-review:not([hidden])')].some(p=>!(p.id==='starter-panel'&&p.dataset.mode==='components'))){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');}force=true;}selected=next;$('propertyEmpty').hidden=!!next;panel.querySelector('fieldset').hidden=!next;$('propertyAdvanced').disabled=!call('pm_has_work');globalThis.AdigunNativeSchematicLinkWorkspace?.updateNative(next);if(!next)return;if(dirty&&!force)return;for(const key of ['name','x','y','rotation','width','height']){const input=panel.elements.namedItem(key),value=next[key];if(document.activeElement!==input||force)input.value=typeof value==='number'?String(Number(value.toFixed(5))):value;}$('propertySource').textContent=next.id;}catch{}}
-function prefs(){locale=Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'en';const t=words[locale];$('propertyPanelTitle').textContent=t.title;$('propertyEmpty').textContent=t.empty;$('propertyApply').textContent=t.apply;$('propertyAdvanced').textContent=t.advanced;$('propertyScope').textContent=t.scope;$('resizeProperties').title=t.resize;$('resizeProperties').setAttribute('aria-label',t.resize);$('collapseProperties').title=t.collapse;$('collapseProperties').setAttribute('aria-label',t.collapse);launcher.textContent=t.open;for(const span of panel.querySelectorAll('[data-label]'))span.textContent=t[span.dataset.label];panel.lang=locale;}
-panel.addEventListener('input',()=>{dirty=true;});panel.addEventListener('submit',e=>{e.preventDefault();if(!selected||!panel.reportValidity())return;const values=['x','y','rotation'].map(key=>Number(panel.elements.namedItem(key).value));if(values.some(n=>!Number.isFinite(n)))return;const prior=globalThis.PanelPartHistory.capture();const ok=call('pm_edit_properties','number',['string','string','number','number','number'],[selected.uuid,panel.elements.namedItem('name').value.trim(),...values]);dirty=!ok;if(ok){globalThis.PanelPartHistory.record(prior);refresh(true);}$('propertyFeedback').textContent=words[locale][ok?'saved':'error'];});
+function refresh(force=false){if(!globalThis.Module?.cadReady)return;try{const next=read(),id=next?.uuid||'';if(id!==last){$('propertyFeedback').textContent='';last=id;dirty=false;if(id&&!suppressed&&innerWidth>=1000&&innerHeight>=500&&!document.body.classList.contains('menu-open')&&![...document.querySelectorAll('.graph-review:not([hidden])')].some(p=>!(p.id==='starter-panel'&&p.dataset.mode==='components'))){panel.hidden=false;launcher.hidden=true;launcher.setAttribute('aria-expanded','true');}force=true;}if(force)lengthFields(next);selected=next;$('propertyEmpty').hidden=!!next;panel.querySelector('fieldset').hidden=!next;$('propertyAdvanced').disabled=!call('pm_has_work');globalThis.AdigunNativeSchematicLinkWorkspace?.updateNative(next);if(!next)return;if(dirty&&!force)return;for(const key of ['name','x','y','rotation','width','height']){const input=panel.elements.namedItem(key),value=next[key];if(document.activeElement!==input||force)input.value=typeof value==='number'?String(Number(value.toFixed(5))):value;}$('propertySource').textContent=next.id;}catch{}}
+function prefs(){locale=Object.hasOwn(words,document.documentElement.lang)?document.documentElement.lang:'en';const t=words[locale];$('propertyPanelTitle').textContent=t.title;$('propertyEmpty').textContent=t.empty;$('propertyApply').textContent=t.apply;$('propertyAdvanced').textContent=t.advanced;$('propertyScope').textContent=t.scope;$('resizeProperties').title=t.resize;$('resizeProperties').setAttribute('aria-label',t.resize);$('collapseProperties').title=t.collapse;$('collapseProperties').setAttribute('aria-label',t.collapse);launcher.textContent=t.open;for(const span of panel.querySelectorAll('[data-label]'))span.textContent=t[span.dataset.label];panel.lang=locale;lengthFields(selected);}
+function lengthFields(next){
+ const editable=['DinRiel','WireDuct_25mm'].includes(next?.id);
+ $('property-width').readOnly=!editable;
+ $('property-width').min=editable?'1':'0';
+ $('property-rotation').readOnly=editable;
+ panel.querySelector('[data-label="width"]').textContent=editable?
+  ({en:'Length',de:'Länge',yo:'Gígùn',pcm:'Length'})[locale]+' · mm':words[locale].width;
+}
+function editSpan(prior,name,x,y){
+ const length=$('property-width').valueAsNumber;
+ if(!Number.isFinite(length)||length<1||length>100000||!name)return false;
+ const horizontal=prior.ends[1]===prior.ends[3],half=length/2;
+ const ends=horizontal?[x-half,y,x+half,y]:[x,y-half,x,y+half];
+ const layout=JSON.parse(call('pm_layout_state','string'));
+ const tree=JSON.parse(call('pm_snapshot','string')).trees[prior.tree];
+ if(!tree||Math.abs(x)+(horizontal?half:selected.height/2)>tree.width_mm/2+.001||
+    Math.abs(y)+(horizontal?selected.height/2:half)>tree.height_mm/2+.001)return false;
+ // Child coordinates are relative to the rail centre. Do not trim a rail
+ // across a device mounted on it, including a rotated device.
+ for(const row of layout.instances.filter(i=>i.parent_uuid===prior.uuid)){
+  const part=tree.surfaces.find(s=>s.name===row.name);
+  if(!part)return false;
+  const angle=(part.rotation_deg-selected.rotation)*Math.PI/180;
+  const radius=(Math.abs(Math.cos(angle))*part.width_mm+Math.abs(Math.sin(angle))*part.height_mm)/2;
+  if(Math.abs(horizontal?part.x_mm-selected.x:part.y_mm-selected.y)+radius>half+.001)return false;
+ }
+ const resize=points=>call('pm_resize_extensible','number',points.map(()=> 'number'),points);
+ if(!resize(ends))return false;
+ if(name!==prior.name&&!call('pm_rename_selected','number',['string'],[name])){
+  resize(prior.ends);return false;
+ }
+ return true;
+}
+panel.addEventListener('input',()=>{dirty=true;});
+panel.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!selected||!panel.reportValidity())return;
+ const values=['x','y','rotation'].map(key=>panel.elements.namedItem(key).valueAsNumber);
+ if(values.some(n=>!Number.isFinite(n)))return;
+ const prior=globalThis.PanelPartHistory.capture(),name=panel.elements.namedItem('name').value.trim();
+ const ok=prior?.uuid===selected.uuid&&prior.ends?editSpan(prior,name,...values):
+  call('pm_edit_properties','number',['string','string','number','number','number'],[selected.uuid,name,...values]);
+ dirty=!ok;
+ if(ok){globalThis.PanelPartHistory.record(prior);refresh(true);}
+ $('propertyFeedback').textContent=words[locale][ok?'saved':'error'];
+});
 $('collapseProperties').onclick=()=>close(true);launcher.onclick=()=>{open();$('collapseProperties').focus();};$('propertyAdvanced').onclick=()=>{close();call('pm_show_panel','number',['number'],[0]);canvas.focus();};
 // Drag only the header, never steal text selection or field editing. Resize is native CSS.
 panel.querySelector('header').addEventListener('pointerdown',e=>{if(e.button!==0||e.target.closest('button'))return;const box=panel.getBoundingClientRect();drag={x:e.clientX-box.x,y:e.clientY-box.y};panel.dataset.moved='true';panel.style.right='auto';panel.style.left=box.x+'px';panel.style.top=box.y+'px';e.currentTarget.setPointerCapture(e.pointerId);e.preventDefault();});
