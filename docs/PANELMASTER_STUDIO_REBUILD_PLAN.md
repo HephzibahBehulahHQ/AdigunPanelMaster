@@ -2,6 +2,10 @@
 
 Status: planning preview requested by the owner. Pause implementation and publishing until this design is reviewed. Preserve the approved landing page. This is a proposed workflow, not a claim that the complete product already works.
 
+![Proposed PanelMaster Studio layout](design/panelmaster-studio-proposal.png)
+
+Visual concept only. The pictured presets, editable cabinet, starter kit and controls describe the proposed build; the image is not evidence that these functions are implemented or electrically verified. Preserve all five brand links, existing menus, four locales, themes and existing project functions in implementation.
+
 ## Reference and scope
 
 Use OWNER_BUILD_PROMPT.md, VIDEO_REFERENCE_REVIEW.md, OWNER_COMPONENT_SOURCES.md and the HB fixed-canvas rules. Preserve the actual product-local native model, source components, physical units, stable identities and original project files. All code, assets, catalogues and deployment remain inside this repository.
