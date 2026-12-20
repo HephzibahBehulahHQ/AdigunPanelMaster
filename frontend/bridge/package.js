@@ -9,11 +9,12 @@ const SCHEMATIC_FILE='adigun-schematic-document.json';
 const SCHEMATIC_LINK_FILE='adigun-native-schematic-links.json';
 const MODEL_SOURCE_FILE='adigun-model-sources.json';
 const PHYSICAL_TERMINAL_FILE='adigun-physical-terminals.json';
+const CIRCUIT_FILE='adigun-control-circuit.json';
 const CONTACT_MODEL_FILE='adigun-source-contact-models.json';
 const ID_FILE='adigun-identities.json',REPORT_FILE='adigun-binding-report.json',DESIGN_FILE='adigun-electrical-design.json',UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let n=0;n<8;n++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
 function crc32(data){let c=0xffffffff;for(const value of data)c=table[(c^value)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
-function filename(name){if(name===CONTACT_MODEL_FILE||name===PHYSICAL_TERMINAL_FILE||name===SCHEMATIC_LINK_FILE||name===MODEL_SOURCE_FILE||name===PLATE_FILE||name===ASSEMBLY_FILE||name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE||name===SCHEMATIC_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
+function filename(name){if(name===CIRCUIT_FILE||name===CONTACT_MODEL_FILE||name===PHYSICAL_TERMINAL_FILE||name===SCHEMATIC_LINK_FILE||name===MODEL_SOURCE_FILE||name===PLATE_FILE||name===ASSEMBLY_FILE||name===ID_FILE||name===REPORT_FILE||name===DESIGN_FILE||name===SCHEMATIC_FILE)return name;if(typeof name!=='string'||!/[.](mwa|mwt|mwc)$/i.test(name)||!/^[A-Za-z0-9][A-Za-z0-9_. -]{0,99}$/.test(name))throw Error('Unsupported native package filename');return name;}
 function pack(files){
  if(!(files instanceof Map)||files.size<2||files.size>MAX_FILES)throw Error('Invalid native package file count');
  const entries=[];let total=0,localSize=0,centralSize=0;
@@ -52,6 +53,10 @@ function validate(files){
  function bound(value,depth=0){if(++nodes>200000||depth>64)throw Error('Native JSON exceeds parse budget');if(typeof value==='number'&&(!Number.isFinite(value)||Math.abs(value)>1e8))throw Error('Nonfinite native value');if(typeof value==='string'&&value.length>8192)throw Error('Native string exceeds limit');if(value&&typeof value==='object')for(const child of Object.values(value))bound(child,depth+1);}
  for(const[name,data]of files){
   filename(name);
+  if(name===CIRCUIT_FILE){
+   if(data.length>262144)throw Error('Control circuit exceeds 256 KiB');
+   const value=JSON.parse(decoder.decode(data));bound(value);objects.set(name,value);continue;
+  }
   if(name===CONTACT_MODEL_FILE){if(data.length>1024*1024)throw Error('Contact models exceed1 MiB');const value=JSON.parse(decoder.decode(data));bound(value);objects.set(name,value);continue;}
   if(name===PHYSICAL_TERMINAL_FILE){if(data.length>2*1024*1024)throw Error('Physical terminals exceed 2 MiB');const value=JSON.parse(decoder.decode(data));bound(value);objects.set(name,value);continue;}
   if(name===SCHEMATIC_LINK_FILE){if(data.length>1024*1024)throw Error('Cabinet/schematic links exceed 1 MiB');const value=JSON.parse(decoder.decode(data));bound(value);objects.set(name,value);continue;}
@@ -176,6 +181,10 @@ async function verify(files,options={}){const result=validate(files);
   if(!models)throw Error('Ideal contact support unavailable');
   result.contactModels=await models.parse(files.get(CONTACT_MODEL_FILE),{sourceBank,schematicBank,registry:result.identities,schematic:result.schematic,associations:result.schematicLinks,physicalTerminals:result.physicalTerminals});
  }
+ if(files.has(CIRCUIT_FILE)){
+  if(!result.identities||!root.PanelCircuitStudio)throw Error('Control circuit requires native identities and editor');
+  result.circuit=await root.PanelCircuitStudio.verify(JSON.parse(decoder.decode(files.get(CIRCUIT_FILE))),result.identities);
+ }
  if(files.has(DESIGN_FILE)){
   const electrical=typeof module!=='undefined'&&module.exports?require('./electrical-design.js'):root.AdigunElectricalDesign;
   result.design=await electrical.parseDesign(decoder.decode(files.get(DESIGN_FILE)));
@@ -189,5 +198,5 @@ async function sealIdentities(files,registry,options={}){
  output.set(ID_FILE,encoder.encode(JSON.stringify({version:1,kind:'adigun-native-identities',native_files_sha256:hashes,instances:registry.instances})));
  await verify(output,options);return output;
 }
-const api={pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,PLATE_FILE,ASSEMBLY_FILE,ID_FILE,REPORT_FILE,DESIGN_FILE,SCHEMATIC_FILE,SCHEMATIC_LINK_FILE,MODEL_SOURCE_FILE,PHYSICAL_TERMINAL_FILE,CONTACT_MODEL_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
+const api={CIRCUIT_FILE,pack,unpack,validate,verify,sealIdentities,crc32,MAX_ZIP_BYTES,PLATE_FILE,ASSEMBLY_FILE,ID_FILE,REPORT_FILE,DESIGN_FILE,SCHEMATIC_FILE,SCHEMATIC_LINK_FILE,MODEL_SOURCE_FILE,PHYSICAL_TERMINAL_FILE,CONTACT_MODEL_FILE};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.AdigunNativePackage=api;
 })(globalThis);
