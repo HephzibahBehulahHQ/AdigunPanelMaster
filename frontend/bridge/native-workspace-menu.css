@@ -62,3 +62,6 @@ body.start-empty #showProperties{display:none}
 #cabinet-builder label{font-size:12px}
 #cabinet-face{flex:none;width:180px;height:36px;color:#effaff;font-size:12px}
 #cabinet-face[hidden]{display:none}
+
+#door-outlines[hidden]{display:none}
+#door-outlines[aria-pressed=true]{color:#22deef;border-color:currentColor}

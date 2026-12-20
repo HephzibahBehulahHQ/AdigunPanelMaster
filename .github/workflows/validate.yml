@@ -197,6 +197,9 @@ jobs:
       - run: node tests/documents.cjs
         env:
           PANELMASTER_BROWSER: bundled
+      - run: node tests/cabinet_doors.cjs
+        env:
+          PANELMASTER_BROWSER: bundled
       - run: node tests/browser.cjs
         env:
           PANELMASTER_BROWSER: bundled

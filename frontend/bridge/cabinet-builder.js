@@ -48,7 +48,17 @@ function insert(kind,w,h,kit){
 }
 const picker=document.createElement('select');
 picker.id='cabinet-face';picker.hidden=true;
-byId('fit').before(picker);
+const outlines=document.createElement('button');
+outlines.id='door-outlines';
+outlines.className='tool-icon';
+outlines.hidden=true;
+outlines.textContent='◫';
+outlines.onclick=()=>{
+ const enabled=run('pm_door_outlines',Number(outlines.getAttribute('aria-pressed')!=='true'));
+ outlines.setAttribute('aria-pressed',String(!!enabled));
+ byId('canvas').focus();
+};
+byId('fit').before(picker,outlines);
 function refresh(){
  if(!globalThis.Module?.cadReady||!run('pm_has_work'))return;
  const t=words(),model=read('pm_snapshot'),layout=read('pm_layout_state');
@@ -59,6 +69,11 @@ function refresh(){
   picker.add(new Option(t[idx]+side+' · '+tree.width_mm+' × '+tree.height_mm+' mm',tree.tree_index));
  }
  picker.value=layout.active_tree;picker.hidden=false;
+ const labels={en:'Door cutouts · cyan on this face, gold on reverse',de:'Türausschnitte · Cyan auf dieser Seite, Gold auf der Rückseite',yo:'Ihò ilẹ̀kùn · aláwọ̀ búlúù níbí, wúrà ní ẹ̀yìn',pcm:'Door openings · blue for dis side, gold for back'};
+ outlines.hidden=!Module._pm_door_outlines||!/^Door(Front|Back)View_/.test(model.trees[layout.active_tree]?.surfaces[0]?.name||'');
+ outlines.title=labels[document.documentElement.lang]||labels.en;
+ outlines.setAttribute('aria-label',outlines.title);
+ if(!outlines.hidden)outlines.setAttribute('aria-pressed',String(!!run('pm_door_outlines',-1)));
 }
 picker.onchange=()=>{
  globalThis.AdigunPanelCoordinator?.activate(null);

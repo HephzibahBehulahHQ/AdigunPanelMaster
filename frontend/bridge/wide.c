@@ -227,3 +227,95 @@ EMSCRIPTEN_KEEPALIVE int pm_actual_size_view(void){
  OG_Viewport *v=OG_GetViewportByName("Workspace_Main");if(!v)return 0;
  v->camera.zoom=96.0f/25.4f;v->camera.target=(Vector2){0,0};return 1;
 }
+
+/* Door elevation uses the same local origin, Blender axes and rotation as
+   DrawSurfaceCutout. Project across the vertical hinge axis only once. */
+#include "utils.h"
+#include <stdio.h>
+static int door_outlines=1;
+EMSCRIPTEN_KEEPALIVE int pm_door_outlines(int enabled){
+    if(enabled>=0)door_outlines=enabled!=0;
+    return door_outlines;
+}
+static SurfaceTree *opposite_door(void){
+    if(!activeTree)return NULL;
+    Surface *base=&activeTree->baseSurface;
+    const char *front="DoorFrontView_",*back="DoorBackView_";
+    const char *name=base->name;
+    if(!name)return NULL;
+    int outside=strncmp(name,front,strlen(front))==0;
+    if(!outside && strncmp(name,back,strlen(back))!=0)return NULL;
+    const char *suffix=name+strlen(outside?front:back);
+    if(!*suffix||strspn(suffix,"0123456789")!=strlen(suffix))return NULL;
+    const char *other=outside?back:front;
+    SurfaceTree *match=NULL;
+    for(int i=0;i<treeListQ;i++){
+        Surface *candidate=&treeList[i]->baseSurface;
+        if(!candidate->name||strncmp(candidate->name,other,strlen(other))||
+           strcmp(candidate->name+strlen(other),suffix))continue;
+        if(match||candidate->size.x!=base->size.x||candidate->size.y!=base->size.y)return NULL;
+        match=treeList[i];
+    }
+    return match;
+}
+static int door_contours(OG_Viewport *v,cJSON *report){
+    SurfaceTree *pair=opposite_door();
+    if(!pair)return 0;
+    int count=0;
+    for(int reverse=0;reverse<2;reverse++){
+        SurfaceTree *tree=reverse?pair:activeTree;
+        for(int i=0;i<tree->surfacesQ;i++){
+            Surface *s=tree->linearSurfaceTree[i];
+            if(s==&tree->baseSurface||s->type!=SURFACE_COMPONENT||(s->opts&SURFACE_OPT_HIDDEN))continue;
+            float w=s->cutout.rect.x/2,h=s->cutout.rect.y/2;
+            int rect=w>0&&h>0;
+            if(!rect&&(!s->cutout.points||s->cutout.len<3))continue;
+            int n=rect?4:s->cutout.len;
+            if(n>10000||s->ogSize.x<=0||s->ogSize.y<=0)continue;
+            Vector2 origin=Vector2RotateDegrees(s->origin,s->globalRotation);
+            Vector2 corners[]={{-w,-h},{w,-h},{w,h},{-w,h}};
+            Vector2 previous={0};
+            cJSON *points=NULL;
+            if(report){
+                cJSON *entry=cJSON_CreateObject();
+                cJSON_AddItemToArray(report,entry);
+                cJSON_AddStringToObject(entry,"part",s->name);
+                cJSON_AddBoolToObject(entry,"mirrored",reverse);
+                points=cJSON_AddArrayToObject(entry,"points_mm");
+            }
+            for(int j=0;j<=n;j++){
+                Vector2 p=rect?corners[j%n]:s->cutout.points[j%n];
+                if(!(s->opts&SURFACE_OPT_GENERIC)){
+                    p.x*=s->size.x/s->ogSize.x;
+                    p.y*=s->size.y/s->ogSize.y;
+                }
+                p=Vector2RotateDegrees(BlenderToRaylib(p),s->globalRotation);
+                p.x=(s->globalPos.x-origin.x+p.x)*(reverse?-1:1);
+                p.y+=s->globalPos.y-origin.y;
+                if(points&&j<n){
+                    double xy[]={p.x,p.y};
+                    cJSON_AddItemToArray(points,cJSON_CreateDoubleArray(xy,2));
+                }
+                if(v){
+                    Vector2 next=GetWorldToScreen2D(p,v->camera);
+                    if(j)DrawLineEx(previous,next,1.8f,reverse?(Color){247,193,84,255}:(Color){46,222,230,255});
+                    previous=next;
+                }
+            }
+            count++;
+        }
+    }
+    return count;
+}
+void pm_draw_door_outlines(OG_Viewport *v){
+    if(door_outlines)door_contours(v,NULL);
+}
+EMSCRIPTEN_KEEPALIVE const char *pm_door_profile(void){
+    static char *output;
+    free(output);
+    cJSON *rows=cJSON_CreateArray();
+    door_contours(NULL,rows);
+    output=cJSON_PrintUnformatted(rows);
+    cJSON_Delete(rows);
+    return output;
+}

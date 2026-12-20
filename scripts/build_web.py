@@ -97,6 +97,10 @@ for filename in ['workspace.c','treeview.c']:
         code=code.replace('#define DEFAULT_ZOOM 0.48f','#define DEFAULT_ZOOM (96.0f/25.4f)')
         code=code.replace('    DrawViewportGrid(v, inspectorSettings.gridSpacing, GRID_C, !inspectorSettings.enableGrid);','    pm_draw_grid(v);')
         code=code.replace('#define DEFAULT_ZOOM (96.0f/25.4f)','#define DEFAULT_ZOOM (96.0f/25.4f)\nextern void pm_draw_grid(OG_Viewport*);')
+        anchor='    // Draw Anchors and Annotations'
+        if code.count(anchor)!=1:
+            raise SystemExit('Native door overlay anchor changed')
+        code=code.replace(anchor,'    extern void pm_draw_door_outlines(OG_Viewport*);\n    pm_draw_door_outlines(v);\n'+anchor)
         # A focus switch can consume the one-frame native mouse press. Detect
         # the held-button edge after the Workspace owns input, not before.
         pointer_helpers = """
