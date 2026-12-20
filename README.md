@@ -7,9 +7,20 @@ AdigunPanelMaster is a browser-based electrical cabinet editor from HB Elektroni
 ## Start a cabinet
 
 1. Open **Studio → New project**. Pick a cabinet and set its dimensions in millimetres.
-2. Choose the starter parts and insert the cabinet. Use **Components** to add parts. Switch between the interior and door views to check placement.
+2. Choose the starter parts and insert the cabinet. Open **Components → Native components** or choose **Components** on the bottom bar. Switch between the interior and door views to check placement.
 3. Select a part to edit its properties. Use **Fit** to bring the cabinet back into view after zooming.
 4. Save the project as a ZIP. Keep the ZIP intact. Use **Open saved ZIP** to reopen it, including on another computer.
+
+## Components and wiring
+
+If the component cards are grey, insert a cabinet or reopen a project first. In **Place a component**, search by name or filter **All parts** by category. Choose a part to place it, drag it into position and double-click for properties. Try the 2-pole breaker, relay, selector or panel controller. Scroll within the list for more parts, including DIN rails and terminal blocks.
+
+| Task | Current capability |
+| --- | --- |
+| Cabinet layout | Some entries have a front profile only. A 3D body represents physical geometry and does not imply an electrical model. |
+| Schematic wiring | In the schematic, choose **Wire**, pick a source terminal, click to add bends and select the destination terminal. Symbols without terminals cannot be wired. |
+| Wiring in 3D | A connection needs a schematic association and mapped physical terminal locations on both parts. Placing two components on a rail does not connect them. |
+| Circuit simulation | Studio cannot energize the assembled cabinet, simulate relay or breaker operation, or check a complete circuit. The sizing lesson and developer examples are separate calculations. |
 
 ## Install in Chrome
 
