@@ -1,3 +1,9 @@
+## Owner pause: review the Studio visual proposal before rebuilding further
+
+The owner clarified the cabinet, component resize/drag, additional presets, starter-kit and performance requirements and explicitly requested a plan and visual before continuing. Implementation and release are paused for this review. See docs/PANELMASTER_STUDIO_REBUILD_PLAN.md. PR78 remains draft; nothing from this new work is merged or deployed. Superseded/queued validation runs for this branch were cancelled to avoid running obsolete candidates during the pause.
+
+The local genuine compiled-runtime test with product-owned CSS/JS overrides passed component placement, property editing/draft preservation, panel dragging/resizing, four languages/themes, responsive transitions and fresh native ZIP reopen. This verifies the overlay correction only; the new C startup-fit change still needs recompilation and its new cabinet-startup tests. The exact-source frontend review gate is correctly pending for changed source. No full cabinet/simulation completion claim.
+
 ## Current owner instruction: restore original PanelMaster workspace plan
 
 The owner has reactivated PanelMaster Studio work. The baseline is docs/OWNER_BUILD_PROMPT.md together with docs/VIDEO_REFERENCE_REVIEW.md and the HB fixed-canvas rules. Preserve the approved landing and actual native component/model/file functionality. Work remains local to this independent repository.
