@@ -46,6 +46,7 @@ const translations = {
 };
 
 const content={
+  preview:['Account preview · Use a test address. Emails and cloud saves are real.','Kontotest · Testadresse verwenden. E-Mails und Cloud-Speicher sind aktiv.','Ìdánwò àkọọ́lẹ̀ · Lo ímeèlì ìdánwò. A máa fi ímeèlì ránṣẹ́, a sì máa fi iṣẹ́ pamọ́ sí awọsánmà.','Account test · Use test email. Real email and cloud save dey work.'],
   hint:['Use your PanelMaster password and an email code to sign in.','Melde dich mit Passwort und E-Mail-Code an.','Lo ọ̀rọ̀ aṣínà àti kóòdù ímeèlì rẹ láti wọlé.','Use your PanelMaster password and email code sign in.'],
   forgot:['Forgot password?','Passwort vergessen?','Ṣé o gbàgbé ọ̀rọ̀ aṣínà?','You forget password?'],
   download:['Download guest project','Gastprojekt herunterladen','Ṣe àgbékalẹ̀ iṣẹ́ àlejò','Download guest project'],

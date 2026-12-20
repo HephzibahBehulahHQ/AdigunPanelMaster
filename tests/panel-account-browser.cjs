@@ -4,7 +4,9 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs/promises');
 const {createHash}=require('node:crypto');
-const base='http://127.0.0.1:4876/';
+const base=process.env.PANELMASTER_ACCOUNT_PACKAGE||'http://127.0.0.1:4876/';
+const packaged=Boolean(process.env.PANELMASTER_ACCOUNT_PACKAGE);
+if(new URL(base).hostname!=='127.0.0.1')throw Error('Local test server required');
 const resolve=file=>path.resolve('frontend',file);
 (async()=>{
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader']});
@@ -15,13 +17,13 @@ const resolve=file=>path.resolve('frontend',file);
   let mode,email;
   await ctx.route('**/*',async r=>{
     const url=r.request().url();
-    if(url===base){
+    if(!packaged&&url===base){
       const html=(await fs.readFile('index.html','utf8')).replace('</body>','<link rel="stylesheet" href="frontend/panel-account.css"><script type="module" src="frontend/panel-account.mjs"></script></body>');
       return r.fulfill({contentType:'text/html',body:html});
     }
     if(url.endsWith('/frame.js'))return r.fulfill({path:resolve('bridge/frame.js')});
     if(url.startsWith(base))return r.continue();
-    if(!url.endsWith('functions/v1/adigunpanelmaster-accounts'))return r.abort();
+    if(!url.endsWith('functions/v1/adigunpanelmaster-accounts'+(packaged?'-stage':'')))return r.abort();
     const headers={'access-control-allow-origin':new URL(base).origin,'access-control-allow-headers':'content-type'};
     if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers});
     const {step,tickets,operation,payload,...body}=r.request().postDataJSON();
@@ -44,13 +46,16 @@ const resolve=file=>path.resolve('frontend',file);
   const errors=[];
   const open=async()=>{
     const page=await ctx.newPage();page.on('pageerror',err=>errors.push(err.message));
-    await page.goto(base+'#studio',{waitUntil:'domcontentloaded'});
+    await page.goto(base+(packaged?'account-preview.html':'')+'#studio',{waitUntil:'domcontentloaded'});
     await page.locator('#studio:not([inert]) #account[data-member]').waitFor();
     return page;
   };
   const page=await open(),frame=page.frameLocator('#cad');
   const dialog=page.locator('#pm-account');
-  const account=()=>page.locator('#account').click();
+  const showAccount=async p=>{
+    if(!await p.locator('#pm-account[open]').count())await p.locator('#account').click();
+  };
+  const account=()=>showAccount(page);
   const click=name=>dialog.getByRole('button',{name,exact:true}).click();
   const input=(type,value)=>dialog.locator('input[type='+type+']').fill(value);
   async function auth(action,email){
@@ -63,6 +68,7 @@ const resolve=file=>path.resolve('frontend',file);
     else await dialog.locator('[type=email]').waitFor();
   }
   await account();
+  if(packaged)assert.match(await dialog.innerText(),/Account preview/);
   assert(await dialog.evaluate(e=>e.scrollHeight<=e.clientHeight));
   await page.screenshot({path:'.work/pm-account-login.png'});
   for(const lang of ['en','de','yo','pcm']){
@@ -134,7 +140,7 @@ const resolve=file=>path.resolve('frontend',file);
   await dialog.waitFor({state:'hidden',timeout:60000});
   await frame.locator('#quick-library').click();await checkNative();
   console.log('PASS device, browser and cloud ZIP re-export match native bytes after rename and reopen');
-  const second=await open();await second.locator('#account').click();
+  const second=await open();await showAccount(second);
   const other=second.locator('#pm-account');
   await other.locator('input[type=email]').fill('a@example.test');
   await other.locator('input[type=password]').fill('synthetic password');
@@ -142,14 +148,14 @@ const resolve=file=>path.resolve('frontend',file);
   await second.locator('#account[data-member=true]').waitFor();
   const frame2=second.frameLocator('#cad');
   await require('./native_ready.cjs')(frame2);
-  await second.locator('#account').click();
+  await showAccount(second);
   assert.equal(await other.locator('img').getAttribute('src'),picture);
   await other.getByRole('button',{name:'My projects'}).click();
   await other.getByText('Local panel').waitFor();
   await other.getByRole('button',{name:'Open',exact:true}).click();
   await other.waitFor({state:'hidden',timeout:60000});
   await frame2.locator('#quick-library').click();await checkNative(frame2);
-  await second.locator('#account').click();
+  await showAccount(second);
   await account();await click('Sign out');
   for(const p of [page,second])await p.locator('#studio:not([inert]) #account[data-member=false]').waitFor();
   for(const p of [page,second]){

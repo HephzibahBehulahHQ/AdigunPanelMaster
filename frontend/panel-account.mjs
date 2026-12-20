@@ -4,11 +4,12 @@ import {browserProjects,deviceFile,compare,encode,decode} from './panel-projects
 
 const $=id=>document.getElementById(id);
 const client=createPanelAccount();
+const preview=location.pathname==='/account-preview.html';
 const studio=$('studio'),account=$('account'),frame=$('cad');
 const dialog=el('dialog','',{id:'pm-account'});
 dialog.setAttribute('aria-labelledby','pm-heading');
 const title=el('h2','',{id:'pm-heading'}),body=el('section'),message=el('output'),footer=el('footer');
-dialog.append(title,body,message,footer);document.body.append(dialog);
+const notice=el('small');notice.hidden=!preview;dialog.append(title,notice,body,message,footer);document.body.append(dialog);
 const leaseKey='adigunpanelmaster.trial.installation.v1';
 const epochKey='adigunpanelmaster.workspace.epoch';
 const observedEpoch=localStorage.getItem(epochKey);
@@ -70,11 +71,12 @@ function submit(form,text,fn){
 }
 function start(name){
   const w=words();
+  notice.textContent=w.preview;
   title.textContent='PanelMaster · '+name;body.replaceChildren();message.value='';footer.replaceChildren();
   if(!locked){
     const b=el('button',w.close,{type:'button'});b.onclick=close;footer.append(b);
   }
-  action(footer,w.home,()=>{location.hash='#home';dialog.close()});
+  action(footer,w.home,()=>{if(preview)location.assign('./');else location.hash='#home';dialog.close()});
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
 }
@@ -241,7 +243,7 @@ function installation(){
   if(!id){id=crypto.randomUUID();localStorage.setItem(leaseKey,id)}
   return id;
 }
-let generation=0;
+let generation=0,initialDialog=true;
 async function access(){
   const rev=++generation;
   clearTimeout(timer);
@@ -265,6 +267,10 @@ async function access(){
       credentials('sign-in','',words().locked);return;
     }
     locked=false;studio.inert=false;indicator();
+    if(preview&&initialDialog){
+      initialDialog=false;
+      if(member)home();else credentials();
+    }
     timer=setTimeout(()=>{if(member)clearPrivate();else access()},deadline-performance.now());
   }catch{
     if(rev!==generation||resetting)return;
