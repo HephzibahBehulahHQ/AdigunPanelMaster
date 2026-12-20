@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
    await click('[data-control=start]');await click('[data-control=breaker]');await power(1);
    await click('#dc-run');
   }
-  await click('#start-wired');assert.equal(await f.locator('#dc-cabinet-types button').count(),6);await click('#dc-kit');
+  await click('#start-wired');assert.equal(await f.locator('#dc-cabinet-types button').count(),10);await click('#dc-kit');
   await verify();
   const view=f.locator('#dc-svg');
   const box=await view.boundingBox();

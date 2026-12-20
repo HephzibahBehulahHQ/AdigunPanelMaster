@@ -85,3 +85,10 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-probe{background:#092d47;color:#64ffff;font-variant-numeric:tabular-nums}
 #dc-inspect strong{width:100%}
 #dc-inspect select{max-width:100%}
+#dc-inspect label{display:grid;grid-template-columns:16px minmax(0,1fr) 36px;align-items:center;width:100%;gap:6px}
+#dc-inspect input{min-width:0}
+#dc-studio #dc-insert{background:#24e5f4;color:#092848}
+#dc-studio #dc-templates{display:flex;flex-direction:column}
+@media(min-height:750px) and (min-width:1000px){
+ #dc-cabinet-types{max-height:clamp(170px,calc(100dvh - 663px),540px);overflow-y:auto;scrollbar-width:thin}
+}

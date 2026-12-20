@@ -29,7 +29,9 @@ function identify(r){
  const index=bank.findIndex(p=>p.native_catalog_id===r.catalog_id);
  return {id:r.uuid,kind:index<0?C.kind(r.catalog_id):C.detailed[index]};
 }
+const routes=new Map();
 function refresh(){
+ routes.clear();
  const trees=read('pm_snapshot').trees;
  width=trees[0].width_mm;height=trees[0].height_mm;door=trees[1]?.width_mm||0;
  devices=read('pm_instance_ids').instances.map(r=>{
@@ -73,7 +75,8 @@ function starter(){
   join(lamp,'X2',x2,1,black)];
  for(let i=0;i<4;i++)place('single',-240+i*30,rows[1].y);
  for(let i=0;i<3;i++)place('relay',-50+i*65,rows[1].y);
- for(let i=0;i<12;i++)place('terminal',-55+i*10,rows[2].y);
+ const accents=['blue','green-yellow'].map(color=>blocks.find(b=>b.source_record.finish===color&&b.width_mm<=8&&b.source_record.clampCount===2));
+ for(let i=0;i<30;i++)place('terminal',(i<15?-212+i*8:100+(i-15)*8),rows[2].y,0,i>=26?accents[1]:i>=20?accents[0]:null);
  call('pm_activate_cabinet_view',0);
 }
 const dialog=document.createElement('dialog');
@@ -115,10 +118,14 @@ function paint(g,d){
   if(pressed.has(id))dot(g,0,0,w*.21,'white');
   text(g,0,h/2+21,label(k),12);
  }else{
-  rect(g,l,t,w,h,k==='terminal'?'#88c7de':'url(#dc-shell)');
+  rect(g,l,t,w,h,'url(#dc-shell)');
   if(k==='supply'){
-   for(let i=0;i<11;i++)for(let j=0;j<4;j++)dot(g,l+13+i*13,t+11+j*11,3.8,'#243648');
-   rect(g,l+8,4,w-16,24,'#243648');text(g,0,21,'24 V DC',14,'white');
+   for(let i=0;i<11;i++)for(let j=0;j<4;j++)dot(g,l+(i+1)*w/12,t+(j+1)*h/11,Math.min(w/34,h/27),'#243648');
+   rect(g,l+8,1,w-16,h*.23,'#243648');text(g,0,h*.17,'24 V DC',Math.min(14,h*.17),'white');
+   for(let i=1;i<=6;i++){
+    rect(g,l+i*w/7-w/18,h*.31,w/9,h*.16,'#fcbd38');
+    dot(g,l+i*w/7,h*.39,h*.042,'#202e41');
+   }
   }else if(k==='controller'){
    rect(g,l+6,t+8,w-12,h*.52,'#0d293e');
    text(g,0,-12,solution.on?.has(id)?'24 V':'—',15,'#58edfa');
@@ -199,7 +206,8 @@ function draw(){
  wires.forEach((wire,i)=>{
   const a=pins.get(wire.a),b=pins.get(wire.b);
   const exit=p=>({x:p.x,y:p.y+6*p.sign});
-  const path=a&&b&&C.route(exit(a),exit(b),boxes,ducts);
+  if(!routes.has(wire))routes.set(wire,a&&b&&C.route(exit(a),exit(b),boxes,ducts));
+  const path=routes.get(wire);
   if(!path){skipped++;return}
   const points=[a,...path,b].map(p=>p.x+','+p.y).join(' ');
   const stroke=solution.volts?.(wire.a)===24?'#ed7402':wire.color;
@@ -214,6 +222,7 @@ function draw(){
  $('dc-missing').textContent=skipped?skipped+translate(' unrouted',' ohne Weg',' láìsí ọ̀nà',' no route'):'';
 }
 function record(next){
+ routes.clear();
  const checked=C.validate({version:1,wires:next},devices);
  history.push(wires);if(history.length>60)history.shift();future=[];wires=checked;from='';
 }
@@ -237,6 +246,18 @@ function selectPin(key){
   record([...wires,w]);active=wires.length-1;
  }
  render();
+}
+function reposition(d,x,y,snap){
+ const rail=snap&&['breaker','relay','single','terminal'].includes(d.kind)&&devices.find(r=>
+  r.kind==='rail'&&r.face===d.face&&Math.abs(r.y-y)<20&&Math.abs(r.x-x)+d.w/2<=r.w/2);
+ if(rail)y=rail.y;
+ if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)+d.w/2>(d.face?door:width)/2||
+  Math.abs(y)+d.h/2>height/2||devices.some(other=>other.id!==d.id&&other.face===d.face&&
+   other.kind!=='rail'&&Math.abs(other.x-x)<(other.w+d.w)/2&&Math.abs(other.y-y)<(other.h+d.h)/2))throw Error();
+ if(!call('pm_activate_cabinet_view',d.face)||!call('pm_select_instance',d.id)||
+    !call('pm_move_selected',x,y,d.angle))throw Error();
+ if(rail)call('pm_attach_selected',rail.id);
+ refresh();
 }
 function render(){
  if(sim){
@@ -290,6 +311,16 @@ function render(){
    const b=button(inspect,p+(sim?' · '+(v==null?'—':v+' V'):''),()=>selectPin(key));b.classList.toggle('chosen',key===from||probe.includes(key));
   }
   if(!sim){
+   if(!['rail','duct'].includes(part.kind)){
+    const fields=['x','y'].map(axis=>{
+     const row=document.createElement('label'),input=document.createElement('input');
+     input.type='number';input.step='any';input.value=part[axis];input.id='dc-pos-'+axis;
+     row.append(axis.toUpperCase(),input,'mm');inspect.append(row);return input;
+    });
+    button(inspect,t('Move','Verschieben','Gbé','Move'),()=>{
+     reposition(part,fields[0].valueAsNumber,fields[1].valueAsNumber,false);render();
+    },'dc-move');
+   }
    const links=wires.filter(x=>[x.a,x.b].some(k=>k.startsWith(selected+':')));
    button(inspect,remove+(links.length?' ('+links.length+' ↔)':''),()=>{
     if(links.length&&!confirm(t('Remove part and connected wires?','Teil und Leitungen löschen?','Pa ẹ̀yà àti okùn rẹ̀?','Remove part and wires?')))return;
@@ -357,12 +388,7 @@ function gestures(){
   const [x,y]=point(e),snap=v=>Math.round(v/5)*5;
   if(Math.hypot(x-pos[0],y-pos[1])>4){
    const u=snap(d.x+x-pos[0]),v=snap(d.y+y-pos[1]);
-   if(Math.abs(u)+d.w/2<=(d.face?door:width)/2&&Math.abs(v)+d.h/2<=height/2&&
-    call('pm_activate_cabinet_view',d.face)&&call('pm_select_instance',d.id)){
-    const rail=devices.find(r=>r.kind==='rail'&&r.face===d.face&&Math.abs(r.y-v)<20&&Math.abs(r.x-u)<r.w/2);
-    if(rail&&['breaker','relay','single','terminal'].includes(d.kind))call('pm_attach_selected',rail.id);
-    call('pm_move_selected',u,v,d.angle);refresh();
-   }
+   try{reposition(d,u,v,true)}catch(err){render();throw err}
   }
   render();
  });
@@ -384,7 +410,7 @@ function cabinetSetup(left,right,palette){
   const row=document.createElement('label'),input=document.createElement(opts?'select':'input');
   if(opts)opts.forEach((v,j)=>input.add(new Option(v,j)));
   else{input.type='number';input.min=i===3?50:250;input.max=i===3?1500:3000;input.required=true}
-  input.id='dc-dimension-'+i;input.dataset.edit='';
+  input.id='dc-dimension-'+i;if(ready)input.dataset.edit='';
   row.append(name,input,opts?'':'mm');properties.append(row);inputs[i]=input;
  }
  field(1,names[6]);field(2,names[7]);field(3,a[1]);field(4,a[2],a.slice(3,6));field(5,a[6],a.slice(7,9));
@@ -437,9 +463,11 @@ function cabinetSetup(left,right,palette){
  protection.onchange=()=>{if(protection.checked)rails.checked=true};
  rows.onchange=()=>rails.checked=true;
  const icons=['M9 10H51V50H9ZM9 15H51M45 27v8','M15 4H45V55H15ZM15 50H45M39 24v8','M6 9H54V51H6ZM30 9V51M25 25v9M35 25v9','M6 14L30 5L54 14V17H6ZM10 17V53H50V17M21 39h18M21 43h18M21 47h18','M9 9H51V51H9ZM15 15h1M44 15h1M15 45h1M44 45h1','M7 11H53V49H7ZM12 16h1M47 16h1M12 44h1M47 44h1'];
- PanelCabinet.sizes.forEach(([w,h],kind)=>{
-  const b=button(list,names[kind],()=>{
-   spec=[kind,w,h,kind===5?50:300,kind===4?2:0,0];fill();
+ const presets=PanelCabinet.sizes.map(([w,h],kind)=>[kind,w,h,kind===5?50:300,kind===4?2:0]);
+ presets.push([0,400,500,200,2],[1,600,1800,400,0],[2,1600,2000,500,0],[3,800,1000,350,1]);
+ presets.forEach(([kind,w,h,depth,material])=>{
+  const b=button(list,names[kind]+' · '+w+' × '+h,()=>{
+   spec=[kind,w,h,depth,material,0];fill();
    for(const node of list.children)node.classList.toggle('chosen',node===b);
    rows.value=h>=700?'3':h>=500?'2':'1';
    controls.disabled=kind===5;
