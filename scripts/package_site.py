@@ -23,7 +23,7 @@ for name,digest in build['files'].items():
 site=ROOT/'.work/site'
 if site.exists():shutil.rmtree(site)
 site.mkdir(parents=True)
-for name in ['index.html','app.css','app.js','attribution.html','cinematic.js','cinematic-native.js','cinematic.css']:
+for name in ['panelmaster.webmanifest','panel-192.png','panel-512.png','index.html','app.css','app.js','attribution.html','cinematic.js','cinematic-native.js','cinematic.css']:
     shutil.copy2(source/name,site/name)
 (site/'bridge').mkdir()
 for name in ['studio-toolbar-layout.js','studio-toolbar-layout.css']:
@@ -67,8 +67,15 @@ for name in ['app.css','app.js','bridge/studio-toolbar-layout.css','bridge/studi
     target=Path(name).stem+'.'+digest+Path(name).suffix
     (site/name).rename(site/target)
     html=html.replace('./'+name,'./'+target)
-(site/'index.html').write_text(html)
+(site/'index.html').write_text(html.replace('<head>', '<head><meta name="studio-package" content="1">'))
 revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+# Only immutable application resources, never runtime URLs or user content.
+offline = [str(p.relative_to(site)) for p in sorted(site.rglob('*')) if p.is_file()
+           and (p.parent == site or p.is_relative_to(native) or p.is_relative_to(site/'assets/brand'))
+           and p.name not in {'.nojekyll', 'CNAME'}]
+worker = (source/'studio-worker.js').read_text().replace('/* STUDIO_RELEASE */ null',
+    json.dumps({'id': revision, 'files': offline}))
+(site/'studio-worker.js').write_text(worker)
 receipt={'source_commit':revision,'native_build':build,'availability':'development-preview','services':{'accounts':False,'trial':False,'bot':False},'files':{str(p.relative_to(site)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(site.rglob('*')) if p.is_file()}}
 (site/'release.json').write_text(json.dumps(receipt,indent=2)+'\n')
 print('Packaged root landing and /#studio candidate:',site)

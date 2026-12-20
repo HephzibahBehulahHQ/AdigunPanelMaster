@@ -10580,6 +10580,10 @@
     "frontend/cinematic.css",
     "frontend/cinematic.js",
     "frontend/index.html",
+    "frontend/panel-192.png",
+    "frontend/panel-512.png",
+    "frontend/panelmaster.webmanifest",
+    "frontend/studio-worker.js",
     "product.config.json",
     "public/.well-known/hb-product.json",
     "public/status-copy.json",
@@ -10659,6 +10663,7 @@
     "tests/fixtures/qet-renderer-v1-all-rotations.svg",
     "tests/graph_review.cjs",
     "tests/industrial_native.cjs",
+    "tests/installed_studio.cjs",
     "tests/led_native.cjs",
     "tests/led_native_acceptance.cjs",
     "tests/led_renderer.cjs",
@@ -10857,7 +10862,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "6e9a7ce55148718ee7a858fd9f697e6ba112c053a00de36149b95842558cce94",
+  "sourceDigest": "04a7d6a4f3a60f07a035f0eebbb0ea0990f57d0eb6e55d5a99a478c31dfce62c",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10899,6 +10904,8 @@
     "Door choices and wire capture": "Keep the equipment checkboxes consistent with empty or populated doors. Offer individual controls on existing cabinet doors. Project the operator faces and controller from actual placements. Chromium passed logical wire editing, SVG capture and native ZIP reopen with a retained PLC tag. New projection assertions await the compiled door build.",
     "Separate follow-up for device replacement": "Local Chromium placed a relay, replaced it with a breaker on its existing rail and preserved the designator with a new UUID through ZIP reopen. The replacement action rejects linked devices and checks fit. Separate from the approved cabinet preview.",
     "Replacement placement and door validation": "Chromium passed the rail-mounted replacement and a 22 mm Start-to-pilot replacement, checking position, rotation, size, designator, new identity, mirrored openings and fresh project ZIP reopen. The inspector checks physical terminal references and verifies the new parent and pose before retiring the prior device.",
-    "Browser restore synchronization": "Production validation caught a stale success message from the pagination fixture before the authored file finished importing. Wait for the intended project and still compare every byte and native geometry. Scroll the schematic command into view and require its drawing to appear on both opens. No runtime change or relaxed assertion. Full CI pending."
+    "Browser restore synchronization": "Production validation caught a stale success message from the pagination fixture before the authored file finished importing. Wait for the intended project and still compare every byte and native geometry. Scroll the schematic command into view and require its drawing to appear on both opens. No runtime change or relaxed assertion. Full CI pending.",
+    "Installed Studio startup and private searches": "Added a standalone manifest, same-origin Studio asset cache and a network reconnect retry. Search text now stays in memory. Desktop Chromium 156 headless CDP installed the packaged candidate, launched it twice, created native cabinets online and offline and confirmed search isolation. The headless display media query returned false, so window-mode integration is still under review. Existing landing design and unavailable account services are unchanged.",
+    "Standalone window and verified output cleanup": "Chromium 156 desktop PWA install with open-as-window enabled launched into Studio online and reopened offline, with standalone display confirmed both times. Created real cabinets in both windows. Removed 51 obsolete generated engine directories and 12 versioned leaf assets after checking their digests, current and previous receipts and retained corresponding sources. No project data, source catalogue or licences removed from the current release. Native build, browser and release checks pending."
   }
 }

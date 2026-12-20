@@ -1,3 +1,11 @@
+## Standalone window and verified output cleanup
+
+Chromium 156 desktop PWA install with open-as-window enabled launched into Studio online and reopened offline, with standalone display confirmed both times. Created real cabinets in both windows. Removed 51 obsolete generated engine directories and 12 versioned leaf assets after checking their digests, current and previous receipts and retained corresponding sources. No project data, source catalogue or licences removed from the current release. Native build, browser and release checks pending.
+
+## Installed Studio startup and private searches
+
+Added a standalone manifest, same-origin Studio asset cache and a network reconnect retry. Search text now stays in memory. Desktop Chromium 156 headless CDP installed the packaged candidate, launched it twice, created native cabinets online and offline and confirmed search isolation. The headless display media query returned false, so window-mode integration is still under review. Existing landing design and unavailable account services are unchanged.
+
 ## Browser restore synchronization
 
 Production validation caught a stale success message from the pagination fixture before the authored file finished importing. Wait for the intended project and still compare every byte and native geometry. Scroll the schematic command into view and require its drawing to appear on both opens. No runtime change or relaxed assertion. Full CI pending.
