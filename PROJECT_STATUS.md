@@ -1,3 +1,9 @@
+## Current owner instruction: restore original PanelMaster workspace plan
+
+The owner has reactivated PanelMaster Studio work. The baseline is docs/OWNER_BUILD_PROMPT.md together with docs/VIDEO_REFERENCE_REVIEW.md and the HB fixed-canvas rules. Preserve the approved landing and actual native component/model/file functionality. Work remains local to this independent repository.
+
+First correction in progress: remove the 344px assembly displacement and inspector-driven renderer shrinking when the component library opens. The library and properties float above a fixed canvas. The real component-placement, property-draft and native ZIP reopen browser regression is being updated and must pass before any release claim. This change is not yet merged or deployed. Earlier release receipts below describe previous releases, not this new work.
+
 ## Reviewed cinematic source checkpoint — added open cabinet
 
 Root approved the clean desktop/phone frame, original real control-panel film and additional real opened-cabinet inspection scene. Same owner-private website now serves the extra choice; actual remote movie switching/original restoration, native20/15mm+90°transform, original ZIP roundtrip, four written locales and separate unchanged Studio passed. Existing accounts/trials/AI remain unavailable. Source-flat native entry compatibility is verified with the actual native engine. Common landing acceptance is updated to the relocated real controls, preserves sizing/native-preview assertions and passes20Chromium viewport/locale cases; WebKit remains for requiredCI. Scene changes now preserve pause/reduced motion. Production remains unmerged while final exact-source CI/review record is refreshed. Whole multi-panel workshop-wide footage remains unfinished research; no close-up is mislabeled as complete workshop coverage.
