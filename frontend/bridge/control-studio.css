@@ -46,3 +46,17 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-studio header button:disabled{opacity:.6}
 #dc-studio button:focus-visible{outline:2px solid #fcbb28}
 #dc-studio #dc-operators button.chosen{background:#ffcb83;color:#092848}
+@media(max-height:400px){
+ #dc-studio[open]{inset:2px;height:calc(100dvh - 4px);grid-template-columns:24% 1fr 25%;grid-template-rows:auto minmax(0,1fr) auto;gap:3px}
+ #dc-studio main{grid-area:2/2}
+ #dc-studio aside{margin:0;max-height:100%}
+ #dc-studio #dc-parts{grid-area:2/1}
+ #dc-studio #dc-right{grid-area:2/3}
+ #dc-studio header{flex-wrap:nowrap;min-height:0;padding:2px 6px;font-size:12px}
+ #dc-studio #dc-status{white-space:nowrap}
+ #dc-studio header b{display:none}
+ #dc-studio footer{padding:3px 6px;font-size:10px;white-space:nowrap}
+ #dc-studio h3{font-size:12px;padding:5px}
+ #dc-studio button{font-size:12px}
+}
+#dc-inspect select{width:100%;min-width:0}

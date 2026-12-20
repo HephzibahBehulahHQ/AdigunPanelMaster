@@ -251,6 +251,16 @@ function render(){
   caption.textContent=describe(w.a)+' → '+describe(w.b);
   $('dc-color').value=w.color;$('dc-area').value=w.area;
   if(!sim){
+   for(const side of ['a','b']){
+    const list=document.createElement('select');
+    list.ariaLabel=side.toUpperCase();
+    for(const [key,p] of pins)list.add(new Option(get(p.id).name+' · '+p.p,key,false,w[side]===key));
+    list.onchange=()=>guard(()=>{
+     const value=list.value;list.value=w[side];
+     record(wires.map(x=>x===w?{...w,[side]:value}:x));render();
+    });
+    inspect.append(list);
+   }
    button(inspect,t('Apply','Übernehmen','Lò ó','Apply'),()=>{record(wires.map(x=>x===w?{...w,color:$('dc-color').value,area:Number($('dc-area').value)}:x));render()});
    button(inspect,remove,()=>{record(wires.filter(x=>x!==w));active=-1;render()});
   }
@@ -348,15 +358,33 @@ function layout(){
   dialog.close();AdigunStarter.open('new');
  },'dc-custom');
  const palette=document.createElement('section');left.append(palette);
+ let dragging=null,drop=null;
+ const stage=$('dc-svg');
+ stage.ondragover=e=>{if(dragging&&!sim)e.preventDefault()};
+ stage.ondrop=e=>{
+  if(!dragging||sim)return;
+  e.preventDefault();
+  drop=point(e);dragging.click();dragging=drop=null;
+ };
  for(const k of ['supply','breaker','single','relay','terminal','selector','start','stop','reset','pilot','controller','meter','rocker','diode','rail','duct']){
   const b=button(palette,label(k),()=>{
-   const face=door&&['pilot','start','stop','reset','controller','selector'].includes(k)?1:0;
+   const face=door&&(drop?drop[0]<-width/2-27:['pilot','start','stop','reset','controller','selector'].includes(k))?1:0;
    const near=get(selected),row=near?.kind==='rail'&&['relay','single','breaker','terminal'].includes(k)?near:null;
    const span=face?door:width;
    const wide=['rail','duct'].includes(k);
    const detail=bank[C.detailed.indexOf(k)];
    const w=wide?span-90:detail?.native_width_mm||(k==='controller'?96:36);
    const h=wide?35:detail?.native_height_mm||(face&&k!=='controller'?32:97);
+   if(drop){
+    const x=wide?0:Math.round((drop[0]+(face?(width+door)/2+55:0))/5)*5;
+    let y=Math.round(drop[1]/5)*5;
+    if(face&&wide)throw Error();
+    const rail=devices.find(d=>d.kind==='rail'&&d.face===face&&Math.abs(d.y-y)<20&&Math.abs(x-d.x)<d.w/2);
+    if(rail&&['relay','single','breaker','terminal'].includes(k))y=rail.y;
+    if(Math.abs(x)+w/2>span/2||Math.abs(y)+h/2>height/2||
+     devices.some(d=>d.face===face&&d.kind!=='rail'&&Math.abs(d.x-x)<(w+d.w)/2&&Math.abs(d.y-y)<(h+d.h)/2))throw Error();
+    selected=place(k,x,y,face);active=-1;from='';render();return;
+   }
    for(let y=row?.y??(-height/2+h/2+40);y<=(row?.y??(height/2-h/2));y+=25){
     for(let x=wide?0:-span/2+55+w/2;x<=span/2-w/2;x+=wide?span:10){
      if(devices.some(d=>d.face===face&&d.kind!=='rail'&&Math.abs(d.x-x)<(w+d.w)/2+4&&Math.abs(d.y-y)<(h+d.h)/2+5))continue;
@@ -365,6 +393,9 @@ function layout(){
    }
    throw Error();
   },'dc-add-'+k);b.dataset.edit='';
+  b.draggable=true;
+  b.ondragstart=e=>{if(sim){e.preventDefault();return}dragging=b;e.dataTransfer.setData('text/plain',label(k))};
+  b.ondragend=()=>{dragging=drop=null};
   const icon=svg('svg',{viewBox:'-52 -49 104 98',width:48,height:40,'aria-hidden':true},b);
   const w=k==='supply'?90:k==='breaker'?38:k==='rail'||k==='duct'?90:k==='controller'?65:32;
   const h=['breaker','relay','single'].includes(k)?86:k==='controller'?65:k==='supply'?55:30;
@@ -409,9 +440,12 @@ async function open(){
  AdigunStarter.close(false);
  layout();dialog.showModal();bounds();render();
 }
-function bounds(){if(dialog.open)dialog.style.setProperty('--dc-top',Math.max(4,parent.document.querySelector('.studio-toolbar').getBoundingClientRect().bottom-frameElement.getBoundingClientRect().top+6)+'px')}
+function bounds(){
+ if(!frameElement)return;
+ parent.document.getElementById('studio')?.classList.toggle('dc-compact',dialog.open&&innerHeight<=400);
+ if(dialog.open)dialog.style.setProperty('--dc-top',Math.max(4,parent.document.querySelector('.studio-toolbar').getBoundingClientRect().bottom-frameElement.getBoundingClientRect().top+6)+'px')}
 window.addEventListener('resize',bounds);
-dialog.onclose=()=>{stop();PanelCabinet.refresh();$('canvas').focus()};
+dialog.onclose=()=>{bounds();stop();PanelCabinet.refresh();$('canvas').focus()};
 globalThis.PanelCircuitStudio={open,
  async verify(value,registry){await load();return C.validate(value,registry.instances.map(identify))},
  restore(data){wires=data||[];history=[];future=[];stop()},

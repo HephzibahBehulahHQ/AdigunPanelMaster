@@ -25,10 +25,18 @@ const assert=require('node:assert/strict');
   }
   await click('#start-new');await click('#open-circuit');await click('#dc-kit');
   await verify();
-  await click('#dc-add-selector');
+  const view=f.locator('#dc-svg');
+  const box=await view.boundingBox();
+  await f.locator('#dc-add-selector').dragTo(view,{targetPosition:{x:Math.floor(box.width*.29),y:Math.floor(box.height*.28)}});
+  await f.locator('#dc-inspect strong').filter({hasText:'Selector'}).waitFor();
+
   const pin=f.locator('[data-pin$=":13"]').last();
   await pin.click();await f.locator('[data-pin$=":14"]').last().click();
   assert.equal(await f.locator('[data-wire]').count(),13);
+  const target=f.locator('#dc-inspect select').last();
+  await target.selectOption({index:0});
+  assert.equal(await f.locator('[data-wire]').count(),13);
+  await click('#dc-undo');
   await click('#dc-undo');await click('#dc-redo');await click('#dc-undo');
   if(process.env.CIRCUIT_SCREENSHOT)await p.screenshot({path:process.env.CIRCUIT_SCREENSHOT});
   const [dl]=await Promise.all([p.waitForEvent('download'),click('#dc-save')]);
@@ -38,7 +46,14 @@ const assert=require('node:assert/strict');
   await ch.setFiles('.work/dc.zip');
   await f.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
   await click('#native-library-menu');await click('#native-library-components');await click('#open-circuit');
-  await verify();assert.deepEqual(errors,[]);
+  await verify();
+  for(const [width,height] of [[667,375],[390,844],[1366,768]]){
+   await p.setViewportSize({width,height});await p.waitForTimeout(300);
+   const area=await f.locator('#dc-svg').boundingBox();
+   assert(area&&area.height>80&&area.width>100,'Control drawing must remain visible');
+   await f.locator('#dc-run').click({trial:true,timeout:5000});
+  }
+  assert.deepEqual(errors,[]);
   console.log('PASS cabinet, native placement, terminal picks, 12 automatic routes, control logic and ZIP roundtrip');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

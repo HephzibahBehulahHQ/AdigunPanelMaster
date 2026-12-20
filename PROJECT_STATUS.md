@@ -1,3 +1,7 @@
+## Control drawing and endpoint checks
+
+Local native Chromium test passed dragging a selector onto the door, connecting its two terminals, changing an endpoint, wiring undo/redo, operating and reopening a ZIP. Verified the drawing and Run button at 667 × 375, 390 × 844 and 1366 × 768. Separate blank cabinet test placed a supply, breaker and pilot and switched all three routed connections. Awaiting exact packaged checks.
+
 ## Native cabinet DC control view
 
 Verified locally in Chromium against the current native engine with the updated bridge. A real starter cabinet created twelve routed wires, the ideal relay held and released, the breaker opened, and the ZIP reopened in a new tab. Packaged checks pending. Limited to ideal DC controls and 2D route suggestions. No general circuit solver, rated protection, vendor terminal mapping, or manufacturing approval.
