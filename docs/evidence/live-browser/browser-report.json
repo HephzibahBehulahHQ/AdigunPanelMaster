@@ -23,7 +23,108 @@
     }
   ],
   "passed": true,
+  "active_step": "qet_cabinet_native.cjs",
+  "completed_steps": [
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 1097
+    },
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 935
+    },
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 937
+    },
+    {
+      "name": "native_ready.cjs",
+      "elapsed_ms": 921
+    },
+    {
+      "name": "binding_inspector.cjs",
+      "elapsed_ms": 4430
+    },
+    {
+      "name": "contact_panel.cjs",
+      "elapsed_ms": 5321
+    },
+    {
+      "name": "assignment_panel.cjs",
+      "elapsed_ms": 5719
+    },
+    {
+      "name": "component_properties_panel.cjs",
+      "elapsed_ms": 5748
+    },
+    {
+      "name": "browser_verification.cjs",
+      "elapsed_ms": 239
+    },
+    {
+      "name": "topology_panel.cjs",
+      "elapsed_ms": 23712
+    },
+    {
+      "name": "native_layout_tools.cjs",
+      "elapsed_ms": 20221
+    },
+    {
+      "name": "engineering_workflow.cjs",
+      "elapsed_ms": 13253
+    },
+    {
+      "name": "populated_cabinet.cjs",
+      "elapsed_ms": 20785
+    },
+    {
+      "name": "native_fit_clearance.cjs",
+      "elapsed_ms": 3266
+    },
+    {
+      "name": "panel_coordination.cjs",
+      "elapsed_ms": 3468
+    },
+    {
+      "name": "source_catalogue_ui.cjs",
+      "elapsed_ms": 12410
+    },
+    {
+      "name": "source_catalogue_native.cjs",
+      "elapsed_ms": 9062
+    },
+    {
+      "name": "cabinet_startup.cjs",
+      "elapsed_ms": 7902
+    },
+    {
+      "name": "workspace_interaction.cjs",
+      "elapsed_ms": 13372
+    },
+    {
+      "name": "qet_native_integration.cjs",
+      "elapsed_ms": 11395
+    },
+    {
+      "name": "native_schematic_links_integration.cjs",
+      "elapsed_ms": 19364
+    },
+    {
+      "name": "qet_cabinet_native.cjs",
+      "elapsed_ms": 17752
+    }
+  ],
   "native_runtime_initialized": true,
+  "native_canvas_coverage": {
+    "viewport": {
+      "width": 2048,
+      "height": 1098
+    },
+    "painted_area_px": 200119.75,
+    "canvas_area_px": 2058240,
+    "unobstructed_fraction": 0.9027714212142413,
+    "measurement": "Union of every measured native HUD and parent bar rectangle; shared menu slot counted once"
+  },
   "visible_project_start": {
     "passed": true,
     "actual_placements": [
@@ -99,7 +200,7 @@
   "project_binding_report_roundtrip": {
     "passed": true,
     "authored_bytes_preserved": true,
-    "restored_uuid": "1af04695-986e-4b49-a26a-a6b5ca166ce4"
+    "restored_uuid": "8b7de298-ff16-4938-9215-c4221c4b95c4"
   },
   "native_instance_identity": {
     "passed": true,
@@ -107,7 +208,7 @@
     "deleted_id_not_reused": true,
     "instances": [
       {
-        "uuid": "1af04695-986e-4b49-a26a-a6b5ca166ce4",
+        "uuid": "8b7de298-ff16-4938-9215-c4221c4b95c4",
         "tree_index": 0,
         "surface_name": "Breaker2P",
         "catalog_id": "Breaker2P"
@@ -154,6 +255,12 @@
     "python_browser_receipts_and_csv_equal": true,
     "source_replay": true,
     "authored_and_native_data_preserved": true
+  },
+  "source_catalogue": {
+    "source_count": 766,
+    "passed": true,
+    "native_dimensions_and_uuid_archive_preserved": true,
+    "scope": "Dimensioned front envelopes; no electrical model or manufacturer CAD claim"
   },
   "visible_engineering_workflow": {
     "passed": true,
