@@ -1,0 +1,23 @@
+project_id = "panelmaster-rehearsal"
+[api]
+port = 54321
+[db]
+port = 54322
+major_version = 17
+[inbucket]
+enabled = true
+port = 54324
+[auth]
+site_url = "http://127.0.0.1:3000"
+[auth.rate_limit]
+email_sent = 30
+[auth.email]
+enable_confirmations = true
+max_frequency = "1s"
+otp_length = 6
+[auth.email.template.confirmation]
+subject = "PanelMaster rehearsal"
+content_path = "./supabase/otp.html"
+[auth.email.template.magic_link]
+subject = "PanelMaster rehearsal"
+content_path = "./supabase/otp.html"
