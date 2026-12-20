@@ -62,11 +62,11 @@ def _sheet(graph, wires, page, pages, digest):
         for endpoint, x, align in ((wire.source, 24, "start"), (wire.destination, 1176, "end")):
             _label(group, f"{endpoint.component} : {endpoint.terminal}", 34, x=x, y=y,
                      **{"text-anchor": align, "data-component": endpoint.component, "data-terminal": endpoint.terminal})
-        _element(group, "line", x1=330, y1=y-4, x2=810, y2=y-4, stroke="#075e79",
+        _element(group, "line", x1=330, y1=y-4, x2=810, y2=y-4, stroke=wire.color or "#075e79",
                  **{"stroke-width": 2})
         for x in (330, 810):
             _element(group, "circle", cx=x, cy=y-4, r=4, fill="#075e79")
-        _label(group, f"{wire.id} | {wire.role} | {wire.contact or '—'} | {wire.gauge_mm2:g} mm²", 45,
+        _label(group, f"{wire.id} | {wire.role} | {wire.contact or '—'} | {wire.gauge_mm2:g} mm² {wire.color or ''}".rstrip(), 45,
                  x=420, y=y+22)
     if not wires:
         _element(root, "text", "No connected wires. See terminals.csv for all declared terminals.", x=24, y=138)

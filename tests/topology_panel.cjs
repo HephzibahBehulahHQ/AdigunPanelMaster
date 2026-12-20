@@ -14,11 +14,21 @@ module.exports=async({context,base,errors})=>{
  for(const identity of ['T1','T2']){await frame.locator('#topology-operation').selectOption('add_component');await frame.locator('#topology-component-id').fill(identity);await frame.locator('#topology-kind').selectOption('terminal');await frame.locator('#topology-terminals').fill('a\nb');await approve();}
  await frame.locator('#topology-operation').selectOption('add_wire');await frame.locator('#topology-wire-id').fill('W1');await frame.locator('#topology-from').selectOption('T1');await frame.locator('#topology-from-pin').selectOption('a');await frame.locator('#topology-to').selectOption('T2');await frame.locator('#topology-to-pin').selectOption('b');await frame.locator('#topology-role').selectOption('control');await frame.locator('#topology-contact').selectOption('NC');await frame.locator('#topology-area').fill('1.5');await approve();
  await frame.locator('#topology-operation').selectOption('add_tag');await frame.locator('#topology-tag-id').fill('input1');await frame.locator('#topology-address').fill('X01');await frame.locator('#topology-tag-wire').selectOption('W1');await frame.locator('#topology-expected').selectOption('NC');await approve();
+ await frame.locator('#topology-operation').selectOption('edit_wire');
+ await frame.locator('#topology-edit-wire').selectOption('W1');
+ await frame.locator('#topology-area').fill('2.5');
+ await frame.locator('#topology-color').fill('#cc3300');
+ await frame.locator('#topology-to-pin').selectOption('a');await approve();
+ const updated=(await state()).design.graph;
+ assert.equal(updated.wires[0].destination.terminal,'a');
+ assert.equal(updated.wires[0].color,'#cc3300');
+ assert.equal(updated.wires[0].gauge_mm2,2.5);
+ assert.equal(updated.plc_tags[0].wire_id,'W1');
  const connected=(await state()).bytes;await frame.locator('#topology-operation').selectOption('remove_component');await frame.locator('#topology-target').selectOption('T1');await frame.locator('#topology-preview').click();await idle();await frame.locator('#topology-status').filter({hasText:'Change could not apply'}).waitFor();assert.deepEqual((await state()).bytes,connected);assert.equal(await frame.locator('#topology-undo').isEnabled(),true,'Invalid preview preserves approved history');
  for(const[operation,target]of [['remove_tag','input1'],['remove_wire','W1'],['remove_component','T1']]){await frame.locator('#topology-operation').selectOption(operation);await frame.locator('#topology-target').selectOption(target);await approve();}
  assert.equal((await state()).design.graph.components.length,1);
  for(let i=0;i<3;i++){await frame.locator('#topology-undo').click();await idle();await require('./connections_panel.cjs').synchronized({frame,revision:(await state()).design.graph.revision});}
- const authored=await state();assert.equal(authored.design.graph.components.length,2);assert.equal(authored.design.graph.wires.length,1);assert.equal(authored.design.graph.plc_tags.length,1);assert.equal(authored.design.graph.revision,11);assert.deepEqual(authored.geometry,before.geometry);
+ const authored=await state();assert.equal(authored.design.graph.components.length,2);assert.equal(authored.design.graph.wires.length,1);assert.equal(authored.design.graph.plc_tags.length,1);assert.equal(authored.design.graph.revision,12);assert.deepEqual(authored.geometry,before.geometry);
  const rejected=await frame.locator('body').evaluate(async()=>{try{await AdigunElectricalProject.createNew('Replace current work');return false;}catch{return true;}});assert.equal(rejected,true);assert.deepEqual((await state()).bytes,authored.bytes);
  const[download]=await Promise.all([page.waitForEvent('download'),frame.locator('#topology-export').click()]);await download.saveAs('.work/topology-authored.json');await require('./connections_panel.cjs').inspectAndExport({page,frame});
  const terms={de:'Änderung prüfen',yo:'Ṣàyẹ̀wò àyípadà',pcm:'Preview change',en:'Preview change'};

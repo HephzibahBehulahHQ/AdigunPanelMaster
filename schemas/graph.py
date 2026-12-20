@@ -40,6 +40,7 @@ class Wire(StrictModel):
     role: Literal["power", "control"]
     contact: Literal["NO", "NC"] | None = None
     gauge_mm2: float = Field(gt=0)
+    color: str | None = Field(default=None, pattern=r"^#[0-9a-fA-F]{6}$", exclude_if=lambda value: value is None)
     citation: Citation
 
 

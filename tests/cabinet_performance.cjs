@@ -6,7 +6,7 @@ const ctx=await browser.newContext({viewport:{width:1672,height:1040}});await ct
 
 async function open(){const p=await ctx.newPage();p.on('pageerror',e=>console.log(e.message));p.setDefaultTimeout(12000);await p.goto((process.env.PANELMASTER_BASE_URL||'http://127.0.0.1:4531/')+'#studio',{waitUntil:'domcontentloaded'});const f=p.frameLocator('#cad');await require('../tests/native_ready.cjs')(f);return [p,f]}
 let [p,f]=await open();const click=id=>f.locator('#'+id).click(),state=()=>f.locator('body').evaluate(()=>JSON.parse(Module.ccall('pm_layout_state','string',[],[])));
-await click('start-new');await f.locator('.presets button').nth(1).click();for(const c of await f.locator('#cabinet-builder input[type=checkbox]').all())await c.check();await f.locator('#cabinet-rows').selectOption('3');const profile=await f.locator('body').evaluate(async()=>{
+await click('start-new');await f.locator('.presets button').nth(1).click();for(const c of await f.locator('#cabinet-builder fieldset > label > input[type=checkbox]').all())await c.check();await f.locator('#door-kit').selectOption('1');await f.locator('#cabinet-rows').selectOption('3');const profile=await f.locator('body').evaluate(async()=>{
  const n=performance.now(),form=document.getElementById('cabinet-builder');
  form.requestSubmit();
  const build=performance.now()-n;

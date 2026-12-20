@@ -176,6 +176,10 @@ for name in ['DinRiel.mwc','WireDuct_25mm.mwc']:
 command += ['--preload-file', f'{catalogue_assets}@/panelmaster/components/catalogue']
 command += ['--preload-file',f'{qet_assets}@/panelmaster/components/qet-cabinet']
 command += ['--preload-file',f'{detailed_assets}@/panelmaster/components/detailed']
+# Original operator layout profiles. Dimensions are nominal, not supplier data.
+for operator in ['Start','Stop','Reset','Pilot']:
+    filename=f'PM_{operator}_22.mwc'
+    command += ['--preload-file',f'{ROOT/"frontend/bridge"/filename}@/panelmaster/components/dist/{filename}']
 # Local 50 mm tray layout profile. No supplier or load rating is implied.
 command += ['--preload-file',f'{ROOT/"frontend/bridge/CableTray_50mm.mwc"}@/panelmaster/components/dist/CableTray_50mm.mwc']
 command += ['-o', str(OUT/'engine.js')]

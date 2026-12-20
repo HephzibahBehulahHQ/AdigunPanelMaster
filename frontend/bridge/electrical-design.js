@@ -26,8 +26,9 @@ function componentModel(c){
  return {id,kind:choice(c.kind,KINDS),terminals,citation:citation(c.citation),rated_current_a:c.rated_current_a==null?null:positive(c.rated_current_a)};
 }
 function wireModel(w){
- keys(w,['id','source','destination','role','gauge_mm2','citation'],['contact']);
- return {id:text(w.id),source:ref(w.source),destination:ref(w.destination),role:choice(w.role,['power','control']),contact:w.contact==null?null:choice(w.contact,['NO','NC']),gauge_mm2:positive(w.gauge_mm2),citation:citation(w.citation)};
+ keys(w,['id','source','destination','role','gauge_mm2','citation'],['contact','color']);
+ if(w.color!=null&&(typeof w.color!=='string'||!/^#[0-9a-fA-F]{6}$/.test(w.color)))throw Error('Invalid wire color');
+ return {id:text(w.id),source:ref(w.source),destination:ref(w.destination),role:choice(w.role,['power','control']),contact:w.contact==null?null:choice(w.contact,['NO','NC']),gauge_mm2:positive(w.gauge_mm2),...(w.color==null?{}:{color:w.color}),citation:citation(w.citation)};
 }
 function tagModel(t){
  keys(t,['id','address','wire_id','expected_contact','citation']);

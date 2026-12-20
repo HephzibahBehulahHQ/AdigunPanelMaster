@@ -10,6 +10,19 @@ from schemas.graph import DesignGraph
 
 
 class ConnectionViewTests(unittest.TestCase):
+    def test_wire_color_preserves_legacy_hashes_and_exports(self):
+        data=make_electrical_design(reference_graph()).graph.model_dump(mode='json')
+        wire=data['wires'][0]
+        self.assertNotIn('color',wire)
+        legacy=DesignGraph.model_validate(data).canonical_bytes()
+        wire['color']='#cc3300'
+        graph=DesignGraph.model_validate(data)
+        self.assertNotEqual(graph.canonical_bytes(),legacy)
+        self.assertIn(b'stroke="#cc3300"',compile_documents(graph)['connections-001.svg'])
+        wire['color']='unrecognized'
+        with self.assertRaises(ValueError):
+            DesignGraph.model_validate(data)
+
     def test_browser_projection_matches_compiler_terminal_inventory_and_endpoints(self):
         data=make_electrical_design(reference_graph()).graph.model_dump(mode='json')
         data['project']='Own circuit · Yorùbá 😀'
