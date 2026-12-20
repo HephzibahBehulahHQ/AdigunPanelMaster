@@ -10628,6 +10628,8 @@
     "tests/browser_verification.cjs",
     "tests/cabinet_doors.cjs",
     "tests/cabinet_envelope.cjs",
+    "tests/cabinet_idle.cjs",
+    "tests/cabinet_performance.cjs",
     "tests/cabinet_startup.cjs",
     "tests/canonical_graph.cjs",
     "tests/cinematic_entrypoints.mjs",
@@ -10850,7 +10852,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "6f68536abd448679d41e01c6144cb081f9731b5caeaf9bd7ce2bd8fe123e21f5",
+  "sourceDigest": "1446b80d3672ad8e074f50b8c34ba9bce8251aa61c450b503fa2bccf103d27fd",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10875,6 +10877,13 @@
         "Local Chromium on published engine and updated bridge passed tests/physical_wire_integration.cjs including ZIP reopen and both themes. Node centreline and envelope tests passed."
       ],
       "limits": "Exact rebuilt browser and native checks still required. No claim of full visual parity or realtime performance."
+    },
+    "frameAndElevationReview": {
+      "scope": "CAD idle frame scheduler and grid primitives, device skin projections on cabinet datum and doors, no new mesh or ratings.",
+      "evidence": [
+        "Node idle wake and reference geometry tests passed. Local browser passed 37 projected drawings and door cycle with published engine."
+      ],
+      "limits": "Needs rebuilt CI, interaction and timing verification. No tested performance claim."
     }
   }
 }
