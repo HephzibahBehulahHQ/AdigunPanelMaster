@@ -119,3 +119,4 @@ html[data-theme=light] #door-kit{color:#09233d;background:white}
 #equipment input[type=number]{width:64px;margin:2px 0}
 #cabinet-builder output{white-space:normal;font-size:12px}
 #cabinet-builder button[type=submit]{position:sticky;bottom:0;z-index:1}
+#cabinet-settings #door-control-choice{grid-column:1/-1;width:100%}

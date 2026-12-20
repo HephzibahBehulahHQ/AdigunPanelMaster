@@ -1,3 +1,7 @@
+## Door choices and wire capture
+
+Keep the equipment checkboxes consistent with empty or populated doors. Offer individual controls on existing cabinet doors. Project the operator faces and controller from actual placements. Chromium passed logical wire editing, SVG capture and native ZIP reopen with a retained PLC tag. New projection assertions await the compiled door build.
+
 ## Logical wire properties
 
 Wire edits preview the endpoint, area and optional colour together under the same wire ID. Chromium authored a revised graph retaining its PLC tag. Updated capture assertions for the edited endpoint, with browser reopen and full suite checks pending. This applies to declared logical wires only.

@@ -10857,7 +10857,7 @@
     "vendor/panelmaster/src/workspace.c",
     "vendor/panelmaster/titleBlocks/sampleBlock.mwi"
   ],
-  "sourceDigest": "5011ad648578547a1c3a96115d4906a397ae8791da13fd1ca9f3556bd0d569d1",
+  "sourceDigest": "25c05cd4163c24fa85b4beda23a550ae845831942939737746778902bef51fc0",
   "boundedFix": "Accept the same source-flat and immutable packaged native entrypoint forms as original Studio; real source-flat native transform/original ZIP roundtrip verified. No design, backend or service change.",
   "additiveFilmApproval": "Root reviewed actual1440/390 open-cabinet film frames and approved same private URL update; actual remote new scene/original restoration/native ZIP verified. Whole workshop-wide shot remains unfinished, not claimed.",
   "boundedFunctionalFollowup": "Preserve original native preview link on demand and fit its1440px image to every guide viewport (20actual Chromium cases); retain pause/reduced-motion state across scene selection; current real control selectors and byte-versioned module imports. No Studio/backend/account/service change.",
@@ -10895,6 +10895,7 @@
     "Drag response": "During a pointer drag, project the selected device linework at its native snapped position and redraw the whole cabinet on release. Software Chromium with the compiled frame budget and updated bridge moved one relay 40 mm in eight steps in 664 ms versus 2204 ms in one baseline run. Mount UUID, device UUID, undo and redo passed. Timing is local, not a hardware guarantee.",
     "Front door station": "The new-project menu defaults to a controller, pilot lamp and three operator layout profiles. Empty and single-selector options remain available. Existing empty generated doors can take the same set from Properties. New original drawings use nominal 22 mm holes and 30 mm faces, without inferred contact positions or rated behaviour. Combined native insertion, mirrored geometry and archive testing pending.",
     "Equipment selector": "Choose breakers and relays per DIN rail, protective earth terminals on the bottom rail, cable tray and individual door equipment. Chromium verified an 18-item interior with real rail parents using the previous native build. The combined 23-item assembly and door reopen test requires the new native build.",
-    "Logical wire properties": "Wire edits preview the endpoint, area and optional colour together under the same wire ID. Chromium authored a revised graph retaining its PLC tag. Updated capture assertions for the edited endpoint, with browser reopen and full suite checks pending. This applies to declared logical wires only."
+    "Logical wire properties": "Wire edits preview the endpoint, area and optional colour together under the same wire ID. Chromium authored a revised graph retaining its PLC tag. Updated capture assertions for the edited endpoint, with browser reopen and full suite checks pending. This applies to declared logical wires only.",
+    "Door choices and wire capture": "Keep the equipment checkboxes consistent with empty or populated doors. Offer individual controls on existing cabinet doors. Project the operator faces and controller from actual placements. Chromium passed logical wire editing, SVG capture and native ZIP reopen with a retained PLC tag. New projection assertions await the compiled door build."
   }
 }

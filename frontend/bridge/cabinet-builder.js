@@ -202,12 +202,16 @@ function renderInspector(model){
  if(k!==5){
   const add=document.createElement('button'),dt=doorText();
   add.type='button';add.id='door-controls';add.textContent=dt[3];add.title=dt[5];
+  const choices=document.createElement('select'),parts=(setupLabels[document.documentElement.lang]||setupLabels.en).split('|').slice(5,10);
+  choices.id='door-control-choice';choices.setAttribute('aria-label',dt[0]);
+  choices.add(new Option(dt[1],'all'));
+  parts.forEach((name,i)=>choices.add(new Option(name,String(i))));
   add.onclick=()=>{
    const index=Number(picker.value)>2?3:1;
-   if(!addStation(index)){output.textContent=dt[4];return}
+   if(!addStation(index,choices.value==='all'?null:parts.map((_,i)=>i===Number(choices.value)))){output.textContent=dt[4];return}
    refresh();byId('canvas').focus();
   };
-  box.append(add);
+  box.append(choices,add);
  }
 }
 const picker=document.createElement('select');
@@ -274,7 +278,10 @@ function equipment(form,checks,station){
   label.append(field,text[i+1]);box.append(label);fields.push(field);
  }
  station.add(new Option(text[11],3));
- station.onchange=()=>{if(station.value==='3')box.open=true};
+ station.onchange=()=>{
+  if(station.value==='3'){box.open=true;return}
+  for(const field of fields.slice(4))field.checked=station.value==='2';
+ };
  checks[2].addEventListener('change',()=>{if(checks[2].checked)fields[0].value=fields[1].value=fields[2].value='0'});
  checks[0].addEventListener('change',()=>{if(!checks[0].checked)fields[0].value=fields[1].value=fields[2].value='0'});
  box.ontoggle=()=>{
@@ -490,7 +497,9 @@ window.addEventListener('DOMContentLoaded',()=>{
      const colors={PM_Start_22:'#00bc66',PM_Stop_22:'#ef3344',PM_Reset_22:'#ffc400',PM_Pilot_22:'#7efa92'};
      if(Object.hasOwn(colors,part.id)){
       const radius=15*scale;
-      content+='<ellipse rx="'+radius+'" ry="'+radius+'" fill="'+colors[part.id]+'" stroke="#192635" stroke-width="2"/>';
+      content+='<g data-operator="'+part.id+'" transform="scale('+radius+')"><title>'+part.id.split('_')[1]+'</title><circle r="1" fill="#232e39"/><circle r=".88" fill="url(#steel)"/><circle r=".72" fill="'+colors[part.id]+'" stroke="#142232" stroke-width=".08"/><ellipse cx="-.16" cy="-.35" rx=".38" ry=".17" fill="#fff" opacity=".38"/></g>';
+     }else if(part.id==='Controller_96x96mm'){
+      content+='<g data-operator="controller" transform="scale('+scale+')"><rect x="-48" y="-48" width="96" height="96" rx="5" fill="#172533" stroke="#718494" stroke-width="2"/><rect x="-39" y="-36" width="78" height="45" rx="3" fill="#345461" stroke="#091424" stroke-width="3"/><path d="M-35 22h70" stroke="#93a6b1" stroke-width="2"/><path d="M-35 33h70" stroke="#a9b5b9" stroke-width="9" stroke-dasharray="12 7"/></g>';
      }else if(part.id==='GreenSelectorWCollar_22mm')content+='<circle r="'+part.width_mm*scale/2+'" fill="#169457" stroke="#263441" stroke-width="2"/>';
      else content+='<rect x="'+(-part.width_mm*scale/2)+'" y="'+(-part.height_mm*scale/2)+'" width="'+part.width_mm*scale+'" height="'+part.height_mm*scale+'" fill="#243949" stroke="#839baa"/>';
      content+='</g>';
