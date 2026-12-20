@@ -113,3 +113,25 @@ console.log('PASS induction motor acceleration, sequence, phase loss, overload t
  assert.equal(different.length,206);
  console.log('PASS',gtins.size,'distinct WAGO GTINs,',different.length,'depth discrepancies');
 }
+
+// Drive every clamp in turn and check continuity and isolation to every other clamp.
+{
+ const {ports}=require('../frontend/bridge/control-circuit.js');
+ let count=0;
+ for(const row of require('../catalogue/sources/wago-mapped-terminals.json')){
+  const device={id:'X',kind:'terminal',source:{topology:row.topology,source_record:row}};
+  const nodes=[parts[0],device], pins=ports(device);
+  assert.equal(pins.length,row.clampCount);
+  const perLevel=row.clampCount/row.levelCount;
+  for(const [i,p] of pins.entries()){
+   const net=validate({version:1,wires:[link('supply:+','X:'+p)]},nodes);
+   const result=solve(nodes,net);
+   for(const [j,q] of pins.entries()){
+    const common=row.topology==='common'||Math.floor(i/perLevel)===Math.floor(j/perLevel);
+    assert.equal(result.volts('X:'+q),common?24:null,row.orderCode+' '+p+' to '+q);
+   }
+   count++;
+  }
+ }
+ console.log('PASS model continuity and isolation from',count,'individual clamp inputs');
+}

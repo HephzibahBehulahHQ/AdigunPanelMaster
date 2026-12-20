@@ -119,3 +119,7 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
 #dc-evidence summary{cursor:pointer}
 .source-check{padding:6px;border-inline-start:3px solid #009ba9;box-sizing:border-box}
 .source-check[data-comparison=different]{border-color:#e48a1a}
+#dc-terminals{display:grid;gap:4px;width:100%;min-width:0}
+#dc-studio #dc-terminals button{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;text-align:start;gap:6px;padding:5px;min-height:44px;font-size:13px}
+#dc-terminals b{padding:7px 2px;background:#082941;color:#80faff;border-radius:6px;text-align:center}
+#dc-terminals small{display:block;padding-inline-start:5px;margin:3px 0;overflow-wrap:anywhere;font-size:12px}

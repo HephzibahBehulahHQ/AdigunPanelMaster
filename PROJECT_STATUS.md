@@ -1,3 +1,7 @@
+## Accessible wired terminals
+
+Local Chromium passed selection via Properties, wiring 2000-1209 terminal 1 to DC positive, ZIP reopen, and measuring 24 V on terminal 2 relative to return. Native starter paths use dimensioned 2106-1201 terminal records. Unit tests exercised 6526 individual clamp inputs. Exercise labels and continuity remain model-based.
+
 ## Open enclosure and catalogue comparison
 
 Local Chromium passed angled and flat projection switching, WAGO evidence, terminal picking, 12 DC and 33 three-phase routes and ZIP roundtrip. Verified 762 distinct product identifiers against WAGO metadata. 206 depth conflicts, four unmatched codes and incomplete dimension data remain visible. Original renderings and training models carry no manufacturer certification.

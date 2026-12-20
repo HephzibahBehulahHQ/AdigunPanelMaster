@@ -49,6 +49,10 @@ Run `python scripts/check_wago_sources.py` for a new comparison with an empty lo
 
 ### Terminal blocks and measurements
 
+Use the **Properties** device list to reach a narrow part at any zoom. Pick its numbered terminal, choose a second device and press its destination terminal. Each terminal lists its connected ends and conductor sizes. Select a cable to change its endpoints, colour or cross-section. Click empty canvas to cancel a pending connection. In **Run**, the same buttons act as meter probes.
+
+For a reproducible check, wire terminal 1 of a 2000-1209 to DC supply +. Run the circuit and measure terminal 2 against supply 0. Expect 24 V. Disconnect the wire and the isolated block has no defined voltage. The wired starter uses 2106-1201 feed-throughs for its lamp and motor paths. Dimensions come from the catalogue. The continuity model uses the saved clamp groupings.
+
 Search by WAGO order code or finish, choose a record, and click **+ WAGO**. Select a rail first for rail placement. The 766 local records are terminal-block variants. The exercise groups numbered clamps by catalogue topology, numbering consecutive clamps on each isolated level. Click a block to access even closely spaced terminals from Properties. Edit X and Y in millimetres and choose **Move**. In **Run**, select two terminals to measure their signed DC or RMS AC voltage difference. A dash means the voltage is undetermined.
 
 **Engineering scope.** The 24 V DC mode is an ideal, single-source switching exercise. It propagates positive and return continuity, evaluates relay contacts, and flags direct shorts. It does not calculate current, overload trips, component ratings or protection coordination. Terminal labels describe the exercise, not manufacturer pinouts. Colours and areas are drawing attributes. Routes are 2D suggestions without bend radius, duct fill, service loops or clearance certification. The example uses some spare devices. Its control graph is independent of the existing schematic and 3D mapping tools.
