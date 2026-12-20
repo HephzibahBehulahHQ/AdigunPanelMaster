@@ -22,6 +22,8 @@ const projectShell=$('project-menu').parentElement,quickBar=$('fit').closest('na
 const file=menu('file','file','▱'),edit=menu('edit','edit','✎'),view=menu('view','view','◫'),library=menu('library','library','▦'),tools=menu('tools','tools','⚒'),help=menu('help','help','?');
 for(const[key,id]of [['new','new-project'],['open','open-project'],['save','save-project'],['examples','examples-menu'],['export','snapshot']])item(file,'native-file-'+key,key,()=>$(id).click());
 item(edit,'native-edit-rotate','rotate',()=>$('rotate-menu').click());item(edit,'native-edit-inspector','inspector',()=>native(0));
+for(const [lang,label] of Object.entries({en:'Cabinets & parts · 24 V',de:'Schränke und Teile · 24 V',yo:'Àpótí àti ẹ̀yà · 24 V',pcm:'Cabinet & parts · 24 V'}))words[lang].cabinetParts=label;
+item(library,'native-cabinet-parts','cabinetParts',()=>globalThis.PanelCircuitStudio.open());
 item(library,'native-library-components','components',()=>globalThis.AdigunStarter?.open('components'));item(library,'native-library-extensibles','extensibles',()=>native(2));item(tools,'native-tools-reference','reference',()=>globalThis.AdigunSourceCatalogue?.open());
 for(const[key,id]of [['rails','layout-menu'],['connections','connections-menu'],['electrical','topology-menu'],['workflow','workflow-menu']])item(tools,'native-tools-'+key,key,()=>$(id)?.click());
 for(const[key,kind]of [['inspector',0],['components',1],['extensibles',2],['trees',3],['anchors',4],['surfaces',5]])item(view,'native-view-'+key,key,()=>native(kind));

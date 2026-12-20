@@ -60,3 +60,5 @@ html[data-theme=dark] #dc-studio{--paper:#112338;--ink:#eef9ff}
  #dc-studio button{font-size:12px}
 }
 #dc-inspect select{width:100%;min-width:0}
+#start-card #start-wired,#native-library-actions #native-cabinet-parts{background:#10e0ef;color:#052034;font-weight:700}
+@media(min-width:850px){#start-card #start-wired{min-width:132px}}

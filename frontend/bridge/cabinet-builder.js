@@ -357,7 +357,7 @@ function envelope(angle,instances=[]){
  }
  return globalThis.PanelCabinetEnvelope(read('pm_snapshot').trees,file,angle,drawings);
 }
-globalThis.PanelCabinet={insert,build,refresh,envelope,restoreSize};
+globalThis.PanelCabinet={insert,resize,words,sizes,settings:()=>(labels[document.documentElement.lang]||labels.en).split("|"),build,refresh,envelope,restoreSize};
 })();
 
 /* Only accept a drag started by this document's own enabled library control.
