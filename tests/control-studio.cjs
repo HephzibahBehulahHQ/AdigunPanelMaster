@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
    await click('[data-control=start]');await click('[data-control=breaker]');await power(1);
    await click('#dc-run');
   }
-  await click('#start-wired');assert.equal(await f.locator('#dc-cabinet-types button').count(),10);await click('#dc-kit');
+  await click('#start-wired');await f.locator('#dc-cabinet-types').waitFor();assert.equal(await f.locator('#dc-cabinet-types button').count(),10);await click('#dc-kit');
   await verify();
   const view=f.locator('#dc-svg');
   const box=await view.boundingBox();
@@ -52,7 +52,7 @@ const assert=require('node:assert/strict');
   const [ch]=await Promise.all([p.waitForEvent('filechooser'),click('#start-open')]);
   await ch.setFiles('.work/dc.zip');
   await f.locator('#action-status').filter({hasText:'Native assembly reopened'}).waitFor();
-  await click('#quick-library');
+  await click('#quick-library');await f.locator('#dc-studio').waitFor();
   assert.equal(await f.locator('[data-wire]').count(),13);
   await click('#dc-run');
   await click('[data-pin$=":+"]');await click('[data-pin$=":0"]');

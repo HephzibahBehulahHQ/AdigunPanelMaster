@@ -1,3 +1,7 @@
+## Wait for local catalogue readiness
+
+Browser automation waits for template rendering after asynchronous catalogue loading before counting the ten cabinet presets and for the 2D workspace to reopen before counting wires.
+
 ## Compact cabinet shortcuts
 
 The first browser check measured 89.28% clear canvas. A single-row desktop layout cleared 90% locally before an additional padding reduction. An empty 2D cabinet test placed and moved the supply, selector and pilot, wired three connections, and switched the lamp on and off.
