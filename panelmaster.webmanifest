@@ -1,14 +1,23 @@
 {
-  "id": "./",
-  "name": "AdigunPanelMaster",
+  "id": "/",
+  "name": "AdigunPanelMaster · Panel Studio",
   "short_name": "PanelMaster",
   "start_url": "./#studio",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#062541",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
   "icons": [
-    {"src":"./panel-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"./panel-512.png","sizes":"512x512","type":"image/png"}
-  ]
+    {
+      "src": "./panel-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./panel-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "description": "Explore the native panel design workspace, component properties and editable projects."
 }
